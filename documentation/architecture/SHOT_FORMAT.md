@@ -1,0 +1,50 @@
+# Shot plan format — `projects/<video>/storyboard/shots.json`
+
+All positions are **Blender coordinates (Z up, metres)** of the shot's environment. Times inside a shot are **seconds from the
+shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing +Y).
+
+```jsonc
+{
+  "fps": 30, "width": 720, "height": 1280, "output": [1080, 1920],
+  "fade_in": 6, "fade_out": 12,                 // frames, optional
+  "music": { "file": "audio/bed.wav", "gain_db": -24 },   // optional, mixed under the narration
+  "shots": [ {
+    "id": "s03", "start": 7.42, "end": 11.10,   // master timeline (from analysis/timing_sheet.md); shots tile it exactly
+    "narration": "…the words this shot supports…",   // documentation only
+    "env": "workshop", "state": "default",       // environments/<env>/bake/<state>/
+    "background": [0, 0, 0],
+    "transition_in": { "type": "cut" },          // cut | dissolve {frames} (render the previous shot with --tail frames) | fade_black {frames}
+    "camera": {
+      "keys": [ { "t": 0, "pos": [x, y, z], "target": [x, y, z], "fov": 40, "roll": 0 }, { "t": 3.68, "pos": [], "target": [], "fov": 35 } ],
+      "ease": "inOut",                           // inOut | in | out | linear (3+ keys: centripetal Catmull-Rom path)
+      "shake": 0.0,                              // degrees of handheld motion (0 = locked)
+      "near": 0.03, "far": 200
+    },
+    "characters": [ {
+      "id": "anna", "design": "anna",            // characters/<design>.json
+      "path": [ { "t": 0, "pos": [x, y], "yaw": 90 }, { "t": 2.0, "pos": [x, y] }, { "t": 2.6, "pos": [x, y], "yaw": 180 } ],
+      //  moving between keys = walking (footsteps planned automatically, no sliding); same pos + new yaw = turn on the spot;
+      //  "stop": true on a key forces a full stop there.
+      "actions": [ /* see CHARACTER_SYSTEM.md: look, point, present, reach, reach2, hold, hand, gesture, bend, lean, crouch, nod, shake, tilt, sit */ ],
+      "expr": [ { "t": 0, "face": "neutral" }, { "t": 1.4, "face": "surprised" } ],
+      "talk": [ [0.5, 2.2] ],                     // mouth animation intervals (on-screen speech only)
+      "blinks": [1.2], "blink": true,
+      "props": [ { "type": "magnifier", "hand": "R", "t0": 0, "t1": 3 } ]   // 2D hand props (props2d.js)
+    } ],
+    "objects": [                                  // DYNAMIC environment objects
+      { "name": "lever", "keys": [ { "t": 0, "pos": [x,y,z], "rot": [0,0,0], "scale": 1 }, { "t": 1, "pos": [], "rot": [0,0,-40] } ] },
+      { "name": "cup", "attach": [ { "t0": 1.0, "t1": 3.0, "char": "anna", "hand": "R", "orient": "upright" } ] }   // or "follow"
+    ],
+    "effects": [ { "type": "dust", "box": [x0, x1, y0, y1, z0, z1], "count": 220 }, { "type": "shaft", "from": [], "to": [], "r0": 0.1, "r1": 0.8 } ],
+    //  dust | rain | snow | embers (box, count, speed, size, color, strength) · sparks (at, t0, count, speed, life) · smoke (at, count, life, rise, size, opacity, wind) · shaft
+    "grade": { "exposure": 1.0, "vignette": 0.25, "characterExposure": 1.0, "characterAmbient": 0.0 },
+    "ground_height": 0.0
+  } ]
+}
+```
+
+**Targets** (look/point/reach/hold/sit): `[x, y, z]`, `"camera"`, `"obj:NAME"` (centre), `"obj:NAME:top"`,
+`"obj:NAME:grip:CHAR"` (side of the object facing that character, 60 % height: natural grab point), `"char:ID:head"` (any joint).
+
+Picking up: `reach` with `obj:cup:grip:anna` ending as the `attach` starts, then `hold`. Putting down: `reach` to the place,
+attach ends, object `keys` from that time hold it where released.

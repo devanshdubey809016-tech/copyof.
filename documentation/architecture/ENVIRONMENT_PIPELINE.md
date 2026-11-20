@@ -1,0 +1,39 @@
+# Environment pipeline (Blender build → bake → Three.js)
+
+Every video gets **new** major environments, built as code in `projects/<video>/environments/<env>/build_env.py` with
+`production_engine/blender/envkit.py`. Generic small props may come from the library (`envkit.import_asset`), only when they fit.
+
+## envkit essentials
+`new_scene(world_color, world_strength)` · materials: `mat_pbr(name, color, rough, metal, lib=ID, tile=m, normal=k, emission, emit_strength)`,
+`mat_glass(style=front|solid|thin)`, `mat_liquid(tint, sigma, scatter)`, `mat_emit(color, strength, states)` · geometry:
+`box`, `cylinder`, `lathe(profile, thickness)`, `extrude(poly, height)`, `from_bmesh`, `cut(obj, cutter)`, `import_asset` ·
+`make_dynamic(obj)` for anything animated in shots · `light(kind, power, radius, mode=mask|baked|realtime, states)` ·
+`probe(loc, box_min, box_max)` · `save(__file__)`. All geometry gets world-scale UVs (1 UV = 1 m) so library materials tile
+at real size. Any modelling bpy can do is allowed (modifiers, curves, bmesh); keep objects in the conventions below.
+
+**Conventions**: collections STATIC (lightmapped), DYNAMIC (animated; probe + visibility-volume lit, real-time shadows), LIGHTS,
+PROBES, HELPERS (not exported). Object props: `collide` (character contacts/QA), `no_lightmap`. Open surfaces seen from both
+sides (shades, bowls, awnings) need `thickness` (one lightmap texel per face otherwise).
+**Lights**: `mask` = real-time direct light × baked soft shadow mask (max 3 per state; these also define character light level),
+`baked` = entirely in the lightmap (area lights, fills, bounce cards), `realtime` = unbaked effects lights (flicker, muzzle
+flash; they cast no shadows from static geometry — use sparingly). World/sky light is always baked.
+**States**: lights/emissives with `states=[...]` and `energy_<state>` overrides give alternative lighting (day/night, lamp on/off)
+baked into `bake/<state>/`.
+
+## Bake stages (`bake_env.py ENV_DIR --quality draft|final --state S --stage ...`)
+| stage | output | notes |
+|---|---|---|
+| prepare | `bake/env.glb`, `scene_meta.json`, `work.blend` | modifiers applied, `lm` atlas (smart project 66°, average scale, pack margin ≥ 2× bake margin), glTF with extras, lights/probes/colliders in three Y-up |
+| bakes | `raw_*.npy` | indirect GI, direct (baked lights + emissives + sky), per mask light shadowed/unshadowed with white-diffuse override (sky off), AO 0.6 m; DYNAMIC hidden |
+| export | `lightmap.f16.bin`, `mask.u8.bin` (RGB lights, A AO), previews | OIDN; rows top-down (glTF v flip) |
+| pano | `pano_<probe>.f16.bin` | Cycles GI equirect per probe → PMREM + box projection |
+| visvol | `visvol.u8.bin` | per mask light visibility on a 3D grid (BVH rays, soft) for DYNAMIC objects, dust, character light level |
+
+Quality presets: draft (lm 512, masks 1024, low spp) for layout; final (lm 1024, masks 2048, pano 1024×512 @128) for delivery.
+Everything is cached by content hash: unchanged environments never re-bake. Large environments: split into several env packages
+or raise mask size; check `scene_meta.json → lm_coverage` and texel density on probe frames.
+
+## Validation per environment (before final shots)
+Probe frames from 2–3 planned camera positions; check lightmap seams/bleed, leaks at wall joints, mask alignment, reflections
+during the planned camera moves (box volume fits the room), glass/liquid readability, character shadows and light level.
+Units are validated (hybrid benchmark: real-time vs baked diffuse ratio 1.003); re-check if light conversion code changes.

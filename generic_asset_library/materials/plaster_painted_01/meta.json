@@ -1,0 +1,23 @@
+{
+ "tile_m": 1.5,
+ "size": 1024,
+ "tags": [
+  "plaster",
+  "wall",
+  "painted",
+  "interior"
+ ],
+ "description": "Painted lime plaster, subtle trowel variation (neutral warm white; tint via a variant recipe)",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 6.15,
+  "normal.png": 6.33,
+  "roughness.png": 6.08
+ },
+ "total_s": 18.7
+}

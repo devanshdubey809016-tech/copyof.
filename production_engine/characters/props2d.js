@@ -1,0 +1,69 @@
+// Small hand-held props drawn in the character's 2D style (ink outline, flat fill). Large or story-defining objects should be
+// 3D DYNAMIC objects attached to a hand in the shot instead (shot.objects[].attach). Each prop: draw() + points() (collision).
+// Usage in a track: props: [{type: 'magnifier', hand: 'R', t0: 2.0, t1: 6.5, color: [...]}]
+import * as THREE from 'three';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+
+function frame(P, h) {                       // hand frame: d = forearm direction, u = chest up, r = side
+  const J = P.J, s = h.hand; const hd = J['hand' + s]; const d = hd.clone().sub(J['wrist' + s]).normalize();
+  const u = P.frames.chest.u.clone(); const r = d.clone().cross(u).normalize(); const u2 = r.clone().cross(d).normalize();
+  return { o: hd, d, u: u2, r, at: (x, y, z) => hd.clone().addScaledVector(r, x).addScaledVector(u2, y).addScaledVector(d, z) };
+}
+const quad3 = (cv, c, a, b, fill, shade, ow, extra = {}) => {   // 3D rectangle centre c, half-axes a, b
+  const pts = [c.clone().sub(a).sub(b), c.clone().add(a).sub(b), c.clone().add(a).add(b), c.clone().sub(a).add(b)].map(p => cv.proj(p));
+  cv.quad(pts, fill, shade, ow, 2, 0, cv.proj(c).z, extra);
+};
+
+export const PROPS2D = {
+  magnifier: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s;
+      const h0 = F.at(0, 0, -0.02 * s), h1 = F.at(0, 0.15 * s, 0.02 * s); const rc = F.at(0, 0.24 * s, 0.03 * s);
+      cv.seg(h0, h1, 0.014 * s, h.color || [0.18, 0.09, 0.05], st.OW);
+      const ru = F.r.clone().multiplyScalar(0.07 * s), rv = F.u.clone().multiplyScalar(0.07 * s);
+      cv.ell3(rc, ru, rv, [0.75, 0.88, 1.0], 0, 2, 0, { alpha: 0.28 });
+      cv.ell3(rc, ru.clone().multiplyScalar(0.55), rv.clone().multiplyScalar(0.55), [1, 1, 1], 0, 3, 1.1, { alpha: 0.55, sm: 0 });
+      cv.ell3(rc, ru, rv, h.rim || [0.75, 0.52, 0.22], st.OW, 3, 0.009 * cv.scale(rc) + st.OW); },
+    points(P, h, D) { const F = frame(P, h); const s = D.s; const pts = [];
+      for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * Math.PI; pts.push([F.at(0.07 * s * Math.cos(a), 0.24 * s + 0.07 * s * Math.sin(a), 0.03 * s), 0.01]); }
+      for (let i = 0; i < 5; i++) pts.push([F.at(0, 0.035 * s * i, 0), 0.014]); return pts; },
+  },
+  rod: {   // pointer, cane, rod, staff, pipe: {length, radius, color, angle (deg from forearm toward up)}
+    draw(cv, P, h, D, st) { const F = frame(P, h); const L = (h.length ?? 0.6) * D.s; const a = THREE.MathUtils.degToRad(h.angle ?? 60);
+      const dir = F.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(F.u, Math.sin(a)); const b = F.o.clone().addScaledVector(dir, -(h.back ?? 0.1) * L);
+      cv.seg(b, F.o.clone().addScaledVector(dir, L), (h.radius ?? 0.012) * D.s, h.color || [0.3, 0.2, 0.1], st.OW); },
+    points(P, h, D) { const F = frame(P, h); const L = (h.length ?? 0.6) * D.s; const a = THREE.MathUtils.degToRad(h.angle ?? 60);
+      const dir = F.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(F.u, Math.sin(a)); return [0.25, 0.5, 0.75, 1].map(k => [F.o.clone().addScaledVector(dir, k * L), (h.radius ?? 0.012) * D.s]); },
+  },
+  paper: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const C = P.frames.chest; const s = D.s; const c = F.o.clone().addScaledVector(C.u, 0.1 * s).addScaledVector(C.f, 0.02 * s);
+      quad3(cv, c, C.r.clone().multiplyScalar(0.1 * s), C.u.clone().multiplyScalar(0.135 * s).addScaledVector(C.f, 0.04 * s), h.color || [0.95, 0.93, 0.86], [0.8, 0.78, 0.72], st.DW);
+      for (let i = 0; i < 4; i++) { const y = 0.07 - i * 0.04; cv.seg(c.clone().addScaledVector(C.r, -0.06 * s).addScaledVector(C.u, y * s), c.clone().addScaledVector(C.r, 0.06 * s).addScaledVector(C.u, y * s), 0, st.ink, 0, { r: 0.7, alpha: 0.5 }); } },
+    points(P, h, D) { const F = frame(P, h); return [[F.o.clone().addScaledVector(P.frames.chest.u, 0.1 * D.s), 0.05]]; },
+  },
+  book: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const C = P.frames.chest; const s = D.s; const c = F.o.clone().addScaledVector(C.u, 0.06 * s);
+      quad3(cv, c, C.r.clone().multiplyScalar(0.085 * s), C.u.clone().multiplyScalar(0.115 * s).addScaledVector(C.f, 0.03 * s), h.color || [0.45, 0.12, 0.1], [0.3, 0.08, 0.06], st.OW, { sm: 0 }); },
+    points(P, h, D) { const F = frame(P, h); return [[F.o.clone().addScaledVector(P.frames.chest.u, 0.06 * D.s), 0.06]]; },
+  },
+  cup: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const c = F.o.clone().addScaledVector(P.frames.chest.u, 0.02 * s).addScaledVector(F.d, 0.02 * s);
+      const U = P.frames.chest.u; cv.band(c.clone().addScaledVector(U, -0.045 * s), c.clone().addScaledVector(U, 0.05 * s), 0.035 * s, 0.04 * s, h.color || [0.9, 0.9, 0.88], [0.7, 0.7, 0.7], st.OW, 2, 2); },
+    points(P, h, D) { const F = frame(P, h); return [[F.o.clone(), 0.05]]; },
+  },
+  phone: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const C = P.frames.chest; const s = D.s; const c = F.o.clone().addScaledVector(C.u, 0.04 * s);
+      quad3(cv, c, C.r.clone().multiplyScalar(0.035 * s), C.u.clone().multiplyScalar(0.07 * s), h.color || [0.08, 0.08, 0.1], [0.05, 0.05, 0.06], st.DW); },
+    points(P, h, D) { const F = frame(P, h); return [[F.o.clone(), 0.04]]; },
+  },
+  tool: {   // hammer / wrench style: handle + head
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, -0.05 * s, 0), b = F.at(0, 0.22 * s, 0);
+      cv.seg(a, b, 0.013 * s, h.handle || [0.35, 0.22, 0.12], st.OW); cv.seg(F.at(-0.06 * s, 0.22 * s, 0), F.at(0.06 * s, 0.22 * s, 0), 0.022 * s, h.color || [0.45, 0.47, 0.5], st.OW); },
+    points(P, h, D) { const F = frame(P, h); const s = D.s; return [[F.at(0, 0.22 * s, 0), 0.06], [F.at(0, 0.1 * s, 0), 0.02]]; },
+  },
+  box: {   // both hands should hold it (use reach2 / hold actions); drawn at the right hand
+    draw(cv, P, h, D, st) { const C = P.frames.chest; const s = D.s; const c = P.J.handL.clone().lerp(P.J.handR, 0.5).addScaledVector(C.f, 0.06 * s);
+      quad3(cv, c, C.r.clone().multiplyScalar((h.w ?? 0.3) / 2 * s), C.u.clone().multiplyScalar((h.h ?? 0.22) / 2 * s), h.color || [0.62, 0.45, 0.28], [0.45, 0.32, 0.2], st.OW); },
+    points(P, h, D) { const c = P.J.handL.clone().lerp(P.J.handR, 0.5); return [[c, 0.12 * D.s]]; },
+  },
+};
+export function registerProp(name, def) { PROPS2D[name] = def; }

@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "assets": [
+  {
+   "id": "mug_ceramic_01",
+   "name": "mug_ceramic_01",
+   "category": "household_objects",
+   "path": "household_objects/mug_ceramic_01",
+   "description": "Plain glazed ceramic mug with handle, 9.5 cm",
+   "tags": [
+    "mug",
+    "cup",
+    "ceramic",
+    "drink",
+    "kitchen",
+    "office"
+   ],
+   "eras": [
+    "1900s",
+    "modern"
+   ],
+   "dims_m": [
+    0.135,
+    0.09,
+    0.095
+   ],
+   "materials": [
+    "mug_glaze"
+   ],
+   "dependencies": [],
+   "preview": "household_objects/mug_ceramic_01/preview.png",
+   "compatibility": {
+    "usage": "envkit.import_asset('mug_ceramic_01', loc=..., rot=..., coll_name='STATIC'|'DYNAMIC')",
+    "scale": "real-world metres, origin at floor contact"
+   },
+   "source": "",
+   "added": "2026-11-20"
+  },
+  {
+   "id": "plaster_painted_01",
+   "name": "plaster_painted_01",
+   "category": "materials",
+   "path": "materials/plaster_painted_01",
+   "description": "Painted lime plaster, subtle trowel variation",
+   "tags": [
+    "plaster",
+    "wall",
+    "painted",
+    "interior"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 1.5,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/plaster_painted_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "",
+   "added": "2026-11-20"
+  }
+ ]
+}

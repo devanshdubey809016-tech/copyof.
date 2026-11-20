@@ -1,0 +1,23 @@
+# Video production ecosystem — instructions for Claude
+
+This repository is a production system for voiceover-driven animated videos: **2D illustrated toon/stickman characters inside
+detailed, Blender-lit 3D environments rendered by Three.js**. The user supplies a script + voiceover; we deliver the video.
+
+1. Binding requirements: `documentation/MASTER_DIRECTIVE.md` (read once per session; key rules below).
+2. Procedure: `documentation/PRODUCTION_GUIDE.md` — read it, then only the specific docs a step needs.
+3. Resume point for a video: `projects/video_NNN/STATUS.md` (update it at the end of every session).
+
+Key rules (from the directive):
+- Quality first; save tokens by not rediscovering things, never by lowering visual quality, story clarity or QA.
+- Every video gets **completely new major environments and story-specific major assets**. Only small generic objects from
+  `generic_asset_library/` may be reused, and only when they fit (scale, era, style, materials). Never edit a master asset.
+- Characters: 2D toon/stickman, bold clean outlines, flat colours with 2–3 tones, expressive, consistent; validate a style
+  board (`tools/style_board.py`) before use. Costumes fit the story.
+- The voiceover is the timing authority; never alter it.
+- Never overwrite `reference/benchmarks/` or another project. Engine changes: test on `projects/_engine_test`, record them in
+  `documentation/` (decision / lesson / known issue), then commit.
+- Report measured numbers only; state whether rendering was software (SwiftShader) or GPU.
+- A finished render is not a finished video: run `qa_video.py` and do the visual review.
+
+Layout: `production_engine/` (Layer A) · `generic_asset_library/` (Layer B) · `projects/` (Layer C, one folder per video) ·
+`documentation/` · `reference/benchmarks/` (frozen) · `tools/` (project / library / style board utilities).

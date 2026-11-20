@@ -1,0 +1,15 @@
+# regenerable / large outputs (see documentation/architecture/STORAGE.md)
+node_modules
+**/renders/
+**/frames/
+**/final/*.mp4
+**/bake/**/*.npy
+**/bake/**/*.exr
+**/bake/work.blend
+*.blend1
+**/cache/
+__pycache__/
+production_engine/studio/characters/*.json
+production_engine/studio/storyboard/shots.json
+projects/*/analysis/_vo16k.wav
+.DS_Store
