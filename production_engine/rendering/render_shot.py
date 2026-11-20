@@ -53,7 +53,10 @@ def main():
         pg.on('console', lambda m: errs.append(m.type + ': ' + m.text) if m.type in ('error', 'warning') else None)
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
         pg.goto(f'http://127.0.0.1:{port}/production_engine/threejs/render.html?project={proj}&shot={A.shot}&tail={A.tail}')
-        pg.wait_for_function('window.PROD && (window.PROD.ready || window.PROD.error)', timeout=1800000)
+        try:
+            pg.wait_for_function('window.PROD && (window.PROD.ready || window.PROD.error)', timeout=420000)
+        except Exception:
+            print('INIT TIMEOUT (module load or asset fetch failed?)', errs[:10]); sys.exit(2)
         st = pg.evaluate('({ready: PROD.ready, error: PROD.error, frames: PROD.frames, W: PROD.W, H: PROD.H, initMs: PROD.initMs, initStages: PROD.initStages, envStats: PROD.envStats, gl: PROD.gl, charFix: PROD.charFix, audit: PROD.audit})')
         if not st['ready']:
             print('INIT ERROR', st['error'], errs[:10]); sys.exit(2)
