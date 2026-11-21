@@ -190,9 +190,12 @@ export function createCharacter(design, track, ctx) {
           cv.ell3(HL(0, 0.055, 0.025), H.r.clone().multiplyScalar(0.205 * k), H.f.clone().multiplyScalar(0.225 * k), cs, OW, 2, 0);
           cv.cap(HL(0, 0.02, 0), R * 1.07, H.u.clone(), 0.12, c, OW);
         } else if (hw.type === 'helmet') {
-          if (hw.brim !== false) cv.ell3(HL(0, 0.045, -0.03), H.r.clone().multiplyScalar(0.235 * k), H.f.clone().multiplyScalar(0.27 * k), cs, OW, 2, 0);   // firefighter-style brim, longer at the back
-          cv.cap(hc, R * 1.1, H.u.clone().multiplyScalar(0.85).addScaledVector(H.f, -0.35).normalize(), -0.12, c, OW);
-          cv.cap(hc, R * 1.1, H.u.clone().multiplyScalar(-0.2).addScaledVector(H.f, -1).normalize(), 0.55, cs, DW);   // shaded rim at the back
+          // brim all round, slightly longer at the back; one dome; ridge comb front-to-back. No second (shaded) cap: two overlapping
+          // caps showed a moving seam and a horn-like brim tip in back / 3-4 back views (video_001 s11).
+          if (hw.brim !== false) cv.ell3(HL(0, 0.04, -0.012), H.r.clone().multiplyScalar(0.222 * k), H.f.clone().multiplyScalar(0.238 * k), cs, OW, 2, 0);
+          cv.cap(hc, R * 1.1, H.u.clone().multiplyScalar(0.9).addScaledVector(H.f, -0.25).normalize(), -0.1, c, OW);
+          { const up = HL(0, 0.205, 0); const vr = sm(Math.abs(H.r.dot(toCam(up))), 0.25, 0.6);   // comb: visible when the head is seen side-on
+            if (vr > 0) { const A = HL(0, 0.153, 0.129), Bp = HL(0, 0.2, 0), Cp = HL(0, 0.164, -0.115); cv.seg(A, Bp, 0.016 * k, cs, DW, { alpha: vr }); cv.seg(Bp, Cp, 0.016 * k, cs, DW, { alpha: vr }); } }
           if (hw.badge) { const b = HL(0, 0.12, 0.165); const vis = sm(b.clone().sub(hc).normalize().dot(toCam(b)), 0.1, 0.35); if (vis > 0) cv.ell3(b, H.r.clone().multiplyScalar(0.045 * k), H.u.clone().multiplyScalar(0.055 * k), hw.badge, DW, 2, 0, { alpha: vis }); }
         } else if (hw.type === 'cap') {
           cv.ell3(HL(0, 0.075, 0.16), H.r.clone().multiplyScalar(0.12 * k), H.f.clone().multiplyScalar(0.12 * k), cs, OW, 2, 0);

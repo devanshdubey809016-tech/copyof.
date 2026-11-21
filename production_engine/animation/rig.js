@@ -97,7 +97,7 @@ export class Rig {
   // ---------------- path & heading tables
   _pathTables() {
     const P = (this.track.path && this.track.path.length) ? this.track.path : [{ t: 0, pos: [0, 0], yaw: 0 }];
-    const keys = P.map(k => ({ t: k.t, p: B2T([k.pos[0], k.pos[1], 0]), yaw: k.yaw !== undefined ? THREE.MathUtils.degToRad(k.yaw) : null, stop: !!k.stop, face: k.face !== undefined ? THREE.MathUtils.degToRad(k.face) : null }));
+    const keys = P.map(k => ({ t: k.t, p: B2T([k.pos[0], k.pos[1], 0]), yaw: k.yaw !== undefined ? THREE.MathUtils.degToRad(k.yaw) : null, stop: !!k.stop, face: k.face !== undefined ? THREE.MathUtils.degToRad(k.face) : null, turnIn: k.turn_in || 0 }));
     const n = keys.length; const isStop = i => i === 0 || i === n - 1 || keys[i].stop || keys[i].p.distanceTo(keys[i - 1].p) < 1e-4 || keys[i].p.distanceTo(keys[i + 1].p) < 1e-4;
     const pos = t => {
       if (t <= keys[0].t) return keys[0].p.clone(); if (t >= keys[n - 1].t) return keys[n - 1].p.clone();
@@ -107,17 +107,28 @@ export class Rig {
       const h = (u ** 3 - 2 * u * u + u) * m0 + (-2 * u ** 3 + 3 * u * u) + (u ** 3 - u * u) * m1;
       return a.p.clone().lerp(b.p, h);
     };
-    const dt = 1 / 240, N = Math.ceil(this.T / dt) + 2; const tab = [];
-    for (let i = 0; i < N; i++) { const t = i * dt; tab.push({ t, p: pos(t) }); }
+    // pre-roll: a first key before t=0 starts the simulation there (the character is already in stride when the shot starts)
+    const t0 = this.track.preroll ? Math.min(0, keys[0].t) : 0; this.tStart = t0;   // opt-in (track.preroll): older shots evaluate from t=0
+    const dt = 1 / 240, N = Math.ceil((this.T - t0) / dt) + 2; const tab = [];
+    for (let i = 0; i < N; i++) { const t = t0 + i * dt; tab.push({ t, p: pos(t) }); }
     for (let i = 0; i < N; i++) { const a = tab[Math.max(0, i - 1)].p, b = tab[Math.min(N - 1, i + 1)].p; tab[i].v = b.clone().sub(a).divideScalar(2 * dt); tab[i].speed = tab[i].v.length(); }
     // heading: moving -> direction of travel; stationary -> authored yaw keys (turn completes at the key time)
     const anchors = keys.filter(k => k.yaw !== null);
-    let last = anchors.length ? anchors[0].yaw : (() => { const m = tab.find(x => x.speed > 0.05); return m ? Math.atan2(-m.v.z, m.v.x) : 0; })();
-    let stillFrom = 0, stillYaw = last;
+    // initial heading: the first key's yaw; else, if the character sets off within 0.4 s, its travel direction (not a later key's
+    // yaw — that made a walker spin ~120 degrees in its first frames, video_001 s11); else the first authored yaw
+    const firstMove = tab.find(x => x.speed > 0.05);
+    let last = keys[0].yaw !== null ? keys[0].yaw : (firstMove && firstMove.t < 0.4) ? Math.atan2(-firstMove.v.z, firstMove.v.x)
+      : anchors.length ? anchors[0].yaw : firstMove ? Math.atan2(-firstMove.v.z, firstMove.v.x) : 0;
+    let stillFrom = t0, stillYaw = last;
     for (let i = 0; i < N; i++) {
       const r = tab[i]; let target;
       const seg = keys.filter(k => k.t <= r.t).pop();                       // 'face' on a key: keep that heading while moving (backing up, side-stepping)
-      if (r.speed > 0.05) { target = seg && seg.face !== null ? seg.face : Math.atan2(-r.v.z, r.v.x); stillFrom = r.t; stillYaw = target; }
+      if (r.speed > 0.05) { target = seg && seg.face !== null ? seg.face : Math.atan2(-r.v.z, r.v.x);
+        // opt-in (key.turn_in = seconds): blend the heading toward an arrival key's yaw while still moving, so the character turns
+        // into position as it decelerates instead of snapping round after stopping (video_001 s11)
+        const ak = anchors.find(k => k.t >= r.t && k.turnIn > 0);
+        if (ak) { const w = smooth((r.t - (ak.t - ak.turnIn)) / ak.turnIn); target = target + angDiff(target, ak.yaw) * w; }
+        stillFrom = r.t; stillYaw = target; }
       else {
         const prev = anchors.filter(k => k.t <= r.t && k.t >= stillFrom).pop(); const next = anchors.find(k => k.t > r.t);
         const base = prev ? prev.yaw : stillYaw; const t0 = prev ? prev.t : stillFrom;
@@ -133,7 +144,7 @@ export class Rig {
     for (let i = 0; i < N; i++) { const a = tab[Math.max(0, i - 1)].yaw, b = tab[Math.min(N - 1, i + 1)].yaw; tab[i].yawRate = angDiff(a, b) / (2 * dt); }
     this.tab = tab; this.tabDt = dt;
   }
-  _at(t) { const i = clamp(t / this.tabDt, 0, this.tab.length - 1); const i0 = Math.floor(i), i1 = Math.min(this.tab.length - 1, i0 + 1), f = i - i0;
+  _at(t) { const i = clamp((t - this.tStart) / this.tabDt, 0, this.tab.length - 1); const i0 = Math.floor(i), i1 = Math.min(this.tab.length - 1, i0 + 1), f = i - i0;
     const a = this.tab[i0], b = this.tab[i1];
     return { p: a.p.clone().lerp(b.p, f), speed: lerp(a.speed, b.speed, f), yaw: a.yaw + angDiff(a.yaw, b.yaw) * f, yawRate: lerp(a.yawRate, b.yawRate, f) }; }
 
@@ -146,7 +157,7 @@ export class Rig {
     const side = { L: -1, R: 1 }, off = { L: 0, R: 0.5 };
     const rest = (f, t) => { const r = this._at(t); const fw = yawVec(r.yaw); const right = fw.clone().cross(UP);
       const g = r.p.clone().addScaledVector(right, side[f] * D.hipW * 0.95); g.y = this.ground(g.x, g.z); return { g, yaw: r.yaw }; };
-    const feet = {}; for (const f of ['L', 'R']) { const r = rest(f, 0); feet[f] = { pos: r.g, yaw: r.yaw, stance: true, from: null, to: null }; }
+    const feet = {}; for (const f of ['L', 'R']) { const r = rest(f, tab[0].t); feet[f] = { pos: r.g, yaw: r.yaw, stance: true, from: null, to: null }; }
     // arc length along the path: footstep targets are planned in DISTANCE (phase advances with distance), so acceleration and
     // deceleration never desynchronise plants from the body (bug found on the first style board: legs split during a fast start)
     const S = [0]; for (let i = 1; i < tab.length; i++) S.push(S[i - 1] + tab[i].p.distanceTo(tab[i - 1].p));
@@ -198,7 +209,7 @@ export class Rig {
 
   // ---------------- one frame (corrections: {L, R} world push vectors for the hands)
   _solve(fi, corr = {}) {
-    const D = this.D, t = fi / this.fps; const r = this._at(t); const ft = this.feetTab[Math.min(this.feetTab.length - 1, Math.round(t / this.tabDt))];
+    const D = this.D, t = fi / this.fps; const r = this._at(t); const ft = this.feetTab[Math.min(this.feetTab.length - 1, Math.round((t - this.tStart) / this.tabDt))];
     const acts = this.track.actions || [];
     const fw = yawVec(r.yaw), right = fw.clone().cross(UP);
     const seatedNow = acts.some(a => a.type === 'sit' && this._w(a, t) > 0.5);

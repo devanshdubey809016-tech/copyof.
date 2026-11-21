@@ -39,6 +39,8 @@ Report which one was used (`renders/<shot>/init.json → gl.renderer`). Never in
 5. **Environments**: `environments/<env>/build_env.py` with envkit (new for this video), `python3 <build_env.py>`, then bake
    stage by stage (each call < 10 min):
    `python3 production_engine/blender/bake_env.py projects/video_NNN/environments/<env> --quality draft --stage prepare|bakes|export|pano|visvol`
+   Before any bake: `python3 production_engine/quality_control/coplanar_check.py projects/video_NNN/environments/<env>` (fix every
+   visible same-facing coplanar overlap — they flicker in Three.js).
    Draft quality while composing, `--quality final` once the layout is locked. Validate with probe frames (step 6) before final.
 6. **Probe frames** before full renders: `render_shot.py PROJECT SHOT --frames 0,40,80` and look at them (composition, contacts,
    lighting, readability). Fix, then render.

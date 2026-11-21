@@ -52,13 +52,17 @@ def digits(env, pre, schedule):   # schedule: [(t, floor)]: floor display shows 
         out.append(dict(name=f'{pre}_digit_{n}', keys=ks))
     return out
 
+WC_REST = lambda env: Rof(REST(env, 'wheelchair')['rot_deg'])
+def wc_pt(x, y, z, env='lobby1990'):   # point in the chair's design frame (+X forward, Z up) -> obj:wheelchair@ in its mesh-local frame
+    v = WC_REST(env).T @ np.array([x, y, z]); return 'obj:wheelchair@' + ','.join(f'{c:.4f}' for c in v)
+
 def wheelchair_keys(env, path):   # path: [(t, x, y, yaw_deg)] -> chair + spinning wheels, chair origin = seat centre at floor
     chair, wl, wr = [], [], []; dist = 0.0; prev = None
     ts = np.arange(path[0][0], path[-1][0] + 1e-6, 1 / 30)
     xs = np.interp(ts, [p[0] for p in path], [p[1] for p in path]); ys = np.interp(ts, [p[0] for p in path], [p[2] for p in path]); yaws = np.interp(ts, [p[0] for p in path], [p[3] for p in path])
     for t, x, y, yw in zip(ts, xs, ys, yaws):
         if prev is not None: dist += math.hypot(x - prev[0], y - prev[1])
-        prev = (x, y); Rc = Rz(yw); chair.append(key(t, (x, y, 0), eul(Rc)))
+        prev = (x, y); Rc = Rz(yw); chair.append(key(t, (x, y, 0), eul(Rc @ WC_REST(env))))   # keyed rotation = yaw x rest rotation
         for n, sy, lst in (('wc_wheel_L', 0.28, wl), ('wc_wheel_R', -0.28, wr)):
             off = Rc @ np.array([-0.1, sy, 0.3]); spin = math.degrees(dist / 0.3)
             lst.append(key(t, (x + off[0], y + off[1], 0.3), eul(Rc @ Ry(spin) @ Rx(90))))
@@ -131,8 +135,8 @@ shot('s04', 7.48, 11.08, 'lobby1990', 'Back in 1990, federal accessibility laws 
 # S05 11.08-15.28 wheelchair + crutches roll / walk in
 wc_path = [(0, 0.55, -2.65, 105), (1.7, 0.12, -1.15, 95), (3.3, 0.0, 0.22, 90), (3.8, 0.0, 0.32, 90), (4.2, 0.0, 0.32, 90)]
 wc_char = lambda path, extra=(): dict(id='wheelchair_user', path=[dict(t=p[0], pos=[p[1], p[2]], yaw=p[3]) for p in path],
-                                      actions=[dict(type='sit', seat='obj:wheelchair@0,0,0.53', feet='obj:wheelchair@0.4,0,0.11', t0=-1, t1=99, ease=0.01),
-                                               dict(type='reach2', L='obj:wheelchair@-0.06,0.31,0.61', R='obj:wheelchair@-0.06,-0.31,0.61', t0=-1, t1=99, ease=0.01, pose='grip')] + list(extra),
+                                      actions=[dict(type='sit', seat=wc_pt(0, 0, 0.53), feet=wc_pt(0.4, 0, 0.11), t0=-1, t1=99, ease=0.01),
+                                               dict(type='reach2', L=wc_pt(-0.06, 0.31, 0.61), R=wc_pt(-0.06, -0.31, 0.61), t0=-1, t1=99, ease=0.01, pose='grip')] + list(extra),
                                       expr=[dict(t=-1, face='smile')])
 shot('s05', 11.08, 15.28, 'lobby1990', 'to stay open long enough for someone using a wheelchair or crutches to roll inside safely.',
      cam((0, (0.6, 1.62, 1.55), (0.0, -1.4, 0.95), 52), (4.2, (0.62, 1.62, 1.5), (-0.05, -0.6, 0.75), 56)),
@@ -179,12 +183,13 @@ shot('s10', 26.62, 28.46, 'tower', 'Today, that switch only works when', cam((0,
      [dict(id='commuter', path=[dict(t=0, pos=list(COMM), yaw=COMM_YAW)], actions=[dict(type='press', hand='R', target=list(T_CLOSE), t0=0.1, t1=1.84, times=pr10)], expr=[dict(t=0, face='worried')])],
      press_keys('tower', 'cab_btn_close', 'cab_glow_close', pr10, TOWER_N), transition=dict(type='fade_black', frames=8), note='3/4 close on panel: presses, doors do not move')
 # S11 28.46-31.64 firefighter override key
-ff_end = (-0.38, 0.52)
+ff_end = (-0.47, 0.60)   # 0.48 m from the key switch: reaches it with a held half-crouch, head clear of the panel
 shot('s11', 28.46, 31.64, 'tower', 'a firefighter jams an emergency override key into the panel.', cam((0, (0.06, 1.78, 1.7), (-0.32, 0.3, 1.1), 62), (3.18, (0.04, 1.72, 1.66), (-0.28, 0.3, 1.06), 58)),
-     [dict(id='firefighter', path=[dict(t=0, pos=[-0.9, -1.3]), dict(t=1.05, pos=[-0.55, 0.45]), dict(t=1.35, pos=list(ff_end), yaw=yaw_to(ff_end, T_KEY)), dict(t=3.18, pos=list(ff_end), yaw=yaw_to(ff_end, T_KEY))],
-           actions=[dict(type='reach', hand='L', target=[T_KEY[0], T_KEY[1] + 0.045, T_KEY[2]], t0=1.05, t1=2.3, ease_in=0.35, ease_out=0.25, pose='grip'),
-                    dict(type='crouch', amount=0.22, t0=1.05, t1=2.4, ease=0.35), dict(type='bend', angle=-18, t0=1.05, t1=2.4, ease=0.35),
-                    dict(type='press', hand='L', target=list(T_CLOSE), t0=2.25, t1=3.18, times=[2.55])],
+     [dict(id='firefighter', preroll=True, path=[dict(t=-1.0, pos=[-1.181, -2.046]), dict(t=0, pos=[-0.890, -0.964]), dict(t=1.45, pos=list(ff_end), yaw=yaw_to(ff_end, T_KEY), turn_in=0.6), dict(t=3.18, pos=list(ff_end), yaw=yaw_to(ff_end, T_KEY))],   # turn spread over 0.5 s (was a 126° snap)
+           actions=[dict(type='reach', hand='L', target=[T_KEY[0], T_KEY[1] + 0.045, T_KEY[2]], t0=1.05, t1=2.4, ease_in=0.35, ease_out=0.3, pose='grip'),
+                    dict(type='crouch', amount=0.10, t0=0.95, t1=99, ease=0.45), dict(type='bend', angle=6, t0=0.95, t1=99, ease=0.45),   # held to the cut: no stand-up pop
+                    dict(type='press', hand='L', target=list(T_CLOSE), t0=2.15, t1=99, ease=0.3, times=[2.55]),
+                    dict(type='look', target=[T_KEY[0], T_KEY[1], 1.3], t0=0.9, t1=99, ease=0.4)],   # eyes on the panel without pitching the helmet brim at the camera
            props=[dict(type='key', hand='L', t0=0, t1=1.6)], expr=[dict(t=0, face='determined')])],
      [dict(name='cab_fire_key', keys=[rest_key('tower', 'cab_fire_key', 0, scale=0.001), rest_key('tower', 'cab_fire_key', 1.59, scale=0.001), rest_key('tower', 'cab_fire_key', 1.6, scale=1.0),
                                       rest_key('tower', 'cab_fire_key', 1.85, scale=1.0), rest_key('tower', 'cab_fire_key', 2.1, scale=1.0, R=axis_angle((0, 1, 0), 90))])]

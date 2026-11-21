@@ -43,7 +43,9 @@ shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing 
 }
 ```
 
-**Also**: path keys accept `"face": deg` (keep that heading while moving: backing away, side-steps). Walking up to ~1.6 m/s,
+**Also**: a path key with a yaw may carry `"turn_in": seconds` (the character turns toward that yaw while still arriving, instead of turning
+after it stops); a character with `"preroll": true` and a first path key at t < 0 is simulated from that time, so it is already in stride
+at frame 0 (without preroll, keys before 0 are only interpolated from t = 0 and the feet start at rest). Path keys accept `"face": deg` (keep that heading while moving: backing away, side-steps). Walking up to ~1.6 m/s,
 running (flight phase, arm pump) from ~1.8 to ~4 m/s. `camera.impulses: [{t, amp (deg), decay (s), freq}]` adds a damped
 shake (impacts). `camera.near` + shot `hide: [names or prefix*]` give a wild wall: put the camera inside/behind a set wall and
 hide that wall's meshes (cramped interiors in a 9:16 frame). Objects' rest transforms (Blender) are in

@@ -14,3 +14,8 @@
 | Captions: simple ASS burn-in only (`assemble.py --captions`) | | style per project if captions are wanted |
 | Characters overlap as whole layers (far → near per frame) | interpenetrating characters can sort wrongly | keep characters ≥ 0.4 m apart |
 | Vertical 9:16 frames fit few people side by side | | stagger characters in depth; wild walls in tight rooms |
+
+- Gait from a standstill under strong acceleration dips the pelvis (trailing foot left far behind; no heel-off in the leg-reach
+  limit). Workaround: `preroll` so the character is already walking at frame 0, or gentler acceleration. Check with pose_pops.py.
+- lobby1990 (video_001) still has same-facing coplanar overlaps (ceiling T-bar crossings, entrance mullions vs wall) — not visible in the
+  delivered shots; fix before reusing that environment for new angles.

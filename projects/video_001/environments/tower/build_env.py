@@ -44,8 +44,8 @@ cl = K.box('elev_cladding', (6.0, 0.02, 2.9), loc=(0, -0.01, 1.45), mat=walnut, 
 K.cut(cl, K.box('cut_ca', (1.3, 0.2, 2.4), loc=(-0.9, -0.01, 1.2), bevel=0)); K.cut(cl, K.box('cut_cb', (1.3, 0.2, 2.4), loc=(1.3, -0.01, 1.2), bevel=0))
 for cx in (-0.9, 1.3):            # steel portals around both openings
     for sx in (-1, 1):
-        K.box(f'jamb_{cx}_{sx}', (0.1, 0.05, 2.3), loc=(cx + sx * 0.6, -0.02, 1.15), mat=steel, bevel=0.004)
-    K.box(f'head_{cx}', (1.3, 0.05, 0.1), loc=(cx, -0.02, 2.25), mat=steel, bevel=0.004)
+        K.box(f'jamb_{cx}_{sx}', (0.1, 0.045, 2.2), loc=(cx + sx * 0.6, -0.0225, 1.1), mat=steel, bevel=0.004)
+    K.box(f'head_{cx}', (1.3, 0.045, 0.1), loc=(cx, -0.0225, 2.25), mat=steel, bevel=0.004)
     K.box(f'sill_{cx}', (1.1, 0.2, 0.01), loc=(cx, 0.05, 0.005), mat=steel, collide=False, bevel=0.001)
     K.box(f'display_{cx}', (0.3, 0.02, 0.1), loc=(cx, -0.03, 2.48), mat=black, bevel=0.003, collide=False)
 K.decal('lobby_digit_A', K.mat_image('lobby_digit', os.path.join(TEX, 'floor_1.png'), emissive=3.0), (0.08, 0.08), loc=(-0.9, -0.041, 2.48), coll_name='STATIC')
@@ -82,15 +82,15 @@ K.box('art_stripe', (0.006, 1.1, 0.12), loc=(2.944, -1.6, 1.55), mat=K.mat_pbr('
 
 # ---------------------------------------------------------------- corridor to the window
 K.box('corr_floor', (2.2, 10.4, 0.1), loc=(-0.9, -8.8, -0.05), mat=carpet, collide=False, bevel=0)
-K.box('corr_ceiling', (2.2, 10.4, 0.1), loc=(-0.9, -8.8, 2.65), mat=ceiling, collide=False, bevel=0)
+K.box('corr_ceiling', (2.2, 10.25, 0.1), loc=(-0.9, -8.875, 2.65), mat=ceiling, collide=False, bevel=0)
 for sx in (-1, 1):
-    w = K.box(f'corr_wall_{sx}', (0.15, 10.4, 2.6), loc=(-0.9 + sx * 1.175, -8.8, 1.3), mat=plaster, collide=False, bevel=0)
-    K.box(f'corr_base_{sx}', (0.015, 10.4, 0.1), loc=(-0.9 + sx * 1.093, -8.8, 0.05), mat=black, collide=False, bevel=0)
+    w = K.box(f'corr_wall_{sx}', (0.15, 10.25, 2.6), loc=(-0.9 + sx * 1.175, -8.875, 1.3), mat=plaster, collide=False, bevel=0)
+    K.box(f'corr_base_{sx}', (0.015, 10.25, 0.1), loc=(-0.9 + sx * 1.093, -8.875, 0.05), mat=black, collide=False, bevel=0)
     for j, y in enumerate((-5.6, -8.6, -11.6)):
         K.box(f'office_door_{sx}_{j}', (0.04, 0.92, 2.1), loc=(-0.9 + sx * 1.08, y, 1.05), mat=doorwood, bevel=0.004, collide=False)
         for dy in (-1, 1):
             K.box(f'door_frame_{sx}_{j}_{dy}', (0.06, 0.05, 2.15), loc=(-0.9 + sx * 1.085, y + dy * 0.485, 1.075), mat=steel, bevel=0.003, collide=False)
-        K.box(f'door_head_{sx}_{j}', (0.06, 1.02, 0.05), loc=(-0.9 + sx * 1.085, y, 2.15), mat=steel, bevel=0.003, collide=False)
+        K.box(f'door_head_{sx}_{j}', (0.056, 1.01, 0.05), loc=(-0.9 + sx * 1.085, y, 2.15), mat=steel, bevel=0.003, collide=False)
         K.cylinder(f'door_handle_{sx}_{j}', 0.012, 0.12, loc=(-0.9 + sx * 1.05, y + 0.36, 1.0), rot=(0, 90, 0), mat=steel, verts=12, collide=False)
 for j, y in enumerate((-5.0, -7.8, -10.6, -13.2)):
     K.box(f'corr_light_{j}', (0.3, 1.2, 0.02), loc=(-0.9, y, 2.595), mat=led, bevel=0, collide=False)
@@ -101,7 +101,7 @@ K.box('window_pane', (1.5, 0.01, 1.7), loc=(-0.9, -14.1, 1.45), mat=pane, collid
 for dx in (-0.75, 0.0, 0.75):
     K.box(f'mullion_{dx}', (0.04, 0.08, 1.7), loc=(-0.9 + dx, -14.1, 1.45), mat=black, collide=False, bevel=0.002)
 for dz in (0.6, 2.3):
-    K.box(f'transom_{dz}', (1.54, 0.08, 0.04), loc=(-0.9, -14.1, dz), mat=black, collide=False, bevel=0.002)
+    K.box(f'transom_{dz}', (1.54, 0.076, 0.04), loc=(-0.9, -14.1, dz), mat=black, collide=False, bevel=0.002)
 # skyline beyond the window (seen through glass), lit by sun + sky
 for i, (x, y, w, d, h, m) in enumerate([(-8, -40, 9, 8, 40, skin_bld), (6, -55, 12, 10, 60, skin_bld2), (-22, -70, 14, 10, 55, skin_bld2), (20, -48, 10, 9, 35, skin_bld), (-1, -90, 18, 12, 80, skin_bld)]):
     K.box(f'tower_far_{i}', (w, d, h), loc=(x, y, h / 2 - 20), mat=m, collide=False, bevel=0)['no_lightmap'] = True   # far scenery: no atlas space
@@ -122,7 +122,10 @@ rail = K.mat_pbr('rail', color=(0.75, 0.76, 0.78), rough=0.2, metal=1.0)
 K.cylinder('rail_back', 0.018, 1.8, loc=(-0.9, 1.79, 0.92), rot=(0, 90, 0), mat=rail, verts=16)
 for sx, x in ((-1, -1.89), (1, 0.09)):
     K.cylinder(f'rail_side_{sx}', 0.018, 1.3, loc=(x, 1.05, 0.92), rot=(90, 0, 0), mat=rail, verts=16)
-K.box('cab_kick', (2.1, 1.7, 0.08), loc=(-0.9, 1.0, 0.04), mat=black, collide=False, bevel=0)
+# kick plates along the walls (no surface may share a plane with another: coplanar faces z-fight in Three.js)
+for nm, sz, lc in (('kick_L', (0.008, 1.67, 0.08), (-1.946, 1.015, 0.04)), ('kick_R', (0.008, 1.67, 0.08), (0.146, 1.015, 0.04)),
+                   ('kick_back', (2.084, 0.008, 0.08), (-0.9, 1.846, 0.04)), ('kick_fl', (0.492, 0.008, 0.08), (-1.696, 0.184, 0.04)), ('kick_fr', (0.492, 0.008, 0.08), (-0.104, 0.184, 0.04))):
+    K.box(nm, sz, loc=lc, mat=black, collide=False, bevel=0)
 build_panel('cab', origin=(-0.12, 0.186, 1.27), rotz=180, style='modern')
 # hero doors (DYNAMIC, rest = open; closed: L at x -1.175, R at x -0.625)
 for nm, x in (('doorA_L', -1.175 - 0.555), ('doorA_R', -0.625 + 0.555)):

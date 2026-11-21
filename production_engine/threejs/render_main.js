@@ -26,6 +26,7 @@ async function init() {
   window.PROD = { ready: true, frames, fps, W, H, shot: shot.id, initMs: performance.now() - t0, initStages: T, envStats: env.stats, gl: stage.info(), charFix, audit,
     renderFrame(f) { const a = performance.now(); S.setFrame(f); const b = performance.now(); const st = stage.render(scene, S.camera, glass); return { update: b - a, render: performance.now() - b, stages: { ...st }, chars: S.stats }; },
     capture() { const a = performance.now(); const d = stage.capture(); return { ms: performance.now() - a, data: d }; },
+    pose(id, f) { const P = S.chars[id].rig.pose(f); return Object.fromEntries(Object.entries(P.J).filter(([, v]) => v && v.toArray).map(([k, v]) => [k, v.toArray()])); },   // debugging / QA
     camera(f) { const c = S.camAt(f / fps); return { pos: c.pos.toArray(), target: c.tgt.toArray(), fov: c.fov }; } };
 }
 init().catch(e => { window.PROD = { ready: false, error: String(e && e.stack || e) }; });

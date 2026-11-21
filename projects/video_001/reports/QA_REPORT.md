@@ -31,3 +31,14 @@
 - **Over-exposed lobby.** Fixed by rebalancing the light power and setting a per-environment exposure.
 - **DOOR CLOSE ring lit without a press in s08.** Fixed.
 - **Floor display reached 12 too late.** Re-timed to land on "anyway".
+
+
+## Revision 1 (v2, 2026-11-21) — after user review
+Measured on final/video_001_door_close_button_v2.mp4 (software rendering, SwiftShader): decode OK, 1514 frames, no problems.
+- Wheelchair (s05, s06): upright, rider seated on the seat with feet on the footplate and hands on the push rims (frames 0/45/90/125 reviewed).
+- Flicker: s15 mean frame-to-frame luma change 2.5 → 1.1 (max 2.1); corridor-entrance strip and door-jamb stripes gone (full-res adjacent
+  frames reviewed in s11, s15, s16). Remaining temporal outliers are camera moves: s04 dolly, s07 impulse, s08 crane over brushed steel,
+  s16 whip pan (adjacent frames inspected; no z-fighting).
+- s11 firefighter: body-core speed change ≤ 1.9 cm/frame (was 8 cm pop at the arrival snap); pelvis 0.77–0.95 m; helmet reads cleanly.
+- Tower environment: coplanar_check — no visible same-facing overlaps (remaining hits are bottom faces resting on floors and hidden ends).
+- Unchanged: voiceover true peak +0.2 dBTP (voiceover not altered).

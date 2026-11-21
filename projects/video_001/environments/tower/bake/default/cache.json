@@ -1,15 +1,15 @@
 {
- "visvol": "189f60f953dd312a81e454083b4c27b0b314ee45",
- "pano:lobby": "192b56a1790a91acc82c638baae95ff534247bd6",
- "pano:cab": "1d176dffe5720e7d7b106592b70071c656fa5dd4",
- "pano:corridor": "ec09ba5168c696d9afefd96916e95386ad73cdef",
- "bake:ao": "124e21982b8df21cb80a173b891a3b3d329aa048",
- "bake:indirect": "398a8203ad1bc2708fe8466f48a14710c027bfcc",
- "bake:direct": "c7dc8e6e80a2ec7cb490a18746edc63850232b8c",
- "bake:lobby_key__sh": "ee277fc4e0a369e01135142e8e1c4e742d68b560",
- "bake:lobby_key__unsh": "ddbfd7c760bb6f4b59af1c4740dd843b6ae6dce8",
- "bake:cab_light__sh": "a5b969fa6025d3f37317b188e1bcbace3fac4559",
- "bake:cab_light__unsh": "018dd02c7294d35612763c69864d8f43b9d50166",
- "bake:sun__sh": "587435854b1fa665e2cfcdddc132703514a17e20",
- "bake:sun__unsh": "484618f554c4677a246aacd143f9db5f6cdc0b2b"
+ "visvol": "60ecbd4a85f9cd863e99e9fd665131306160f1e4",
+ "pano:lobby": "119ec661316271ab636e3f0e1fb3ce190cea7b71",
+ "pano:cab": "88838c5a39a67151d6918a16b5c799e2a10c5ac4",
+ "pano:corridor": "979ae90ba0149b1925b39b521ab67f1902b382e7",
+ "bake:ao": "213f4321bd57fa8fc3a3041593ede78a57237bd8",
+ "bake:indirect": "2cdb3def32604a9ca9df6a7b20fef45ecc983236",
+ "bake:direct": "b0297671c8e5c49fc213d526b808fb239f294010",
+ "bake:lobby_key__sh": "565d839f4a0cb39def35966f752108761bd9edc7",
+ "bake:lobby_key__unsh": "384e791fc62a4055379448936ff28f23128bb487",
+ "bake:cab_light__sh": "a903f2121ea27c13b7c93e28253f444351d6c402",
+ "bake:cab_light__unsh": "9da2ffc8f2722a61e37509d924e763906b2cd03d",
+ "bake:sun__sh": "2b06d6eff72e18418716d4de565fd3a3b78749ec",
+ "bake:sun__unsh": "5a9fd835efd3e9526b18bbdb993b538ecbc86534"
 }

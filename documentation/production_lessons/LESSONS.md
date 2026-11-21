@@ -34,3 +34,19 @@
 - Hide lights a shot cannot see (`lights_off`): fewer light loops per pixel cut SwiftShader time noticeably on interior shots.
 - Run two render chains when no bake is running: SwiftShader used ~1 core per Chrome instance here.
 - QA body audits catch real clipping (handrails, low panels); fix staging (position, crouch) rather than hiding it.
+
+### video_001 revision after user review (2026-11-21)
+- **Coplanar faces flicker (z-fighting).** Corridor ceiling/walls ran into the lobby wall's doorway cut and shared its faces exactly;
+  Three.js flickered those strips every frame (s11 background, s15, s16). Rule: a box that meets a wall opening ends at the wall's far
+  face, never at its near face; trim/inset overlapping trims (jamb vs head, door frame vs head) by a few mm. Run
+  `production_engine/quality_control/coplanar_check.py ENV_DIR` after every build_env and before baking: it lists same-facing
+  coplanar overlaps between different objects (bottom faces at z=0 sitting on floors are harmless; anything visible is not).
+- **Joined assets keep the first part's rotation** (wheelchair: rest rotation (90, 0, 90) from its first tube). Keys that set an
+  absolute rotation tipped the chair over. Compose keyed rotation = yaw @ rest rotation, and express `obj:NAME@x,y,z` targets in the
+  mesh-local frame (`wc_pt` in make_shots.py) — or apply rotation in build_env before export.
+- **Posture actions must not end during a hand action.** The firefighter's crouch/bend ended 0.15 s into the press while the reach's
+  auto-crouch also released: the body popped up ~25 cm in a few frames. Hold crouch/bend to the cut (t1 99) and overlap reach→press
+  with eased weights; stage the character far enough back that a small crouch suffices.
+- **Headwear must read from the back.** Two overlapping caps on the helmet showed a moving seam and a horn-like brim in back/3-4 back
+  views. Style boards now get checked at back and 3/4-back angles too.
+- Temporal QA must not dismiss flicker as camera motion without looking at adjacent full-res frames of static regions.

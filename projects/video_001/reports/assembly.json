@@ -123,21 +123,21 @@
  ],
  "problems": [],
  "sequence_frames": 1514,
- "sequence_s": 2.89,
+ "sequence_s": 3.23,
  "voiceover_s": 50.102857,
  "video_s": 50.46666666666667,
  "av_diff_frames": 10.91,
  "encode": {
   "stage": "upscale_encode",
   "exit": 0,
-  "wall_s": 63.115,
-  "cpu_seconds": 118.5,
-  "avg_cpu_util_pct": 93.9,
-  "peak_rss_mb": 353.1,
-  "peak_pss_mb": 348.7,
-  "peak_system_delta_mb": 299.0,
+  "wall_s": 66.601,
+  "cpu_seconds": 124.94,
+  "avg_cpu_util_pct": 93.8,
+  "peak_rss_mb": 353.3,
+  "peak_pss_mb": 348.8,
+  "peak_system_delta_mb": 295.7,
   "cores": 2
  },
- "output": "final/video_001_door_close_button.mp4",
- "output_mb": 42.96
+ "output": "final/video_001_door_close_button_v2.mp4",
+ "output_mb": 41.69
 }

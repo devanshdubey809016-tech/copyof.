@@ -40,3 +40,17 @@
 {"stage": "pano", "state": "default", "probe": "cab", "w": 1024, "h": 512, "spp": 128, "s": 191.88}
 {"stage": "pano", "state": "default", "probe": "corridor", "w": 1024, "h": 512, "spp": 128, "s": 233.96}
 {"stage": "visvol", "state": "default", "dims": [56, 137, 29], "s": 12.28}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 263.5, "mean": 0.13736747205257416, "max": 10.20962905883789}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 291.28, "mean": 0.19515450298786163, "max": 8.40670108795166}
+{"stage": "bake", "state": "default", "pass_": "lobby_key__sh", "size": 2048, "material_override": "white diffuse", "s": 342.79, "mean": 0.00967267993837595, "max": 0.9286998510360718}
+{"stage": "bake", "state": "default", "pass_": "lobby_key__unsh", "size": 2048, "material_override": "white diffuse", "s": 246.95, "mean": 0.02256796509027481, "max": 0.9312014579772949}
+{"stage": "bake", "state": "default", "pass_": "cab_light__sh", "size": 2048, "material_override": "white diffuse", "s": 340.43, "mean": 0.013274255208671093, "max": 1.7992215156555176}
+{"stage": "bake", "state": "default", "pass_": "cab_light__unsh", "size": 2048, "material_override": "white diffuse", "s": 245.46, "mean": 0.046027105301618576, "max": 3.082612991333008}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 306.9, "mean": 0.0, "max": 0.0}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 187.29, "mean": 0.15381719172000885, "max": 1.1140040159225464}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 259.17, "mean": 0.42138373851776123, "max": 1.0}
+{"stage": "export", "state": "default", "s": 41.67}
+{"stage": "pano", "state": "default", "probe": "lobby", "w": 1024, "h": 512, "spp": 128, "s": 320.65}
+{"stage": "pano", "state": "default", "probe": "cab", "w": 1024, "h": 512, "spp": 128, "s": 203.04}
+{"stage": "pano", "state": "default", "probe": "corridor", "w": 1024, "h": 512, "spp": 128, "s": 242.43}
+{"stage": "visvol", "state": "default", "dims": [56, 137, 29], "s": 14.06}
