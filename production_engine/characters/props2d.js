@@ -10,6 +10,7 @@ function frame(P, h) {                       // hand frame: d = forearm directio
   return { o: hd, d, u: u2, r, at: (x, y, z) => hd.clone().addScaledVector(r, x).addScaledVector(u2, y).addScaledVector(d, z) };
 }
 const quad3 = (cv, c, a, b, fill, shade, ow, extra = {}) => {   // 3D rectangle centre c, half-axes a, b
+  if (cv.behind(c)) return;
   const pts = [c.clone().sub(a).sub(b), c.clone().add(a).sub(b), c.clone().add(a).add(b), c.clone().sub(a).add(b)].map(p => cv.proj(p));
   cv.quad(pts, fill, shade, ow, 2, 0, cv.proj(c).z, extra);
 };
@@ -54,6 +55,30 @@ export const PROPS2D = {
     draw(cv, P, h, D, st) { const F = frame(P, h); const C = P.frames.chest; const s = D.s; const c = F.o.clone().addScaledVector(C.u, 0.04 * s);
       quad3(cv, c, C.r.clone().multiplyScalar(0.035 * s), C.u.clone().multiplyScalar(0.07 * s), h.color || [0.08, 0.08, 0.1], [0.05, 0.05, 0.06], st.DW); },
     points(P, h, D) { const F = frame(P, h); return [[F.o.clone(), 0.04]]; },
+  },
+  press_camera: {   // 1940s press camera: body, lens/bellows, flash reflector + bulb; h.flash = [t0, t1] (seconds) lights the bulb
+    draw(cv, P, h, D, st) { const C = P.frames.chest; const F = frame(P, h); const s = D.s;
+      const c = F.o.clone().addScaledVector(C.u, 0.03 * s).addScaledVector(C.f, 0.05 * s);
+      quad3(cv, c, C.r.clone().multiplyScalar(0.075 * s), C.u.clone().multiplyScalar(0.06 * s), h.color || [0.10, 0.10, 0.11], [0.06, 0.06, 0.07], st.OW, { sm: 0 });
+      const lens = c.clone().addScaledVector(C.f, 0.07 * s);
+      cv.band(c.clone().addScaledVector(C.f, 0.01 * s), lens, 0.045 * s, 0.035 * s, [0.16, 0.14, 0.12], [0.1, 0.09, 0.08], st.OW, 1, 0);
+      cv.circ(lens, 0.027 * s, [0.55, 0.56, 0.6], [0.35, 0.36, 0.4], st.DW, 0);
+      const fl = c.clone().addScaledVector(C.r, -0.11 * s).addScaledVector(C.u, 0.05 * s);   // flash gun on the side
+      cv.seg(c.clone().addScaledVector(C.r, -0.07 * s), fl, 0.012 * s, [0.6, 0.6, 0.62], st.DW);
+      const on = h.flash && P.t >= h.flash[0] && P.t <= h.flash[1];
+      cv.ell3(fl.clone().addScaledVector(C.f, 0.02 * s), C.r.clone().multiplyScalar(0.07 * s), C.u.clone().multiplyScalar(0.07 * s), on ? [1, 1, 0.92] : [0.78, 0.79, 0.82], st.OW, 2, 0);
+      cv.circ(fl.clone().addScaledVector(C.f, 0.03 * s), 0.022 * s, on ? [1, 1, 1] : [0.92, 0.92, 0.88], on ? [1, 1, 1] : [0.7, 0.7, 0.68], st.DW, 0); },
+    points(P, h, D) { const F = frame(P, h); return [[F.o.clone().addScaledVector(P.frames.chest.f, 0.06 * D.s), 0.08]]; },
+  },
+  pencil: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, -0.02 * s, -0.01 * s), b = F.at(0, 0.1 * s, 0.06 * s);
+      cv.seg(a, b, 0.006 * s, h.color || [0.85, 0.65, 0.12], st.DW); cv.seg(b, F.at(0, 0.115 * s, 0.07 * s), 0.003 * s, [0.2, 0.2, 0.2], 0); },
+    points(P, h, D) { const F = frame(P, h); return [[F.at(0, 0.1 * D.s, 0.06 * D.s), 0.01]]; },
+  },
+  flashlight: {
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, 0, -0.06 * s), b = F.at(0, 0, 0.1 * s);
+      cv.seg(a, b, 0.018 * s, h.color || [0.25, 0.27, 0.3], st.OW); cv.circ(F.at(0, 0, 0.11 * s), 0.024 * s, [1, 0.96, 0.8], [0.9, 0.85, 0.6], st.DW, 0); },
+    points(P, h, D) { const F = frame(P, h); return [[F.at(0, 0, 0.05 * D.s), 0.03]]; },
   },
   tool: {   // hammer / wrench style: handle + head
     draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, -0.05 * s, 0), b = F.at(0, 0.22 * s, 0);

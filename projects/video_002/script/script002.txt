@@ -1,0 +1,11 @@
+Imagine spending hours trying to fix a computer, only to discover that the problem was an actual insect.
+In 1947, engineers at Harvard University were testing a massive computer called the Mark II.
+Suddenly, something went wrong.
+After investigating, they discovered a moth trapped inside one of the computer's electrical components.
+But instead of simply throwing it away, they taped the dead moth into their logbook.
+And someone wrote a hilarious note beside it.
+"First actual case of bug being found."
+That's right. An actual bug had been found inside a computer.
+The funny part is that the word "bug" was already being used for technical problems long before this incident.
+But this little moth helped make the connection famous.
+And that's how one insect became part of computer history.

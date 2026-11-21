@@ -95,7 +95,10 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
         const hp = P.J[(a.hand === 'L') ? 'handL' : 'handR'];
         if (att !== a) { rel = H.clone().invert().multiply(last); att = a; r.q0 = new THREE.Quaternion().setFromRotationMatrix(last); r.yaw0 = P.yaw;
           r.off0 = new THREE.Vector3().setFromMatrixPosition(last).sub(hp); }
-        if ((a.orient || 'upright') === 'upright') {   // keeps its world tilt and grip offset; turns with the character's heading only
+        if (a.snap) {   // opt-in: object origin snapped to the hand, orientation in the hand frame (x right, y up, z along the forearm)
+          const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(a.rot || [0, 0, 0]).map(THREE.MathUtils.degToRad), 'ZYX'));
+          M = H.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(...(a.offset || [0, 0, 0])), q, new THREE.Vector3().setFromMatrixScale(r.rest))); }
+        else if ((a.orient || 'upright') === 'upright') {   // keeps its world tilt and grip offset; turns with the character's heading only
           const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), P.yaw - r.yaw0);
           M = new THREE.Matrix4().compose(hp.clone().add(r.off0.clone().applyQuaternion(qy)), qy.clone().multiply(r.q0), new THREE.Vector3().setFromMatrixScale(last)); }
         else M = H.clone().multiply(rel); }
@@ -114,8 +117,11 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
   const grade = shot.grade || {}; ctx.stage.renderer.toneMappingExposure = grade.exposure ?? 1; ctx.stage.outMat.uniforms.uVig.value = grade.vignette ?? 0.25;
   const keyPos = ctx.env.key ? ctx.env.key.position.clone() : null;
   const stats = {};
+  // grade.flash: [[t, duration, strength]] - photographic flash: exposure + character tint pulse (fast attack, exponential decay)
+  const flashAt = t => (grade.flash || []).reduce((m, [t0, d, k]) => t < t0 ? m : Math.max(m, (k ?? 2.5) * Math.min(1, (t - t0) / 0.02) * Math.exp(-(t - t0) / Math.max(d, 1e-3))), 0);
   function setFrame(f) {
     const t = f / fps; setCamera(t);
+    { const k = flashAt(t); ctx.stage.renderer.toneMappingExposure = (grade.exposure ?? 1) * (1 + k); for (const ch of Object.values(chars)) ch.canvas.tint.set(1 + 0.6 * k, 1 + 0.6 * k, 1 + 0.6 * k); }
     for (const r of Object.values(objs)) { r.o.matrix.copy(r.mats[Math.min(f, N - 1)]); r.o.updateMatrixWorld(true); }
     fx.update(t, camera);
     ctx.scene.updateMatrixWorld(true);

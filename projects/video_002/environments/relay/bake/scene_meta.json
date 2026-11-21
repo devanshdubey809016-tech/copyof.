@@ -1,0 +1,257 @@
+{
+ "version": "bake_env/1.0",
+ "quality": {
+  "lm": 1024,
+  "lm_spp": 64,
+  "mask": 2048,
+  "sh_spp": 16,
+  "unsh_spp": 4,
+  "ao": 2048,
+  "ao_spp": 16,
+  "pano": [
+   1024,
+   512
+  ],
+  "pano_spp": 128,
+  "vv_cell": 0.12,
+  "vv_rays": 12,
+  "margin": 0.006
+ },
+ "receivers": [
+  "panel_plate",
+  "panel_post_-1",
+  "panel_post_1",
+  "panel_header",
+  "panel_label",
+  "relay_61",
+  "tag_61",
+  "relay_62",
+  "tag_62",
+  "relay_63",
+  "tag_63",
+  "relay_64",
+  "tag_64",
+  "relay_65",
+  "tag_65",
+  "relay_66",
+  "tag_66",
+  "relay_67",
+  "tag_67",
+  "tag_rail_0",
+  "harness_0",
+  "harness_tie_0_0",
+  "harness_tie_0_1",
+  "harness_tie_0_2",
+  "harness_tie_0_3",
+  "harness_tie_0_4",
+  "relay_68",
+  "tag_68",
+  "relay_69",
+  "tag_69",
+  "relay_70",
+  "tag_70",
+  "relay_71",
+  "tag_71",
+  "relay_72",
+  "tag_72",
+  "relay_73",
+  "tag_73",
+  "relay_74",
+  "tag_74",
+  "tag_rail_1",
+  "harness_1",
+  "harness_tie_1_0",
+  "harness_tie_1_1",
+  "harness_tie_1_2",
+  "harness_tie_1_3",
+  "harness_tie_1_4",
+  "relay_75",
+  "tag_75",
+  "relay_76",
+  "tag_76",
+  "relay_77",
+  "tag_77",
+  "relay_78",
+  "tag_78",
+  "relay_79",
+  "tag_79",
+  "relay_80",
+  "tag_80",
+  "relay_81",
+  "tag_81",
+  "tag_rail_2",
+  "harness_2",
+  "harness_tie_2_0",
+  "harness_tie_2_1",
+  "harness_tie_2_2",
+  "harness_tie_2_3",
+  "harness_tie_2_4"
+ ],
+ "lm_coverage": 0.3422,
+ "lights": [
+  {
+   "name": "inspection_lamp",
+   "type": "SPOT",
+   "pos": [
+    0.44999998807907104,
+    1.75,
+    0.75
+   ],
+   "dir": [
+    -0.5829836130142212,
+    -0.49044641852378845,
+    -0.6477595567703247
+   ],
+   "power": 60.0,
+   "color": [
+    1.0,
+    0.800000011920929,
+    0.550000011920929
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.05000000074505806,
+   "spot_angle": 0.9599310755729675,
+   "spot_blend": 0.6000000238418579
+  },
+  {
+   "name": "room_fill",
+   "type": "AREA",
+   "pos": [
+    -0.6000000238418579,
+    1.600000023841858,
+    1.399999976158142
+   ],
+   "dir": [
+    0.3971312642097473,
+    -0.3420201539993286,
+    -0.8516507148742676
+   ],
+   "power": 40.0,
+   "color": [
+    0.75,
+    0.8500000238418579,
+    1.0
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {}
+  },
+  {
+   "name": "top_bounce",
+   "type": "AREA",
+   "pos": [
+    0.0,
+    2.299999952316284,
+    0.3499999940395355
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 12.0,
+   "color": [
+    1.0,
+    0.9200000166893005,
+    0.8199999928474426
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {}
+  }
+ ],
+ "probes": [
+  {
+   "name": "panel",
+   "pos_blender": [
+    -0.18000000715255737,
+    -0.25,
+    1.25
+   ],
+   "pos": [
+    -0.18000000715255737,
+    1.25,
+    0.25
+   ],
+   "box_min": [
+    -0.7,
+    0.6,
+    -0.0
+   ],
+   "box_max": [
+    0.7,
+    2.0,
+    0.6
+   ]
+  }
+ ],
+ "colliders": [],
+ "dynamic_rest_blender": {
+  "moth_relay": {
+   "loc": [
+    -0.17599999904632568,
+    -0.1080000028014183,
+    1.2157000303268433
+   ],
+   "rot_deg": [
+    -28.000000209988553,
+    9.99999970909292,
+    15.000000417413029
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "tweezers": {
+   "loc": [
+    0.6000000238418579,
+    -0.6000000238418579,
+    0.6000000238418579
+   ],
+   "rot_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "bounds_yup": {
+  "min": [
+   -0.7599999904632568,
+   0.6499999761581421,
+   -0.02000001072883606
+  ],
+  "max": [
+   0.7599999904632568,
+   2.009999990463257,
+   0.6011999845504761
+  ]
+ },
+ "bounds_blender": {
+  "min": [
+   -0.7599999904632568,
+   -0.6011999845504761,
+   0.6499999761581421
+  ],
+  "max": [
+   0.7599999904632568,
+   0.02000001072883606,
+   2.009999990463257
+  ]
+ },
+ "states": [
+  "default"
+ ]
+}

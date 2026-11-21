@@ -1,6 +1,6 @@
 """Assemble rendered shots + voiceover into the final video.
 
-  python3 assemble.py PROJECT_DIR [--name final] [--no-audio] [--captions]
+  python3 assemble.py PROJECT_DIR [--name final] [--no-audio] [--no-captions]
 
 - validates every shot's frames (refuses to encode with missing frames)
 - transitions (shot.transition_in): cut (default) | dissolve {frames} (previous shot must be rendered with --tail frames) |
@@ -17,7 +17,7 @@ from monitor import run_monitored
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--name', default='final'); ap.add_argument('--no-audio', action='store_true')
-    ap.add_argument('--captions', action='store_true'); ap.add_argument('--crf', type=int, default=18)
+    ap.add_argument('--no-captions', action='store_true'); ap.add_argument('--crf', type=int, default=18)
     A = ap.parse_args(); P = os.path.abspath(A.project)
     plan = json.load(open(os.path.join(P, 'storyboard', 'shots.json'))); fps = plan.get('fps', 30)
     W, H = plan.get('width', 720), plan.get('height', 1280); OW, OH = plan.get('output', [1080, 1920])
@@ -78,7 +78,7 @@ def main():
         else:
             aud_args = f'-i "{vo[0]}" -map 0:v -map 1:a -c:a aac -b:a 192k -af apad -t {dur_v:.3f}'
     vf = f'scale={OW}:{OH}:flags=lanczos+accurate_rnd+full_chroma_int'
-    if A.captions:
+    if not A.no_captions:      # captions are mandatory (user rule, 2026-11-21); --no-captions only for tests
         ass = os.path.join(P, 'renders', 'captions.ass'); make_captions(P, ass, OW, OH)
         vf += f",ass={ass}"
     os.makedirs(os.path.join(P, 'final'), exist_ok=True); out = os.path.join(P, 'final', f'{A.name}.mp4')
@@ -90,15 +90,74 @@ def main():
     print(json.dumps({k: v for k, v in rep.items() if k != 'shots'}, indent=1))
 
 
+CAPTION_STYLE = dict(font='Montserrat', weight_bold=True, size=0.040, outline=0.0056, shadow=0.0022, fill=(255, 255, 255), outline_col=(14, 12, 10),
+                     accent=(255, 201, 74), max_words=4, max_chars=18, margin_x=0.09)
+
+
+def _ass_col(rgb, a=0):
+    return f'&H{a:02X}{rgb[2]:02X}{rgb[1]:02X}{rgb[0]:02X}'
+
+
+def caption_phrases(words, max_words=4, max_chars=18):
+    """Group word timings into short phrases: break after punctuation, at pauses > 0.25 s, or at the size limits."""
+    out, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(w)
+        txt = ' '.join(x['w'] for x in cur); nxt = words[i + 1] if i + 1 < len(words) else None
+        brk = (nxt is None or w['w'][-1:] in ',.;:!?\u2014"' or (nxt['start'] - w['end']) > 0.25 or len(cur) >= max_words
+               or len(txt) + 1 + len(nxt['w']) > max_chars * 2)
+        if brk:
+            out.append(cur); cur = []
+    merged = []                       # no orphan single short words: glue them to the previous phrase when it is short
+    for ph in out:
+        if merged and len(ph) == 1 and len(ph[0]['w']) <= 4 and len(merged[-1]) < 4 and ph[0]['start'] - merged[-1][-1]['end'] < 0.2:
+            merged[-1] = merged[-1] + ph
+        else:
+            merged.append(ph)
+    return merged
+
+
 def make_captions(P, path, OW, OH):
-    va = json.load(open(os.path.join(P, 'analysis', 'vo_analysis.json')))
+    """Burnt-in captions (mandatory for every video): short word-timed phrases, white with a heavy dark outline, the spoken word
+    in the video's accent colour with a small pop. Vertical position per shot from shots.json `caption.y` (fraction of the frame
+    height, chosen so the caption never covers faces, hands or the story object); horizontal safe margins for phone UIs."""
+    va = json.load(open(os.path.join(P, 'analysis', 'vo_analysis.json'))); plan = json.load(open(os.path.join(P, 'storyboard', 'shots.json')))
+    st = {**CAPTION_STYLE, **(plan.get('captions') or {}).get('override', {})}
+    shots = sorted(plan['shots'], key=lambda s: s['start'])
+    def y_at(t):
+        for s in shots:
+            if s['start'] - 1e-6 <= t < s['end']: return (s.get('caption') or {}).get('y', 0.74)
+        return 0.74
     ts = lambda t: f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
-    L = ['[Script Info]', 'ScriptType: v4.00+', f'PlayResX: {OW}', f'PlayResY: {OH}', '', '[V4+ Styles]',
-         'Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV',
-         f'Style: Default,DejaVu Sans,{int(OH * 0.028)},&H00FFFFFF,&H00000000,&H64000000,1,4,0,2,{int(OW * 0.08)},{int(OW * 0.08)},{int(OH * 0.2)}', '', '[Events]',
-         'Format: Layer, Start, End, Style, Text']
-    for s in va['sentences']:
-        L.append(f"Dialogue: 0,{ts(s['start'])},{ts(s['end'] + 0.15)},Default,{s['text']}")
+    fs = int(OH * st['size']); ol = max(2, round(OH * st['outline'])); sh = max(1, round(OH * st['shadow'])); mx = int(OW * st['margin_x'])
+    L = ['[Script Info]', 'ScriptType: v4.00+', f'PlayResX: {OW}', f'PlayResY: {OH}', 'WrapStyle: 0', 'ScaledBorderAndShadow: yes', '', '[V4+ Styles]',
+         'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
+         f"Style: Cap,{st['font']},{fs},{_ass_col(st['fill'])},{_ass_col(st['accent'])},{_ass_col(st['outline_col'])},{_ass_col((0, 0, 0), 0x70)},{-1 if st['weight_bold'] else 0},0,0,0,100,100,0,0,1,{ol},{sh},5,{mx},{mx},0,1",
+         '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
+    words = [w for w in va['words'] if w.get('w')]
+    acc = '\\c' + _ass_col(st['accent']) + '&'; wht = '\\c' + _ass_col(st['fill']) + '&'
+    for ph in caption_phrases(words, st['max_words'], st['max_chars']):
+        t0 = ph[0]['start']; t_end = ph[-1]['end'] + 0.12
+        nxt = next((w for w in words if w['start'] > ph[-1]['start'] + 1e-6), None)
+        if nxt is not None: t_end = min(t_end + 0.25, nxt['start'] - 0.01) if nxt['start'] - ph[-1]['end'] < 0.6 else t_end
+        y = int(OH * y_at(t0)); pos = f'\\an5\\pos({OW // 2},{y})'
+        toks = [w['w'] for w in ph]
+        if len(' '.join(toks)) > st['max_chars']:          # two balanced lines
+            best = min(range(1, len(toks)), key=lambda k: abs(len(' '.join(toks[:k])) - len(' '.join(toks[k:]))))
+            brk = best
+        else:
+            brk = None
+        for k, w in enumerate(ph):
+            a = w['start'] if k else t0; b = ph[k + 1]['start'] if k + 1 < len(ph) else t_end
+            if b - a < 0.01: continue
+            parts = []
+            for m, tk in enumerate(toks):
+                if brk is not None and m == brk: parts.append('\\N')
+                elif m: parts.append(' ')
+                parts.append('{' + (acc if m == k else wht) + '}' + tk.replace('{', '(').replace('}', ')'))
+            pop = '\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)' if k == 0 else ''
+            fade = '\\fad(70,0)' if k == 0 else ''
+            L.append(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{{{pos}{pop}{fade}}}" + ''.join(parts))
     open(path, 'w').write('\n'.join(L) + '\n')
 
 

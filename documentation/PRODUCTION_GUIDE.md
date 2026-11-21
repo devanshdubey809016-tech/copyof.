@@ -46,7 +46,8 @@ Report which one was used (`renders/<shot>/init.json → gl.renderer`). Never in
    lighting, readability). Fix, then render.
 7. **Render**: `python3 production_engine/rendering/render_shot.py projects/video_NNN s05 --budget 560` (resumable; repeat until
    `missing: 0`). Dissolve into the next shot needs `--tail N` on this shot.
-8. **Assemble**: `python3 production_engine/rendering/assemble.py projects/video_NNN --name final` (refuses missing frames;
+8. **Assemble** (captions are burnt in by default — mandatory; per-shot `caption.y` = vertical centre as a fraction of the frame height,
+   placed away from faces/hands/story objects): `python3 production_engine/rendering/assemble.py projects/video_NNN --name final` (refuses missing frames;
    upscales with Lanczos, H.264 CRF 18, AAC voiceover).
 9. **QA**: `python3 production_engine/quality_control/qa_video.py projects/video_NNN`, then the visual review: contact sheet,
    per-shot first/mid/last images, 2× crops of small props and contacts, adjacent frames around every warning, the full

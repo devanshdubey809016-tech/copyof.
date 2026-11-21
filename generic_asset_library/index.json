@@ -99,6 +99,40 @@
    "added": "2026-11-21"
   },
   {
+   "id": "paint_enamel_grey_01",
+   "name": "paint_enamel_grey_01",
+   "category": "materials",
+   "path": "materials/paint_enamel_grey_01",
+   "description": "",
+   "tags": [
+    "paint",
+    "enamel",
+    "steel",
+    "grey",
+    "cabinet",
+    "machine",
+    "1940s",
+    "industrial",
+    "vintage"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 0.8,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/paint_enamel_grey_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "procedural recipe (video_002)",
+   "added": "2026-11-21"
+  },
+  {
    "id": "plaster_painted_01",
    "name": "plaster_painted_01",
    "category": "materials",
@@ -126,6 +160,38 @@
    },
    "source": "",
    "added": "2026-11-20"
+  },
+  {
+   "id": "slate_chalkboard_01",
+   "name": "slate_chalkboard_01",
+   "category": "materials",
+   "path": "materials/slate_chalkboard_01",
+   "description": "",
+   "tags": [
+    "chalkboard",
+    "blackboard",
+    "slate",
+    "school",
+    "classroom",
+    "lab",
+    "vintage"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 1.5,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/slate_chalkboard_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "procedural recipe (video_002)",
+   "added": "2026-11-21"
   },
   {
    "id": "steel_brushed_01",
@@ -187,6 +253,39 @@
     "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
    },
    "source": "video_001",
+   "added": "2026-11-21"
+  },
+  {
+   "id": "wood_oak_strip_01",
+   "name": "wood_oak_strip_01",
+   "category": "materials",
+   "path": "materials/wood_oak_strip_01",
+   "description": "",
+   "tags": [
+    "wood",
+    "oak",
+    "floor",
+    "strip",
+    "planks",
+    "1940s",
+    "vintage",
+    "institutional"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 1.2,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/wood_oak_strip_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "procedural recipe (video_002)",
    "added": "2026-11-21"
   },
   {

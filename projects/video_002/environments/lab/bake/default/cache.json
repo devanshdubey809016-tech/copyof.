@@ -1,0 +1,15 @@
+{
+ "bake:indirect": "d89a8ad11db82a07ae70fb12b8f6b1992aeec9a4",
+ "bake:direct": "18bf7d4c932a7e44a0cf30a0d4d9d123dc9bf40c",
+ "bake:sun__sh": "e11a944601111063fb3d75aba35694821275d1c8",
+ "bake:sun__unsh": "b78f23e9a024fe8d95721439a2eb254b6cbeb32f",
+ "bake:desk_lamp__sh": "3142e1db4e8ed8ee55d6b98fa397d0cf8b21f1b3",
+ "bake:desk_lamp__unsh": "36711daf6ece9b0f0cf736eed7c1d938edd33965",
+ "bake:room_key__sh": "ddafb14d04f9c871c96dfc3845e67f51eb905adb",
+ "bake:room_key__unsh": "338abffd7726da2c2d83372fe26151b74b77665b",
+ "bake:ao": "8e1595636294f8bd97d11baf5f7342128e673850",
+ "pano:room": "739b79c1c092d516d631cb6e48e3fac99dca2338",
+ "pano:panels": "fe546fa92daf6e614c79ae7aff3d23d86a104f90",
+ "pano:desk": "168297219e34bbb4e0e749f775aea3699f0403d5",
+ "visvol": "523d453697eb01af1fe1659cb641b3a5efbcbf36"
+}

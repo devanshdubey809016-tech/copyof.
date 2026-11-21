@@ -113,16 +113,19 @@ export function createCharacter(design, track, ctx) {
         if (a.type === 'scarf') { cv.seg(CL(0, -0.1, 0.02, -0.02), CL(0, 0.1, 0.02, -0.02), 0.042, a.color, OW, { shade: shade(a.color) }); if (fa > 0) cv.seg(CL(0, 0.06, -0.01, 0.12), CL(0, 0.075, -0.18, 0.17), 0.03, a.color, OW, { alpha: fa }); }
         if (a.type === 'tie' && fa > 0) cv.band(CL(0, 0, 0.0, 0.15), CL(0, 0, -0.32, 0.19), 0.018 * s, 0.03 * s, a.color, shade(a.color), DW, 1, 0, { alpha: fa });
         if (a.type === 'badge' && fa > 0) cv.circ(CL(0, -0.08, -0.08, 0.165), 0.02, a.color, shade(a.color), DW, 0, { alpha: fa });
+        if (a.type === 'bowtie' && fa > 0) { const k = CL(0, 0, 0.0, 0.16); for (const sx of [-1, 1]) cv.ell3(CL(0, sx * 0.03, 0.0, 0.158), C.r.clone().multiplyScalar(0.028 * s), C.u.clone().multiplyScalar(0.018 * s), a.color, DW, 2, 0, { alpha: fa }); cv.circ(k, 0.011, a.color, shade(a.color), DW, 0, { alpha: fa }); }
+        if (a.type === 'suspenders') for (const sx of [-1, 1]) { cv.seg(CL(0, sx * 0.09, 0.02, 0.15), CL(0, sx * 0.075, -0.42, 0.19), 0.011, a.color, DW, { alpha: fa }); if (ba > 0) cv.seg(CL(0, sx * 0.09, 0.02, -0.15), CL(0, sx * 0.03, -0.42, -0.19), 0.011, a.color, DW, { alpha: ba }); }
         if (a.type === 'strap') cv.seg(CL(0, -0.13, 0.0, 0.0), J.pelvis.clone().addScaledVector(C.r, 0.15 * s), 0.016, a.color, DW);
         if (a.type === 'apron' && fa > 0) cv.band(CL(0, 0, -0.12, 0.17), J.pelvis.clone().addScaledVector(down, hemLen * 0.6).addScaledVector(C.f, 0.2 * s), 0.11 * s, 0.15 * s, a.color, shade(a.color), DW, 2, 0, { alpha: fa });
       }
     });
     // --- arms, hands, held props
-    const sleeves = GD.sleeveless ? 'none' : (design.sleeves || 'long');
+    const sleeves = GD.sleeveless && !design.sleeveColor ? 'none' : (design.sleeves || 'long');
     for (const sd of ['L', 'R']) {
       const key = cv.viewDepth(J['elbow' + sd].clone().lerp(J['shoulder' + sd], 0.5)) - 0.03;   // true depth: arms in front of the body from the character's view are hidden from behind
       cv.group('arm' + sd, key, () => {
-        const uc = sleeves === 'none' ? P.limb : GD.color, fc = sleeves === 'long' ? GD.color : P.limb;
+        const slc = design.sleeveColor || GD.color, bare = design.armColor || P.limb;   // sleeveColor: shirt under a vest; armColor: rolled-up / bare arms
+        const uc = sleeves === 'none' ? bare : slc, fc = sleeves === 'long' ? slc : bare;
         cv.seg(J['shoulder' + sd], J['elbow' + sd], (sleeves === 'none' ? 0.022 : 0.03) * s, uc, OW, { shade: GD.shade });
         cv.seg(J['elbow' + sd], J['wrist' + sd], (sleeves === 'long' ? 0.027 : 0.02) * s, fc, OW);
       });
@@ -148,11 +151,21 @@ export function createCharacter(design, track, ctx) {
     cv.group('head', cv.viewDepth(hc) - 0.25 * s, () => {
       const hair = design.hair || { style: 'short', color: [0.15, 0.1, 0.07] }; const hcol = hair.color || [0.15, 0.1, 0.07];
       const capN = (u, f) => H.u.clone().multiplyScalar(u).addScaledVector(H.f, f).normalize();
-      const HAIR = { short: [0.62, -0.78, -0.12], long: [0.5, -0.86, -0.25], bun: [0.62, -0.78, -0.1], ponytail: [0.6, -0.8, -0.12], curly: [0.7, -0.7, -0.2], buzz: [0.75, -0.66, 0.05] };
-      if (hair.style === 'ponytail') cv.seg(HL(0, 0.04, -0.17), HL(0, -0.2, -0.23), 0.035 * R / 0.17, hcol, OW);
-      if (hair.style === 'bun') cv.circ(HL(0, 0.15, -0.12), 0.065 * R / 0.17, hcol, shade(hcol), OW, 0);
+      const HAIR = { slick: [0.70, -0.71, -0.02], victory: [0.55, -0.84, -0.22], short: [0.62, -0.78, -0.12], long: [0.5, -0.86, -0.25], bun: [0.62, -0.78, -0.1], ponytail: [0.6, -0.8, -0.12], curly: [0.7, -0.7, -0.2], buzz: [0.75, -0.66, 0.05] };
+      // back-of-head pieces (ponytail, bun, rolled nape): behind the head when it faces the camera, over it when seen from behind
+      const backPieces = () => {
+        if (hair.style === 'ponytail') cv.seg(HL(0, 0.04, -0.17), HL(0, -0.2, -0.23), 0.035 * R / 0.17, hcol, OW);
+        if (hair.style === 'bun') cv.circ(HL(0, 0.15, -0.12), 0.065 * R / 0.17, hcol, shade(hcol), OW, 0);
+      };
+      const backFront = H.f.dot(toCam(hc)) < -0.15;     // seen from behind
+      if (!backFront) backPieces();
       cv.circ(hc, R, P.skin, P.skinShade, OW, 1, { alpha: 1 });
       const hd = HAIR[hair.style]; if (hd) cv.cap(hc, R * 1.015, capN(hd[0], hd[1]), hd[2], hcol, OW);
+      if (backFront) backPieces();
+      if (hair.style === 'victory') for (const sx of [-1, 1]) {   // 1940s victory rolls on top
+        const rp = HL(sx * 0.065, 0.152, 0.085); cv.circ(rp, 0.046 * R / 0.17, hcol, shade(hcol), OW, 1); }
+      if (hair.style === 'slick') { const vis = sm(Math.abs(H.r.dot(toCam(HL(0, 0.17, 0)))), 0.15, 0.5) * 0 + 1;   // side parting line
+        cv.seg(HL(-0.06, 0.16, 0.09), HL(-0.075, 0.13, -0.08), 0, P.ink, 0, { r: DW * 0.5, alpha: 0.6 * vis }); }
       if (design.facial_hair === 'beard') cv.cap(hc, R * 1.01, capN(-0.75, 0.66), 0.42, hcol, OW);
       // face from projected anchors (natural turn into profile / back view)
       const F = rig.pose(f).face; const blink = F.blink;

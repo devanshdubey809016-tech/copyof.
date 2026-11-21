@@ -214,9 +214,11 @@ export async function loadEnvironment(stage, kit, base, state = 'default') {
     if (kind === 'pbr') {
       const mode = lm ? 'lm' : (vv ? 'vv' : 'none'); const key = o.material.uuid + mode + probe.name;
       if (!cache.has(key)) { const m = o.material.clone(); m.envMap = probe.env; m.envMapIntensity = 1;
+        if (md.hy_alpha === 'mask') { m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; }          // cut-out decals
+        else if (md.hy_alpha === 'blend') { m.transparent = true; m.depthWrite = false; }  // translucent film/tape
         if (lm) { m.lightMap = lmTex; m.lightMapIntensity = RCFG.lmI; }
         cache.set(key, kit.patch(m, mode, probe)); }
-      o.material = cache.get(key); o.castShadow = dyn; o.receiveShadow = true; stats[lm ? 'lm' : 'vv']++;
+      o.material = cache.get(key); o.castShadow = dyn; o.receiveShadow = true; stats[lm ? 'lm' : 'vv']++; if (md.hy_alpha === 'blend') o.renderOrder = 1;
     } else if (kind === 'glass') {
       const style = md.hy_glass || 'front'; const rough = o.material.roughness ?? 0.02, ior = o.material.ior ?? 1.5;
       if (style === 'thin') { o.material = glassThinFor(kit, rough, ior, probe); o.renderOrder = 2; }

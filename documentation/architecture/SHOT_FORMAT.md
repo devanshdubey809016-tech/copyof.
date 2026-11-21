@@ -57,5 +57,11 @@ Characters are drawn far → near each frame (whole-character order).
 `"obj:NAME:grip:CHAR"` (side of the object facing that character, 60 % height: natural grab point), `"obj:NAME@x,y,z"` (a point in
 the object's own Blender-local frame — follows its animation: seats, footrests, plugs), `"char:ID:head"` (any joint).
 
+Held from the start (tools): `"snap": true, "offset": [x, y, z], "rot": [deg]` puts the object origin at the hand in the hand frame
+(x right, y up, z along the forearm; three.js axes) instead of keeping its rest offset.
 Picking up: `reach` with `obj:cup:grip:anna` ending as the `attach` starts, then `hold`. Putting down: `reach` to the place,
 attach ends, object `keys` from that time hold it where released.
+
+**Captions** (mandatory): each shot carries `"caption": {"y": 0.74}` — the caption block centre as a fraction of the frame height.
+Pick it per shot so captions never cover faces, hands or the story object (e.g. 0.16–0.22 when the action is low in frame).
+`plan.captions.override` may change the style (font, size, accent colour) for a video. **Grade flash**: `grade.flash: [[t, decay_s, strength]]`.

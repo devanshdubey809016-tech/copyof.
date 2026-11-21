@@ -1,0 +1,66 @@
+{
+ "id": "press",
+ "height": 1.76,
+ "palette": {
+  "skin": [
+   0.7,
+   0.5,
+   0.38
+  ],
+  "skinShade": [
+   0.54,
+   0.37,
+   0.28
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.1,
+   0.07,
+   0.05
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.36,
+   0.28,
+   0.2
+  ],
+  "shade": [
+   0.24,
+   0.18,
+   0.13
+  ],
+  "band": [
+   0.08,
+   0.06,
+   0.05
+  ]
+ },
+ "garment": {
+  "type": "coat",
+  "color": [
+   0.7,
+   0.6,
+   0.44
+  ],
+  "hem": 0.55,
+  "belt": true,
+  "beltColor": [
+   0.55,
+   0.45,
+   0.32
+  ],
+  "lapels": true,
+  "buttons": 4
+ },
+ "sleeves": "long",
+ "pants": [
+  0.22,
+  0.2,
+  0.19
+ ],
+ "_note": "press photographer, late 1940s: tan trench coat, brown fedora, Speed-Graphic-style camera with flash"
+}

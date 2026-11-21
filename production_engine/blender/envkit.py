@@ -145,6 +145,12 @@ def mat_image(name, path, rough=0.6, metal=0.0, emissive=0.0, tile=None, alpha=F
             m['hy_alpha'] = True
     else:
         nt.links.new(t.outputs[0], p.inputs['Base Color']); m['hy_kind'] = 'pbr'
+        if alpha:   # 'mask' (cut-out: handwriting, insects, stickers) or 'blend' / True (translucent: tape, film)
+            nt.links.new(t.outputs['Alpha'], p.inputs['Alpha']); m['hy_alpha'] = 'mask' if alpha == 'mask' else 'blend'
+            try:
+                m.surface_render_method = 'DITHERED' if alpha == 'mask' else 'BLENDED'
+            except Exception:
+                pass
     return m
 
 
@@ -309,6 +315,26 @@ def import_asset(asset_id, name=None, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, c
         o2.name = f'{root.name}.{o.name}'
     bpy.data.collections.remove(col)
     return root
+
+
+def join(objs, name, origin=None):
+    """Join meshes into one object (modifiers applied). Rotation and scale are applied, so the result has an IDENTITY rest
+    rotation: shot keys can then set absolute rotations safely (video_001: a joined wheelchair kept its first tube's rotation
+    and tipped over when keyed). origin: optional world point for the object origin (pivot), default = first object's origin."""
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs:
+        bpy.context.view_layer.objects.active = o
+        for m in list(o.modifiers):
+            bpy.ops.object.modifier_apply(modifier=m.name)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join(); ob = objs[0]; ob.name = name
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    if origin is not None:
+        bpy.context.scene.cursor.location = origin; bpy.ops.object.origin_set(type='ORIGIN_CURSOR'); bpy.context.scene.cursor.location = (0, 0, 0)
+    return ob
 
 
 def make_dynamic(ob):

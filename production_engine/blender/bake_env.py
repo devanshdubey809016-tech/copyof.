@@ -112,6 +112,9 @@ def stage_prepare(env_dir, q, force):
         for p in o.data.polygons:
             idx = list(p.loop_indices); v = a[idx]
             tot += 0.5 * abs(sum(v[i][0] * v[(i + 1) % len(v)][1] - v[(i + 1) % len(v)][0] * v[i][1] for i in range(len(v))))
+    if tot < 0.2:   # atlas starved (usually thousands of tiny islands): name the worst offenders so they can be marked no_lightmap
+        worst = sorted(recv, key=lambda o: -len(o.data.polygons))[:12]
+        print(f'WARNING lightmap coverage {tot:.3f} < 0.2: mark small many-part objects no_lightmap. Most faces: ' + ', '.join(f'{o.name}({len(o.data.polygons)})' for o in worst), flush=True)
     # 3. thin glass must not block light in Cycles (refraction caustics are off): transparent + glossy mix for bakes/captures only
     thin = []
     for m in bpy.data.materials:

@@ -1,0 +1,91 @@
+{
+ "state": "default",
+ "lm_size": 1024,
+ "mask_size": 2048,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "inspection_lamp"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "inspection_lamp",
+   "type": "SPOT",
+   "pos": [
+    0.44999998807907104,
+    1.75,
+    0.75
+   ],
+   "dir": [
+    -0.5829836130142212,
+    -0.49044641852378845,
+    -0.6477595567703247
+   ],
+   "power": 60.0,
+   "color": [
+    1.0,
+    0.800000011920929,
+    0.550000011920929
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.05000000074505806,
+   "spot_angle": 0.9599310755729675,
+   "spot_blend": 0.6000000238418579,
+   "energy": 60.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "room_fill",
+   "type": "AREA",
+   "pos": [
+    -0.6000000238418579,
+    1.600000023841858,
+    1.399999976158142
+   ],
+   "dir": [
+    0.3971312642097473,
+    -0.3420201539993286,
+    -0.8516507148742676
+   ],
+   "power": 40.0,
+   "color": [
+    0.75,
+    0.8500000238418579,
+    1.0
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 40.0
+  },
+  {
+   "name": "top_bounce",
+   "type": "AREA",
+   "pos": [
+    0.0,
+    2.299999952316284,
+    0.3499999940395355
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 12.0,
+   "color": [
+    1.0,
+    0.9200000166893005,
+    0.8199999928474426
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 12.0
+  }
+ ]
+}

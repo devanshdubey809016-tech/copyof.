@@ -1,0 +1,29 @@
+{
+ "metallic": 0.0,
+ "tile_m": 0.8,
+ "size": 1024,
+ "tags": [
+  "paint",
+  "enamel",
+  "steel",
+  "grey",
+  "cabinet",
+  "machine",
+  "1940s",
+  "industrial",
+  "vintage"
+ ],
+ "description": "Grey-green baked enamel on steel (1940s machine cabinets), faint orange peel and wear",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 4.25,
+  "normal.png": 4.38,
+  "roughness.png": 4.08
+ },
+ "total_s": 12.8
+}

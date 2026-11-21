@@ -18,6 +18,9 @@ Key rules (from the directive):
   `documentation/` (decision / lesson / known issue), then commit.
 - Report measured numbers only; state whether rendering was software (SwiftShader) or GPU.
 - A finished render is not a finished video: run `qa_video.py` and do the visual review.
+- Every video has burnt-in captions (user rule): word-timed phrases from `assemble.py` (on by default). Set each shot's
+  `caption.y` in make_shots so the text never covers faces, hands or the story object; check them in the visual review.
+- Keep user-facing messages short: deliver the MP4, no long reports unless asked.
 
 Layout: `production_engine/` (Layer A) · `generic_asset_library/` (Layer B) · `projects/` (Layer C, one folder per video) ·
 `documentation/` · `reference/benchmarks/` (frozen) · `tools/` (project / library / style board utilities).

@@ -70,21 +70,23 @@ export class SDFCanvas {
   scale(v) { const vz = -v.clone().applyMatrix4(this.cam.matrixWorldInverse).z; return this.pxPerM / Math.max(vz, 0.05); }
   viewDepth(v) { return -v.clone().applyMatrix4(this.cam.matrixWorldInverse).z; }
   // primitives (world-space input; radii in metres unless noted; ow = outline px)
-  seg(a, b, rM, fill, ow, extra = {}) { const pa = this.proj(a), pb = this.proj(b); const r = rM * (this.scale(a) + this.scale(b)) * 0.5;
+  behind(v) { return this.viewDepth(v) < 0.04; }   // primitives at/behind the camera plane would project flipped and huge: skip them
+  seg(a, b, rM, fill, ow, extra = {}) { if (this.behind(a) || this.behind(b)) return; const pa = this.proj(a), pb = this.proj(b); const r = rM * (this.scale(a) + this.scale(b)) * 0.5;
     this.prims.push({ type: 0, A: [pa.x, pa.y, pb.x, pb.y], B: [0, 0, 0, 0], r, ow, fill, shade: fill, sm: 0, za: pa.z, zb: pb.z, alpha: 1, ...extra }); }
-  circ(c, rM, fill, shade, ow, sm = 1, extra = {}) { const pc = this.proj(c); const r = rM * this.scale(c);
+  circ(c, rM, fill, shade, ow, sm = 1, extra = {}) { if (this.behind(c)) return; const pc = this.proj(c); const r = rM * this.scale(c);
     this.prims.push({ type: 2, A: [pc.x, pc.y, r, 0], B: [0, r, r, 0], r: 0, ow, fill, shade, sm, za: pc.z, zb: pc.z, rad: r, alpha: 1, ...extra }); }
-  ell3(c, u, v, fill, ow, type = 2, rr = 0, extra = {}) { const pc = this.proj(c), pu = this.proj(c.clone().add(u)), pv = this.proj(c.clone().add(v));
+  ell3(c, u, v, fill, ow, type = 2, rr = 0, extra = {}) { if (this.behind(c)) return; const pc = this.proj(c), pu = this.proj(c.clone().add(u)), pv = this.proj(c.clone().add(v));
     this.prims.push({ type, A: [pc.x, pc.y, pu.x - pc.x, pu.y - pc.y], B: [pv.x - pc.x, pv.y - pc.y, 0, 0], r: rr, ow, fill, shade: fill, sm: 0, za: pc.z, zb: pc.z, alpha: 1, ...extra }); }
   quad(pts, fill, shade, ow, round, sm = 0, zc = 0.5, extra = {}) {
     this.prims.push({ type: 1, A: [pts[0].x, pts[0].y, pts[1].x, pts[1].y], B: [pts[2].x, pts[2].y, pts[3].x, pts[3].y], r: round, ow, fill, shade, sm, za: zc, zb: zc, poly: pts, alpha: 1, ...extra }); }
   // region of a sphere (centre c, radius rM) on the side of a 3D plane (normal n, offset d0 in radii): hair, beards, caps
-  cap(c, rM, n, d0, fill, ow, extra = {}) { const pc = this.proj(c); const r = rM * this.scale(c);
+  cap(c, rM, n, d0, fill, ow, extra = {}) { if (this.behind(c)) return; const pc = this.proj(c); const r = rM * this.scale(c);
     const cr = new THREE.Vector3().setFromMatrixColumn(this.cam.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(this.cam.matrixWorld, 1);
     const cv = new THREE.Vector3().setFromMatrixPosition(this.cam.matrixWorld).sub(c).normalize(); const cr2 = cu.clone().cross(cv).normalize(), cu2 = cv.clone().cross(cr2).normalize();
     this.prims.push({ type: 4, A: [pc.x, pc.y, r, 0], B: [n.dot(cr2), n.dot(cu2), n.dot(cv), d0], r: 0, ow, fill, shade: fill, sm: 0, za: pc.z, zb: pc.z, alpha: 1, ...extra }); }
   // cylinder-silhouette band between two axis points (view-independent width, perspective scaled)
   band(a3, b3, wa, wb, fill, shade, ow, round, sm, extra = {}) {
+    if (this.behind(a3) || this.behind(b3)) return;
     const a = this.proj(a3), b = this.proj(b3); const dx = b.x - a.x, dy = b.y - a.y; const L = Math.hypot(dx, dy) || 1; const nx = -dy / L, ny = dx / L;
     const sa = wa * this.scale(a3), sb = wb * this.scale(b3);
     const pts = [{ x: a.x + nx * sa, y: a.y + ny * sa }, { x: b.x + nx * sb, y: b.y + ny * sb }, { x: b.x - nx * sb, y: b.y - ny * sb }, { x: a.x - nx * sa, y: a.y - ny * sa }];
