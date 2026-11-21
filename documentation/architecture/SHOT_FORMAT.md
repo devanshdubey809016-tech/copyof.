@@ -43,8 +43,17 @@ shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing 
 }
 ```
 
+**Also**: path keys accept `"face": deg` (keep that heading while moving: backing away, side-steps). Walking up to ~1.6 m/s,
+running (flight phase, arm pump) from ~1.8 to ~4 m/s. `camera.impulses: [{t, amp (deg), decay (s), freq}]` adds a damped
+shake (impacts). `camera.near` + shot `hide: [names or prefix*]` give a wild wall: put the camera inside/behind a set wall and
+hide that wall's meshes (cramped interiors in a 9:16 frame). Objects' rest transforms (Blender) are in
+`bake/scene_meta.json → dynamic_rest_blender`; generate complex keys with a project script (see video_001/storyboard/make_shots.py:
+button presses, door leaves, floor displays, a rolling wheelchair with spinning wheels).
+Characters are drawn far → near each frame (whole-character order).
+
 **Targets** (look/point/reach/hold/sit): `[x, y, z]`, `"camera"`, `"obj:NAME"` (centre), `"obj:NAME:top"`,
-`"obj:NAME:grip:CHAR"` (side of the object facing that character, 60 % height: natural grab point), `"char:ID:head"` (any joint).
+`"obj:NAME:grip:CHAR"` (side of the object facing that character, 60 % height: natural grab point), `"obj:NAME@x,y,z"` (a point in
+the object's own Blender-local frame — follows its animation: seats, footrests, plugs), `"char:ID:head"` (any joint).
 
 Picking up: `reach` with `obj:cup:grip:anna` ending as the `attach` starts, then `hold`. Putting down: `reach` to the place,
 attach ends, object `keys` from that time hold it where released.

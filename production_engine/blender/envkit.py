@@ -112,6 +112,10 @@ def mat_pbr(name, color=(0.6, 0.6, 0.6), rough=0.5, metal=0.0, lib=None, tile=1.
             nt.links.new(tex('roughness.png', True).outputs[0], p.inputs['Roughness'])
         if os.path.exists(os.path.join(d, 'metallic.png')):
             nt.links.new(tex('metallic.png', True).outputs[0], p.inputs['Metallic'])
+        elif os.path.exists(os.path.join(d, 'meta.json')):
+            mm = json.load(open(os.path.join(d, 'meta.json'))).get('metallic')
+            if mm is not None:
+                p.inputs['Metallic'].default_value = mm
         if os.path.exists(os.path.join(d, 'normal.png')):
             nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = normal
             nt.links.new(tex('normal.png', True).outputs[0], nm.inputs['Color']); nt.links.new(nm.outputs[0], p.inputs['Normal'])
@@ -121,6 +125,37 @@ def mat_pbr(name, color=(0.6, 0.6, 0.6), rough=0.5, metal=0.0, lib=None, tile=1.
         p.inputs['Emission Strength'].default_value = emit_strength
     m['hy_kind'] = 'pbr'
     return m
+
+
+def mat_image(name, path, rough=0.6, metal=0.0, emissive=0.0, tile=None, alpha=False):
+    """Image-textured material (signage, calendars, labels, displays). tile=None: image spans the object's UVs once (use decal());
+    emissive>0: the image glows (hy_kind 'emit'; three renders it unlit at that strength)."""
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    nt = _nodes(m); nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); p = nt.nodes.new('ShaderNodeBsdfPrincipled'); nt.links.new(p.outputs[0], out.inputs[0])
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = _img(os.path.abspath(path), False); t.extension = 'REPEAT' if tile else 'EXTEND'
+    if tile:
+        uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.uv_map = 'UVMap'; mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / tile, 1 / tile, 1)
+        nt.links.new(uvn.outputs[0], mp.inputs[0]); nt.links.new(mp.outputs[0], t.inputs[0])
+    p.inputs['Roughness'].default_value = rough; p.inputs['Metallic'].default_value = metal
+    if emissive > 0:
+        p.inputs['Base Color'].default_value = (0, 0, 0, 1); nt.links.new(t.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = emissive
+        m['hy_kind'] = 'emit'; m['hy_color'] = [1.0, 1.0, 1.0]; m['hy_strength'] = emissive
+        if alpha:
+            m['hy_alpha'] = True
+    else:
+        nt.links.new(t.outputs[0], p.inputs['Base Color']); m['hy_kind'] = 'pbr'
+    return m
+
+
+def decal(name, mat, size, loc, rot=(90, 0, 0), coll_name='STATIC'):
+    """Flat rectangle with 0..1 UVs (signs, posters, labels, display faces). rot (90,0,0) faces -Y."""
+    bm = bmesh.new(); w, h = size
+    vs = [bm.verts.new(v) for v in ((-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0))]
+    f = bm.faces.new(vs); uv = bm.loops.layers.uv.new('UVMap')
+    for l, c in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        l[uv].uv = c
+    return from_bmesh(name, bm, mat, loc, rot, coll_name, collide=False, keep_uv=True)
 
 
 def mat_glass(name, color=(1, 1, 1), rough=0.02, ior=1.5, style='front'):

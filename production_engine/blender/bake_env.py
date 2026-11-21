@@ -174,9 +174,11 @@ def stage_prepare(env_dir, q, force):
             M = o.matrix_world; ctr = M @ ((lo + hi) / 2); R = M.to_3x3()
             axes = [R.col[i].normalized() for i in range(3)]; half = [float((hi[i] - lo[i]) / 2 * R.col[i].length) for i in range(3)]
             colliders.append(dict(name=o.name, dynamic=(c == 'DYNAMIC'), center=yup(ctr), axes=[yup(a) for a in axes], half=half))
+    dynamic = {o.name: dict(loc=[float(v) for v in o.matrix_world.translation], rot_deg=[math.degrees(a) for a in o.matrix_world.to_euler('XYZ')],
+                            scale=[float(v) for v in o.matrix_world.to_scale()]) for o in bpy.data.collections['DYNAMIC'].all_objects if o.parent is None}
     states = sorted({s for l in lights for s in (l['states'] or [])} | {'default'})
     meta = dict(version=ENGINE_BAKE_VERSION, quality=q, receivers=[o.name for o in recv], lm_coverage=round(float(tot), 4), lights=lights, probes=probes,
-                colliders=colliders, bounds_yup=dict(min=[bmin[0], bmin[2], -bmax[1]], max=[bmax[0], bmax[2], -bmin[1]]),
+                colliders=colliders, dynamic_rest_blender=dynamic, bounds_yup=dict(min=[bmin[0], bmin[2], -bmax[1]], max=[bmax[0], bmax[2], -bmin[1]]),
                 bounds_blender=dict(min=list(bmin), max=list(bmax)), states=states)
     json.dump(meta, open(os.path.join(out, 'scene_meta.json'), 'w'), indent=1)
     cache.set('prepare', h)
@@ -214,10 +216,10 @@ def open_work(env_dir, state, meta):
     emis = []
     for m in bpy.data.materials:
         if m.get('hy_kind') == 'emit':
-            e = m.node_tree.nodes.get('Emission')
+            e = m.node_tree.nodes.get('Emission'); sock = e.inputs[1] if e else m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
             on = (not m.get('states')) or state in list(m['states'])
-            emis.append((e, m['hy_strength'] if on else 0.0))
-            e.inputs[1].default_value = m['hy_strength'] if on else 0.0
+            emis.append((sock, m['hy_strength'] if on else 0.0))
+            sock.default_value = m['hy_strength'] if on else 0.0
     return sc, act, LO, E0, S0, emis
 
 
@@ -243,7 +245,7 @@ def stage_bakes(env_dir, state, q, prep_h, passes_req, force):
     if not todo:
         return
     sc, actd, LO, E0, S0, emis = open_work(env_dir, state, meta)
-    for o in bpy.data.collections['DYNAMIC'].all_objects:
+    for o in [o for o in bpy.data.collections['DYNAMIC'].objects if o is not None]:
         o.hide_render = True
     cy = sc.cycles
     recv = [bpy.data.objects[n] for n in meta['receivers']]
@@ -273,7 +275,7 @@ def stage_bakes(env_dir, state, q, prep_h, passes_req, force):
             o.data.energy = E0[n] if on else 0.0
             o.data.use_shadow = S0[n] if shadows else False
         for e, s in emis:
-            e.inputs[1].default_value = s if emis_on else 0.0
+            e.default_value = s if emis_on else 0.0
 
     def bake(name, size, spp, passf=None, btype='DIFFUSE'):
         img = bpy.data.images.new(name, size, size, float_buffer=True, alpha=False)

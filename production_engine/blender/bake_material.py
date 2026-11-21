@@ -35,6 +35,10 @@ comb = nt.nodes.new('ShaderNodeCombineXYZ'); L(cu, comb.inputs[0]); L(su, comb.i
 C = dict(vec=comb.outputs[0], w=sv, uv=tc.outputs['UV'], nodes=nt.nodes, link=L)
 R.build(nt, P, C)
 pl.data.materials.append(m)
+# metals have no diffuse colour: bake albedo with metallic 0, keep the scalar metallic for the material (meta.json)
+mi = P.inputs['Metallic']; metallic = None if mi.is_linked else float(mi.default_value)
+if metallic is not None:
+    mi.default_value = 0.0
 S = A.size; out = {}
 for kind, fn, cs in (('DIFFUSE', 'albedo.png', 'sRGB'), ('NORMAL', 'normal.png', 'Non-Color'), ('ROUGHNESS', 'roughness.png', 'Non-Color')) + ((('EMIT', 'metallic.png', 'Non-Color'),) if getattr(R, 'METALLIC', False) else ()):
     img = bpy.data.images.new(fn, S, S, alpha=False); img.colorspace_settings.name = cs
@@ -58,6 +62,6 @@ a = Image.open(os.path.join(A.out, 'albedo.png')).convert('RGB').resize((256, 25
 for i in range(4):
     pv.paste(a, ((i % 2) * 256, (i // 2) * 256))
 pv.save(os.path.join(A.out, 'preview.png'))
-meta = dict(tile_m=getattr(R, 'TILE_M', 1.0), size=S, tags=getattr(R, 'TAGS', []), description=getattr(R, 'DESCRIPTION', ''), recipe=os.path.basename(A.recipe),
+meta = dict(metallic=metallic, tile_m=getattr(R, 'TILE_M', 1.0), size=S, tags=getattr(R, 'TAGS', []), description=getattr(R, 'DESCRIPTION', ''), recipe=os.path.basename(A.recipe),
             files=sorted(out), bake_s=out, total_s=round(time.time() - T0, 1))
 json.dump(meta, open(os.path.join(A.out, 'meta.json'), 'w'), indent=1); print(json.dumps(meta))

@@ -1,0 +1,25 @@
+{
+ "metallic": 0.0,
+ "tile_m": 0.5,
+ "size": 1024,
+ "tags": [
+  "carpet",
+  "office",
+  "loop",
+  "grey",
+  "floor"
+ ],
+ "description": "Modern charcoal loop-pile office carpet",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 2.8,
+  "normal.png": 3.0,
+  "roughness.png": 2.96
+ },
+ "total_s": 8.9
+}

@@ -1,0 +1,11 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 37.82, "mean": 0.03450024500489235, "max": 3.2882840633392334}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 33.29, "mean": 0.1618286818265915, "max": 6.5296759605407715}
+{"stage": "bake", "state": "default", "pass_": "cab_light__sh", "size": 1024, "material_override": "white diffuse", "s": 53.92, "mean": 0.05779062584042549, "max": 3.1169216632843018}
+{"stage": "bake", "state": "default", "pass_": "cab_light__unsh", "size": 1024, "material_override": "white diffuse", "s": 46.97, "mean": 0.22245056927204132, "max": 6.136626720428467}
+{"stage": "bake", "state": "default", "pass_": "work_light__sh", "size": 1024, "material_override": "white diffuse", "s": 48.57, "mean": 0.010354254394769669, "max": 2.4070892333984375}
+{"stage": "bake", "state": "default", "pass_": "work_light__unsh", "size": 1024, "material_override": "white diffuse", "s": 51.56, "mean": 0.027797043323516846, "max": 2.5118420124053955}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 77.25, "mean": 0.5559105277061462, "max": 1.0}
+{"stage": "export", "state": "default", "s": 15.08}
+{"stage": "pano", "state": "default", "probe": "front", "w": 512, "h": 256, "spp": 32, "s": 9.33}
+{"stage": "pano", "state": "default", "probe": "cavity", "w": 512, "h": 256, "spp": 32, "s": 6.54}
+{"stage": "visvol", "state": "default", "dims": [14, 14, 14], "s": 0.11}

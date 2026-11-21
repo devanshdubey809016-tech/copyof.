@@ -103,6 +103,9 @@ export function createCharacter(design, track, ctx) {
         if (GD.pockets) for (const sx of [-1, 1]) cv.seg(CL(0, sx * 0.1, -0.45, 0.2), CL(0, sx * 0.16, -0.45, 0.2), 0, P.ink, 0, { r: DW * 0.5, alpha: fa });
         if (GD.emblem) cv.circ(CL(0, 0.08, -0.08, 0.16), 0.022, GD.emblem, GD.emblem, DW, 0, { alpha: fa });
       }
+      for (const y of GD.stripes || []) {   // reflective / decorative bands across the torso (chest-local height, metres)
+        const a = J.chest.clone().addScaledVector(C.u, y * s), b = a.clone().addScaledVector(C.u, -0.035 * s); const fr = (0.04 * s - y * s) / (D.spine + hemLen);
+        const w = THREE.MathUtils.lerp(GD.top, GD.bot, Math.max(0, fr)) * s * prof * 1.01; cv.band(a, b, w, w, GD.stripeColor || [0.85, 0.88, 0.35], GD.stripeColor || [0.85, 0.88, 0.35], DW, 1, 0); }
       if (GD.collar === 'high') cv.band(top, top.clone().addScaledVector(C.u, 0.05 * s), 0.065 * s, 0.06 * s, GD.shade, GD.shade, DW, 1, 0);
       if (GD.epaulettes) for (const sx of [-1, 1]) cv.seg(CL(0, sx * 0.1, 0.03, 0), CL(0, sx * 0.17, 0.0, 0), 0.02, GD.epauletteColor || [0.75, 0.6, 0.2], DW);
       if (ba > 0 && GD.opening) cv.seg(J.pelvis.clone().addScaledVector(down, hemLen * 0.98).addScaledVector(C.f, -0.2 * s * GD.bot / 0.27), J.pelvis.clone().addScaledVector(C.f, -0.2 * s * GD.bot / 0.27), 0, P.ink, 0, { r: DW * 0.5, alpha: ba * (GD.hem < 0.6 ? 1 : 0) });
@@ -123,7 +126,7 @@ export function createCharacter(design, track, ctx) {
         cv.seg(J['shoulder' + sd], J['elbow' + sd], (sleeves === 'none' ? 0.022 : 0.03) * s, uc, OW, { shade: GD.shade });
         cv.seg(J['elbow' + sd], J['wrist' + sd], (sleeves === 'long' ? 0.027 : 0.02) * s, fc, OW);
       });
-      const hd = J['hand' + sd]; const handKey = Math.min(key, cv.viewDepth(hd) - 0.03) - 0.002;
+      const hd = J['hand' + sd]; const handKey = cv.viewDepth(hd) < cv.viewDepth(J.head) - 0.08 ? cv.viewDepth(hd) - 0.32 * s : Math.min(key, cv.viewDepth(hd) - 0.03) - 0.002;   // hands in front of the face draw over the head
       cv.group('hand' + sd, handKey, () => {
         for (const h of rig.held) if (h.hand === sd && Pz.t >= h.t0 && Pz.t <= h.t1) h.def.draw(cv, Pz, h, D, { ink: P.ink, OW, DW });
         const hc = design.gloves || P.skin, hs = design.gloves ? shade(design.gloves) : P.skinShade;
@@ -139,11 +142,13 @@ export function createCharacter(design, track, ctx) {
     // --- head
     const hc = J.head; const hdot = H.f.dot(toCam(hc)); const R = D.headR;
     const HL = (x, y, z) => hc.clone().addScaledVector(H.r, x * R / 0.17).addScaledVector(H.u, y * R / 0.17).addScaledVector(H.f, z * R / 0.17);
+    { const hair0 = design.hair || {}; if (hair0.style === 'long') { const hcol0 = hair0.color || [0.15, 0.1, 0.07]; const back = HL(0, -0.16, -0.13); const hw0 = 0.3 + 0.7 * Math.abs(H.f.dot(toCam(hc)));   // thin in profile
+      cv.group('hairBack', cv.viewDepth(back) + (cv.viewDepth(back) > cv.viewDepth(hc) ? 0.05 : -0.2), () =>      // behind the body when facing the camera
+        cv.band(HL(0, 0.02, -0.08), HL(0, -0.33, -0.11), 0.15 * R / 0.17 * hw0, 0.12 * R / 0.17 * hw0, hcol0, shade(hcol0), OW, 6, 0)); } }
     cv.group('head', cv.viewDepth(hc) - 0.25 * s, () => {
       const hair = design.hair || { style: 'short', color: [0.15, 0.1, 0.07] }; const hcol = hair.color || [0.15, 0.1, 0.07];
       const capN = (u, f) => H.u.clone().multiplyScalar(u).addScaledVector(H.f, f).normalize();
       const HAIR = { short: [0.62, -0.78, -0.12], long: [0.5, -0.86, -0.25], bun: [0.62, -0.78, -0.1], ponytail: [0.6, -0.8, -0.12], curly: [0.7, -0.7, -0.2], buzz: [0.75, -0.66, 0.05] };
-      if (hair.style === 'long') cv.band(HL(0, 0.0, -0.08), HL(0, -0.34, -0.13), 0.16 * R / 0.17, 0.14 * R / 0.17, hcol, shade(hcol), OW, 6, 0);
       if (hair.style === 'ponytail') cv.seg(HL(0, 0.04, -0.17), HL(0, -0.2, -0.23), 0.035 * R / 0.17, hcol, OW);
       if (hair.style === 'bun') cv.circ(HL(0, 0.15, -0.12), 0.065 * R / 0.17, hcol, shade(hcol), OW, 0);
       cv.circ(hc, R, P.skin, P.skinShade, OW, 1, { alpha: 1 });
@@ -185,8 +190,10 @@ export function createCharacter(design, track, ctx) {
           cv.ell3(HL(0, 0.055, 0.025), H.r.clone().multiplyScalar(0.205 * k), H.f.clone().multiplyScalar(0.225 * k), cs, OW, 2, 0);
           cv.cap(HL(0, 0.02, 0), R * 1.07, H.u.clone(), 0.12, c, OW);
         } else if (hw.type === 'helmet') {
+          if (hw.brim !== false) cv.ell3(HL(0, 0.045, -0.03), H.r.clone().multiplyScalar(0.235 * k), H.f.clone().multiplyScalar(0.27 * k), cs, OW, 2, 0);   // firefighter-style brim, longer at the back
           cv.cap(hc, R * 1.1, H.u.clone().multiplyScalar(0.85).addScaledVector(H.f, -0.35).normalize(), -0.12, c, OW);
           cv.cap(hc, R * 1.1, H.u.clone().multiplyScalar(-0.2).addScaledVector(H.f, -1).normalize(), 0.55, cs, DW);   // shaded rim at the back
+          if (hw.badge) { const b = HL(0, 0.12, 0.165); const vis = sm(b.clone().sub(hc).normalize().dot(toCam(b)), 0.1, 0.35); if (vis > 0) cv.ell3(b, H.r.clone().multiplyScalar(0.045 * k), H.u.clone().multiplyScalar(0.055 * k), hw.badge, DW, 2, 0, { alpha: vis }); }
         } else if (hw.type === 'cap') {
           cv.ell3(HL(0, 0.075, 0.16), H.r.clone().multiplyScalar(0.12 * k), H.f.clone().multiplyScalar(0.12 * k), cs, OW, 2, 0);
           cv.cap(HL(0, 0.0, -0.005), R * 1.04, H.u.clone().multiplyScalar(0.92).addScaledVector(H.f, -0.4).normalize(), 0.3, c, OW);

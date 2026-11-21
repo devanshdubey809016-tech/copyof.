@@ -8,7 +8,10 @@ Every video gets **new** major environments, built as code in `projects/<video>/
 `mat_glass(style=front|solid|thin)`, `mat_liquid(tint, sigma, scatter)`, `mat_emit(color, strength, states)` · geometry:
 `box`, `cylinder`, `lathe(profile, thickness)`, `extrude(poly, height)`, `from_bmesh`, `cut(obj, cutter)`, `import_asset` ·
 `make_dynamic(obj)` for anything animated in shots · `light(kind, power, radius, mode=mask|baked|realtime, states)` ·
-`probe(loc, box_min, box_max)` · `save(__file__)`. All geometry gets world-scale UVs (1 UV = 1 m) so library materials tile
+`probe(loc, box_min, box_max)` · `mat_image(path, emissive=...)` + `decal(name, mat, size, loc, rot)` for signs, labels, calendars,
+LED displays (emissive images render unlit) · `save(__file__)`. Far scenery (skylines, ground planes) must set
+`obj['no_lightmap'] = True` or it eats the atlas (uniform texel density). Story assets reused across a project's environments
+go in `projects/<video>/environments/_shared/` (e.g. video_001's elevator panel module); signage textures are generated there too. All geometry gets world-scale UVs (1 UV = 1 m) so library materials tile
 at real size. Any modelling bpy can do is allowed (modifiers, curves, bmesh); keep objects in the conventions below.
 
 **Conventions**: collections STATIC (lightmapped), DYNAMIC (animated; probe + visibility-volume lit, real-time shadows), LIGHTS,

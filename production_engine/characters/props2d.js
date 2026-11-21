@@ -66,4 +66,17 @@ export const PROPS2D = {
     points(P, h, D) { const c = P.J.handL.clone().lerp(P.J.handR, 0.5); return [[c, 0.12 * D.s]]; },
   },
 };
+PROPS2D.crutch = {   // forearm crutch: cuff on the forearm, grip at the hand, shaft to a tip on the ground slightly ahead
+  draw(cv, P, h, D, st) { const s = h.hand; const hd = P.J['hand' + s], wr = P.J['wrist' + s], el = P.J['elbow' + s]; const fw = P.frames.body.f;
+    const tip = hd.clone().addScaledVector(fw, (h.tip_fwd ?? 0.14) * D.s); tip.y = 0.012;
+    const top = el.clone().lerp(wr, 0.35); const c = h.color || [0.62, 0.64, 0.68];
+    cv.seg(top, hd, 0.012 * D.s, c, st.OW); cv.seg(hd, tip, 0.011 * D.s, c, st.OW); cv.seg(tip, tip.clone().add(new THREE.Vector3(0, 0.05 * D.s, 0)), 0.016 * D.s, [0.12, 0.12, 0.12], st.OW);
+    cv.ell3(top, P.frames.body.r.clone().multiplyScalar(0.03 * D.s), P.frames.body.u.clone().multiplyScalar(0.03 * D.s), [0.15, 0.15, 0.17], st.OW, 3, 0.01 * cv.scale(top)); },
+  points() { return []; },
+};
+PROPS2D.key = {   // small brass key pinched in the fingers, pointing along the forearm
+  draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const c = h.color || [0.85, 0.66, 0.3];
+    cv.seg(F.at(0, 0, 0.02 * s), F.at(0, 0, 0.065 * s), 0.006 * s, c, st.DW); cv.circ(F.at(0, 0, 0.012 * s), 0.014 * s, c, c, st.DW, 0); },
+  points() { return []; },
+};
 export function registerProp(name, def) { PROPS2D[name] = def; }

@@ -50,6 +50,9 @@ def cmd_add_material(a):
     ix = load(); assert not entry(ix, a.id), 'id exists (never modify a master asset: create a new id / variant)'
     d = os.path.join(LIB, 'materials', a.id); os.makedirs(d)
     shutil.copy(a.recipe, os.path.join(d, 'recipe.py'))
+    helper = os.path.join(os.path.dirname(os.path.abspath(a.recipe)), 'common.py')   # shared recipe helpers travel with the recipe
+    if os.path.exists(helper):
+        shutil.copy(helper, os.path.join(d, 'common.py'))
     r = subprocess.run([sys.executable, os.path.join(ENG, 'bake_material.py'), os.path.join(d, 'recipe.py'), d, '--size', str(a.size)], capture_output=True, text=True)
     if r.returncode:
         shutil.rmtree(d); print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(1)

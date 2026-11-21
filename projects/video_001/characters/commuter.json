@@ -1,0 +1,57 @@
+{
+ "id": "commuter",
+ "height": 1.76,
+ "palette": {
+  "skin": [
+   0.93,
+   0.8,
+   0.68
+  ],
+  "skinShade": [
+   0.74,
+   0.6,
+   0.52
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.1,
+   0.09,
+   0.09
+  ]
+ },
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.42,
+   0.44,
+   0.48
+  ],
+  "collar": "shirt"
+ },
+ "sleeves": "long",
+ "pants": [
+  0.3,
+  0.31,
+  0.35
+ ],
+ "accessories": [
+  {
+   "type": "tie",
+   "color": [
+    0.16,
+    0.32,
+    0.62
+   ]
+  },
+  {
+   "type": "badge",
+   "color": [
+    0.2,
+    0.6,
+    0.9
+   ]
+  }
+ ]
+}

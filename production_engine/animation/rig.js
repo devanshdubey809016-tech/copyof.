@@ -58,6 +58,8 @@ export const FACES = {
   worried: { brow: 0.5, browAng: 0.6, eye: 1, mouth: -0.4, open: 0 }, sad: { brow: 0.2, browAng: 0.7, eye: 0.8, mouth: -0.7, open: 0 },
   angry: { brow: -0.3, browAng: -0.8, eye: 0.85, mouth: -0.5, open: 0.1 }, focused: { brow: -0.2, browAng: -0.3, eye: 0.8, mouth: -0.1, open: 0 },
   thinking: { brow: 0.3, browAng: -0.2, eye: 0.85, mouth: -0.15, open: 0, asym: 1 }, determined: { brow: -0.1, browAng: -0.5, eye: 0.95, mouth: 0.2, open: 0 },
+  relieved: { brow: 0.35, browAng: 0.25, eye: 0.15, mouth: 0.8, open: 0 }, awkward: { brow: 0.45, browAng: 0.55, eye: 1.0, mouth: 0.45, open: 0 },
+  impatient: { brow: -0.25, browAng: -0.6, eye: 0.9, mouth: -0.45, open: 0 },
   afraid: { brow: 0.9, browAng: 0.8, eye: 1.25, mouth: -0.5, open: 0.5 }, laugh: { brow: 0.5, browAng: 0.2, eye: 0.35, mouth: 1, open: 0.9 },
 };
 
@@ -74,6 +76,9 @@ const G = {
   fist_pump: (t) => ({ R: [0.22, 0.25 + 0.06 * Math.sin(t * 9), 0.15], pose: 'fist' }),
   hand_up: (t) => ({ R: [0.18, 0.38, 0.08], pose: 'open' }),
   chin: (t) => ({ R: [0.02, 0.06, 0.18], pose: 'fist', headPitch: -0.08 }),
+  shush: (t) => ({ R: [0.03, 0.10, 0.19], pose: 'point', headPitch: 0.05 }),
+  wave_big: (t) => ({ R: [0.32 + 0.12 * Math.sin(t * 9), 0.32, 0.10], pose: 'open' }),
+  write: (t) => ({ L: [-0.06, -0.20, 0.27], R: [0.02 + 0.015 * Math.sin(t * 7), -0.15 + 0.008 * Math.sin(t * 13), 0.29], pose: 'fist' }),
   arms_out: (t) => ({ L: [-0.55, 0.0, 0.12], R: [0.55, 0.0, 0.12], pose: 'open' }),
 };
 export const GESTURES = Object.keys(G);
@@ -92,7 +97,7 @@ export class Rig {
   // ---------------- path & heading tables
   _pathTables() {
     const P = (this.track.path && this.track.path.length) ? this.track.path : [{ t: 0, pos: [0, 0], yaw: 0 }];
-    const keys = P.map(k => ({ t: k.t, p: B2T([k.pos[0], k.pos[1], 0]), yaw: k.yaw !== undefined ? THREE.MathUtils.degToRad(k.yaw) : null, stop: !!k.stop }));
+    const keys = P.map(k => ({ t: k.t, p: B2T([k.pos[0], k.pos[1], 0]), yaw: k.yaw !== undefined ? THREE.MathUtils.degToRad(k.yaw) : null, stop: !!k.stop, face: k.face !== undefined ? THREE.MathUtils.degToRad(k.face) : null }));
     const n = keys.length; const isStop = i => i === 0 || i === n - 1 || keys[i].stop || keys[i].p.distanceTo(keys[i - 1].p) < 1e-4 || keys[i].p.distanceTo(keys[i + 1].p) < 1e-4;
     const pos = t => {
       if (t <= keys[0].t) return keys[0].p.clone(); if (t >= keys[n - 1].t) return keys[n - 1].p.clone();
@@ -111,7 +116,8 @@ export class Rig {
     let stillFrom = 0, stillYaw = last;
     for (let i = 0; i < N; i++) {
       const r = tab[i]; let target;
-      if (r.speed > 0.05) { target = Math.atan2(-r.v.z, r.v.x); stillFrom = r.t; stillYaw = target; }
+      const seg = keys.filter(k => k.t <= r.t).pop();                       // 'face' on a key: keep that heading while moving (backing up, side-stepping)
+      if (r.speed > 0.05) { target = seg && seg.face !== null ? seg.face : Math.atan2(-r.v.z, r.v.x); stillFrom = r.t; stillYaw = target; }
       else {
         const prev = anchors.filter(k => k.t <= r.t && k.t >= stillFrom).pop(); const next = anchors.find(k => k.t > r.t);
         const base = prev ? prev.yaw : stillYaw; const t0 = prev ? prev.t : stillFrom;
@@ -134,7 +140,8 @@ export class Rig {
   // ---------------- footstep simulation
   _feet() {
     const D = this.D, dt = this.tabDt, tab = this.tab;
-    const stepAt = v => clamp(0.24 + 0.30 * v, 0.3, 0.74) * D.s;     // step length grows with walking speed (0.6 m at 1.2 m/s)
+    const stepAt = v => (v <= 1.6 ? clamp(0.24 + 0.30 * v, 0.3, 0.74) : Math.min(1.05, 0.72 + 0.2 * (v - 1.6))) * D.s;   // walk 0.6 m @1.2 m/s, run up to 1.2 m
+    const runW = v => smooth((v - 1.7) / 0.8);                         // 0 walk .. 1 run (flight phase, higher knees)
     const step = stepAt(1.2);
     const side = { L: -1, R: 1 }, off = { L: 0, R: 0.5 };
     const rest = (f, t) => { const r = this._at(t); const fw = yawVec(r.yaw); const right = fw.clone().cross(UP);
@@ -144,10 +151,10 @@ export class Rig {
     // deceleration never desynchronise plants from the body (bug found on the first style board: legs split during a fast start)
     const S = [0]; for (let i = 1; i < tab.length; i++) S.push(S[i - 1] + tab[i].p.distanceTo(tab[i - 1].p));
     const tAtS = s => { let lo = 0, hi = S.length - 1; if (s >= S[hi]) return tab[hi].t; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] < s) lo = m; else hi = m; } return tab[hi].t; };
-    let phi = 0.55; const out = []; const SW = 0.6;
+    let phi = 0.55; const out = []; let SW = 0.6;
     for (let i = 0; i < tab.length; i++) {
       const t = tab[i].t; const r = tab[i];
-      const stp = stepAt(r.speed); let rate = r.speed / (2 * stp) + Math.abs(r.yawRate) * 0.22 * D.s / (2 * step);
+      const stp = stepAt(r.speed); SW = 0.6 - 0.26 * runW(r.speed); let rate = r.speed / (2 * stp) + Math.abs(r.yawRate) * 0.22 * D.s / (2 * step);
       const u = f => ((phi + off[f]) % 1 + 1) % 1;
       const anySwing = ['L', 'R'].some(f => u(f) >= SW);
       const offRest = ['L', 'R'].some(f => { const rr = rest(f, t); return feet[f].pos.distanceTo(rr.g) > 0.035 * D.s || Math.abs(angDiff(feet[f].yaw, rr.yaw)) > 0.25; });
@@ -156,13 +163,13 @@ export class Rig {
       const moveW = clamp(r.speed / 0.25, 0, 1);
       for (const f of ['L', 'R']) {
         const ft = feet[f]; const uf = u(f);
-        const target = () => { const ds = ((1 - uf) + 0.3) * 2 * stp * moveW; return rest(f, ds > 1e-4 ? tAtS(S[i] + ds) : t); };
+        const target = () => { const ds = ((1 - uf) + SW / 2) * 2 * stp * moveW; return rest(f, ds > 1e-4 ? tAtS(S[i] + ds) : t); };
         if (uf >= SW && ft.stance) { ft.stance = false; ft.from = ft.pos.clone(); ft.fromYaw = ft.yaw; }
         if (!ft.stance) {
           if (uf < SW) { ft.stance = true; ft.lift = 0; }           // touchdown: keep the last swing position (already on target)
           else { const v = clamp((uf - SW) / (1 - SW), 0, 1); const w = smooth(v); const tg = target();
             ft.pos = ft.from.clone().lerp(tg.g, w); ft.yaw = ft.fromYaw + angDiff(ft.fromYaw, tg.yaw) * w;
-            ft.lift = Math.sin(Math.PI * v) * 0.075 * D.s * clamp(ft.from.distanceTo(tg.g) / (0.4 * D.s), 0.35, 1); ft.v = v; }
+            ft.lift = Math.sin(Math.PI * v) * (0.075 + 0.11 * runW(r.speed)) * D.s * clamp(ft.from.distanceTo(tg.g) / (0.4 * D.s), 0.35, 1); ft.v = v; }
         } else ft.lift = 0;
       }
       out.push({ L: { pos: feet.L.pos.clone(), yaw: feet.L.yaw, lift: feet.L.lift, stance: feet.L.stance, v: feet.L.v || 0 },
@@ -194,9 +201,10 @@ export class Rig {
     const D = this.D, t = fi / this.fps; const r = this._at(t); const ft = this.feetTab[Math.min(this.feetTab.length - 1, Math.round(t / this.tabDt))];
     const acts = this.track.actions || [];
     const fw = yawVec(r.yaw), right = fw.clone().cross(UP);
-    const moving = smooth(r.speed / 0.35);
+    const seatedNow = acts.some(a => a.type === 'sit' && this._w(a, t) > 0.5);
+    const moving = smooth(r.speed / 0.35) * (seatedNow ? 0 : 1); const run = seatedNow ? 0 : smooth((r.speed - 1.7) / 0.8);
     // --- action weights & parameters
-    let bend = 0.03 + 0.07 * r.speed, lean = 0, twist = 0, crouch = 0, chestUp = 0, headYaw = 0, headPitch = 0, headRoll = 0;
+    let bend = 0.03 + 0.07 * Math.min(r.speed, 2) * (seatedNow ? 0 : 1) + 0.12 * (seatedNow ? 0 : smooth((r.speed - 1.7) / 0.8)), lean = 0, twist = 0, crouch = 0, chestUp = 0, headYaw = 0, headPitch = 0, headRoll = 0;
     const hand = { L: { tgt: null, w: 0, pose: 'relaxed' }, R: { tgt: null, w: 0, pose: 'relaxed' } };
     const props = [];
     let seat = null, seatW = 0; let lookTgt = null, lookW = 0;
@@ -213,7 +221,7 @@ export class Rig {
       else if (a.type === 'tilt') headRoll += THREE.MathUtils.degToRad(a.angle || 12) * w;
       else if (a.type === 'sit') { seat = a; seatW = w; }
       else pre.push([a, w]);
-      if ((a.type === 'point' || a.type === 'reach' || a.type === 'present') && a.look !== false) { lookTgt = a.target; lookW = Math.max(lookW, w * 0.9); }
+      if ((a.type === 'point' || a.type === 'reach' || a.type === 'present' || a.type === 'press') && a.look !== false) { lookTgt = a.target; lookW = Math.max(lookW, w * 0.9); }
     }
     for (const [a, w] of pre) if (a.type === 'gesture') { const g = (G[a.kind] || G.explain)(t - a.t0); chestUp += (g.chestUp || 0) * w; headRoll += (g.headRoll || 0) * w; headPitch += (g.headPitch || 0) * w; }
     // auto bend/crouch so low reach targets are reachable (pick up from the floor / low table)
@@ -226,7 +234,7 @@ export class Rig {
     let pel = r.p.clone().addScaledVector(right, 0.012 * D.s * sw * moving + idle);
     pel.y = this.ground(pel.x, pel.z) + D.hip - crouch + Math.sin(t * 1.6) * 0.003 * D.s * (1 - moving);
     const ank = f => ft[f].pos.clone().add(V(0, D.ankle + ft[f].lift, 0));
-    for (const f of ['L', 'R']) { const hp = pel.clone().addScaledVector(right, (f === 'L' ? -1 : 1) * D.hipW); const a = ank(f);
+    for (const f of ['L', 'R']) { if (run > 0.5 && !ft[f].stance) continue; const hp = pel.clone().addScaledVector(right, (f === 'L' ? -1 : 1) * D.hipW); const a = ank(f);
       const hz = Math.hypot(hp.x - a.x, hp.z - a.z); const maxY = a.y + Math.sqrt(Math.max((D.leg * 0.992) ** 2 - hz * hz, 0.01)); pel.y = Math.min(pel.y, maxY); }
     if (seat) { const sp = this.resolveTarget(seat.seat, t); const sy = sp.y + 0.02 * D.s; pel = pel.clone().lerp(V(sp.x, sy, sp.z), seatW); bend -= 0.05 * seatW; }
     // --- chest frame: walking counter-twist + bend + lean
@@ -251,10 +259,10 @@ export class Rig {
     const J = { pelvis: pel, chest, neck, head, hipL: pel.clone().addScaledVector(right, -D.hipW), hipR: pel.clone().addScaledVector(right, D.hipW) };
     for (const s of ['L', 'R']) {
       const sg = s === 'L' ? -1 : 1; const sh = chest.clone().addScaledVector(cr, sg * D.shW).addScaledVector(cu, -0.02 * D.s); J['shoulder' + s] = sh;
-      const opp = s === 'L' ? 'R' : 'L'; const swing = clamp(0.55 * fo(opp), -0.5, 0.5) * moving + 0.03 * Math.sin(t * 1.3 + sg);
+      const opp = s === 'L' ? 'R' : 'L'; const swing = clamp((0.55 + 0.35 * run) * fo(opp), -0.5 - 0.4 * run, 0.5 + 0.4 * run) * moving + 0.03 * Math.sin(t * 1.3 + sg);
       let ud = rotAround(cu.clone().negate(), cr, swing); ud = rotAround(ud, cf, -sg * 0.16);   // swing, then abduct outward (clear of the garment)
-      const el = sh.clone().addScaledVector(ud, D.uarm); const fd = rotAround(ud, cr, 0.18 + 0.25 * moving);
-      let tgt = el.clone().addScaledVector(fd, D.farm); let pose = 'relaxed', wmax = 0;
+      const el = sh.clone().addScaledVector(ud, D.uarm); const fd = rotAround(ud, cr, 0.18 + 0.25 * moving + 1.1 * run);
+      let tgt = el.clone().addScaledVector(fd, D.farm); let pose = 'relaxed', wmax = 0, tipW = 0;   // tipW: fingertip (not hand) is the end effector
       for (const [a, w] of pre) {
         let T = null, p = null;
         if (a.type === 'gesture') { const g = (G[a.kind] || G.explain)(t - a.t0); if (g[s] && (!a.hand || a.hand === s || a.hand === 'both')) { T = chestLocal(C, g[s]); p = g.pose; } }
@@ -262,6 +270,10 @@ export class Rig {
           if (P) { const d = P.clone().sub(sh).normalize(); if (a.type === 'present') d.add(cu.clone().multiplyScalar(-0.35)).normalize(); T = sh.clone().addScaledVector(d, D.arm * (a.type === 'point' ? 0.97 : 0.85)); p = a.type === 'point' ? 'point' : 'open'; } }
         else if (a.type === 'reach' && (a.hand || 'R') === s) { T = this.resolveTarget(a.target, t); p = a.pose || 'grip'; }
         else if (a.type === 'reach2') { const tt = a[s]; if (tt) { T = this.resolveTarget(tt, t); p = a.pose || 'grip'; } }
+        else if (a.type === 'press' && (a.hand || 'R') === s) {   // fingertip touches the target at each press time, retracts between
+          const P = this.resolveTarget(a.target, t); if (P) { const n = sh.clone().sub(P).normalize(); const times = a.times || [];
+            let d = 0; for (const tp of times) d = Math.max(d, Math.exp(-(((t - tp) / (a.width ?? 0.07)) ** 2)));
+            T = P.clone().addScaledVector(n, (a.retract ?? 0.07) * (1 - d) * D.s); p = a.pose || 'point'; tipW = Math.max(tipW, w); } }
         else if (a.type === 'hold' && (a.hand || 'R') === s) { T = chestLocal(C, a.at || [sg * 0.08, -0.25, 0.30]); p = 'grip'; }
         else if (a.type === 'hand' && (a.hand || 'R') === s) { p = a.pose; }
         if (T) { tgt.lerp(T, w); if (w >= wmax) { wmax = w; pose = p || pose; } }
@@ -270,15 +282,17 @@ export class Rig {
       if (seat) { const sd = this.resolveTarget(seat.seat, t); const rest = pel.clone().addScaledVector(fw, 0.18 * D.s).addScaledVector(cr, sg * 0.16 * D.s); rest.y = pel.y + 0.05 * D.s; tgt.lerp(rest, seatW * (1 - wmax)); }
       if (corr[s]) tgt.add(corr[s]);
       const pole = cf.clone().multiplyScalar(-0.6).addScaledVector(cr, sg * 0.5).addScaledVector(cu, -0.3);
-      const k = ik2(sh, tgt, D.uarm, D.farm, pole);
-      J['elbow' + s] = k.mid; J['wrist' + s] = k.end;
-      J['hand' + s] = k.end.clone().addScaledVector(k.end.clone().sub(k.mid).normalize(), D.hand * 0.9);
+      const ext = tipW * (D.hand * 0.9 + 0.085 * D.s);   // pressing: solve for the fingertip so it lands exactly on the button
+      const k = ik2(sh, tgt, D.uarm, D.farm + ext, pole); const fdir = k.end.clone().sub(k.mid).normalize();
+      J['elbow' + s] = k.mid; J['wrist' + s] = k.mid.clone().addScaledVector(fdir, D.farm);
+      J['hand' + s] = J['wrist' + s].clone().addScaledVector(fdir, D.hand * 0.9);
       hand[s].pose = pose; hand[s].tgtErr = k.end.distanceTo(tgt);
     }
     // --- legs: IK to planted / swinging feet (sitting: feet forward of the seat)
     for (const s of ['L', 'R']) {
       let a = ank(s); let fy = ft[s].yaw;
-      if (seat) { const sp = this.resolveTarget(seat.seat, t); const fp = V(sp.x, this.ground(sp.x, sp.z) + D.ankle, sp.z).addScaledVector(fw, 0.42 * D.s).addScaledVector(right, (s === 'L' ? -1 : 1) * D.hipW * 1.2);
+      if (seat) { const sp = this.resolveTarget(seat.seat, t); const fr = seat.feet ? this.resolveTarget(seat.feet, t) : null;
+        const fp = fr ? fr.clone().add(V(0, D.ankle, 0)).addScaledVector(right, (s === 'L' ? -1 : 1) * D.hipW * 1.1) : V(sp.x, this.ground(sp.x, sp.z) + D.ankle, sp.z).addScaledVector(fw, 0.42 * D.s).addScaledVector(right, (s === 'L' ? -1 : 1) * D.hipW * 1.2);
         a = a.clone().lerp(fp, seatW); }
       const hp = J['hip' + s]; const pole = yawVec(fy).add(right.clone().multiplyScalar((s === 'L' ? -1 : 1) * 0.15));
       const k = ik2(hp, a, D.thigh, D.shin, pole.normalize().multiplyScalar(1).add(UP.clone().multiplyScalar(0.05)));
@@ -331,7 +345,7 @@ export class Rig {
       for (const [nm, a, b, r] of caps(P.J)) for (let k = 0; k <= 4; k++) { const p = a.clone().lerp(b, k / 4);
         for (const c of stat) { const v = obbPush(p, r * 0.8, c, false); if (v && v.length() > 0.012) rep.penetrations.push({ frame: f, part: nm, collider: c.name, depth: +v.length().toFixed(3) }); } }
       if (prev) for (const s of ['L', 'R']) if (P.stance[s] && prev.stance[s]) rep.footSlide = Math.max(rep.footSlide, P.J['sole' + s].distanceTo(prev.J['sole' + s]));
-      if (P.speed > 1.75 * D.s) rep.overspeed = (rep.overspeed || 0) + 1;   // walk cycle limit (running not implemented)
+      if (P.speed > 4.2 * D.s) rep.overspeed = (rep.overspeed || 0) + 1;   // beyond the run gait's range
       prev = P; });
     const seen = new Set(); rep.penetrations = rep.penetrations.filter(p => { const k = p.frame + p.part; if (seen.has(k)) return false; seen.add(k); return true; });
     return rep;

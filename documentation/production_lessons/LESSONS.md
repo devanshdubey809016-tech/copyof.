@@ -18,3 +18,15 @@
 - Hand-held objects: grab at the side facing the character (`obj:NAME:grip:CHAR`), keep containers upright when attached.
 - Dust near the lens becomes large blobs: fade particles within ~1 m of the camera.
 - Contact pushes must iterate: IK may not reach the pushed target.
+
+## video_001 (elevator door-close button, 2026-11-21)
+- Blender XYZ Euler ≠ three.js 'XYZ' order: object keys must use three's 'ZYX' (found when wheelchair wheels faced the camera).
+- Joined objects keep the first part's origin: set origins explicitly (pivots for swinging plugs, seat origins for chairs).
+- Panel buttons: finger presses need fingertip IK, not hand-centre targets (missed by 15–18 cm otherwise).
+- Actions that run to the cut must not ease out before it (t1 beyond the shot end).
+- In a tiny cab + 9:16 frame, characters must be staggered in depth; use wild walls (near plane + hide) for wider views.
+- Macro shots: place the character beside/behind the camera so only the arm enters frame (the body otherwise fills the lens).
+- Light, polished materials + many baked lights over-expose: balance light power per area, then set per-environment exposure
+  (character colours are display-referred, so exposure does not change them).
+- Metallic recipes bake black albedo: bake albedo with metallic 0 and store the scalar metallic in meta.json.
+- Mirrored text on a decal means you are looking at its back face (glTF materials are double-sided).

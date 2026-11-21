@@ -37,6 +37,68 @@
    "added": "2026-11-20"
   },
   {
+   "id": "carpet_1990s_burgundy_01",
+   "name": "carpet_1990s_burgundy_01",
+   "category": "materials",
+   "path": "materials/carpet_1990s_burgundy_01",
+   "description": "",
+   "tags": [
+    "carpet",
+    "1990s",
+    "patterned",
+    "burgundy",
+    "hotel",
+    "office",
+    "retro"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 0.8,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/carpet_1990s_burgundy_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_001",
+   "added": "2026-11-21"
+  },
+  {
+   "id": "carpet_loop_charcoal_01",
+   "name": "carpet_loop_charcoal_01",
+   "category": "materials",
+   "path": "materials/carpet_loop_charcoal_01",
+   "description": "",
+   "tags": [
+    "carpet",
+    "office",
+    "loop",
+    "grey",
+    "floor"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 0.5,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/carpet_loop_charcoal_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_001",
+   "added": "2026-11-21"
+  },
+  {
    "id": "plaster_painted_01",
    "name": "plaster_painted_01",
    "category": "materials",
@@ -64,6 +126,98 @@
    },
    "source": "",
    "added": "2026-11-20"
+  },
+  {
+   "id": "steel_brushed_01",
+   "name": "steel_brushed_01",
+   "category": "materials",
+   "path": "materials/steel_brushed_01",
+   "description": "",
+   "tags": [
+    "steel",
+    "stainless",
+    "brushed",
+    "metal",
+    "elevator",
+    "appliance"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 0.6,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/steel_brushed_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_001",
+   "added": "2026-11-21"
+  },
+  {
+   "id": "stone_terrazzo_01",
+   "name": "stone_terrazzo_01",
+   "category": "materials",
+   "path": "materials/stone_terrazzo_01",
+   "description": "",
+   "tags": [
+    "stone",
+    "terrazzo",
+    "floor",
+    "polished",
+    "lobby",
+    "modern"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 1.2,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/stone_terrazzo_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_001",
+   "added": "2026-11-21"
+  },
+  {
+   "id": "wood_walnut_01",
+   "name": "wood_walnut_01",
+   "category": "materials",
+   "path": "materials/wood_walnut_01",
+   "description": "",
+   "tags": [
+    "wood",
+    "walnut",
+    "panel",
+    "veneer",
+    "furniture"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 1.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/wood_walnut_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_001",
+   "added": "2026-11-21"
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 | Issue | Impact | Workaround / plan |
 |---|---|---|
-| No run cycle (walk only; QA `overspeed` counts frames > 1.75 m/s) | fast moves look like lunges | author walking speeds ≤ 1.6 m/s; implement a run gait when a story needs it |
+| Run gait is generic (no sprint start crouch, no stops from a run) | | ease runs in/out over ≥ 0.5 s; QA `overspeed` flags > 4.2 m/s |
 | `realtime` lights get no shadows from static geometry | can leak through walls | use mask/baked lights for anything that must be shadowed; realtime only for local flashes |
 | Max 3 shadow-masked lights per lighting state | | extra lights as `baked` (no real-time direct on DYNAMIC objects) |
 | Sitting is basic (pelvis to seat, feet forward); no lying down, climbing, crawling | | extend rig when a story needs it; validate on a style board |
@@ -12,3 +12,5 @@
 | Box-projected reflections are approximate in recesses (faint sheen inside cabinets) | minor | AO + lightmap-normalised occlusion reduce it; add a probe inside large recesses |
 | Rendering speed on CPU: ~2 s/frame at 720×1280 | a 60 s video ≈ 1 h of rendering | GPU machine (`--gpu`) when available |
 | Captions: simple ASS burn-in only (`assemble.py --captions`) | | style per project if captions are wanted |
+| Characters overlap as whole layers (far → near per frame) | interpenetrating characters can sort wrongly | keep characters ≥ 0.4 m apart |
+| Vertical 9:16 frames fit few people side by side | | stagger characters in depth; wild walls in tight rooms |

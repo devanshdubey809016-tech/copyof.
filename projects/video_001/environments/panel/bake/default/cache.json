@@ -1,0 +1,12 @@
+{
+ "bake:indirect": "54d9c47ed74fa29077f39f04447f72f28324bcbe",
+ "bake:direct": "23c0780134e00d90ae150e00e5cad7b66de65749",
+ "bake:cab_light__sh": "b0fc40129b46da10905dbe0a898d9543d416d231",
+ "bake:cab_light__unsh": "41a098eb0b8dab35402060af21614a69467e8305",
+ "bake:work_light__sh": "5bb4863c51c269f6cc1de35de448474598ba5848",
+ "bake:work_light__unsh": "900e0922fcc3edddf633d29bcdae383391cfefe2",
+ "bake:ao": "89b65a8828e715682c8e4ee50d78bdd42c21cb87",
+ "pano:front": "c3195c9831d1093ebb9d407b64cfa41a0ab06213",
+ "pano:cavity": "69a78820935dc149d962eac0364caa7be5c7e512",
+ "visvol": "651fd98611cafd403ada4d10757478284215b8f8"
+}

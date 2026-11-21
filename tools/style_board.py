@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 P, cid = os.path.abspath(sys.argv[1]), sys.argv[2]
 ST = os.path.join(REPO, 'production_engine', 'studio')
+for _d in ('characters', 'storyboard', 'renders'): os.makedirs(os.path.join(ST, _d), exist_ok=True)
 shutil.copy(os.path.join(P, 'characters', f'{cid}.json'), os.path.join(ST, 'characters', f'{cid}.json'))
 H = json.load(open(os.path.join(P, 'characters', f'{cid}.json'))).get('height', 1.72)
 full = dict(keys=[dict(t=0, pos=[0, -4.6, 1.0 * H / 1.72], target=[0, 0, 0.92 * H / 1.72], fov=30)])
@@ -19,11 +20,12 @@ for y, n in ((-90, 'front'), (-45, '3/4'), (0, 'side'), (90, 'back')):
 for e in ('smile', 'surprised', 'worried', 'angry', 'thinking', 'laugh'):
     shots.append(dict(id=f'expr_{e}', label=e, camera=face, characters=[ch(yaw=-80, expr=[dict(t=-1, face=e)], blink=False)]))
 shots.append(dict(id='pose_walk', label='walk', camera=full, characters=[dict(id=cid, design=cid, path=[dict(t=0, pos=[-1.2, 0]), dict(t=2.4, pos=[1.2, 0])])], frame=34))
+shots.append(dict(id='pose_run', label='run', camera=dict(keys=[dict(t=0, pos=[0, -6.5, 1.0], target=[0, 0, 0.9], fov=34)]), characters=[dict(id=cid, design=cid, path=[dict(t=0, pos=[-4.0, 0]), dict(t=0.8, pos=[-2.8, 0]), dict(t=2.2, pos=[2.4, 0]), dict(t=2.8, pos=[3.4, 0])])], frame=46))
 for g in ('explain', 'shrug', 'think', 'wave'):
     shots.append(dict(id=f'pose_{g}', label=g, camera=full, characters=[ch(yaw=-70, actions=[dict(type='gesture', kind=g, t0=-1, t1=5)], expr=[dict(t=-1, face='smile')])], frame=9))
 shots.append(dict(id='pose_point', label='point', camera=full, characters=[ch(yaw=-60, actions=[dict(type='point', hand='R', target=[1.5, -1.0, 1.6], t0=-1, t1=5)], expr=[dict(t=-1, face='determined')])], frame=9))
 for s in shots:
-    s.update(start=0, end=1.0 if s['id'] != 'pose_walk' else 2.4, env='studio', state='default', grade=dict(exposure=1.0, vignette=0.15))
+    s.update(start=0, end={'pose_walk': 2.4, 'pose_run': 2.8}.get(s['id'], 1.0), env='studio', state='default', grade=dict(exposure=1.0, vignette=0.15))
 json.dump(dict(fps=30, width=720, height=1280, shots=shots), open(os.path.join(ST, 'storyboard', 'shots.json'), 'w'), indent=1)
 tiles = []
 for s in shots:
@@ -39,7 +41,7 @@ for s in shots:
     else:
         im = im.crop((0, 60, 720, 1220))
     tiles.append((s['label'], im))
-tw = 240; rows = [tiles[:4], tiles[4:10], tiles[10:]]
+tw = 240; rows = [tiles[:4], tiles[4:10], tiles[10:]]  # turnaround / expressions / poses (walk, run, gestures, point)
 def row_img(row):
     ims = [t[1].resize((tw, int(t[1].height * tw / t[1].width))) for t in row]; h = max(i.height for i in ims) + 22
     R = Image.new('RGB', (tw * len(ims), h), (28, 28, 30)); d = ImageDraw.Draw(R)

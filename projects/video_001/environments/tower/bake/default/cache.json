@@ -1,0 +1,15 @@
+{
+ "visvol": "abfb31f6932c0b28ba3d487df092424d6e1b40e2",
+ "pano:lobby": "c97d509a7262110967b060037f59550eb70c357e",
+ "pano:cab": "68925e25af6e2c334710a59e26b8378d1b5db725",
+ "pano:corridor": "717857a83366929e080ec409537d1eb2f0a62ee8",
+ "bake:ao": "0fe7bb08afd417bf2c5dd82224a99e1be9e72c2b",
+ "bake:indirect": "398a8203ad1bc2708fe8466f48a14710c027bfcc",
+ "bake:direct": "7194bd00cfacb131c6ef60b88cbc3e791ac167e6",
+ "bake:lobby_key__sh": "a1edcf5a42e43475a0aa7ab2306bc229d0d17177",
+ "bake:lobby_key__unsh": "d210d6993a2fbcefe1b1059d7f59af24509fd753",
+ "bake:cab_light__sh": "bf188c60a8e7c7e06e3096ef80a82d43299cd413",
+ "bake:cab_light__unsh": "1d8f49767e986277dc55f6d473272b2927aef8ec",
+ "bake:sun__sh": "79b088d0c9fa590f69cdf1bdc8617f8643a85cca",
+ "bake:sun__unsh": "d0c93c16d30edb2b01160cc75c003d86fa0d25f2"
+}

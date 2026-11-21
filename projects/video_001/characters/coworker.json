@@ -1,0 +1,43 @@
+{
+ "id": "coworker",
+ "height": 1.68,
+ "palette": {
+  "skin": [
+   0.62,
+   0.42,
+   0.3
+  ],
+  "skinShade": [
+   0.46,
+   0.3,
+   0.22
+  ]
+ },
+ "hair": {
+  "style": "curly",
+  "color": [
+   0.32,
+   0.17,
+   0.08
+  ]
+ },
+ "garment": {
+  "type": "sweater",
+  "color": [
+   0.95,
+   0.42,
+   0.38
+  ]
+ },
+ "sleeves": "long",
+ "pants": [
+  0.12,
+  0.38,
+  0.42
+ ],
+ "accessories": [
+  {
+   "type": "glasses"
+  }
+ ]
+}

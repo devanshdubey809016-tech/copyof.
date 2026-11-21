@@ -230,7 +230,8 @@ export async function loadEnvironment(stage, kit, base, state = 'default') {
       o.layers.set(L.LIQ); glassObjs.push(o); o.castShadow = false; stats.liquid++;
     } else if (kind === 'emit') {
       const on = !md.states || md.states.includes(state); const c = md.hy_color || [1, 1, 1];
-      o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(...c).multiplyScalar(on ? md.hy_strength : 0.02) }); o.castShadow = false; o.receiveShadow = false; stats.emit++;
+      const em = o.material.emissiveMap || null; if (em) em.colorSpace = THREE.SRGBColorSpace;
+      o.material = new THREE.MeshBasicMaterial({ map: em, color: new THREE.Color(...c).multiplyScalar(on ? md.hy_strength : 0.02), transparent: !!md.hy_alpha, depthWrite: !md.hy_alpha }); o.castShadow = false; o.receiveShadow = false; stats.emit++;
     }
     meshes.push(o);
   }

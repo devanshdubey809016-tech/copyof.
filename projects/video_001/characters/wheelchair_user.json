@@ -1,0 +1,46 @@
+{
+ "id": "wheelchair_user",
+ "height": 1.62,
+ "palette": {
+  "skin": [
+   0.92,
+   0.76,
+   0.64
+  ],
+  "skinShade": [
+   0.74,
+   0.58,
+   0.5
+  ]
+ },
+ "hair": {
+  "style": "long",
+  "color": [
+   0.36,
+   0.2,
+   0.1
+  ]
+ },
+ "garment": {
+  "type": "sweater",
+  "color": [
+   0.85,
+   0.62,
+   0.18
+  ],
+  "opening": true,
+  "buttons": 4,
+  "collar": "round"
+ },
+ "sleeves": "long",
+ "pants": [
+  0.4,
+  0.22,
+  0.35
+ ],
+ "accessories": [
+  {
+   "type": "glasses"
+  }
+ ]
+}

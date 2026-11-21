@@ -26,6 +26,9 @@ indirect light under feet / body. Depth: each primitive is placed at its true de
   "accessories": [ { "type": "scarf|tie|badge|strap|apron|glasses", "color": [] } ],
   "shadowTint": [0.8, 0.82, 0.9], "outlinePx": 3.2, "detailPx": 2.2, "nose": false, "maxPrims": 180 }
 ```
+Garment extras: `stripes: [chest-local heights]`, `stripeColor` (reflective bands). Helmet: `brim`, `badge`. Long hair is depth-sorted
+(behind the body from the front, over the back from behind) and thin in profile. Hands in front of the face draw over the head.
+Props: magnifier, rod, paper, book, cup, phone, tool, box, crutch (tip on the ground), key.
 Garment presets give silhouette defaults (hem height above the ground for a 1.72 m figure, half widths); any field can be
 overridden. Costume must fit the story's period, place and job — research it, then express it through silhouette, colour
 and 1–3 telling details (keep the stick-figure clarity).
@@ -38,10 +41,12 @@ and 1–3 telling details (keep the stick-figure clarity).
   `look {target}` · `point {hand, target}` · `present {hand, target}` · `reach {hand, target, pose}` · `reach2 {L, R}` ·
   `hold {hand, at:[x,y,z] chest-local metres}` · `hand {hand, pose: relaxed|open|fist|point|grip}` ·
   `gesture {kind, hand: L|R|both}` kinds: explain, present, shrug, wave, think, hips, cross, clap, fist_pump, hand_up, chin, arms_out ·
-  `bend {angle}` · `lean {angle}` · `crouch {amount}` · `nod` · `shake` · `tilt {angle}` · `sit {seat}`.
+  `bend {angle}` · `lean {angle}` · `crouch {amount}` · `nod` · `shake` · `tilt {angle}` · `sit {seat, feet}` (seat/feet may be moving
+  object points → wheelchairs, carts) · `press {hand, target, times:[s], width, retract}` (fingertip IK: the fingertip lands exactly
+  on the button at each time). More gestures: shush, wave_big, write.
   Low reach targets automatically add bend + crouch.
 - **Expressions** (`expr` keys, 0.25 s blends): neutral, smile, happy, surprised, worried, sad, angry, focused, thinking,
-  determined, afraid, laugh. `talk` intervals animate the mouth.
+  determined, afraid, laugh, relieved, awkward, impatient. `talk` intervals animate the mouth.
 - **Contacts**: hands and held 2D props are pushed out of static colliders (from Blender `collide` objects) with a ±6-frame
   envelope; `PROD.audit` (and QA) reports body/collider penetrations and stance-foot sliding per frame.
 
