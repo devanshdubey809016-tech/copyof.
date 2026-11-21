@@ -1,0 +1,53 @@
+{
+ "id": "lady2",
+ "height": 1.6,
+ "palette": {
+  "skin": [
+   0.95,
+   0.84,
+   0.74
+  ],
+  "skinShade": [
+   0.8,
+   0.66,
+   0.58
+  ]
+ },
+ "hair": {
+  "style": "bun",
+  "color": [
+   0.12,
+   0.08,
+   0.06
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.3,
+   0.2,
+   0.3
+  ],
+  "band": [
+   0.85,
+   0.8,
+   0.7
+  ]
+ },
+ "garment": {
+  "type": "dress",
+  "color": [
+   0.88,
+   0.84,
+   0.74
+  ],
+  "hem": 0.06,
+  "collar": "high"
+ },
+ "sleeves": "long",
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}

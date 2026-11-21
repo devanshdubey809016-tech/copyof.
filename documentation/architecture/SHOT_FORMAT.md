@@ -65,3 +65,9 @@ attach ends, object `keys` from that time hold it where released.
 **Captions** (mandatory): each shot carries `"caption": {"y": 0.74}` — the caption block centre as a fraction of the frame height.
 Pick it per shot so captions never cover faces, hands or the story object (e.g. 0.16–0.22 when the action is low in frame).
 `plan.captions.override` may change the style (font, size, accent colour) for a video. **Grade flash**: `grade.flash: [[t, decay_s, strength]]`.
+
+**Outdoor (engine v1.1)**: `"sky": {zenith, horizon, ground, sun_dir (Blender, toward the sun), sun_color, glow, clouds 0..1, haze}` draws
+a gradient dome behind everything (set `camera.far` ≥ 300 for big sets); `"sun_shadow": {"center": [x, y, z], "radius": m}` focuses the
+directional shadow map on the action. **Creatures**: `"creatures": [{id, type: "dog", height, coat, shade?, belly?, muzzle?, ears: up|flop,
+path: [{t, pos, yaw?}], bark: [t], look: [x,y,z], phase}]` (see CHARACTER_SYSTEM.md). **Smoke timing**: `t0`/`t1` emission window,
+`burst: true` (+ `spread` s) for one puff, `path: [{t, pos}]` moving emitter, `spreadXY`, `fadeIn` (< 1 = faster appearance).

@@ -21,6 +21,7 @@ const GARMENTS = {   // hem: height above ground at rest (1.72 m character), top
   overalls: { hem: 0.84, top: 0.15, bot: 0.16, bib: true, collar: 'shirt' },
   labcoat: { hem: 0.48, top: 0.16, bot: 0.25, opening: true, lapels: true, buttons: 3, pockets: true },
   vest: { hem: 0.84, top: 0.15, bot: 0.16, opening: true, buttons: 4, sleeveless: true },
+  singlet: { hem: 0.88, top: 0.14, bot: 0.145, collar: 'round', sleeveless: true },   // athletic vest (runners); pair with design.shorts / design.bib
 };
 export const DEFAULT_PALETTE = { skin: [0.96, 0.95, 0.92], skinShade: [0.70, 0.70, 0.74], ink: [0, 0, 0], limb: [0.085, 0.085, 0.10], shoe: [0.07, 0.06, 0.06] };
 
@@ -86,6 +87,8 @@ export function createCharacter(design, track, ctx) {
         cv.seg(J['hip' + sd], J['knee' + sd], lr * s, pantsCol, OW); cv.seg(J['knee' + sd], J['ankle' + sd], sr * s, pantsCol, OW);
         const boot = design.boots; if (boot) cv.seg(J['ankle' + sd].clone().lerp(J['knee' + sd], 0.25), J['ankle' + sd], 0.034 * s, P.shoe, OW);
         cv.seg(J['heel' + sd], J['toe' + sd], 0.034 * s, P.shoe, OW);
+        if (design.shorts) { const sh = design.shorts; const top = J['hip' + sd].clone().lerp(J.pelvis, 0.35).addScaledVector(J.pelvis.clone().sub(J['knee' + sd]).normalize(), 0.03 * s);   // athletic shorts / knickerbockers
+          cv.seg(top, J['hip' + sd].clone().lerp(J['knee' + sd], sh.length ?? 0.5), (sh.width ?? 0.062) * s, sh.color, OW, { shade: sh.shade || shade(sh.color) }); }
       });
     }
     // --- body garment
@@ -101,6 +104,11 @@ export function createCharacter(design, track, ctx) {
         const nb = GD.buttons || 0; for (let i = 0; i < nb; i++) { const y = -0.12 - i * (0.36 / Math.max(nb, 1)); cv.circ(CL(0, GD.opening ? 0.03 : 0, y, 0.165 + 0.02 * i / nb), 0.012, P.ink, P.ink, 0, 0, { alpha: fa }); }
         if (GD.collar === 'shirt') for (const sx of [-1, 1]) cv.seg(CL(0, sx * 0.05, 0.04, 0.10), CL(0, sx * 0.012, -0.04, 0.15), 0.014, GD.collarColor || [0.95, 0.95, 0.93], DW, { alpha: fa });
         if (GD.pockets) for (const sx of [-1, 1]) cv.seg(CL(0, sx * 0.1, -0.45, 0.2), CL(0, sx * 0.16, -0.45, 0.2), 0, P.ink, 0, { r: DW * 0.5, alpha: fa });
+        if (design.bib) { const b = design.bib; const w = (b.w ?? 0.075) * s, hgt = (b.h ?? 0.06) * s;   // race number cloth: white patch + two ink 'digits'
+          const c0 = CL(0, 0, b.y ?? -0.14, 0.165); const R = C.r.clone().multiplyScalar(w), U = C.u.clone().multiplyScalar(hgt).addScaledVector(C.f, 0.02 * s);
+          const q = [c0.clone().sub(R).sub(U), c0.clone().add(R).sub(U), c0.clone().add(R).add(U), c0.clone().sub(R).add(U)].map(p => cv.proj(p));
+          cv.quad(q, b.color || [0.97, 0.96, 0.9], b.color || [0.97, 0.96, 0.9], DW, 1, 0, cv.proj(c0).z, { alpha: fa });
+          for (const dx of [-0.022, 0.022]) cv.seg(c0.clone().addScaledVector(C.r, (dx - 0.006) * s).addScaledVector(C.u, 0.03 * s), c0.clone().addScaledVector(C.r, (dx + 0.004) * s).addScaledVector(C.u, -0.03 * s), 0, P.ink, 0, { r: DW * 0.55, alpha: fa }); }
         if (GD.emblem) cv.circ(CL(0, 0.08, -0.08, 0.16), 0.022, GD.emblem, GD.emblem, DW, 0, { alpha: fa });
       }
       for (const y of GD.stripes || []) {   // reflective / decorative bands across the torso (chest-local height, metres)

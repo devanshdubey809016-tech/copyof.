@@ -58,3 +58,19 @@
   object). Hero props must face the lens (the moth read as a speck edge-on).
 - Writing close-ups: keep the hand right of / below the words being written so the text stays readable; pencil tip just ahead of the hand.
 - Captions: place per shot; recheck on the assembled video (they covered a head and two hands on first pass).
+
+## video_003 (1904 Olympic marathon, 2026-11-21) — first outdoor video
+- **Far hills can swallow the set**: an ellipsoid hill (half-length 140 m) centred 110 m away enclosed the origin; the camera saw its
+  inside (black frame, characters only). `nature.far_hills` now keeps every hill centre > 1.15 × its size + 40 m away.
+- Outdoor balance: sun 6 W/m² with world strength 0.6 gives readable shadows; sun 4.2 / sky 0.85 looked overcast and flat.
+- A big outdoor set needs `shot.sun_shadow` (tight shadow window) and `shot.sky` (engine v1.1); far scenery `no_lightmap` keeps the
+  receiver bounds (and the visibility volume) small.
+- `pgrep -f PATTERN` inside `sh -c "while pgrep -f PATTERN ..."` matches its own shell → waits forever. Chain bakes with `;` or wait on
+  a log marker instead.
+- `reach2` does not auto-bend (only `reach` does): hands-on-knees = `reach2` to points in front of the knees + `bend` 38–40° + `crouch` 0.07.
+- Hand props attached with `snap`: the label faces along the forearm; turn it to the camera with `rot` about the hand's y axis.
+  Hand-overs: both characters reach a shared world midpoint, the receiver attaches with `snap` (a `follow` attach keeps the gap → floating bottle).
+  `obj:NAME:grip` resolves from rest/keys, not from an attachment — useless for objects that are being carried.
+- Two characters walking side by side seen from one side: stagger them (0.8 m along the path) or the near one hides the far one's action.
+- Portrait frames and wide signage: a 12 m fascia banner never fits a 9:16 frame — hang a portrait-proportioned banner for the title beat.
+- Text textures: measure the line width against the canvas (Gelasio 800 at 230 px overflowed a 2000 px banner).

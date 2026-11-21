@@ -1,0 +1,68 @@
+{
+ "id": "man",
+ "height": 1.76,
+ "palette": {
+  "skin": [
+   0.96,
+   0.86,
+   0.74
+  ],
+  "skinShade": [
+   0.8,
+   0.66,
+   0.56
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.35,
+   0.22,
+   0.12
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.86,
+   0.77,
+   0.52
+  ],
+  "band": [
+   0.55,
+   0.1,
+   0.12
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.45,
+   0.32,
+   0.2
+  ],
+  "buttons": 3
+ },
+ "sleeves": "long",
+ "pants": [
+  0.35,
+  0.28,
+  0.2
+ ],
+ "accessories": [
+  {
+   "type": "bowtie",
+   "color": [
+    0.55,
+    0.1,
+    0.12
+   ]
+  }
+ ],
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}

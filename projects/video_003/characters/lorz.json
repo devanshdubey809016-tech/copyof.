@@ -1,0 +1,62 @@
+{
+ "id": "lorz",
+ "height": 1.8,
+ "build": {
+  "shoulders": 0.95,
+  "head": 1.0,
+  "hips": 0.95
+ },
+ "palette": {
+  "skin": [
+   0.96,
+   0.86,
+   0.74
+  ],
+  "skinShade": [
+   0.8,
+   0.66,
+   0.56
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.2,
+   0.13,
+   0.08
+  ]
+ },
+ "headwear": {
+  "type": "none"
+ },
+ "facial_hair": "none",
+ "garment": {
+  "type": "singlet",
+  "color": [
+   0.95,
+   0.95,
+   0.92
+  ]
+ },
+ "shorts": {
+  "color": [
+   0.12,
+   0.15,
+   0.34
+  ],
+  "length": 0.5
+ },
+ "bib": {
+  "color": [
+   0.97,
+   0.96,
+   0.9
+  ]
+ },
+ "sleeves": "none",
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}

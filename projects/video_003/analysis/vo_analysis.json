@@ -1,0 +1,1165 @@
+{
+ "script": "script/script003.txt",
+ "audio": "voiceover/marathon.wav",
+ "duration_s": 47.047,
+ "frames_at_fps": 1411,
+ "fps": 30,
+ "audio_stream": {
+  "codec_name": "pcm_s16le",
+  "sample_rate": "44100",
+  "channels": 1
+ },
+ "loudness": {
+  "integrated_lufs": -15.9,
+  "lra_lu": 2.1,
+  "true_peak_dbtp": 3.4
+ },
+ "asr": {
+  "model": "small.en",
+  "language": "en",
+  "seconds": 17.0,
+  "words": 156
+ },
+ "match_rate": 1.0,
+ "speech_start": 0.0,
+ "speech_end": 46.54,
+ "pauses": [
+  {
+   "start": 4.089,
+   "end": 4.4,
+   "dur": 0.311
+  },
+  {
+   "start": 6.968,
+   "end": 7.506,
+   "dur": 0.538
+  },
+  {
+   "start": 10.332,
+   "end": 10.719,
+   "dur": 0.387
+  },
+  {
+   "start": 12.541,
+   "end": 12.845,
+   "dur": 0.304
+  },
+  {
+   "start": 13.795,
+   "end": 14.085,
+   "dur": 0.29
+  },
+  {
+   "start": 16.67,
+   "end": 17.126,
+   "dur": 0.456
+  },
+  {
+   "start": 19.817,
+   "end": 20.198,
+   "dur": 0.381
+  },
+  {
+   "start": 23.268,
+   "end": 23.745,
+   "dur": 0.477
+  },
+  {
+   "start": 24.704,
+   "end": 24.912,
+   "dur": 0.208
+  },
+  {
+   "start": 26.905,
+   "end": 27.369,
+   "dur": 0.464
+  },
+  {
+   "start": 28.129,
+   "end": 28.44,
+   "dur": 0.312
+  },
+  {
+   "start": 29.317,
+   "end": 29.647,
+   "dur": 0.331
+  },
+  {
+   "start": 30.954,
+   "end": 31.427,
+   "dur": 0.473
+  },
+  {
+   "start": 32.501,
+   "end": 32.845,
+   "dur": 0.344
+  },
+  {
+   "start": 35.708,
+   "end": 36.179,
+   "dur": 0.471
+  },
+  {
+   "start": 37.999,
+   "end": 38.43,
+   "dur": 0.431
+  },
+  {
+   "start": 40.056,
+   "end": 40.352,
+   "dur": 0.296
+  },
+  {
+   "start": 41.228,
+   "end": 41.68,
+   "dur": 0.452
+  },
+  {
+   "start": 42.454,
+   "end": 42.935,
+   "dur": 0.482
+  },
+  {
+   "start": 45.251,
+   "end": 45.655,
+   "dur": 0.404
+  },
+  {
+   "start": 46.751,
+   "end": 47.047,
+   "dur": 0.296
+  }
+ ],
+ "sentences": [
+  {
+   "i": 1,
+   "text": "Imagine running an Olympic marathon and watching someone win after getting a ride in a car.",
+   "start": 0.0,
+   "end": 3.86,
+   "gap_after": 0.46
+  },
+  {
+   "i": 2,
+   "text": "That's exactly what happened in 1904.",
+   "start": 4.32,
+   "end": 6.54,
+   "gap_after": 0.94
+  },
+  {
+   "i": 3,
+   "text": "The Olympic marathon in St.",
+   "start": 7.48,
+   "end": 8.5,
+   "gap_after": 0.22
+  },
+  {
+   "i": 4,
+   "text": "Louis was an absolute disaster.",
+   "start": 8.72,
+   "end": 10.06,
+   "gap_after": 0.66
+  },
+  {
+   "i": 5,
+   "text": "The race took place in extreme heat, on dusty roads, and there was only one water station along the entire course.",
+   "start": 10.72,
+   "end": 16.52,
+   "gap_after": 0.66
+  },
+  {
+   "i": 6,
+   "text": "Runners collapsed, dropped out, and struggled to keep going.",
+   "start": 17.18,
+   "end": 19.7,
+   "gap_after": 0.46
+  },
+  {
+   "i": 7,
+   "text": "One runner was even chased off course by a pack of wild dogs.",
+   "start": 20.16,
+   "end": 23.16,
+   "gap_after": 0.48
+  },
+  {
+   "i": 8,
+   "text": "But the biggest surprise came from an American runner named Fred Lorz.",
+   "start": 23.64,
+   "end": 26.66,
+   "gap_after": 0.0
+  },
+  {
+   "i": 9,
+   "text": "He got exhausted, climbed into a car, and rode most of the way back.",
+   "start": 26.66,
+   "end": 30.84,
+   "gap_after": 0.56
+  },
+  {
+   "i": 10,
+   "text": "When the car broke down, he simply got out and ran the remaining distance to the finish line.",
+   "start": 31.4,
+   "end": 35.62,
+   "gap_after": 0.52
+  },
+  {
+   "i": 11,
+   "text": "For a moment, everyone thought he had won.",
+   "start": 36.14,
+   "end": 37.8,
+   "gap_after": 0.48
+  },
+  {
+   "i": 12,
+   "text": "But the organisers discovered the truth and disqualified him.",
+   "start": 38.28,
+   "end": 41.2,
+   "gap_after": 0.46
+  },
+  {
+   "i": 13,
+   "text": "And the actual winner?",
+   "start": 41.66,
+   "end": 42.36,
+   "gap_after": 0.5
+  },
+  {
+   "i": 14,
+   "text": "He had been given strychnine and brandy during the race just to keep him moving.",
+   "start": 42.86,
+   "end": 46.54
+  }
+ ],
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.0,
+   "end": 0.38,
+   "matched": true
+  },
+  {
+   "w": "running",
+   "start": 0.38,
+   "end": 0.62,
+   "matched": true
+  },
+  {
+   "w": "an",
+   "start": 0.62,
+   "end": 0.8,
+   "matched": true
+  },
+  {
+   "w": "Olympic",
+   "start": 0.8,
+   "end": 1.04,
+   "matched": true
+  },
+  {
+   "w": "marathon",
+   "start": 1.04,
+   "end": 1.56,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 1.56,
+   "end": 1.8,
+   "matched": true
+  },
+  {
+   "w": "watching",
+   "start": 1.8,
+   "end": 2.02,
+   "matched": true
+  },
+  {
+   "w": "someone",
+   "start": 2.02,
+   "end": 2.36,
+   "matched": true
+  },
+  {
+   "w": "win",
+   "start": 2.36,
+   "end": 2.62,
+   "matched": true
+  },
+  {
+   "w": "after",
+   "start": 2.62,
+   "end": 2.84,
+   "matched": true
+  },
+  {
+   "w": "getting",
+   "start": 2.84,
+   "end": 3.02,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 3.02,
+   "end": 3.2,
+   "matched": true
+  },
+  {
+   "w": "ride",
+   "start": 3.2,
+   "end": 3.36,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 3.36,
+   "end": 3.46,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 3.46,
+   "end": 3.58,
+   "matched": true
+  },
+  {
+   "w": "car.",
+   "start": 3.58,
+   "end": 3.86,
+   "matched": true
+  },
+  {
+   "w": "That's",
+   "start": 4.32,
+   "end": 4.6,
+   "matched": true
+  },
+  {
+   "w": "exactly",
+   "start": 4.6,
+   "end": 4.92,
+   "matched": true
+  },
+  {
+   "w": "what",
+   "start": 4.92,
+   "end": 5.18,
+   "matched": true
+  },
+  {
+   "w": "happened",
+   "start": 5.18,
+   "end": 5.44,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 5.44,
+   "end": 5.64,
+   "matched": true
+  },
+  {
+   "w": "1904.",
+   "start": 5.64,
+   "end": 6.54,
+   "matched": true
+  },
+  {
+   "w": "The",
+   "start": 7.48,
+   "end": 7.56,
+   "matched": true
+  },
+  {
+   "w": "Olympic",
+   "start": 7.56,
+   "end": 7.8,
+   "matched": true
+  },
+  {
+   "w": "marathon",
+   "start": 7.8,
+   "end": 8.22,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 8.22,
+   "end": 8.4,
+   "matched": true
+  },
+  {
+   "w": "St.",
+   "start": 8.4,
+   "end": 8.5,
+   "matched": true
+  },
+  {
+   "w": "Louis",
+   "start": 8.72,
+   "end": 8.74,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 8.74,
+   "end": 9.0,
+   "matched": true
+  },
+  {
+   "w": "an",
+   "start": 9.0,
+   "end": 9.16,
+   "matched": true
+  },
+  {
+   "w": "absolute",
+   "start": 9.16,
+   "end": 9.64,
+   "matched": true
+  },
+  {
+   "w": "disaster.",
+   "start": 9.64,
+   "end": 10.06,
+   "matched": true
+  },
+  {
+   "w": "The",
+   "start": 10.72,
+   "end": 10.8,
+   "matched": true
+  },
+  {
+   "w": "race",
+   "start": 10.8,
+   "end": 10.98,
+   "matched": true
+  },
+  {
+   "w": "took",
+   "start": 10.98,
+   "end": 11.14,
+   "matched": true
+  },
+  {
+   "w": "place",
+   "start": 11.14,
+   "end": 11.42,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 11.42,
+   "end": 11.62,
+   "matched": true
+  },
+  {
+   "w": "extreme",
+   "start": 11.62,
+   "end": 12.04,
+   "matched": true
+  },
+  {
+   "w": "heat,",
+   "start": 12.04,
+   "end": 12.46,
+   "matched": true
+  },
+  {
+   "w": "on",
+   "start": 12.82,
+   "end": 12.96,
+   "matched": true
+  },
+  {
+   "w": "dusty",
+   "start": 12.96,
+   "end": 13.26,
+   "matched": true
+  },
+  {
+   "w": "roads,",
+   "start": 13.26,
+   "end": 13.62,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 14.06,
+   "end": 14.14,
+   "matched": true
+  },
+  {
+   "w": "there",
+   "start": 14.14,
+   "end": 14.28,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 14.28,
+   "end": 14.42,
+   "matched": true
+  },
+  {
+   "w": "only",
+   "start": 14.42,
+   "end": 14.66,
+   "matched": true
+  },
+  {
+   "w": "one",
+   "start": 14.66,
+   "end": 14.9,
+   "matched": true
+  },
+  {
+   "w": "water",
+   "start": 14.9,
+   "end": 15.14,
+   "matched": true
+  },
+  {
+   "w": "station",
+   "start": 15.14,
+   "end": 15.42,
+   "matched": true
+  },
+  {
+   "w": "along",
+   "start": 15.42,
+   "end": 15.66,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 15.66,
+   "end": 15.8,
+   "matched": true
+  },
+  {
+   "w": "entire",
+   "start": 15.8,
+   "end": 16.2,
+   "matched": true
+  },
+  {
+   "w": "course.",
+   "start": 16.2,
+   "end": 16.52,
+   "matched": true
+  },
+  {
+   "w": "Runners",
+   "start": 17.18,
+   "end": 17.42,
+   "matched": true
+  },
+  {
+   "w": "collapsed,",
+   "start": 17.42,
+   "end": 17.82,
+   "matched": true
+  },
+  {
+   "w": "dropped",
+   "start": 18.08,
+   "end": 18.3,
+   "matched": true
+  },
+  {
+   "w": "out,",
+   "start": 18.3,
+   "end": 18.54,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 18.66,
+   "end": 18.76,
+   "matched": true
+  },
+  {
+   "w": "struggled",
+   "start": 18.76,
+   "end": 19.0,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 19.0,
+   "end": 19.24,
+   "matched": true
+  },
+  {
+   "w": "keep",
+   "start": 19.24,
+   "end": 19.38,
+   "matched": true
+  },
+  {
+   "w": "going.",
+   "start": 19.38,
+   "end": 19.7,
+   "matched": true
+  },
+  {
+   "w": "One",
+   "start": 20.16,
+   "end": 20.36,
+   "matched": true
+  },
+  {
+   "w": "runner",
+   "start": 20.36,
+   "end": 20.56,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 20.56,
+   "end": 20.74,
+   "matched": true
+  },
+  {
+   "w": "even",
+   "start": 20.74,
+   "end": 20.96,
+   "matched": true
+  },
+  {
+   "w": "chased",
+   "start": 20.96,
+   "end": 21.2,
+   "matched": true
+  },
+  {
+   "w": "off",
+   "start": 21.2,
+   "end": 21.48,
+   "matched": true
+  },
+  {
+   "w": "course",
+   "start": 21.48,
+   "end": 21.74,
+   "matched": true
+  },
+  {
+   "w": "by",
+   "start": 21.74,
+   "end": 21.94,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 21.94,
+   "end": 22.06,
+   "matched": true
+  },
+  {
+   "w": "pack",
+   "start": 22.06,
+   "end": 22.2,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 22.2,
+   "end": 22.38,
+   "matched": true
+  },
+  {
+   "w": "wild",
+   "start": 22.38,
+   "end": 22.68,
+   "matched": true
+  },
+  {
+   "w": "dogs.",
+   "start": 22.68,
+   "end": 23.16,
+   "matched": true
+  },
+  {
+   "w": "But",
+   "start": 23.64,
+   "end": 23.82,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 23.82,
+   "end": 23.94,
+   "matched": true
+  },
+  {
+   "w": "biggest",
+   "start": 23.94,
+   "end": 24.14,
+   "matched": true
+  },
+  {
+   "w": "surprise",
+   "start": 24.14,
+   "end": 24.54,
+   "matched": true
+  },
+  {
+   "w": "came",
+   "start": 24.54,
+   "end": 25.06,
+   "matched": true
+  },
+  {
+   "w": "from",
+   "start": 25.06,
+   "end": 25.2,
+   "matched": true
+  },
+  {
+   "w": "an",
+   "start": 25.2,
+   "end": 25.3,
+   "matched": true
+  },
+  {
+   "w": "American",
+   "start": 25.3,
+   "end": 25.6,
+   "matched": true
+  },
+  {
+   "w": "runner",
+   "start": 25.6,
+   "end": 25.88,
+   "matched": true
+  },
+  {
+   "w": "named",
+   "start": 25.88,
+   "end": 26.08,
+   "matched": true
+  },
+  {
+   "w": "Fred",
+   "start": 26.08,
+   "end": 26.4,
+   "matched": true
+  },
+  {
+   "w": "Lorz.",
+   "start": 26.4,
+   "end": 26.66,
+   "matched": true
+  },
+  {
+   "w": "He",
+   "start": 26.66,
+   "end": 27.4,
+   "matched": true
+  },
+  {
+   "w": "got",
+   "start": 27.4,
+   "end": 27.54,
+   "matched": true
+  },
+  {
+   "w": "exhausted,",
+   "start": 27.54,
+   "end": 28.06,
+   "matched": true
+  },
+  {
+   "w": "climbed",
+   "start": 28.46,
+   "end": 28.62,
+   "matched": true
+  },
+  {
+   "w": "into",
+   "start": 28.62,
+   "end": 28.8,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 28.8,
+   "end": 28.94,
+   "matched": true
+  },
+  {
+   "w": "car,",
+   "start": 28.94,
+   "end": 29.2,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 29.58,
+   "end": 29.76,
+   "matched": true
+  },
+  {
+   "w": "rode",
+   "start": 29.76,
+   "end": 29.94,
+   "matched": true
+  },
+  {
+   "w": "most",
+   "start": 29.94,
+   "end": 30.18,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 30.18,
+   "end": 30.32,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 30.32,
+   "end": 30.38,
+   "matched": true
+  },
+  {
+   "w": "way",
+   "start": 30.38,
+   "end": 30.54,
+   "matched": true
+  },
+  {
+   "w": "back.",
+   "start": 30.54,
+   "end": 30.84,
+   "matched": true
+  },
+  {
+   "w": "When",
+   "start": 31.4,
+   "end": 31.52,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 31.52,
+   "end": 31.64,
+   "matched": true
+  },
+  {
+   "w": "car",
+   "start": 31.64,
+   "end": 31.84,
+   "matched": true
+  },
+  {
+   "w": "broke",
+   "start": 31.84,
+   "end": 32.06,
+   "matched": true
+  },
+  {
+   "w": "down,",
+   "start": 32.06,
+   "end": 32.42,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 32.7,
+   "end": 32.94,
+   "matched": true
+  },
+  {
+   "w": "simply",
+   "start": 32.94,
+   "end": 33.16,
+   "matched": true
+  },
+  {
+   "w": "got",
+   "start": 33.16,
+   "end": 33.44,
+   "matched": true
+  },
+  {
+   "w": "out",
+   "start": 33.44,
+   "end": 33.64,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 33.64,
+   "end": 33.78,
+   "matched": true
+  },
+  {
+   "w": "ran",
+   "start": 33.78,
+   "end": 33.92,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 33.92,
+   "end": 34.04,
+   "matched": true
+  },
+  {
+   "w": "remaining",
+   "start": 34.04,
+   "end": 34.38,
+   "matched": true
+  },
+  {
+   "w": "distance",
+   "start": 34.38,
+   "end": 34.8,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 34.8,
+   "end": 35.0,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 35.0,
+   "end": 35.1,
+   "matched": true
+  },
+  {
+   "w": "finish",
+   "start": 35.1,
+   "end": 35.3,
+   "matched": true
+  },
+  {
+   "w": "line.",
+   "start": 35.3,
+   "end": 35.62,
+   "matched": true
+  },
+  {
+   "w": "For",
+   "start": 36.14,
+   "end": 36.28,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 36.28,
+   "end": 36.4,
+   "matched": true
+  },
+  {
+   "w": "moment,",
+   "start": 36.4,
+   "end": 36.64,
+   "matched": true
+  },
+  {
+   "w": "everyone",
+   "start": 36.74,
+   "end": 36.94,
+   "matched": true
+  },
+  {
+   "w": "thought",
+   "start": 36.94,
+   "end": 37.26,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 37.26,
+   "end": 37.44,
+   "matched": true
+  },
+  {
+   "w": "had",
+   "start": 37.44,
+   "end": 37.54,
+   "matched": true
+  },
+  {
+   "w": "won.",
+   "start": 37.54,
+   "end": 37.8,
+   "matched": true
+  },
+  {
+   "w": "But",
+   "start": 38.28,
+   "end": 38.52,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 38.52,
+   "end": 38.62,
+   "matched": true
+  },
+  {
+   "w": "organisers",
+   "start": 38.62,
+   "end": 38.98,
+   "matched": true
+  },
+  {
+   "w": "discovered",
+   "start": 38.98,
+   "end": 39.48,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 39.48,
+   "end": 39.7,
+   "matched": true
+  },
+  {
+   "w": "truth",
+   "start": 39.7,
+   "end": 39.94,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 39.94,
+   "end": 40.48,
+   "matched": true
+  },
+  {
+   "w": "disqualified",
+   "start": 40.48,
+   "end": 40.84,
+   "matched": true
+  },
+  {
+   "w": "him.",
+   "start": 40.84,
+   "end": 41.2,
+   "matched": true
+  },
+  {
+   "w": "And",
+   "start": 41.66,
+   "end": 41.76,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 41.76,
+   "end": 41.84,
+   "matched": true
+  },
+  {
+   "w": "actual",
+   "start": 41.84,
+   "end": 42.14,
+   "matched": true
+  },
+  {
+   "w": "winner?",
+   "start": 42.14,
+   "end": 42.36,
+   "matched": true
+  },
+  {
+   "w": "He",
+   "start": 42.86,
+   "end": 43.0,
+   "matched": true
+  },
+  {
+   "w": "had",
+   "start": 43.0,
+   "end": 43.06,
+   "matched": true
+  },
+  {
+   "w": "been",
+   "start": 43.06,
+   "end": 43.2,
+   "matched": true
+  },
+  {
+   "w": "given",
+   "start": 43.2,
+   "end": 43.48,
+   "matched": true
+  },
+  {
+   "w": "strychnine",
+   "start": 43.48,
+   "end": 44.04,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 44.04,
+   "end": 44.24,
+   "matched": true
+  },
+  {
+   "w": "brandy",
+   "start": 44.24,
+   "end": 44.56,
+   "matched": true
+  },
+  {
+   "w": "during",
+   "start": 44.56,
+   "end": 44.7,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 44.7,
+   "end": 44.86,
+   "matched": true
+  },
+  {
+   "w": "race",
+   "start": 44.86,
+   "end": 45.14,
+   "matched": true
+  },
+  {
+   "w": "just",
+   "start": 45.64,
+   "end": 45.8,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 45.8,
+   "end": 45.98,
+   "matched": true
+  },
+  {
+   "w": "keep",
+   "start": 45.98,
+   "end": 46.12,
+   "matched": true
+  },
+  {
+   "w": "him",
+   "start": 46.12,
+   "end": 46.32,
+   "matched": true
+  },
+  {
+   "w": "moving.",
+   "start": 46.32,
+   "end": 46.54,
+   "matched": true
+  }
+ ],
+ "analysis_s": 17.8
+}

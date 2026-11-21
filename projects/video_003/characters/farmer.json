@@ -1,0 +1,63 @@
+{
+ "id": "farmer",
+ "height": 1.78,
+ "palette": {
+  "skin": [
+   0.92,
+   0.76,
+   0.6
+  ],
+  "skinShade": [
+   0.76,
+   0.6,
+   0.48
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.5,
+   0.46,
+   0.4
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.84,
+   0.72,
+   0.44
+  ],
+  "band": [
+   0.45,
+   0.3,
+   0.15
+  ]
+ },
+ "facial_hair": "beard",
+ "garment": {
+  "type": "overalls",
+  "color": [
+   0.24,
+   0.32,
+   0.5
+  ]
+ },
+ "sleeves": "long",
+ "sleeveColor": [
+  0.86,
+  0.82,
+  0.72
+ ],
+ "pants": [
+  0.24,
+  0.32,
+  0.5
+ ],
+ "boots": true,
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}

@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import { LAYERS } from './engine.js';
 import { createCharacter } from '../characters/character2d.js';
+import { createCreature } from '../characters/creature2d.js';
+import { toScene } from '../characters/colour.js';
 import { createEffects } from './effects.js';
 
 const B2T = v => new THREE.Vector3(v[0], v[2], -v[1]);
@@ -85,6 +87,15 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     ch.mesh.layers.set(LAYERS.CHAR); ch.depthMesh.layers.set(LAYERS.CHAR); ch.mesh.renderOrder = 10; ch.depthMesh.renderOrder = 11; ctx.scene.add(ch.mesh); ctx.scene.add(ch.depthMesh);
     ch.canvas.exposure = (shot.grade && shot.grade.exposure) ?? 1; chars[cd.id] = ch;
   }
+  // ---------------- creatures (2D quadrupeds: dogs), same light integration as characters
+  const creatures = {};
+  for (const cd of shot.creatures || []) {
+    const ex = (shot.grade && shot.grade.characterExposure) ?? 1; const shT = cd.shadowTint || [0.8, 0.82, 0.9];
+    const sampleLight = (p) => { const vis = ctx.env.sampleVis(p); const v = keyCh >= 0 ? vis[keyCh] : 1; const amb = (shot.grade && shot.grade.characterAmbient) ?? 0.0; return shT.map(s => (s + (1 - s) * Math.min(1, v + amb)) * ex); };
+    const cr = createCreature(cd, { W: ctx.W, H: ctx.H, fps, frames: N, root: ctx.scene, proxyLayer: LAYERS.PROXY, ground, sampleLight });
+    cr.mesh.layers.set(LAYERS.CHAR); cr.depthMesh.layers.set(LAYERS.CHAR); cr.mesh.renderOrder = 10; cr.depthMesh.renderOrder = 11; ctx.scene.add(cr.mesh); ctx.scene.add(cr.depthMesh);
+    cr.canvas.exposure = (shot.grade && shot.grade.exposure) ?? 1; creatures[cd.id] = cr;
+  }
   T.characters = performance.now() - tC;
   // ---------------- object matrices per frame (keys + hand attachments, no pops at grab/release)
   const handMat = (P, s) => { const J = P.J; const d = J['hand' + s].clone().sub(J['wrist' + s]).normalize(); const u0 = P.frames.chest.u; const r = d.clone().cross(u0).normalize(); const u = r.clone().cross(d).normalize();
@@ -112,6 +123,29 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     ctx.scene.traverse(o => { if (o.isMesh && (pre ? (o.name.startsWith(pre) || (o.parent && o.parent.name.startsWith(pre))) : (o.name === pat || (o.parent && o.parent.name === pat)))) o.visible = false; }); }
   // ---------------- lights not needed by this shot (performance: fewer light loops per pixel); keeps baked light
   if ((shot.lights_off || []).length) { for (const L of ctx.env.lights) if (shot.lights_off.includes(L.userData.name)) L.visible = false; ctx.env.updateSelectors(); }
+  // ---------------- sky (outdoor shots): camera-centred gradient dome with sun glow and soft clouds; colours are display sRGB
+  let sky = null;
+  if (shot.sky) { const sk = shot.sky; const ex = (shot.grade && shot.grade.exposure) ?? 1; const col = c => new THREE.Vector3(...toScene(c, ex));
+    const sd = B2T(sk.sun_dir || [0.3, -0.6, 0.7]).normalize();
+    const mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: true,
+      uniforms: { uZen: { value: col(sk.zenith || [0.36, 0.55, 0.82]) }, uHor: { value: col(sk.horizon || [0.86, 0.84, 0.74]) }, uGnd: { value: col(sk.ground || [0.55, 0.48, 0.38]) },
+        uSun: { value: sd }, uSunC: { value: col(sk.sun_color || [1, 0.95, 0.8]) }, uGlow: { value: sk.glow ?? 0.6 }, uCloud: { value: sk.clouds ?? 0.35 }, uCloudC: { value: col(sk.cloud_color || [0.97, 0.95, 0.9]) }, uHaze: { value: sk.haze ?? 1.0 } },
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `varying vec3 vD; uniform vec3 uZen, uHor, uGnd, uSun, uSunC, uCloudC; uniform float uGlow, uCloud, uHaze;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+        float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++){ s += a * n(p); p *= 2.03; a *= 0.5; } return s; }
+        void main(){ vec3 d = normalize(vD); float y = d.y;
+          vec3 c = y > 0.0 ? mix(uHor, uZen, pow(clamp(y, 0.0, 1.0), 0.55 / max(uHaze, 0.05))) : mix(uHor, uGnd, clamp(-y * 6.0, 0.0, 1.0));
+          float sdot = max(dot(d, uSun), 0.0); c += uSunC * uGlow * (0.25 * pow(sdot, 8.0) + 1.2 * pow(sdot, 200.0));
+          if (y > 0.0 && uCloud > 0.0) { vec2 q = d.xz / (y + 0.12) * 1.3; float cl = smoothstep(0.55 - 0.25 * uCloud, 0.85, fbm(q + vec2(3.1, 7.7)));
+            c = mix(c, uCloudC * (0.92 + 0.12 * fbm(q * 2.0)), cl * smoothstep(0.0, 0.18, y) * 0.85); }
+          gl_FragColor = vec4(c, 1.0); }` });
+    const far = (camDef.far ?? 200) * 0.85; sky = new THREE.Mesh(new THREE.SphereGeometry(far, 48, 24), mat); sky.renderOrder = -1000; sky.frustumCulled = false; ctx.scene.add(sky); }
+  // ---------------- sun shadow window (outdoor sets): tight directional shadow frustum around the action instead of the whole set
+  if (shot.sun_shadow) for (const L of ctx.env.lights) if (L.isDirectionalLight) { const c = B2T(shot.sun_shadow.center), R = shot.sun_shadow.radius ?? 8;
+    const dir = L.target.position.clone().sub(L.position).normalize(); L.target.position.copy(c); L.position.copy(c).addScaledVector(dir, -R * 3);
+    const sc = L.shadow.camera; sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 0.1; sc.far = R * 6; sc.updateProjectionMatrix(); L.target.updateMatrixWorld(); L.updateMatrixWorld(); }
   // ---------------- effects
   const fx = createEffects(shot.effects, { scene: ctx.scene, env: ctx.env, fps });
   const grade = shot.grade || {}; ctx.stage.renderer.toneMappingExposure = grade.exposure ?? 1; ctx.stage.outMat.uniforms.uVig.value = grade.vignette ?? 0.25;
@@ -126,11 +160,13 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     fx.update(t, camera);
     ctx.scene.updateMatrixWorld(true);
     // characters are separate transparent layers: draw far -> near so nearer characters overlap farther ones
-    const camP = camera.position; const order = Object.values(chars).map(ch => [ch, ch.rig.pose(f).J.chest.distanceTo(camP)]).sort((a, b) => b[1] - a[1]);
+    if (sky) { sky.position.copy(camera.position); sky.updateMatrixWorld(); }
+    const camP = camera.position; const order = Object.values(chars).map(ch => [ch, ch.rig.pose(f).J.chest.distanceTo(camP)]).concat(Object.values(creatures).map(cr => [cr, cr.pose(f).ctr.distanceTo(camP)])).sort((a, b) => b[1] - a[1]);
     order.forEach(([ch], i) => { ch.mesh.renderOrder = 10 + i * 0.01; ch.depthMesh.renderOrder = 12; });
     let si = 0; for (const c of ctx.kit.CS.value) c.set(0, -100, 0, 0);
     for (const [id, ch] of Object.entries(chars)) { const r = ch.update(f, camera, keyPos); stats[id] = r.stats;
       for (const sp of r.spheres) if (si < ctx.kit.CS.value.length) ctx.kit.CS.value[si++].set(...sp); }
+    for (const [id, cr] of Object.entries(creatures)) { const r = cr.update(f, camera); stats[id] = r.stats; }
   }
-  return { camera, setFrame, chars, objs, stats, T, fx, camAt };
+  return { camera, setFrame, chars, creatures, objs, stats, T, fx, camAt };
 }

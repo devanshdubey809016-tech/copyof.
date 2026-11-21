@@ -1,0 +1,39 @@
+{
+ "state": "default",
+ "lm_size": 1024,
+ "mask_size": 2048,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "sun"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "sun",
+   "type": "SUN",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "dir": [
+    0.34618860483169556,
+    -0.5735764503479004,
+    -0.7424038648605347
+   ],
+   "power": 6.0,
+   "color": [
+    1.0,
+    0.8999999761581421,
+    0.7400000095367432
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "angle": 0.010471975430846214,
+   "energy": 6.0,
+   "mask_channel": 0
+  }
+ ]
+}

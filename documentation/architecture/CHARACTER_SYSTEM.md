@@ -54,3 +54,13 @@ and 1–3 telling details (keep the stick-figure clarity).
 New hand props: `registerProp(name, {draw, points})` in a project module or add to `props2d.js` if generic. New garment /
 headwear / gesture: add to the tables in `character2d.js` / `rig.js`, verify on a style board, record in LESSONS.md.
 Large or story-defining held objects are 3D DYNAMIC objects attached to the hand (shot `objects[].attach`).
+
+## Athletes (v1.1)
+Garment `singlet` (sleeveless athletic vest), `shorts: {color, length (fraction of the thigh, 0.5 shorts … 0.9 knickerbockers), width}`,
+`bib: {color, w, h, y}` (race number cloth with two ink strokes, front only). Validated on video_003 style boards (lorz + line-up).
+
+## Creatures (v1.1) — `characters/creature2d.js`
+2D toon quadrupeds in the character style (capsule body with fill-only redraw so overlaps have no inner outlines, lit-top / shaded-belly
+two tones, far legs in the shade colour). Gait from the smoothed path speed: stand (< 0.15 m/s), trot, gallop (> 2–3 m/s: rotary
+foot phases, body pitch, lowered head); stride grows with speed so feet do not skate. `bark: [t]` opens the jaw for 0.32 s, running
+dogs pant. Shadows from invisible capsules. Limits: dogs only (shape constants), no turning-in-place animation, no contact audit.

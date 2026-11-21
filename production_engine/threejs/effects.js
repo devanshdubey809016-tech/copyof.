@@ -58,8 +58,18 @@ export function createEffects(defs, ctx) {   // ctx: { scene, env, fps }
       for (let i = 0; i < n; i++) { const m = new THREE.SpriteMaterial({ map: softTex(), color: col, transparent: true, depthWrite: false, opacity: 0 }); const sp = new THREE.Sprite(m); sp.layers.set(LAYERS.AIR); sp.renderOrder = 25; grp.add(sp);
         S.push({ sp, ph: R(), dx: (R() - 0.5) * 0.3, dz: (R() - 0.5) * 0.3, rot: R() * 6.28 }); }
       const life = d.life ?? 4;
-      systems.push({ d, update(t) { for (const s of S) { const a = ((t / life + s.ph) % 1); const p = at.clone().add(new THREE.Vector3(s.dx * a * 2 + (d.wind ?? 0) * a, a * (d.rise ?? 1.2), s.dz * a * 2));
-        s.sp.position.copy(p); const sz = (d.size ?? 0.25) * (0.4 + 1.6 * a); s.sp.scale.set(sz, sz, 1); s.sp.material.rotation = s.rot + a; s.sp.material.opacity = (d.opacity ?? 0.35) * Math.sin(Math.PI * a); } } });
+      // optional timing: t0/t1 = emission window (seconds), burst = one puff (births spread over d.spread s from t0),
+      // path = [{t, pos}] moving emitter (Blender coords): each particle starts where the emitter was at its birth (dust behind a car)
+      const P = (d.path || []).map(k => ({ t: k.t, p: B2T(k.pos) }));
+      const emitAt = tb => { if (!P.length) return at; if (tb <= P[0].t) return P[0].p; for (let i = 0; i < P.length - 1; i++) if (tb <= P[i + 1].t) return P[i].p.clone().lerp(P[i + 1].p, (tb - P[i].t) / Math.max(P[i + 1].t - P[i].t, 1e-6)); return P[P.length - 1].p; };
+      const t0 = d.t0 ?? -1e9, t1 = d.t1 ?? 1e9;
+      systems.push({ d, update(t) { for (const s of S) {
+          let a, tb;
+          if (d.burst) { tb = t0 + s.ph * (d.spread ?? 0.25); a = (t - tb) / (life * (0.7 + 0.6 * s.dx * s.dx * 11)); }
+          else { a = ((t / life + s.ph) % 1 + 1) % 1; tb = t - a * life; }
+          if (a < 0 || a > 1 || tb < t0 || tb > t1) { s.sp.material.opacity = 0; continue; }
+          const p = emitAt(tb).clone().add(new THREE.Vector3(s.dx * a * 2 * (d.spreadXY ?? 1) + (d.wind ?? 0) * a, a * (d.rise ?? 1.2), s.dz * a * 2 * (d.spreadXY ?? 1)));
+        s.sp.position.copy(p); const sz = (d.size ?? 0.25) * (0.4 + 1.6 * a); s.sp.scale.set(sz, sz, 1); s.sp.material.rotation = s.rot + a; s.sp.material.opacity = (d.opacity ?? 0.35) * Math.sin(Math.PI * Math.pow(a, d.fadeIn ?? 1)); } } });
     } else if (d.type === 'shaft') {
       const a = B2T(d.from), b = B2T(d.to); const L = a.distanceTo(b); const geo = new THREE.CylinderGeometry(d.r0 ?? 0.05, d.r1 ?? 0.6, L, 32, 1, true); geo.translate(0, -L / 2, 0);
       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: true,

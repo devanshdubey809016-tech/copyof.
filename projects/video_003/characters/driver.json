@@ -1,0 +1,68 @@
+{
+ "id": "driver",
+ "height": 1.75,
+ "palette": {
+  "skin": [
+   0.96,
+   0.86,
+   0.74
+  ],
+  "skinShade": [
+   0.8,
+   0.66,
+   0.56
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.3,
+   0.2,
+   0.12
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.34,
+   0.3,
+   0.26
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "coat",
+  "color": [
+   0.78,
+   0.71,
+   0.56
+  ],
+  "buttons": 4
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.18,
+  0.16
+ ],
+ "gloves": [
+  0.55,
+  0.4,
+  0.25
+ ],
+ "accessories": [
+  {
+   "type": "glasses",
+   "color": [
+    0.2,
+    0.15,
+    0.1
+   ]
+  }
+ ],
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}

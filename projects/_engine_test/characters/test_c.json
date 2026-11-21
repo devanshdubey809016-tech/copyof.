@@ -1,0 +1,4 @@
+{ "id": "test_c", "height": 1.72, "palette": { "skin": [0.95, 0.84, 0.72], "skinShade": [0.78, 0.64, 0.55] },
+  "hair": { "style": "short", "color": [0.25, 0.16, 0.1] }, "headwear": { "type": "none" },
+  "garment": { "type": "singlet", "color": [0.95, 0.95, 0.92] }, "shorts": { "color": [0.12, 0.14, 0.3], "length": 0.55 },
+  "bib": { "color": [0.98, 0.98, 0.95] }, "sleeves": "none" }

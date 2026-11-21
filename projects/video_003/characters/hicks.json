@@ -1,0 +1,62 @@
+{
+ "id": "hicks",
+ "height": 1.7,
+ "build": {
+  "shoulders": 0.95,
+  "head": 1.0,
+  "hips": 0.95
+ },
+ "palette": {
+  "skin": [
+   0.95,
+   0.88,
+   0.8
+  ],
+  "skinShade": [
+   0.78,
+   0.7,
+   0.66
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.32,
+   0.22,
+   0.14
+  ]
+ },
+ "headwear": {
+  "type": "none"
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "singlet",
+  "color": [
+   0.34,
+   0.37,
+   0.44
+  ]
+ },
+ "shorts": {
+  "color": [
+   0.09,
+   0.09,
+   0.1
+  ],
+  "length": 0.6
+ },
+ "bib": {
+  "color": [
+   0.97,
+   0.96,
+   0.9
+  ]
+ },
+ "sleeves": "none",
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}

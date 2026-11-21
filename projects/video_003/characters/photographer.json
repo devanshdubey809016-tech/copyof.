@@ -1,0 +1,68 @@
+{
+ "id": "photographer",
+ "height": 1.7,
+ "palette": {
+  "skin": [
+   0.96,
+   0.86,
+   0.74
+  ],
+  "skinShade": [
+   0.8,
+   0.66,
+   0.56
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.2,
+   0.15,
+   0.1
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.25,
+   0.22,
+   0.2
+  ],
+  "band": [
+   0.1,
+   0.1,
+   0.1
+  ]
+ },
+ "facial_hair": "none",
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.3,
+   0.3,
+   0.32
+  ],
+  "buttons": 3
+ },
+ "sleeves": "long",
+ "pants": [
+  0.22,
+  0.22,
+  0.24
+ ],
+ "accessories": [
+  {
+   "type": "strap",
+   "color": [
+    0.3,
+    0.2,
+    0.12
+   ]
+  }
+ ],
+ "shadowTint": [
+  0.78,
+  0.76,
+  0.82
+ ]
+}
