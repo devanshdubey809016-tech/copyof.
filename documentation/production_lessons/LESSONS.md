@@ -30,3 +30,7 @@
   (character colours are display-referred, so exposure does not change them).
 - Metallic recipes bake black albedo: bake albedo with metallic 0 and store the scalar metallic in meta.json.
 - Mirrored text on a decal means you are looking at its back face (glTF materials are double-sided).
+- Probe frames are kept by the resumable renderer: delete probe frames (or whole shot folders) after any bake / staging change.
+- Hide lights a shot cannot see (`lights_off`): fewer light loops per pixel cut SwiftShader time noticeably on interior shots.
+- Run two render chains when no bake is running: SwiftShader used ~1 core per Chrome instance here.
+- QA body audits catch real clipping (handrails, low panels); fix staging (position, crouch) rather than hiding it.

@@ -1,0 +1,143 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "frames": 71,
+   "tail": 0,
+   "start_frame": 0
+  },
+  {
+   "id": "s02a",
+   "frames": 39,
+   "tail": 0,
+   "start_frame": 71
+  },
+  {
+   "id": "s02b",
+   "frames": 29,
+   "tail": 0,
+   "start_frame": 110
+  },
+  {
+   "id": "s03",
+   "frames": 85,
+   "tail": 0,
+   "start_frame": 139
+  },
+  {
+   "id": "s04",
+   "frames": 108,
+   "tail": 0,
+   "start_frame": 224
+  },
+  {
+   "id": "s05",
+   "frames": 126,
+   "tail": 0,
+   "start_frame": 332
+  },
+  {
+   "id": "s06",
+   "frames": 77,
+   "tail": 0,
+   "start_frame": 458
+  },
+  {
+   "id": "s07",
+   "frames": 110,
+   "tail": 0,
+   "start_frame": 535
+  },
+  {
+   "id": "s08",
+   "frames": 76,
+   "tail": 0,
+   "start_frame": 645
+  },
+  {
+   "id": "s09",
+   "frames": 77,
+   "tail": 0,
+   "start_frame": 721
+  },
+  {
+   "id": "s10",
+   "frames": 55,
+   "tail": 0,
+   "start_frame": 798
+  },
+  {
+   "id": "s11",
+   "frames": 95,
+   "tail": 0,
+   "start_frame": 853
+  },
+  {
+   "id": "s12",
+   "frames": 78,
+   "tail": 0,
+   "start_frame": 948
+  },
+  {
+   "id": "s13",
+   "frames": 123,
+   "tail": 0,
+   "start_frame": 1026
+  },
+  {
+   "id": "s14a",
+   "frames": 67,
+   "tail": 0,
+   "start_frame": 1149
+  },
+  {
+   "id": "s14b",
+   "frames": 45,
+   "tail": 0,
+   "start_frame": 1216
+  },
+  {
+   "id": "s15",
+   "frames": 91,
+   "tail": 0,
+   "start_frame": 1261
+  },
+  {
+   "id": "s16",
+   "frames": 64,
+   "tail": 0,
+   "start_frame": 1352
+  },
+  {
+   "id": "s17a",
+   "frames": 37,
+   "tail": 0,
+   "start_frame": 1416
+  },
+  {
+   "id": "s17b",
+   "frames": 61,
+   "tail": 0,
+   "start_frame": 1453
+  }
+ ],
+ "problems": [],
+ "sequence_frames": 1514,
+ "sequence_s": 2.89,
+ "voiceover_s": 50.102857,
+ "video_s": 50.46666666666667,
+ "av_diff_frames": 10.91,
+ "encode": {
+  "stage": "upscale_encode",
+  "exit": 0,
+  "wall_s": 63.115,
+  "cpu_seconds": 118.5,
+  "avg_cpu_util_pct": 93.9,
+  "peak_rss_mb": 353.1,
+  "peak_pss_mb": 348.7,
+  "peak_system_delta_mb": 299.0,
+  "cores": 2
+ },
+ "output": "final/video_001_door_close_button.mp4",
+ "output_mb": 42.96
+}

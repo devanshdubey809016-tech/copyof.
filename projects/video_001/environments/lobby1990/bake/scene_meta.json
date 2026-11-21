@@ -1,21 +1,21 @@
 {
  "version": "bake_env/1.0",
  "quality": {
-  "lm": 512,
-  "lm_spp": 32,
-  "mask": 1024,
-  "sh_spp": 8,
-  "unsh_spp": 2,
-  "ao": 1024,
-  "ao_spp": 8,
+  "lm": 1024,
+  "lm_spp": 64,
+  "mask": 2048,
+  "sh_spp": 16,
+  "unsh_spp": 4,
+  "ao": 2048,
+  "ao_spp": 16,
   "pano": [
-   512,
-   256
+   1024,
+   512
   ],
-  "pano_spp": 32,
-  "vv_cell": 0.25,
-  "vv_rays": 6,
-  "margin": 0.008
+  "pano_spp": 128,
+  "vv_cell": 0.12,
+  "vv_rays": 12,
+  "margin": 0.006
  },
  "receivers": [
   "floor",
@@ -129,7 +129,7 @@
   "p90_bezel_alarm",
   "p90_btn_alarm"
  ],
- "lm_coverage": 0.392,
+ "lm_coverage": 0.4694,
  "lights": [
   {
    "name": "troffer_light_0",

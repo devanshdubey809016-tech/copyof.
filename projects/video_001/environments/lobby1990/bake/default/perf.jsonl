@@ -24,3 +24,16 @@
 {"stage": "pano", "state": "default", "probe": "lobby", "w": 512, "h": 256, "spp": 32, "s": 24.8}
 {"stage": "pano", "state": "default", "probe": "cab", "w": 512, "h": 256, "spp": 32, "s": 30.67}
 {"stage": "visvol", "state": "default", "dims": [28, 28, 14], "s": 0.48}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 277.28, "mean": 0.10520633310079575, "max": 3.672109365463257}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 140.27, "mean": 0.25182536244392395, "max": 5.142822742462158}
+{"stage": "bake", "state": "default", "pass_": "lobby_key__sh", "size": 2048, "material_override": "white diffuse", "s": 251.27, "mean": 0.015102525241672993, "max": 1.0342007875442505}
+{"stage": "bake", "state": "default", "pass_": "lobby_key__unsh", "size": 2048, "material_override": "white diffuse", "s": 177.15, "mean": 0.03775109723210335, "max": 4.355406761169434}
+{"stage": "bake", "state": "default", "pass_": "cab_light__sh", "size": 2048, "material_override": "white diffuse", "s": 253.54, "mean": 0.014382521621882915, "max": 1.5579020977020264}
+{"stage": "bake", "state": "default", "pass_": "cab_light__unsh", "size": 2048, "material_override": "white diffuse", "s": 175.98, "mean": 0.040460433810949326, "max": 2.3370442390441895}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 250.28, "mean": 0.04289422556757927, "max": 0.8145436644554138}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 174.81, "mean": 0.1547224372625351, "max": 0.9548054933547974}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 279.59, "mean": 0.4422083795070648, "max": 1.0}
+{"stage": "export", "state": "default", "s": 83.57}
+{"stage": "pano", "state": "default", "probe": "lobby", "w": 1024, "h": 512, "spp": 128, "s": 426.96}
+{"stage": "pano", "state": "default", "probe": "cab", "w": 1024, "h": 512, "spp": 128, "s": 426.5}
+{"stage": "visvol", "state": "default", "dims": [56, 57, 27], "s": 6.16}

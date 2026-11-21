@@ -1,0 +1,4 @@
+{"stage": "upscale_encode", "exit": 0, "wall_s": 63.223, "cpu_seconds": 119.24, "avg_cpu_util_pct": 94.3, "peak_rss_mb": 357.5, "peak_pss_mb": 353.0, "peak_system_delta_mb": 196.2, "cores": 2}
+{"stage": "upscale_encode", "exit": 0, "wall_s": 62.13, "cpu_seconds": 116.49, "avg_cpu_util_pct": 93.7, "peak_rss_mb": 356.8, "peak_pss_mb": 352.3, "peak_system_delta_mb": 307.6, "cores": 2}
+{"stage": "upscale_encode", "exit": 0, "wall_s": 65.461, "cpu_seconds": 122.28, "avg_cpu_util_pct": 93.4, "peak_rss_mb": 356.3, "peak_pss_mb": 351.8, "peak_system_delta_mb": 285.5, "cores": 2}
+{"stage": "upscale_encode", "exit": 0, "wall_s": 63.115, "cpu_seconds": 118.5, "avg_cpu_util_pct": 93.9, "peak_rss_mb": 353.1, "peak_pss_mb": 348.7, "peak_system_delta_mb": 299.0, "cores": 2}

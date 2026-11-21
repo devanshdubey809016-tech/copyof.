@@ -1,15 +1,15 @@
 {
- "visvol": "abfb31f6932c0b28ba3d487df092424d6e1b40e2",
- "pano:lobby": "c97d509a7262110967b060037f59550eb70c357e",
- "pano:cab": "68925e25af6e2c334710a59e26b8378d1b5db725",
- "pano:corridor": "717857a83366929e080ec409537d1eb2f0a62ee8",
- "bake:ao": "0fe7bb08afd417bf2c5dd82224a99e1be9e72c2b",
+ "visvol": "189f60f953dd312a81e454083b4c27b0b314ee45",
+ "pano:lobby": "192b56a1790a91acc82c638baae95ff534247bd6",
+ "pano:cab": "1d176dffe5720e7d7b106592b70071c656fa5dd4",
+ "pano:corridor": "ec09ba5168c696d9afefd96916e95386ad73cdef",
+ "bake:ao": "124e21982b8df21cb80a173b891a3b3d329aa048",
  "bake:indirect": "398a8203ad1bc2708fe8466f48a14710c027bfcc",
- "bake:direct": "7194bd00cfacb131c6ef60b88cbc3e791ac167e6",
- "bake:lobby_key__sh": "a1edcf5a42e43475a0aa7ab2306bc229d0d17177",
- "bake:lobby_key__unsh": "d210d6993a2fbcefe1b1059d7f59af24509fd753",
- "bake:cab_light__sh": "bf188c60a8e7c7e06e3096ef80a82d43299cd413",
- "bake:cab_light__unsh": "1d8f49767e986277dc55f6d473272b2927aef8ec",
- "bake:sun__sh": "79b088d0c9fa590f69cdf1bdc8617f8643a85cca",
- "bake:sun__unsh": "d0c93c16d30edb2b01160cc75c003d86fa0d25f2"
+ "bake:direct": "c7dc8e6e80a2ec7cb490a18746edc63850232b8c",
+ "bake:lobby_key__sh": "ee277fc4e0a369e01135142e8e1c4e742d68b560",
+ "bake:lobby_key__unsh": "ddbfd7c760bb6f4b59af1c4740dd843b6ae6dce8",
+ "bake:cab_light__sh": "a5b969fa6025d3f37317b188e1bcbace3fac4559",
+ "bake:cab_light__unsh": "018dd02c7294d35612763c69864d8f43b9d50166",
+ "bake:sun__sh": "587435854b1fa665e2cfcdddc132703514a17e20",
+ "bake:sun__unsh": "484618f554c4677a246aacd143f9db5f6cdc0b2b"
 }

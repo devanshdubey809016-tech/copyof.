@@ -1,16 +1,16 @@
 {
  "dims_xyz_blender": [
-  14,
-  14,
-  14
+  28,
+  28,
+  28
  ],
  "min_blender": [
   -1.3999999523162843,
   -2.1,
   -0.3000000476837158
  ],
- "cell": 0.25,
- "rays": 6,
+ "cell": 0.12,
+ "rays": 12,
  "channels": {
   "0": "cab_light",
   "1": "work_light"

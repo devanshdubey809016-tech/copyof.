@@ -258,12 +258,16 @@ export async function loadEnvironment(stage, kit, base, state = 'default') {
     Lt.layers.enableAll(); Lt.userData = { ...l }; root.add(Lt); lights.push(Lt);
     if (l.mode === 'mask') maskLights.push(Lt);
   }
-  // selectors in three's light order (shadow casters first, stable within type)
-  const ordered = lights.slice().sort((a, b) => (b.castShadow ? 1 : 0) - (a.castShadow ? 1 : 0));
-  const idx = { POINT: 0, SPOT: 0, SUN: 0 };
+  // selectors in three's light order (visible lights only; shadow casters first, stable within type). Call again after hiding lights.
   const chOf = l => { const e = Object.entries(bm.mask_channels).find(([k, v]) => v === l.userData.name); return e ? +e[0] : -1; };
-  for (const Lt of ordered) { const tp = Lt.userData.type; const arr = tp === 'POINT' ? kit.SEL.pt : tp === 'SPOT' ? kit.SEL.sp : kit.SEL.dir; const i = idx[tp]++; const ch = chOf(Lt);
-    arr.value[i].set(ch === 0 ? 1 : 0, ch === 1 ? 1 : 0, ch === 2 ? 1 : 0, ch >= 0 ? 1 : 0); Lt.userData.maskChannel = ch; }
+  function updateSelectors() {
+    for (const a of [kit.SEL.pt, kit.SEL.sp, kit.SEL.dir]) for (const v of a.value) v.set(0, 0, 0, 0);
+    const ordered = lights.filter(l => l.visible).sort((a, b) => (b.castShadow ? 1 : 0) - (a.castShadow ? 1 : 0));
+    const idx = { POINT: 0, SPOT: 0, SUN: 0 };
+    for (const Lt of ordered) { const tp = Lt.userData.type; const arr = tp === 'POINT' ? kit.SEL.pt : tp === 'SPOT' ? kit.SEL.sp : kit.SEL.dir; const i = idx[tp]++; const ch = chOf(Lt);
+      arr.value[i].set(ch === 0 ? 1 : 0, ch === 1 ? 1 : 0, ch === 2 ? 1 : 0, ch >= 0 ? 1 : 0); Lt.userData.maskChannel = ch; }
+  }
+  updateSelectors();
   // key light (strongest mask light) for cel shading / liquid backlight
   const key = maskLights.slice().sort((a, b) => b.intensity * lum(b.color.toArray()) - a.intensity * lum(a.color.toArray()))[0] || lights[0];
   // CPU sampling of the visibility volume (character light level, dust in light)
@@ -277,7 +281,7 @@ export async function loadEnvironment(stage, kit, base, state = 'default') {
   }
   if (key) { kit.TL.uTLdir.value.copy(key.position).normalize(); kit.TL.uTLrad.value.set(...key.color.toArray()).multiplyScalar(key.intensity / 10); }
   T.total = performance.now() - t0;
-  return { root, meta, bakeMeta: bm, probes, lights, maskLights, key, glassObjs, dynamic, meshes, sampleVis, stats, T, mainEnv: probes[0].env };
+  return { root, meta, bakeMeta: bm, probes, lights, maskLights, key, updateSelectors, glassObjs, dynamic, meshes, sampleVis, stats, T, mainEnv: probes[0].env };
 }
 function withEnv(m, kit, probe) { m.envMap = probe.env; const prev = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { prev.call(m, s, r); kit.hybridShader(s, 'none', probe); };
   const pk = m.customProgramCacheKey.bind(m); m.customProgramCacheKey = () => pk() + 'box'; return m; }

@@ -107,6 +107,8 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
   // ---------------- wild walls: hide set geometry for camera positions "inside" a wall (names, or prefixes ending in *)
   for (const pat of shot.hide || []) { const pre = pat.endsWith('*') ? pat.slice(0, -1) : null;
     ctx.scene.traverse(o => { if (o.isMesh && (pre ? (o.name.startsWith(pre) || (o.parent && o.parent.name.startsWith(pre))) : (o.name === pat || (o.parent && o.parent.name === pat)))) o.visible = false; }); }
+  // ---------------- lights not needed by this shot (performance: fewer light loops per pixel); keeps baked light
+  if ((shot.lights_off || []).length) { for (const L of ctx.env.lights) if (shot.lights_off.includes(L.userData.name)) L.visible = false; ctx.env.updateSelectors(); }
   // ---------------- effects
   const fx = createEffects(shot.effects, { scene: ctx.scene, env: ctx.env, fps });
   const grade = shot.grade || {}; ctx.stage.renderer.toneMappingExposure = grade.exposure ?? 1; ctx.stage.outMat.uniforms.uVig.value = grade.vignette ?? 0.25;

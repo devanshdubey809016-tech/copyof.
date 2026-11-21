@@ -81,7 +81,7 @@ P90_CLOSE = (0.702, 0.205, 1.05)         # 1990 cab DOOR CLOSE
 TOWER_N = (0, 1, 0); MACRO_N = (0, -1, 0); N90 = (0, 1, 0)
 SH = []
 
-def shot(id, start, end, env, words, camera, chars=(), objects=(), effects=(), grade=None, transition=None, note='', hide=None):
+def shot(id, start, end, env, words, camera, chars=(), objects=(), effects=(), grade=None, transition=None, note='', hide=None, lights_off=None):
     for ch in chars:     # actions that last to the cut must not ease out before it
         for a in ch.get('actions', []):
             if abs(a.get('t1', 0) - (end - start)) < 1e-6:
@@ -91,6 +91,7 @@ def shot(id, start, end, env, words, camera, chars=(), objects=(), effects=(), g
              grade=g); s['note'] = note
     if transition: s['transition_in'] = transition
     if hide: s['hide'] = hide
+    if lights_off: s['lights_off'] = lights_off
     if env == 'tower' and not any(o['name'] == 'doorA_L' for o in s['objects']):   # open doors sit 3 cm deeper in the pocket (no edge z-fighting)
         s['objects'] += [dict(name=n, keys=[rest_key('tower', n, 0, dpos=(sg * 0.03, 0, 0))]) for n, sg in (('doorA_L', -1), ('doorA_R', 1))]
     SH.append(s)
@@ -141,7 +142,7 @@ shot('s05', 11.08, 15.28, 'lobby1990', 'to stay open long enough for someone usi
      wheelchair_keys('lobby1990', wc_path), [dust_90], grade=dict(exposure=0.8, vignette=0.4), note='from inside the cab: wheelchair rolls in, crutches user follows; doors stay open')
 # S06 15.28-17.86 impatient 1990 commuter
 pr6 = [0.5, 0.82, 1.12, 1.4, 1.7, 1.95, 2.25]
-C90 = (0.82, 0.5)
+C90 = (0.74, 0.5)   # clear of the side handrail (QA: torso 2.5 cm into rail_side_1 at x 0.82)
 shot('s06', 15.28, 17.86, 'lobby1990', 'If an impatient commuter could override that countdown,',
      cam((0, (-0.78, 1.6, 0.85), (0.55, 0.3, 1.35), 48), (2.58, (-0.7, 1.5, 0.9), (0.55, 0.3, 1.38), 44)),
      [dict(id='commuter_1990', path=[dict(t=0, pos=list(C90), yaw=yaw_to(C90, P90_CLOSE))], actions=[dict(type='press', hand='R', target=list(P90_CLOSE), t0=0.25, t1=2.58, times=pr6)],
@@ -160,7 +161,7 @@ shot('s07', 17.86, 21.54, 'lobby1990', 'those heavy steel doors would slam shut 
      grade=dict(exposure=0.8, vignette=0.4), note='lobby side: brass doors slam in front of the crutches user')
 # S08 21.54-24.06 the panel (no redesign)
 shot('s08', 21.54, 24.06, 'panel', 'Instead of redesigning the entire control panel,', cam((0, (0.3, -0.58, 0.95), (0.0, 0.0, 1.0), 33), (2.52, (0.22, -0.55, 1.6), (0.0, 0.0, 1.45), 35)),
-     objects=[dict(name='dc_connector', keys=[rest_key('panel', 'dc_connector', 0)])], transition=dict(type='fade_black', frames=8), note='slow crane up the faceplate')
+     objects=[dict(name='dc_connector', keys=[rest_key('panel', 'dc_connector', 0)]), dict(name='mp_glow_close', keys=[rest_key('panel', 'mp_glow_close', 0, scale=0.001)])], transition=dict(type='fade_black', frames=8), note='slow crane up the faceplate')
 # S09 24.06-26.62 unplugging the wiring
 tech = (0.3, 0.38)
 plug_local = '-0.025,-0.026,0.09'
@@ -178,10 +179,11 @@ shot('s10', 26.62, 28.46, 'tower', 'Today, that switch only works when', cam((0,
      [dict(id='commuter', path=[dict(t=0, pos=list(COMM), yaw=COMM_YAW)], actions=[dict(type='press', hand='R', target=list(T_CLOSE), t0=0.1, t1=1.84, times=pr10)], expr=[dict(t=0, face='worried')])],
      press_keys('tower', 'cab_btn_close', 'cab_glow_close', pr10, TOWER_N), transition=dict(type='fade_black', frames=8), note='3/4 close on panel: presses, doors do not move')
 # S11 28.46-31.64 firefighter override key
-ff_end = (-0.32, 0.48)
+ff_end = (-0.38, 0.52)
 shot('s11', 28.46, 31.64, 'tower', 'a firefighter jams an emergency override key into the panel.', cam((0, (0.06, 1.78, 1.7), (-0.32, 0.3, 1.1), 62), (3.18, (0.04, 1.72, 1.66), (-0.28, 0.3, 1.06), 58)),
      [dict(id='firefighter', path=[dict(t=0, pos=[-0.9, -1.3]), dict(t=1.05, pos=[-0.55, 0.45]), dict(t=1.35, pos=list(ff_end), yaw=yaw_to(ff_end, T_KEY)), dict(t=3.18, pos=list(ff_end), yaw=yaw_to(ff_end, T_KEY))],
            actions=[dict(type='reach', hand='L', target=[T_KEY[0], T_KEY[1] + 0.045, T_KEY[2]], t0=1.05, t1=2.3, ease_in=0.35, ease_out=0.25, pose='grip'),
+                    dict(type='crouch', amount=0.22, t0=1.05, t1=2.4, ease=0.35), dict(type='bend', angle=-18, t0=1.05, t1=2.4, ease=0.35),
                     dict(type='press', hand='L', target=list(T_CLOSE), t0=2.25, t1=3.18, times=[2.55])],
            props=[dict(type='key', hand='L', t0=0, t1=1.6)], expr=[dict(t=0, face='determined')])],
      [dict(name='cab_fire_key', keys=[rest_key('tower', 'cab_fire_key', 0, scale=0.001), rest_key('tower', 'cab_fire_key', 1.59, scale=0.001), rest_key('tower', 'cab_fire_key', 1.6, scale=1.0),
@@ -189,28 +191,28 @@ shot('s11', 28.46, 31.64, 'tower', 'a firefighter jams an emergency override key
      + press_keys('tower', 'cab_btn_close', 'cab_glow_close', [2.55], TOWER_N) + doors('tower', 'doorA_L', 'doorA_R', 0.555, t_close=2.62, dur=0.45), [dust_tower],
      note='firefighter enters, inserts and turns the key, presses DOOR CLOSE: doors close at once')
 # S12 31.64-34.24 behavioral studies (researcher)
-riders = lambda extra_a=(), ex=None: [dict(id='rider_a', path=[dict(t=0, pos=[-0.35, 0.62], yaw=-92)], actions=list(extra_a), expr=ex['a'] if ex else [dict(t=-1, face='worried')]),
-                                     dict(id='rider_b', path=[dict(t=0, pos=[-1.5, 1.62], yaw=-60)], expr=ex['b'] if ex else [dict(t=-1, face='afraid')]),
-                                     dict(id='commuter', path=[dict(t=0, pos=[-0.95, 1.22], yaw=-80)], expr=ex['c'] if ex else [dict(t=-1, face='worried')])]
+riders = lambda extra_a=(), ex=None, cpos=(-0.95, 1.22): [dict(id='rider_a', path=[dict(t=0, pos=[-0.35, 0.62], yaw=-92)], actions=list(extra_a), expr=ex['a'] if ex else [dict(t=-1, face='worried')]),
+                                     dict(id='rider_b', path=[dict(t=0, pos=[-1.65, 1.2], yaw=-60)], expr=ex['b'] if ex else [dict(t=-1, face='afraid')]),
+                                     dict(id='commuter', path=[dict(t=0, pos=list(cpos), yaw=-80)], expr=ex['c'] if ex else [dict(t=-1, face='worried')])]
 shut = doors('tower', 'doorA_L', 'doorA_R', 0.555, start_closed=True)
 shot('s12', 31.64, 34.24, 'tower', 'They kept the button right there on the wall because behavioral studies proved',
      cam((0, (0.03, 1.74, 1.66), (-1.3, 0.55, 1.25), 56), (2.6, (0.0, 1.68, 1.62), (-1.2, 0.6, 1.28), 52)),
      [dict(id='researcher', path=[dict(t=0, pos=[-1.65, 0.5], yaw=30)], actions=[dict(type='gesture', kind='write', hand='both', t0=-1, t1=99), dict(type='look', target=list(T_CLOSE), t0=0, t1=1.4),
                                                                             dict(type='look', target='char:rider_a:head', t0=1.4, t1=2.6), dict(type='nod', t0=2.0, t1=2.5)],
-           props=[dict(type='paper', hand='L')], expr=[dict(t=-1, face='focused')])] + riders(),
-     shut + digits('tower', 'cab', [(0, 5)]), note='doors shut; researcher with clipboard observes the riders and the panel')
+           props=[dict(type='paper', hand='L')], expr=[dict(t=-1, face='focused')])] + riders()[:2],
+     shut + digits('tower', 'cab', [(0, 5)]), lights_off=['sun', 'lobby_key'], note='doors shut; researcher with clipboard observes the riders and the panel')
 # S13 34.24-38.34 anxious riders calmed by the fake button
 shot('s13', 34.24, 38.34, 'tower', 'that giving trapped, anxious riders a fake control calms them down.',
-     cam((0, (0.4, -0.3, 1.78), (-1.0, 1.3, 1.3), 52), (4.1, (0.36, -0.24, 1.74), (-1.0, 1.28, 1.32), 48), near=0.66),
+     cam((0, (-0.2, -0.35, 1.76), (-1.15, 1.4, 1.3), 54), (4.1, (-0.22, -0.3, 1.74), (-1.15, 1.38, 1.32), 50), near=0.55),
      riders([dict(type='press', hand='L', target=list(T_CLOSE), t0=1.9, t1=3.1, times=[2.35], ease_in=0.4), dict(type='look', target=list(T_CLOSE), t0=1.7, t1=3.0)],
             ex=dict(a=[dict(t=-1, face='worried'), dict(t=2.8, face='relieved'), dict(t=3.5, face='smile')], b=[dict(t=-1, face='afraid'), dict(t=3.0, face='smile')],
                     c=[dict(t=-1, face='worried'), dict(t=3.1, face='relieved')])),
-     shut + press_keys('tower', 'cab_btn_close', 'cab_glow_close', [2.35], TOWER_N) + digits('tower', 'cab', [(0, 5)]), hide=FRONT, note='trapped riders, worried; one presses the fake button; everyone relaxes')
+     shut + press_keys('tower', 'cab_btn_close', 'cab_glow_close', [2.35], TOWER_N) + digits('tower', 'cab', [(0, 5)]), hide=FRONT, lights_off=['sun', 'lobby_key'], note='trapped riders, worried; one presses the fake button; everyone relaxes')
 # S14a 38.34-40.56 relief close-up
 shot('s14a', 38.34, 40.56, 'tower', 'Your brain gets a tiny hit of relief', cam((0, (-0.42, -0.32, 1.32), (-0.08, 0.56, 1.5), 46), (2.22, (-0.38, -0.25, 1.33), (-0.08, 0.56, 1.52), 40), near=0.5),
      [dict(id='commuter', path=[dict(t=0, pos=list(COMM), yaw=COMM_YAW)], actions=[dict(type='press', hand='R', target=list(T_CLOSE), t0=0.1, t1=1.2, times=[0.45], ease_in=0.2, ease_out=0.5), dict(type='look', target=[-0.5, 0.3, 2.3], t0=0.7, t1=2.22, ease=0.6, look=True)], blink=False,
            expr=[dict(t=0, face='impatient'), dict(t=0.55, face='relieved')])],
-     press_keys('tower', 'cab_btn_close', 'cab_glow_close', [0.45], TOWER_N, hold=1.6), hide=FRONT, note='face close-up: one press, eyes close in relief')
+     press_keys('tower', 'cab_btn_close', 'cab_glow_close', [0.45], TOWER_N, hold=1.6), hide=FRONT, lights_off=['sun', 'lobby_key'], note='face close-up: one press, eyes close in relief')
 # S14b 40.56-42.06 the click
 shot('s14b', 40.56, 42.06, 'panel', 'just from feeling the click under your thumb.', cam((0, (-0.06, -0.27, 1.17), (0.04, 0.0, 1.12), 30), (1.5, (-0.05, -0.24, 1.16), (0.042, 0.0, 1.12), 27)),
      [dict(id='commuter', path=[dict(t=0, pos=[0.32, -0.35], yaw=129)], actions=[dict(type='press', hand='R', target=list(M_CLOSE), t0=0.0, t1=1.5, times=[0.24], width=0.35, ease_in=0.05)], expr=[dict(t=-1, face='relieved')])],
@@ -238,10 +240,10 @@ pairA = lambda extraC=(), extraW=(): [dict(id='coworker', path=[dict(t=0, pos=[-
                                            expr=[dict(t=-1, face='awkward')])]
 flr = [(0, 1)] + [(0.25 + 0.27 * i, i + 2) for i in range(11)]
 shot('s17a', 47.24, 48.48, 'tower', 'making small talk', cam((0, (-0.25, -0.4, 1.62), (-0.98, 1.3, 1.38), 46), (1.24, (-0.25, -0.36, 1.62), (-0.98, 1.3, 1.4), 43), near=0.62),
-     pairA(), shut + digits('tower', 'cab', flr), hide=FRONT, note='doors closed; coworker chatters, commuter forces a smile')
-flr_b = [(0, 5)] + [(0.05 + 0.24 * i, i + 6) for i in range(7)]
+     pairA(), shut + digits('tower', 'cab', flr), hide=FRONT, lights_off=['sun', 'lobby_key'], note='doors closed; coworker chatters, commuter forces a smile')
+flr_b = [(0, 5)] + [(0.05 + 0.13 * i, i + 6) for i in range(7)]   # reaches 12 on "anyway"
 shot('s17b', 48.48, 50.5, 'tower', 'for twelve floors anyway.', cam((0, (-0.42, 0.78, 1.62), (-0.14, 0.19, 1.64), 34), (2.02, (-0.38, 0.7, 1.64), (-0.14, 0.19, 1.65), 26)),
-     pairA(), shut + digits('tower', 'cab', flr_b), note='the floor display climbs to 12 while the chatter continues off-screen')
+     pairA(), shut + digits('tower', 'cab', flr_b), lights_off=['sun', 'lobby_key'], note='the floor display climbs to 12 while the chatter continues off-screen')
 
 plan = dict(fps=30, width=720, height=1280, output=[1080, 1920], fade_in=0, fade_out=12, title='The Door Close Button Lies', shots=SH)
 json.dump(plan, open(os.path.join(HERE, 'shots.json'), 'w'), indent=1)
