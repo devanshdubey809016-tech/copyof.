@@ -50,3 +50,11 @@
 - **Headwear must read from the back.** Two overlapping caps on the helmet showed a moving seam and a horn-like brim in back/3-4 back
   views. Style boards now get checked at back and 3/4-back angles too.
 - Temporal QA must not dismiss flicker as camera motion without looking at adjacent full-res frames of static regions.
+
+## video_002 (first computer bug, 2026-11-21)
+- Thousands of tiny objects starve the lightmap atlas (0.8 % coverage): mark many-part detail `no_lightmap` (bake_env now warns < 0.2).
+- 2D characters behind the camera projected flipped and huge: sdf2d now skips primitives at/behind the camera plane.
+- Probe every shot before final bakes: most fixes were staging (camera too close, characters between lens and subject, edge-on hero
+  object). Hero props must face the lens (the moth read as a speck edge-on).
+- Writing close-ups: keep the hand right of / below the words being written so the text stays readable; pencil tip just ahead of the hand.
+- Captions: place per shot; recheck on the assembled video (they covered a head and two hands on first pass).

@@ -71,9 +71,9 @@ export const PROPS2D = {
     points(P, h, D) { const F = frame(P, h); return [[F.o.clone().addScaledVector(P.frames.chest.f, 0.06 * D.s), 0.08]]; },
   },
   pencil: {
-    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, -0.02 * s, -0.01 * s), b = F.at(0, 0.1 * s, 0.06 * s);
-      cv.seg(a, b, 0.006 * s, h.color || [0.85, 0.65, 0.12], st.DW); cv.seg(b, F.at(0, 0.115 * s, 0.07 * s), 0.003 * s, [0.2, 0.2, 0.2], 0); },
-    points(P, h, D) { const F = frame(P, h); return [[F.at(0, 0.1 * D.s, 0.06 * D.s), 0.01]]; },
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, 0.075 * s, -0.05 * s), b = F.at(0, -0.01 * s, 0.052 * s);   // held for writing: eraser up/back, tip just ahead of the fingers
+      cv.seg(a, b, 0.006 * s, h.color || [0.85, 0.65, 0.12], st.DW); cv.seg(b, F.at(0, -0.016 * s, 0.062 * s), 0.003 * s, [0.2, 0.2, 0.2], 0); },
+    points(P, h, D) { const F = frame(P, h); return [[F.at(0, -0.01 * D.s, 0.052 * D.s), 0.01]]; },
   },
   flashlight: {
     draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = F.at(0, 0, -0.06 * s), b = F.at(0, 0, 0.1 * s);

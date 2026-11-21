@@ -1,0 +1,259 @@
+{
+ "bakes": {
+  "lab": {
+   "quality": "final",
+   "stages": {
+    "prepare": 3.31,
+    "bake:sun__sh": 250.69,
+    "bake:sun__unsh": 203.53,
+    "bake:desk_lamp__sh": 249.16,
+    "bake:desk_lamp__unsh": 202.5,
+    "bake:room_key__sh": 236.3,
+    "bake:room_key__unsh": 194.34,
+    "bake:ao": 287.15,
+    "export": 38.62,
+    "pano:room": 271.37,
+    "pano:panels": 269.7,
+    "pano:desk": 277.47,
+    "visvol": 25.36,
+    "bake:indirect": 321.82,
+    "bake:direct": 147.86
+   },
+   "total_s": 2979.2
+  },
+  "museum": {
+   "quality": "final",
+   "stages": {
+    "prepare": 2.47,
+    "bake:hero_spot__sh": 192.34,
+    "bake:hero_spot__unsh": 110.04,
+    "bake:visitor_key__sh": 197.53,
+    "bake:visitor_key__unsh": 108.72,
+    "bake:ao": 223.22,
+    "export": 101.31,
+    "pano:gallery": 455.81,
+    "pano:vitrine": 1080.52,
+    "visvol": 7.71,
+    "bake:indirect": 214.73,
+    "bake:direct": 137.39
+   },
+   "total_s": 2831.8
+  },
+  "relay": {
+   "quality": "final",
+   "stages": {
+    "prepare": 1.74,
+    "bake:inspection_lamp__sh": 183.75,
+    "bake:inspection_lamp__unsh": 125.2,
+    "bake:ao": 204.32,
+    "export": 41.95,
+    "pano:panel": 242.79,
+    "visvol": 0.16,
+    "bake:indirect": 139.31,
+    "bake:direct": 94.18
+   },
+   "total_s": 1033.4
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "env": "lab",
+   "frames": 72,
+   "render_avg": 18.245,
+   "render_med": 18.119,
+   "render_min": 14.784,
+   "render_max": 21.571,
+   "total_s": 1347.8,
+   "init_s": 26.73,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s02",
+   "env": "relay",
+   "frames": 102,
+   "render_avg": 5.747,
+   "render_med": 5.735,
+   "render_min": 3.805,
+   "render_max": 8.411,
+   "total_s": 605.3,
+   "init_s": 10.84,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s03",
+   "env": "lab",
+   "frames": 165,
+   "render_avg": 6.74,
+   "render_med": 5.704,
+   "render_min": 3.141,
+   "render_max": 12.443,
+   "total_s": 1144.7,
+   "init_s": 15.45,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s04",
+   "env": "lab",
+   "frames": 60,
+   "render_avg": 7.301,
+   "render_med": 7.195,
+   "render_min": 5.795,
+   "render_max": 9.212,
+   "total_s": 458.1,
+   "init_s": 14.92,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s05",
+   "env": "lab",
+   "frames": 57,
+   "render_avg": 10.131,
+   "render_med": 10.621,
+   "render_min": 5.872,
+   "render_max": 15.027,
+   "total_s": 608.2,
+   "init_s": 23.1,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s06",
+   "env": "relay",
+   "frames": 82,
+   "render_avg": 7.065,
+   "render_med": 6.971,
+   "render_min": 4.749,
+   "render_max": 9.324,
+   "total_s": 599.5,
+   "init_s": 12.62,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s07",
+   "env": "relay",
+   "frames": 68,
+   "render_avg": 6.385,
+   "render_med": 6.132,
+   "render_min": 4.143,
+   "render_max": 9.189,
+   "total_s": 454.4,
+   "init_s": 12.6,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s08",
+   "env": "lab",
+   "frames": 87,
+   "render_avg": 11.377,
+   "render_med": 10.428,
+   "render_min": 7.854,
+   "render_max": 16.901,
+   "total_s": 1024.5,
+   "init_s": 24.55,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s09",
+   "env": "lab",
+   "frames": 69,
+   "render_avg": 13.883,
+   "render_med": 13.865,
+   "render_min": 10.769,
+   "render_max": 16.363,
+   "total_s": 995.5,
+   "init_s": 27.85,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s10",
+   "env": "lab",
+   "frames": 67,
+   "render_avg": 15.069,
+   "render_med": 15.2,
+   "render_min": 8.737,
+   "render_max": 18.752,
+   "total_s": 1046.6,
+   "init_s": 25.7,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s11",
+   "env": "lab",
+   "frames": 83,
+   "render_avg": 12.565,
+   "render_med": 13.316,
+   "render_min": 4.498,
+   "render_max": 17.656,
+   "total_s": 1084.1,
+   "init_s": 26.82,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s12a",
+   "env": "lab",
+   "frames": 61,
+   "render_avg": 8.999,
+   "render_med": 9.359,
+   "render_min": 5.93,
+   "render_max": 11.503,
+   "total_s": 570.8,
+   "init_s": 15.08,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s12b",
+   "env": "lab",
+   "frames": 124,
+   "render_avg": 12.068,
+   "render_med": 10.705,
+   "render_min": 4.27,
+   "render_max": 19.105,
+   "total_s": 1534.3,
+   "init_s": 22.05,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s13",
+   "env": "lab",
+   "frames": 81,
+   "render_avg": 13.212,
+   "render_med": 13.251,
+   "render_min": 8.538,
+   "render_max": 16.306,
+   "total_s": 1112.6,
+   "init_s": 28.45,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "id": "s14",
+   "env": "museum",
+   "frames": 112,
+   "render_avg": 10.742,
+   "render_med": 9.869,
+   "render_min": 5.983,
+   "render_max": 16.686,
+   "total_s": 1231.2,
+   "init_s": 15.69,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  }
+ ],
+ "assembly": {
+  "stage": "upscale_encode",
+  "exit": 0,
+  "wall_s": 64.461,
+  "cpu_seconds": 120.51,
+  "avg_cpu_util_pct": 93.5,
+  "peak_rss_mb": 394.1,
+  "peak_pss_mb": 389.6,
+  "peak_system_delta_mb": 317.8,
+  "cores": 2
+ },
+ "sequence_s": 2.89,
+ "totals": {
+  "frames": 1290,
+  "render_s": 13817.6,
+  "avg_frame_s": 10.356,
+  "bake_s": 6844.4,
+  "encode_s": 64.461
+ }
+}

@@ -17,3 +17,11 @@ Engine commit f6f1412. Follow documentation/PRODUCTION_GUIDE.md. Update this fil
 
 ## Next action
 - Run intake.
+
+
+## Delivered 2026-11-21 — final/video_002_first_computer_bug.mp4 (git-ignored)
+Environments: lab (Harvard Computation Lab 1947, Mark II panels A–K, desk + logbook, chalkboard), relay (Panel F macro, relay #70 + moth),
+museum (vitrine with the logbook page). Characters: frank, ruth, walter, press, visitor. 15 shots, 1290 frames, captions burnt in.
+QA: no problems; warnings = VO true peak +0.1 dBTP (VO unaltered), fade-to-black frame 1178 (intended), ruth seated thighs 1.5 cm into the
+chair seat (not visible). Known: s13 rendered before the logbook moth was turned head-up (moth ~10 px there, not noticeable).
+Rendering: software (SwiftShader), 13 818 s render + 6 844 s bakes on 2 CPU cores.

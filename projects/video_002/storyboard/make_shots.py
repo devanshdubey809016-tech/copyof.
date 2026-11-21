@@ -50,13 +50,17 @@ CHAIR = (-2.6, -0.68, 0.48)
 SEAT = [CHAIR[0], CHAIR[1], CHAIR[2] + 0.03]
 MOTH_LAB = REST('lab', 'moth_lab')['loc'] if 'lab' in META else [-2.714, -1.533, 0.781]
 WORDS = [REST('lab', f'word_{i}')['loc'] for i in range(7)] if 'lab' in META else [[-2.6, -1.5, 0.78]] * 7
+def wtg(i):   # writing hand just right of (and below) the end of word i, so the written words stay readable
+    xe = (WORDS[i][0] + WORDS[i + 1][0]) / 2 if i < 6 else WORDS[6][0] - 0.014
+    return [xe - 0.03, WORDS[i][1] + 0.075, WORDS[i][2] + 0.03]
 dust_lab = dict(type='dust', box=[-5.5, 4.5, -4.0, 4.0, 0.2, 3.6], count=420, strength=1.3, ambient=0.08)
 dust_relay = dict(type='dust', box=[-0.6, 0.6, -0.8, -0.02, 0.8, 1.8], count=160, strength=0.8, ambient=0.05)
 dust_mus = dict(type='dust', box=[-1.5, 1.5, -2.5, 1.0, 0.3, 3.0], count=160, strength=0.9, ambient=0.04)
 FRANK_PANEL = (-0.32, 2.82)
 lab_still = lambda extra=(): [dict(name='alarm_glow', keys=[hidden('lab', 'alarm_glow')])] + list(extra)
 words_hidden = [dict(name=f'word_{i}', keys=[hidden('lab', f'word_{i}')]) for i in range(7)]
-desk_final = [dict(name='moth_lab', keys=[rest_key('lab', 'moth_lab', 0)]), dict(name='tape_lab', keys=[rest_key('lab', 'tape_lab', 0)])]
+MROT = [0, 0, 0]      # head toward the top of the page (as in the real log and the museum page)
+desk_final = [dict(name='moth_lab', keys=[key(0, MOTH_LAB, MROT)]), dict(name='tape_lab', keys=[rest_key('lab', 'tape_lab', 0)])]
 desk_empty = [dict(name='moth_lab', keys=[hidden('lab', 'moth_lab')]), dict(name='tape_lab', keys=[hidden('lab', 'tape_lab')])]
 tw_hidden = [dict(name='tweezers_lab', keys=[hidden('lab', 'tweezers_lab')])]
 
@@ -98,7 +102,7 @@ shot('s04', 11.30, 13.30, 'lab', 'Suddenly, something went wrong.',
                                                                         dict(type='gesture', kind='hand_up', hand='both', t0=t_wr + 0.1, t1=99, ease=0.2)],
            expr=[dict(t=-1, face='focused'), dict(t=t_wr + 0.05, face='surprised')])],
      [dict(name='alarm_glow', keys=alarm), dict(name='tape_strip', keys=[rest_key('lab', 'tape_strip', 0, dpos=(-0.25, 0, 0)), rest_key('lab', 'tape_strip', t_wr, dpos=(0.0, 0, 0)), rest_key('lab', 'tape_strip', 2.0, dpos=(0.0, 0, 0))])]
-     + desk_empty + words_hidden + tw_hidden, [dust_lab], caption=dict(y=0.20), note='across the console: the red alarm lamp blinks, the paper tape stops, Ruth startled')
+     + desk_empty + words_hidden + tw_hidden, [dust_lab], caption=dict(y=0.12), note='across the console: the red alarm lamp blinks, the paper tape stops, Ruth startled')
 
 # S05 13.30-(trapped)  "After investigating, they discovered a moth"
 t_trap = word_t('trapped', 13.3); t_moth = word_t('moth', 13.3) - 13.30
@@ -141,7 +145,7 @@ R_tw = Rz(205) @ Rx(48)
 def tw_at(t, p_tip, R=R_tw): return key(t, p_tip - R @ TIP, eul(R))
 path08 = [(0.0, ML + [0.16, -0.10, 0.16]), (0.9, ML + [0.03, -0.01, 0.035]), (1.25, ML + [0, 0, 0.004]), (1.45, ML + [0, 0, 0.004]), (2.0, ML + [0.12, -0.08, 0.14]), (d08, ML + [0.2, -0.12, 0.2])]
 tw_keys = [tw_at(t, p) for t, p in path08]
-moth_keys = [key(t, p + [0, 0, -0.002], REST('lab', 'moth_lab')['rot_deg']) for t, p in path08[:3]] + [rest_key('lab', 'moth_lab', 1.3)]
+moth_keys = [key(t, p + [0, 0, -0.002], MROT) for t, p in path08[:3]] + [key(1.3, MOTH_LAB, MROT)]
 tape_keys = [hidden('lab', 'tape_lab', 0), hidden('lab', 'tape_lab', 1.6), rest_key('lab', 'tape_lab', 1.61, dpos=(0.07, -0.02, 0.03)), rest_key('lab', 'tape_lab', 2.05, dpos=(0, 0, 0.002)), rest_key('lab', 'tape_lab', 2.2)]
 shot('s08', 20.20, 23.10, 'lab', 'they taped the dead moth into their logbook.',
      cam((0, (-2.69, -1.27, 1.12), (-2.70, -1.53, 0.78), 40), (d08, (-2.70, -1.31, 1.08), (-2.71, -1.535, 0.78), 34)),
@@ -154,7 +158,7 @@ ruth_seated = lambda extra=(), expr=None, props=(): dict(id='ruth', path=[dict(t
                                                         props=list(props), expr=expr or [dict(t=-1, face='smile')])
 shot('s09', 23.10, 25.40, 'lab', 'And someone wrote a hilarious note beside it.',
      cam((0, (-2.55, -3.35, 1.45), (-2.6, -0.9, 1.15), 42), (2.3, (-2.56, -3.25, 1.44), (-2.6, -0.9, 1.15), 39)),
-     [ruth_seated([dict(type='gesture', kind='write', hand='R', t0=0.3, t1=99, ease=0.3), dict(type='look', target=[-2.7, -1.45, 0.78], t0=-1, t1=99)], [dict(t=-1, face='smile'), dict(t=1.0, face='happy')], [dict(type='pencil', hand='R')]),
+     [ruth_seated([dict(type='reach', hand='R', target=wtg(0), t0=0.1, t1=99, ease=0.35, pose='grip')] + [dict(type='reach', hand='R', target=wtg(i), t0=0.3 + 0.32 * i, t1=99, ease=0.3, pose='grip') for i in range(1, 6)] + [dict(type='look', target=[-2.7, -1.45, 0.78], t0=-1, t1=99)], [dict(t=-1, face='smile'), dict(t=1.0, face='happy')], [dict(type='pencil', hand='R')]),
       dict(id='frank', path=[dict(t=0, pos=[-3.05, -0.5], yaw=-70)], actions=[dict(type='look', target=[-2.7, -1.45, 0.78], t0=-1, t1=99), dict(type='gesture', kind='hips', hand='both', t0=-1, t1=99)], expr=[dict(t=-1, face='laugh')], talk=[[0.4, 1.6]]),
       dict(id='walter', path=[dict(t=0, pos=[-2.12, -0.45], yaw=-112)], actions=[dict(type='look', target=[-2.7, -1.45, 0.78], t0=-1, t1=99), dict(type='gesture', kind='chin', hand='L', t0=-1, t1=99)], expr=[dict(t=-1, face='smile')])],
      lab_still(desk_final + words_hidden + tw_hidden), [dust_lab], caption=dict(y=0.20), note='front of the desk: Ruth writes, Frank laughs, Walter strokes his chin')
@@ -166,8 +170,7 @@ wk = []
 for i in range(7):
     ks = [hidden('lab', f'word_{i}', 0), hidden('lab', f'word_{i}', wt[i] - 0.01), rest_key('lab', f'word_{i}', wt[i] + 0.12)]
     wk.append(dict(name=f'word_{i}', keys=ks))
-wtg = lambda i: [WORDS[i][0] - 0.01, WORDS[i][1] + 0.05, WORDS[i][2] + 0.03]
-reach_w = [dict(type='reach', hand='R', target=wtg(0), t0=-1, t1=99, ease=0.01, pose='grip'), dict(type='bend', angle=12, t0=-1, t1=99, ease=0.01)] + \
+reach_w = [dict(type='reach', hand='R', target=wtg(0), t0=-1, t1=99, ease=0.01, pose='grip')] + \
           [dict(type='reach', hand='R', target=wtg(i), t0=wt[i] - 0.2, t1=(wt[i + 1] if i < 6 else 99) + 0.12, ease=0.2, pose='grip') for i in range(1, 7)]
 shot('s10', 25.40, 27.62, 'lab', '"First actual case of bug being found."',
      cam((0, (-2.635, -1.16, 1.58), (-2.645, -1.5, 0.78), 30), (2.22, (-2.64, -1.18, 1.54), (-2.648, -1.505, 0.78), 27)),
@@ -176,13 +179,13 @@ shot('s10', 25.40, 27.62, 'lab', '"First actual case of bug being found."',
 
 # S11 27.62-30.40 "That's right. An actual bug had been found inside a computer."
 shot('s11', 27.62, 30.40, 'lab', "That's right. An actual bug had been found inside a computer.",
-     cam((0, (-0.75, -3.35, 1.6), (-2.5, -1.1, 1.2), 40), (2.78, (-0.82, -3.25, 1.58), (-2.5, -1.1, 1.2), 37)),
+     cam((0, (-0.95, -3.25, 1.58), (-2.35, -0.95, 1.2), 42), (2.78, (-1.0, -3.15, 1.57), (-2.35, -0.95, 1.2), 39)),
      [ruth_seated([dict(type='look', target='char:walter:head', t0=-1, t1=99)], [dict(t=-1, face='laugh')]),
-      dict(id='walter', path=[dict(t=0, pos=[-1.82, -1.42], yaw=178)], props=[dict(type='magnifier', hand='R')],
-           actions=[dict(type='reach', hand='R', target=[-2.42, -1.52, 0.98], t0=-1, t1=99, ease=0.01, pose='grip'), dict(type='bend', angle=16, t0=-1, t1=99, ease=0.01), dict(type='look', target=list(MOTH_LAB), t0=-1, t1=1.6, ease=0.55), dict(type='look', target='camera', t0=1.05, t1=99, ease=0.55)],
+      dict(id='walter', path=[dict(t=0, pos=[-1.85, -1.02], yaw=-172)], props=[dict(type='magnifier', hand='R')],
+           actions=[dict(type='reach', hand='R', target=[-2.42, -1.5, 1.0], t0=-1, t1=99, ease=0.01, pose='grip'), dict(type='bend', angle=8, t0=-1, t1=99, ease=0.01), dict(type='look', target=list(MOTH_LAB), t0=-1, t1=1.6, ease=0.55), dict(type='look', target='camera', t0=1.05, t1=99, ease=0.55)],
            expr=[dict(t=-1, face='surprised'), dict(t=1.2, face='laugh')], talk=[[1.4, 2.6]]),
       dict(id='frank', path=[dict(t=0, pos=[-3.25, -0.5], yaw=-60)], actions=[dict(type='gesture', kind='clap', hand='both', t0=0.6, t1=99, ease=0.2)], expr=[dict(t=-1, face='laugh')])],
-     lab_still(desk_final + [dict(name=f'word_{i}', keys=[rest_key('lab', f'word_{i}', 0)]) for i in range(7)] + tw_hidden), [dust_lab], caption=dict(y=0.82),
+     lab_still(desk_final + [dict(name=f'word_{i}', keys=[rest_key('lab', f'word_{i}', 0)]) for i in range(7)] + tw_hidden), [dust_lab], caption=dict(y=0.12),
      note='Walter studies the moth through his magnifier, then laughs at the camera; Ruth and Frank laugh')
 
 # S12a 30.40-32.42 "The funny part is that the word "bug" was already being used"
@@ -192,7 +195,7 @@ shot('s12a', 30.40, s12b0, 'lab', 'The funny part is that the word "bug" was alr
      [dict(id='walter', path=[dict(t=0, pos=[-4.55, -1.85], yaw=-140)], props=[dict(type='book', hand='R', color=[0.32, 0.10, 0.07])],
            actions=[dict(type='hold', hand='R', at=[0.1, -0.22, 0.30], t0=-1, t1=99), dict(type='gesture', kind='explain', hand='L', t0=0.2, t1=99, ease=0.3), dict(type='look', target='camera', t0=-1, t1=99)],
            expr=[dict(t=-1, face='smile'), dict(t=0.9, face='happy')], talk=[[0.2, 1.8]])],
-     lab_still(desk_final + words_hidden + tw_hidden), [dust_lab], caption=dict(y=0.80), note='by the bookshelf: Walter holds up an old book of letters and explains')
+     lab_still(desk_final + words_hidden + tw_hidden), [dust_lab], caption=dict(y=0.14), note='by the bookshelf: Walter holds up an old book of letters and explains')
 
 # S12b 32.42-36.55 "for technical problems long before this incident."  close on the 1878 letter: "Bugs"
 shot('s12b', s12b0, 36.55, 'lab', 'for technical problems long before this incident.',
@@ -215,9 +218,9 @@ shot('s13', 36.55, 39.25, 'lab', 'But this little moth helped make the connectio
 # S14 39.25-43.00 "And that's how one insect became part of computer history."  museum
 MOTH_MUS = [0.164, 0.08, 1.05]
 shot('s14', 39.25, 43.0, 'museum', 'And that\'s how one insect became part of computer history.',
-     cam((0, (1.1, -1.85, 1.6), (-0.1, 0.0, 1.15), 44), (1.6, (0.75, -1.25, 1.52), (0.0, 0.02, 1.1), 38), (3.75, (0.36, -0.5, 1.45), (MOTH_MUS[0] - 0.02, MOTH_MUS[1] - 0.02, MOTH_MUS[2]), 30)),
-     [dict(id='visitor', path=[dict(t=0, pos=[-0.5, -0.62], yaw=48)], actions=[dict(type='bend', angle=16, t0=0.3, t1=99, ease=0.8), dict(type='look', target=list(MOTH_MUS), t0=-1, t1=99)], expr=[dict(t=-1, face='smile'), dict(t=1.8, face='surprised')])],
-     [], [dust_mus], transition=dict(type='fade_black', frames=10), caption=dict(y=0.80), note='a present-day visitor leans over the vitrine; the camera settles on the taped moth')
+     cam((0, (0.55, -2.15, 1.6), (-0.18, 0.0, 1.2), 44), (1.6, (0.55, -1.35, 1.55), (-0.02, 0.02, 1.12), 40), (3.75, (0.36, -0.5, 1.45), (MOTH_MUS[0] - 0.02, MOTH_MUS[1] - 0.02, MOTH_MUS[2]), 30)),
+     [dict(id='visitor', path=[dict(t=0, pos=[-0.3, -0.52], yaw=62)], actions=[dict(type='bend', angle=16, t0=0.3, t1=99, ease=0.8), dict(type='look', target=list(MOTH_MUS), t0=-1, t1=99)], expr=[dict(t=-1, face='smile'), dict(t=1.8, face='surprised')])],
+     [], [dust_mus], transition=dict(type='fade_black', frames=10), caption=dict(y=0.13), note='a present-day visitor leans over the vitrine; the camera settles on the taped moth')
 
 plan = dict(fps=30, width=720, height=1280, output=[1080, 1920], fade_in=0, fade_out=14, title='The First Computer Bug', captions=dict(style='video_002'), shots=SH)
 json.dump(plan, open(os.path.join(HERE, 'shots.json'), 'w'), indent=1)
