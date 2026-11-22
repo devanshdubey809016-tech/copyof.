@@ -13,3 +13,6 @@ production_engine/studio/characters/*.json
 production_engine/studio/storyboard/shots.json
 projects/*/analysis/_vo16k.wav
 .DS_Store
+
+# music scratch wavs (the mp3 + cue sheet are kept)
+**/audio/*.wav

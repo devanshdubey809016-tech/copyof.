@@ -25,3 +25,6 @@ museum (vitrine with the logbook page). Characters: frank, ruth, walter, press, 
 QA: no problems; warnings = VO true peak +0.1 dBTP (VO unaltered), fade-to-black frame 1178 (intended), ruth seated thighs 1.5 cm into the
 chair seat (not visible). Known: s13 rendered before the logbook moth was turned head-up (moth ~10 px there, not noticeable).
 Rendering: software (SwiftShader), 13 818 s render + 6 844 s bakes on 2 CPU cores.
+
+## Audio (2026-11-22)
+- Music-only MP3 delivered to the user for their editor: audio/video_002_music.mp3 (43.0 s), cue sheet audio/music_cue.json. No SFX by the user's request; video not re-assembled.

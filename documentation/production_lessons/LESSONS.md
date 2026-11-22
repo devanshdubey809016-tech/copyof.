@@ -71,3 +71,11 @@
 - Characters standing on a raised deck: honour `ground_height` in every character kind (the elephant first rendered at water level).
 - `visvol` bounds default to the lightmapped receivers: give large outdoor sets an explicit `visvol_box` (else far shadows clamp wrongly).
 - Probe names must not collide with object names (Blender renamed 'street' to 'street.001').
+## audio (2026-11-22)
+- Videos 001/002 shipped without music/SFX because the pipeline only mixed the voiceover. Music + SFX are now mandatory: `tools/make_music.py`
+  (cue sheet -> synthesised, royalty-free bed, -28 LUFS) and `audio/sfx_synth.py` (24 effects); `assemble.py` mixes them with the voiceover
+  (limiter 0.99 only trims a VO peak that would otherwise clip; voiceover timing/gain unchanged) and reports a MANDATORY problem if missing.
+- Music is composed from the timing sheet: one section per beat, sparse under key quoted lines, riser into the "something went wrong" beat.
+  Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
+- Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
+- Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).

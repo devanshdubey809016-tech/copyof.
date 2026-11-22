@@ -21,3 +21,6 @@ Engine: production engine v1 + video_001 extensions (run gait, press IK, seated 
 
 ## Next action
 Delivered v2. Apply user feedback if any (re-render only affected shots: renders are not in git — regenerate with render_shot.py).
+
+## Audio (2026-11-22)
+- Music-only MP3 delivered to the user for their editor: audio/video_001_music.mp3 (50.47 s), cue sheet audio/music_cue.json. No SFX by the user's request; video not re-assembled.
