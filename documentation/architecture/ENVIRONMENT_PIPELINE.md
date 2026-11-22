@@ -21,7 +21,7 @@ sides (shades, bowls, awnings) need `thickness` (one lightmap texel per face oth
 `baked` = entirely in the lightmap (area lights, fills, bounce cards), `realtime` = unbaked effects lights (flicker, muzzle
 flash; they cast no shadows from static geometry — use sparingly). World/sky light is always baked.
 **States**: lights/emissives with `states=[...]` and `energy_<state>` overrides give alternative lighting (day/night, lamp on/off)
-baked into `bake/<state>/`.
+baked into `bake/<state>/`. `K.world_state(state, color, strength)` gives a state its own sky light (storm / night / morning).
 
 ## Bake stages (`bake_env.py ENV_DIR --quality draft|final --state S --stage ...`)
 | stage | output | notes |
@@ -33,6 +33,8 @@ baked into `bake/<state>/`.
 | visvol | `visvol.u8.bin` | per mask light visibility on a 3D grid (BVH rays, soft) for DYNAMIC objects, dust, character light level |
 
 Quality presets: draft (lm 512, masks 1024, low spp) for layout; final (lm 1024, masks 2048, pano 1024×512 @128) for delivery.
+Run every stage of a package with the same `--quality` (the prepare hash includes it: a draft stage after final bakes re-prepares and
+invalidates them). Large sets: `--vv-cell 0.25` coarsens only the visibility volume.
 Everything is cached by content hash: unchanged environments never re-bake. Large environments: split into several env packages
 or raise mask size; check `scene_meta.json → lm_coverage` and texel density on probe frames.
 

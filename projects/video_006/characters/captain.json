@@ -1,0 +1,99 @@
+{
+ "id": "captain",
+ "height": 1.8,
+ "build": {
+  "shoulders": 1.08,
+  "hips": 1.04,
+  "head": 1.02
+ },
+ "palette": {
+  "skin": [
+   0.93,
+   0.76,
+   0.64
+  ],
+  "skinShade": [
+   0.75,
+   0.57,
+   0.47
+  ],
+  "shoe": [
+   0.08,
+   0.08,
+   0.09
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.78,
+   0.78,
+   0.76
+  ]
+ },
+ "headwear": {
+  "type": "officer",
+  "color": [
+   0.95,
+   0.95,
+   0.93
+  ],
+  "shade": [
+   0.74,
+   0.75,
+   0.76
+  ],
+  "band": [
+   0.05,
+   0.05,
+   0.07
+  ],
+  "badge": [
+   0.92,
+   0.72,
+   0.2
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.09,
+   0.12,
+   0.22
+  ],
+  "shade": [
+   0.05,
+   0.07,
+   0.14
+  ],
+  "buttons": 4,
+  "lapels": true,
+  "collar": "shirt",
+  "collarColor": [
+   0.95,
+   0.95,
+   0.93
+  ],
+  "epaulettes": true,
+  "epauletteColor": [
+   0.92,
+   0.72,
+   0.2
+  ],
+  "hem": 0.62
+ },
+ "sleeves": "long",
+ "pants": [
+  0.08,
+  0.1,
+  0.18
+ ],
+ "boots": true,
+ "_note": "ship's master: navy double-breasted jacket, gold buttons + epaulettes, white peaked cap, grey beard",
+ "sleeveColor": [
+  0.09,
+  0.12,
+  0.22
+ ]
+}

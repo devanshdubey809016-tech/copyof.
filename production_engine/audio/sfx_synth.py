@@ -7,7 +7,7 @@
 Timeline entries (storyboard/shots.json): in a shot  "sfx": [ {"f": 12, "kind": "click", "gain_db": -6, "pan": 0.0, "pitch": 1.0}, ... ]
 (f = frame inside the shot) or master-level  "sfx": [ {"t": 12.4, "kind": ...} ] (seconds). Put each effect on the visible action frame.
 Kinds: click relay tick button thock whoosh thud impact door_slide ding beep alarm paper tape shutter footstep scratch knock pop buzz chime
-       clack drawer typing
+       clack drawer typing wind rain wave thunder gush creak squeak cheer splash horn (long ones take params: {"d": seconds})
 Gain: effects are generated at about -14 dBFS peak; gain_db is relative to that. Narration stays dominant: use -6..-14 in the plan."""
 import numpy as np
 from scipy import signal
@@ -147,9 +147,88 @@ def typing(p=1.0, count=8):
     n = int((0.12 * count + 0.1) * SR); return sum(_shift(_click(p * (0.8 + 0.4 * _rng.random()), 1100, 0.025), i * 0.12 + 0.02 * _rng.random(), n) for i in range(int(count)))
 
 
+# ---- weather / water / ship (video_006)
+def _env(n, a=0.05, r=0.3):
+    t = np.arange(n) / SR; d = n / SR
+    return np.clip(t / max(a, 1e-3), 0, 1) * np.clip((d - t) / max(r, 1e-3), 0, 1)
+
+
+def wind(p=1.0, d=3.0):
+    """storm wind: band-limited noise with slow gusts and a moaning resonance"""
+    n = int(d * SR); t = np.arange(n) / SR; x = _noise(n)
+    g = 0.55 + 0.45 * np.sin(2 * np.pi * 0.31 * t * p + 1.3) * np.sin(2 * np.pi * 0.17 * t + 0.4)
+    y = _bp(x, 180 * p, 900 * p) * g + 0.5 * _bp(x, 300 * p * (1 + 0.2 * np.sin(2 * np.pi * 0.2 * t))[0], 420 * p) * g ** 2
+    return y * _env(n, 0.4, 0.6)
+
+
+def rain(p=1.0, d=3.0):
+    n = int(d * SR); x = _hp(_noise(n), 2500 * p) * 0.6 + _bp(_noise(n), 600, 2000) * 0.25
+    drops = (_rng.random(n) > 0.9993) * _rng.random(n); x += _hp(np.convolve(drops, np.exp(-np.arange(200) / 30.0))[:n], 1500) * 3
+    return x * _env(n, 0.3, 0.5)
+
+
+def wave(p=1.0, d=2.2):
+    """a breaking wave / green water over a deck: rising roar, crash, hiss tail"""
+    n = int(d * SR); t = np.arange(n) / SR; x = _noise(n)
+    env = np.clip(t / 0.25, 0, 1) ** 2 * np.exp(-np.maximum(t - 0.3, 0) / (0.55 * d / 2.2))
+    y = _lp(x, 900 * p) * env * 1.2 + _hp(x, 2500) * env * 0.35 + _lp(x, 160) * np.exp(-t / 0.35) * 1.5
+    return y
+
+
+def thunder(p=1.0, d=3.5):
+    n = int(d * SR); t = np.arange(n) / SR; x = _noise(n)
+    crack = _hp(x, 1200) * np.exp(-t / 0.06) * 0.7
+    rumble = _lp(x, 140 * p) * (np.exp(-t / 1.1) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 1.7 * t)))) * 4
+    return crack + rumble
+
+
+def gush(p=1.0, d=2.0):
+    """water forced in through valves / pipes: pressured roar with bubbling"""
+    n = int(d * SR); t = np.arange(n) / SR; x = _noise(n)
+    bub = np.sin(2 * np.pi * (180 + 120 * _lp(_noise(n), 8) * 40) * t) * 0.15
+    return (_bp(x, 250 * p, 2200 * p) + 0.4 * _lp(x, 200) + bub) * _env(n, 0.08, 0.4)
+
+
+def creak(p=1.0, d=1.2):
+    """steel hull groan (low, slow pitch bend)"""
+    n = int(d * SR); t = np.arange(n) / SR; f = 70 * p * (1 + 0.25 * np.sin(2 * np.pi * 0.6 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR; y = np.sign(np.sin(ph)) * 0.3 + np.sin(ph * 2.01) * 0.4
+    return _bp(y + 0.2 * _noise(n), 60, 900) * _env(n, 0.2, 0.4)
+
+
+def squeak(p=1.0, d=0.5):
+    """valve wheel / stiff metal turning"""
+    n = int(d * SR); t = np.arange(n) / SR; f = 900 * p * (1 + 0.3 * t / d)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * _env(n, 0.03, 0.1) + 0.3 * _bp(_noise(n), 2000, 5000) * _env(n, 0.02, 0.1)
+
+
+def cheer(p=1.0, d=1.8):
+    """small crew cheering: several formant-shaped voices (no words)"""
+    n = int(d * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for k in range(6):
+        f0 = (130 + 35 * k) * p * (1 + 0.08 * np.sin(2 * np.pi * (0.7 + 0.3 * k) * t)); ph = 2 * np.pi * np.cumsum(f0) / SR
+        src = sum(np.sin(ph * h) / h for h in range(1, 12)); v = _bp(src, 500 + 60 * k, 1400 + 120 * k) + 0.6 * _bp(src, 220, 700)
+        y += v * _env(n, 0.05 + 0.04 * k, 0.4) * (0.7 + 0.3 * np.sin(2 * np.pi * 2.1 * t + k))
+    return y + 0.15 * _bp(_noise(n), 800, 3000) * _env(n, 0.1, 0.4)
+
+
+def splash(p=1.0, d=0.8):
+    n = int(d * SR); t = np.arange(n) / SR; x = _noise(n)
+    return _bp(x, 400 * p, 4000 * p) * np.exp(-t / 0.18) + 0.5 * _lp(x, 300) * np.exp(-t / 0.08)
+
+
+def horn(p=1.0, d=1.6):
+    """ship's whistle / horn: low brassy chord"""
+    n = int(d * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for f in (110 * p, 138.6 * p, 165 * p):
+        ph = 2 * np.pi * np.cumsum(f * (1 + 0.004 * np.sin(2 * np.pi * 5 * t))) / SR; y += sum(np.sin(ph * h) / h ** 1.2 for h in range(1, 14))
+    return _lp(y, 1800) * _env(n, 0.12, 0.35)
+
+
 KINDS = dict(click=click, relay=relay, tick=tick, button=button, thock=thock, whoosh=whoosh, thud=thud, impact=impact, door_slide=door_slide, ding=ding,
              beep=beep, alarm=alarm, paper=paper, tape=tape, shutter=shutter, footstep=footstep, scratch=scratch, knock=knock, pop=pop, buzz=buzz,
-             chime=chime, clack=clack, drawer=drawer, typing=typing)
+             chime=chime, clack=clack, drawer=drawer, typing=typing,
+             wind=wind, rain=rain, wave=wave, thunder=thunder, gush=gush, creak=creak, squeak=squeak, cheer=cheer, splash=splash, horn=horn)
 
 
 def render(kind, pitch=1.0, **kw):

@@ -1,0 +1,76 @@
+{
+ "id": "sailor3",
+ "height": 1.78,
+ "build": {
+  "shoulders": 1.06,
+  "hips": 1.02
+ },
+ "palette": {
+  "skin": [
+   0.93,
+   0.76,
+   0.64
+  ],
+  "skinShade": [
+   0.75,
+   0.57,
+   0.47
+  ],
+  "shoe": [
+   0.08,
+   0.08,
+   0.09
+  ]
+ },
+ "hair": {
+  "style": "curly",
+  "color": [
+   0.55,
+   0.3,
+   0.12
+  ]
+ },
+ "headwear": {
+  "type": "beanie",
+  "color": [
+   0.55,
+   0.1,
+   0.08
+  ],
+  "shade": [
+   0.36,
+   0.06,
+   0.05
+  ]
+ },
+ "facial_hair": "none",
+ "garment": {
+  "type": "coat",
+  "color": [
+   0.82,
+   0.7,
+   0.32
+  ],
+  "shade": [
+   0.62,
+   0.5,
+   0.2
+  ],
+  "buttons": 3,
+  "collar": "high",
+  "hem": 0.6
+ },
+ "sleeves": "long",
+ "pants": [
+  0.14,
+  0.15,
+  0.18
+ ],
+ "boots": true,
+ "_note": "deckhand: yellow oilskin, red beanie, ginger hair",
+ "sleeveColor": [
+  0.82,
+  0.7,
+  0.32
+ ]
+}

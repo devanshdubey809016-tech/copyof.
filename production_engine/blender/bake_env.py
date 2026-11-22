@@ -213,6 +213,9 @@ def open_work(env_dir, state, meta):
     bpy.ops.wm.open_mainfile(filepath=os.path.join(env_dir, 'bake', 'work.blend'))
     sc = bpy.context.scene; sc.cycles.device = 'CPU'; sc.render.threads_mode = 'AUTO'
     act = {l['name']: l for l in state_lights(meta, state)}
+    ws = sc.get('world_' + state)      # per-state sky (envkit.world_state): [r, g, b, strength]
+    if ws is not None and sc.world and sc.world.node_tree:
+        bg = sc.world.node_tree.nodes.get('Background'); bg.inputs[0].default_value = (ws[0], ws[1], ws[2], 1); bg.inputs[1].default_value = ws[3]
     LO = {o.name: o for o in bpy.data.collections['LIGHTS'].all_objects if o.type == 'LIGHT'}
     E0 = {n: (act[n]['energy'] if n in act else 0.0) for n in LO}
     S0 = {n: o.data.use_shadow for n, o in LO.items()}
@@ -464,6 +467,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('env_dir'); ap.add_argument('--state', default='default'); ap.add_argument('--quality', default='final', choices=list(QUALITY))
     ap.add_argument('--stage', default='all'); ap.add_argument('--force', action='store_true')
+    ap.add_argument('--vv-cell', type=float, default=None, help='override the visibility-volume cell (m) for large sets without changing the prepare hash')
     a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     q = QUALITY[a.quality]; env = os.path.abspath(a.env_dir)
@@ -476,4 +480,4 @@ if __name__ == '__main__':
     if st in ('all', 'pano'):
         stage_pano(env, a.state, q, prep_h, a.force)
     if st in ('all', 'visvol'):
-        stage_visvol(env, a.state, q, prep_h, a.force)
+        stage_visvol(env, a.state, dict(q, vv_cell=a.vv_cell) if a.vv_cell else q, prep_h, a.force)

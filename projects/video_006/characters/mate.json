@@ -1,0 +1,76 @@
+{
+ "id": "mate",
+ "height": 1.76,
+ "build": {
+  "shoulders": 1.02,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.89,
+   0.7,
+   0.55
+  ],
+  "skinShade": [
+   0.7,
+   0.52,
+   0.4
+  ],
+  "shoe": [
+   0.08,
+   0.08,
+   0.09
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.22,
+   0.15,
+   0.1
+  ]
+ },
+ "headwear": {
+  "type": "souwester",
+  "color": [
+   0.82,
+   0.7,
+   0.32
+  ],
+  "shade": [
+   0.62,
+   0.5,
+   0.2
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "coat",
+  "color": [
+   0.82,
+   0.7,
+   0.32
+  ],
+  "shade": [
+   0.62,
+   0.5,
+   0.2
+  ],
+  "buttons": 4,
+  "collar": "high",
+  "hem": 0.55
+ },
+ "sleeves": "long",
+ "pants": [
+  0.16,
+  0.17,
+  0.2
+ ],
+ "boots": true,
+ "_note": "first mate: yellow oilskin coat + sou'wester, dark mustache",
+ "sleeveColor": [
+  0.82,
+  0.7,
+  0.32
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "sailor4",
+ "height": 1.68,
+ "build": {
+  "shoulders": 0.98,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.89,
+   0.7,
+   0.55
+  ],
+  "skinShade": [
+   0.7,
+   0.52,
+   0.4
+  ],
+  "shoe": [
+   0.08,
+   0.08,
+   0.09
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.12,
+   0.1,
+   0.08
+  ]
+ },
+ "headwear": {
+  "type": "hardhat",
+  "color": [
+   0.8,
+   0.44,
+   0.2
+  ],
+  "shade": [
+   0.6,
+   0.3,
+   0.13
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "overalls",
+  "color": [
+   0.16,
+   0.25,
+   0.45
+  ],
+  "shade": [
+   0.1,
+   0.16,
+   0.3
+  ],
+  "bib": true,
+  "pockets": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.16,
+  0.25,
+  0.45
+ ],
+ "boots": true,
+ "_note": "engine-room oiler: navy boiler suit, orange hard hat, mustache",
+ "sleeveColor": [
+  0.16,
+  0.25,
+  0.45
+ ]
+}

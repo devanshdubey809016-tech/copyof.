@@ -39,6 +39,9 @@ shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing 
     ],
     "effects": [ { "type": "dust", "box": [x0, x1, y0, y1, z0, z1], "count": 220 }, { "type": "shaft", "from": [], "to": [], "r0": 0.1, "r1": 0.8 } ],
     //  dust | rain | snow | embers (box, count, speed, size, color, strength) · sparks (at, t0, count, speed, life) · smoke (at, count, life, rise, size, opacity, wind) · shaft
+    //  splash (at | line, t0, spread, repeat, count, dir, elev, cone, speed, life, size, gravity, drag, color, opacity, motion) - spray, jets, foam bursts
+    //  ocean (level | level_keys, center, radius | bounds, waves, deep, scatter, foam, foam_amount, foam_bias, detail, rough, env_intensity, fog, motion, time_offset)
+    //  sky (zenith, horizon, cloud, cloud_dark, cover, speed, wall {dir,width,height}, sun {dir,elev,color,size}, flash [[t,decay,k,dir,elev]], motion)
     "grade": { "exposure": 1.0, "vignette": 0.25, "characterExposure": 1.0, "characterAmbient": 0.0 },
     "ground_height": 0.0
   } ]
@@ -67,3 +70,10 @@ attach ends, object `keys` from that time hold it where released.
 **Captions** (mandatory): each shot carries `"caption": {"y": 0.74}` — the caption block centre as a fraction of the frame height.
 Pick it per shot so captions never cover faces, hands or the story object (e.g. 0.16–0.22 when the action is low in frame).
 `plan.captions.override` may change the style (font, size, accent colour) for a video. **Grade flash**: `grade.flash: [[t, decay_s, strength]]`.
+
+**Open water (engine v1.1, video_006)**: `production_engine/threejs/ocean.js`. `ocean` = Gerstner surface (polar grid around `center`, or a
+`bounds` rectangle for water inside a set: a flooding hold, green water on a deck) with `level_keys` for rising water; it takes the reflection
+probe nearest its centre and sets scene fog. `sky` = procedural storm/dawn dome drawn at infinity (clouds, hurricane wall, sun, lightning
+that lights the clouds). `motion` {pivot, heading, roll/pitch/heave: [amp, period, phase]} moves sea + sky (+ splash) as seen from a rolling
+ship while the baked deck stays static. Generate wave sets and ship-riding object keys with `production_engine/utilities/ocean.py`
+(`preset(name)`, `ride_keys(...)`) so DYNAMIC hulls follow the same waves; give a shot `camera.far` ≥ 3000 for open-sea views.

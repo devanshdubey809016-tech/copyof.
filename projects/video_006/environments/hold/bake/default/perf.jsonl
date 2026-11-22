@@ -1,0 +1,28 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 19.55, "mean": 0.07330721616744995, "max": 0.9059900045394897}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 9.68, "mean": 0.04099471867084503, "max": 30.967769622802734}
+{"stage": "bake", "state": "default", "pass_": "lamp_a__sh", "size": 1024, "material_override": "white diffuse", "s": 25.89, "mean": 0.01869324781000614, "max": 1.5802619457244873}
+{"stage": "bake", "state": "default", "pass_": "lamp_a__unsh", "size": 1024, "material_override": "white diffuse", "s": 24.66, "mean": 0.024793559685349464, "max": 1.5833402872085571}
+{"stage": "bake", "state": "default", "pass_": "lamp_b__sh", "size": 1024, "material_override": "white diffuse", "s": 29.24, "mean": 0.014887839555740356, "max": 1.5685696601867676}
+{"stage": "bake", "state": "default", "pass_": "lamp_b__unsh", "size": 1024, "material_override": "white diffuse", "s": 24.6, "mean": 0.020107172429561615, "max": 2.3672573566436768}
+{"stage": "bake", "state": "default", "pass_": "lamp_c__sh", "size": 1024, "material_override": "white diffuse", "s": 26.36, "mean": 0.015139679424464703, "max": 3.0560455322265625}
+{"stage": "bake", "state": "default", "pass_": "lamp_c__unsh", "size": 1024, "material_override": "white diffuse", "s": 20.19, "mean": 0.021431582048535347, "max": 3.0786490440368652}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 21.95, "mean": 0.32371142506599426, "max": 1.0}
+{"stage": "export", "state": "default", "s": 10.56}
+{"stage": "pano", "state": "default", "probe": "probe_hold", "w": 512, "h": 256, "spp": 32, "s": 12.24}
+{"stage": "visvol", "state": "default", "dims": [105, 73, 60], "s": 15.26}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 33.57, "mean": 0.05297592654824257, "max": 1.1438599824905396}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 15.66, "mean": 0.02997208572924137, "max": 28.99160385131836}
+{"stage": "bake", "state": "default", "pass_": "lamp_a__sh", "size": 1024, "material_override": "white diffuse", "s": 36.41, "mean": 0.01903594098985195, "max": 1.5803172588348389}
+{"stage": "bake", "state": "default", "pass_": "lamp_a__unsh", "size": 1024, "material_override": "white diffuse", "s": 19.74, "mean": 0.024942269548773766, "max": 1.7002904415130615}
+{"stage": "bake", "state": "default", "pass_": "lamp_b__sh", "size": 1024, "material_override": "white diffuse", "s": 24.41, "mean": 0.015167097561061382, "max": 1.568454623222351}
+{"stage": "bake", "state": "default", "pass_": "lamp_b__unsh", "size": 1024, "material_override": "white diffuse", "s": 20.99, "mean": 0.02043864317238331, "max": 2.865278482437134}
+{"stage": "bake", "state": "default", "pass_": "lamp_c__sh", "size": 1024, "material_override": "white diffuse", "s": 25.39, "mean": 0.015290581621229649, "max": 2.68508243560791}
+{"stage": "bake", "state": "default", "pass_": "lamp_c__unsh", "size": 1024, "material_override": "white diffuse", "s": 21.73, "mean": 0.021699324250221252, "max": 2.7449166774749756}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 22.87, "mean": 0.32470816373825073, "max": 1.0}
+{"stage": "export", "state": "default", "s": 11.32}
+{"stage": "pano", "state": "default", "probe": "probe_hold", "w": 512, "h": 256, "spp": 32, "s": 11.2}
+{"stage": "visvol", "state": "default", "dims": [105, 73, 60], "s": 13.91}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 164.2, "mean": 0.03765573725104332, "max": 1.084887981414795}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 87.36, "mean": 0.020277725532650948, "max": 31.737817764282227}
+{"stage": "bake", "state": "default", "pass_": "lamp_a__sh", "size": 2048, "material_override": "white diffuse", "s": 189.35, "mean": 0.02218041382730007, "max": 1.5814416408538818}
+{"stage": "bake", "state": "default", "pass_": "lamp_a__unsh", "size": 2048, "material_override": "white diffuse", "s": 126.08, "mean": 0.029099030420184135, "max": 1.5824495553970337}

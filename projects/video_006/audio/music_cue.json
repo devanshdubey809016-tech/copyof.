@@ -1,0 +1,24 @@
+{ "title": "The Captain Who Flooded His Own Ship - storm tension to dawn resolution", "duration": 46.3, "bpm": 84, "seed": 6, "fade_out": 2.2, "lowpass_hz": 7500, "reverb": 1.2,
+  "sections": [
+    {"bar": 1, "name": "the order, storm (0-5.7s)", "chords": ["Dm", "Bb"], "layers": {"pad": 0.5, "bass": 0.5, "pulse": 0.45},
+     "bass_style": "sustain", "mel_inst": "pluck", "mel": [[2,"A3",2,0.4],[6,"F3",2,0.35]]},
+    {"bar": 3, "name": "hurricane, the mate panics (5.7-11.4s)", "chords": ["Gm", "A7"], "layers": {"pad": 0.55, "bass": 0.6, "pulse": 0.7, "arp": 0.35},
+     "bass_style": "root", "arp": "pizz", "arp_inst": "pizz"},
+    {"bar": 5, "name": "everyone stares (11.4-14.3s)", "chords": ["Dm"], "layers": {"pad": 0.45, "pulse": 0.3, "mel": 0.45},
+     "mel_inst": "vibe", "mel": [[0,"D5",1.5,0.4],[2,"F5",1,0.35],[3,"E5",1,0.35]]},
+    {"bar": 6, "name": "the empty hold, the bottle (14.3-20s)", "chords": ["Am", "F"], "layers": {"pad": 0.4, "bass": 0.4, "arp": 0.55},
+     "bass_style": "root", "arp": "pizz", "arp_inst": "pizz"},
+    {"bar": 8, "name": "forty-foot waves, it flips (20-25.7s)", "chords": ["Dm", "Bbmaj7"], "layers": {"pad": 0.55, "bass": 0.7, "pulse": 0.8},
+     "bass_style": "root"},
+    {"bar": 10, "name": "others pump out, he lets it in (25.7-31.4s)", "chords": ["Dm", "C"], "layers": {"pad": 0.5, "bass": 0.6, "pulse": 0.55, "arp": 0.45},
+     "bass_style": "groove", "arp": "up8", "arp_inst": "pluck"},
+    {"bar": 12, "name": "twenty feet lower, a heavy dart (31.4-34.3s)", "chords": ["F"], "layers": {"pad": 0.5, "bass": 0.6, "arp": 0.35, "mel": 0.4},
+     "bass_style": "sustain", "mel_inst": "vibe", "mel": [[0,"A4",2,0.35],[2,"C5",2,0.35]]},
+    {"bar": 13, "name": "all night, the ship holds (34.3-40s)", "chords": ["Dm", "Bb"], "layers": {"pad": 0.6, "bass": 0.55, "pulse": 0.4},
+     "bass_style": "sustain"},
+    {"bar": 15, "name": "morning: safe, still floating (40-46.3s)", "chords": ["D", "G", "Dadd9"], "layers": {"pad": 0.6, "bass": 0.5, "mel": 0.75, "arp": 0.3},
+     "bass_style": "sustain", "arp": "sparkle", "arp_inst": "vibe", "mel_inst": "vibe",
+     "mel": [[0,"F#5",1,0.55],[1,"A5",1,0.55],[2,"D6",2,0.6],[4,"B5",1,0.5],[5,"A5",1,0.5],[6,"G5",2,0.5],[8,"A5",4,0.6]]}
+  ],
+  "risers": [ {"t0": 19.6, "t1": 22.0, "level": 0.5, "f0": 150, "f1": 1100}, {"t0": 28.0, "t1": 31.2, "level": 0.45, "f0": 120, "f1": 900} ]
+}

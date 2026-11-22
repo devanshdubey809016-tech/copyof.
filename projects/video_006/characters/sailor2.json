@@ -1,0 +1,84 @@
+{
+ "id": "sailor2",
+ "height": 1.7,
+ "build": {
+  "shoulders": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.52,
+   0.35,
+   0.24
+  ],
+  "skinShade": [
+   0.38,
+   0.24,
+   0.16
+  ],
+  "shoe": [
+   0.08,
+   0.08,
+   0.09
+  ]
+ },
+ "hair": {
+  "style": "buzz",
+  "color": [
+   0.05,
+   0.04,
+   0.04
+  ]
+ },
+ "headwear": {
+  "type": "hardhat",
+  "color": [
+   0.95,
+   0.95,
+   0.92
+  ],
+  "shade": [
+   0.72,
+   0.73,
+   0.72
+  ]
+ },
+ "facial_hair": "none",
+ "garment": {
+  "type": "coat",
+  "color": [
+   0.8,
+   0.44,
+   0.2
+  ],
+  "shade": [
+   0.6,
+   0.3,
+   0.13
+  ],
+  "stripes": [
+   -0.2,
+   -0.42
+  ],
+  "stripeColor": [
+   0.86,
+   0.88,
+   0.82
+  ],
+  "collar": "high",
+  "hem": 0.62
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.2,
+  0.22
+ ],
+ "boots": true,
+ "_note": "deckhand: orange foul-weather coat, white hard hat, short beard",
+ "sleeveColor": [
+  0.8,
+  0.44,
+  0.2
+ ]
+}

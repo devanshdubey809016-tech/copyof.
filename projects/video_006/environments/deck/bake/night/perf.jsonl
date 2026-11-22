@@ -1,0 +1,4 @@
+{"stage": "bake", "state": "night", "pass_": "indirect", "size": 512, "spp": 32, "s": 40.52, "mean": 0.008655103854835033, "max": 17.891605377197266}
+{"stage": "bake", "state": "night", "pass_": "direct", "size": 512, "s": 41.56, "mean": 0.021421663463115692, "max": 43.768577575683594}
+{"stage": "bake", "state": "night", "pass_": "flood_a__sh", "size": 1024, "material_override": "white diffuse", "s": 71.36, "mean": 0.006690341979265213, "max": 23.431459426879883}
+{"stage": "bake", "state": "night", "pass_": "flood_a__unsh", "size": 1024, "material_override": "white diffuse", "s": 54.43, "mean": 0.01728733815252781, "max": 28.4521427154541}

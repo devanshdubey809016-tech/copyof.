@@ -213,6 +213,16 @@ export function createCharacter(design, track, ctx) {
         } else if (hw.type === 'cap') {
           cv.ell3(HL(0, 0.075, 0.16), H.r.clone().multiplyScalar(0.12 * k), H.f.clone().multiplyScalar(0.12 * k), cs, OW, 2, 0);
           cv.cap(HL(0, 0.0, -0.005), R * 1.04, H.u.clone().multiplyScalar(0.92).addScaledVector(H.f, -0.4).normalize(), 0.3, c, OW);
+        } else if (hw.type === 'officer') {         // peaked officer's cap: black band, white flat crown, black visor, gold badge (video_006)
+          const bc = hw.band || [0.05, 0.05, 0.06];
+          cv.ell3(HL(0, 0.085, 0.15), H.r.clone().multiplyScalar(0.125 * k), H.f.clone().multiplyScalar(0.085 * k), [0.03, 0.03, 0.035], OW, 2, 0);
+          cv.band(HL(0, 0.07, 0), HL(0, 0.15, 0), 0.158 * k, 0.162 * k, bc, bc, OW, 2, 1);
+          cv.band(HL(0, 0.145, -0.005), HL(0, 0.205, -0.015), 0.165 * k, 0.205 * k, c, cs, OW, 3, 1);
+          cv.ell3(HL(0, 0.205, -0.015), H.r.clone().multiplyScalar(0.205 * k), H.f.clone().multiplyScalar(0.2 * k), c, OW, 2, 0, { shade: cs });
+          if (hw.badge) { const b = HL(0, 0.115, 0.162); const vis = sm(b.clone().sub(hc).normalize().dot(toCam(b)), 0.1, 0.35); if (vis > 0) cv.ell3(b, H.r.clone().multiplyScalar(0.028 * k), H.u.clone().multiplyScalar(0.022 * k), hw.badge, DW, 2, 0, { alpha: vis }); }
+        } else if (hw.type === 'souwester') {       // oilskin rain hat: low dome, brim all round, long at the back (video_006)
+          cv.ell3(HL(0, 0.045, -0.05), H.r.clone().multiplyScalar(0.235 * k), H.f.clone().multiplyScalar(0.27 * k), cs, OW, 2, 0);
+          cv.cap(hc, R * 1.08, H.u.clone().multiplyScalar(0.95).addScaledVector(H.f, -0.2).normalize(), 0.18, c, OW);
         } else if (hw.type === 'beanie') {
           cv.cap(hc, R * 1.06, H.u.clone(), 0.12, cs, OW); cv.cap(hc, R * 1.055, H.u.clone(), 0.34, c, OW);
         } else if (hw.type === 'turban' || hw.type === 'wrap') {

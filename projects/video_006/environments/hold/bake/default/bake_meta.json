@@ -1,0 +1,126 @@
+{
+ "state": "default",
+ "lm_size": 512,
+ "mask_size": 1024,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "lamp_a",
+  "1": "lamp_b",
+  "2": "lamp_c"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "lamp_a",
+   "type": "SPOT",
+   "pos": [
+    -6.0,
+    9.899999618530273,
+    7.800000190734863
+   ],
+   "dir": [
+    0.0,
+    -0.7474092841148376,
+    -0.6643638610839844
+   ],
+   "power": 6500.0,
+   "color": [
+    1.0,
+    0.8199999928474426,
+    0.5799999833106995
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.20000000298023224,
+   "spot_angle": 1.919862151145935,
+   "spot_blend": 0.699999988079071,
+   "energy": 6500.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "lamp_b",
+   "type": "SPOT",
+   "pos": [
+    6.0,
+    9.899999618530273,
+    -7.800000190734863
+   ],
+   "dir": [
+    -0.14929944276809692,
+    -0.7390323281288147,
+    0.6569176912307739
+   ],
+   "power": 6500.0,
+   "color": [
+    1.0,
+    0.8199999928474426,
+    0.5799999833106995
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.20000000298023224,
+   "spot_angle": 1.919862151145935,
+   "spot_blend": 0.699999988079071,
+   "energy": 6500.0,
+   "mask_channel": 1
+  },
+  {
+   "name": "lamp_c",
+   "type": "SPOT",
+   "pos": [
+    -6.0,
+    9.899999618530273,
+    -7.800000190734863
+   ],
+   "dir": [
+    -0.2208930104970932,
+    -0.7289467453956604,
+    0.6479528546333313
+   ],
+   "power": 5000.0,
+   "color": [
+    1.0,
+    0.8199999928474426,
+    0.5799999833106995
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.20000000298023224,
+   "spot_angle": 1.919862151145935,
+   "spot_blend": 0.699999988079071,
+   "energy": 5000.0,
+   "mask_channel": 2
+  },
+  {
+   "name": "fill_cold",
+   "type": "AREA",
+   "pos": [
+    0.0,
+    11.600000381469727,
+    -0.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 500.0,
+   "color": [
+    0.6000000238418579,
+    0.699999988079071,
+    0.8500000238418579
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 500.0
+  }
+ ]
+}

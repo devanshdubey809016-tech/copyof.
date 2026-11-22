@@ -1,0 +1,13 @@
+{
+ "bake:indirect": "886c28d2bcec9ad8c2b67ef30021b0b0dbbfef5d",
+ "bake:direct": "a6c4288676673b5b2a23020673f1220c1e6a39ef",
+ "bake:lamp_a__sh": "9001565f945e30bd778adff8143be67d91d1ab0a",
+ "bake:lamp_a__unsh": "908da079e802515b9ca5cb3847da71be3157e94c",
+ "bake:lamp_b__sh": "11180bca82f4146947ae1a576c23866caa0b3c2d",
+ "bake:lamp_b__unsh": "de6ae41af8c384ce650061f3fb73da628a7947fc",
+ "bake:lamp_c__sh": "470e469b0da15868423ed15fc90e7b39cdc761f9",
+ "bake:lamp_c__unsh": "e8294811ed048224471abf81815df6c652c59965",
+ "bake:ao": "28c0ef4fcc65d1e8b015ceccc16a3e52f2a793c0",
+ "pano:probe_hold": "fc637fafe880b9c008085c131f878cc7750d7ae7",
+ "visvol": "a87f87e249c5c75cbfccf17acc618b0ef27e4be0"
+}

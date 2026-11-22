@@ -1,7 +1,8 @@
 // Deterministic atmospheric / particle effects for shots. All positions in the shot file are Blender Z-up; converted here.
-// types: dust | rain | snow | embers | sparks | smoke | shaft   (see documentation/architecture/SHOT_FORMAT.md)
+// types: dust | rain | snow | embers | sparks | smoke | shaft | splash | ocean | sky   (see documentation/architecture/SHOT_FORMAT.md, ocean.js)
 import * as THREE from 'three';
 import { LAYERS } from './engine.js';
+import { createOcean, createSky, shipMotion } from './ocean.js';
 const B2T = v => new THREE.Vector3(v[0], v[2], -v[1]);
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 1e6) / 1e6; }; }
 const boxT = b => ({ lo: B2T([b[0], b[3], b[4]]), hi: B2T([b[1], b[2], b[5]]) });   // blender [x0,x1,y0,y1,z0,z1] -> three min/max
@@ -60,6 +61,30 @@ export function createEffects(defs, ctx) {   // ctx: { scene, env, fps }
       const life = d.life ?? 4;
       systems.push({ d, update(t) { for (const s of S) { const a = ((t / life + s.ph) % 1); const p = at.clone().add(new THREE.Vector3(s.dx * a * 2 + (d.wind ?? 0) * a, a * (d.rise ?? 1.2), s.dz * a * 2));
         s.sp.position.copy(p); const sz = (d.size ?? 0.25) * (0.4 + 1.6 * a); s.sp.scale.set(sz, sz, 1); s.sp.material.rotation = s.rot + a; s.sp.material.opacity = (d.opacity ?? 0.35) * Math.sin(Math.PI * a); } } });
+    } else if (d.type === 'ocean') { systems.push(createOcean(d, ctx));
+    } else if (d.type === 'sky') { systems.push(createSky(d, ctx));
+    } else if (d.type === 'splash') {
+      // water spray / foam bursts: soft points launched from a point or along a line, gravity, growing, fading. Continuous jets: spread = shot length.
+      // { at:[x,y,z] | line:[[x,y,z],[x,y,z]], t0, spread (s of emission), dir (deg, blender), elev (deg), cone (deg), speed, life, size, count, opacity, gravity, drag, color, strength, motion }
+      const n = d.count ?? 200; const pos = new Float32Array(n * 3), siz = new Float32Array(n), alp = new Float32Array(n);
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(siz, 1)); geo.setAttribute('aA', new THREE.BufferAttribute(alp, 1));
+      const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { uTex: { value: softTex() }, uCol: { value: col.clone().multiplyScalar(d.strength ?? 1) }, uH: { value: 1280 } },
+        vertexShader: 'attribute float aSize; attribute float aA; varying float vA; varying float vR; uniform float uH; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv; gl_PointSize = aSize * projectionMatrix[1][1] * uH * 0.5 / max(-mv.z, 0.05); vA = aA; vR = fract(sin(dot(position.xy, vec2(12.9,78.2)))*437.5); }',
+        fragmentShader: 'uniform sampler2D uTex; uniform vec3 uCol; varying float vA; varying float vR; void main(){ vec2 c = gl_PointCoord - 0.5; float a = cos(vR*6.28), b = sin(vR*6.28); vec2 r = vec2(a*c.x - b*c.y, b*c.x + a*c.y) + 0.5; float m = texture2D(uTex, r).a; if (vA * m < 0.004) discard; gl_FragColor = vec4(uCol, vA * m); }' });
+      const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.layers.set(LAYERS.AIR); pts.renderOrder = 26; ctx.scene.add(pts);
+      const A = d.line ? [B2T(d.line[0]), B2T(d.line[1])] : [B2T(d.at || [0, 0, 0]), B2T(d.at || [0, 0, 0])];
+      const P = Array.from({ length: n }, () => { const az = THREE.MathUtils.degToRad((d.dir ?? 0) + (R() - 0.5) * (d.cone ?? 40)), el = THREE.MathUtils.degToRad((d.elev ?? 45) + (R() - 0.5) * (d.cone ?? 40));
+        const sp = (d.speed ?? 6) * (0.5 + R() * 0.8);
+        return { o: A[0].clone().lerp(A[1], R()), v: new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), -Math.sin(az) * Math.cos(el)).multiplyScalar(sp), t0: (d.t0 ?? 0) + R() * (d.spread ?? 0.3), life: (d.life ?? 1.6) * (0.6 + 0.8 * R()), s: (d.size ?? 0.6) * (0.5 + R()) }; });
+      const g = d.gravity ?? 9.8, drag = d.drag ?? 0.6, rep = d.repeat ?? 0;
+      systems.push({ d, update(t) { for (let i = 0; i < n; i++) { const p = P[i]; let tt = t - p.t0; if (rep > 0 && tt > 0) tt = tt % rep;
+          if (tt < 0 || tt > p.life) { alp[i] = 0; pos[i * 3 + 1] = -1e4; continue; }
+          const k = (1 - Math.exp(-drag * tt)) / drag;                 // drag-damped flight
+          const q = p.o.clone().addScaledVector(p.v, k); q.y -= 0.5 * g * tt * tt * 0.85;
+          pos[i * 3] = q.x; pos[i * 3 + 1] = q.y; pos[i * 3 + 2] = q.z; const u = tt / p.life;
+          siz[i] = p.s * (0.45 + 1.4 * u); alp[i] = (d.opacity ?? 0.7) * Math.min(1, tt / 0.08) * (1 - u) * (1 - u); }
+        geo.attributes.position.needsUpdate = true; geo.attributes.aSize.needsUpdate = true; geo.attributes.aA.needsUpdate = true;
+        if (d.motion) { pts.matrixAutoUpdate = false; pts.matrix.copy(shipMotion(d.motion, t)); pts.matrixWorldNeedsUpdate = true; } } });
     } else if (d.type === 'shaft') {
       const a = B2T(d.from), b = B2T(d.to); const L = a.distanceTo(b); const geo = new THREE.CylinderGeometry(d.r0 ?? 0.05, d.r1 ?? 0.6, L, 32, 1, true); geo.translate(0, -L / 2, 0);
       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: true,

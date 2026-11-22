@@ -1,0 +1,16 @@
+{"stage": "bake", "state": "storm", "pass_": "indirect", "size": 512, "spp": 32, "s": 34.28, "mean": 0.013101709075272083, "max": 0.4925898611545563}
+{"stage": "bake", "state": "storm", "pass_": "direct", "size": 512, "s": 27.34, "mean": 0.05534668639302254, "max": 0.2500000596046448}
+{"stage": "bake", "state": "storm", "pass_": "sun_storm__sh", "size": 1024, "material_override": "white diffuse", "s": 63.09, "mean": 0.01633230410516262, "max": 0.28547006845474243}
+{"stage": "bake", "state": "storm", "pass_": "sun_storm__unsh", "size": 1024, "material_override": "white diffuse", "s": 53.9, "mean": 0.030498942360281944, "max": 0.2904120087623596}
+{"stage": "bake", "state": "storm", "pass_": "ao", "size": 1024, "s": 58.43, "mean": 0.29160624742507935, "max": 1.0}
+{"stage": "export", "state": "storm", "s": 4.76}
+{"stage": "pano", "state": "storm", "probe": "probe_deck", "w": 512, "h": 256, "spp": 32, "s": 5.17}
+{"stage": "visvol", "state": "storm", "dims": [484, 77, 111], "s": 37.7}
+{"stage": "bake", "state": "storm", "pass_": "indirect", "size": 512, "spp": 32, "s": 48.76, "mean": 0.01308696810156107, "max": 0.4025513529777527}
+{"stage": "bake", "state": "storm", "pass_": "direct", "size": 512, "s": 32.62, "mean": 0.056286633014678955, "max": 0.2500000596046448}
+{"stage": "bake", "state": "storm", "pass_": "sun_storm__sh", "size": 1024, "material_override": "white diffuse", "s": 77.01, "mean": 0.01652507670223713, "max": 0.28540733456611633}
+{"stage": "bake", "state": "storm", "pass_": "sun_storm__unsh", "size": 1024, "material_override": "white diffuse", "s": 58.78, "mean": 0.030522868037223816, "max": 0.2904120087623596}
+{"stage": "bake", "state": "storm", "pass_": "ao", "size": 1024, "s": 60.87, "mean": 0.2930647134780884, "max": 1.0}
+{"stage": "export", "state": "storm", "s": 5.29}
+{"stage": "pano", "state": "storm", "probe": "probe_deck", "w": 512, "h": 256, "spp": 32, "s": 4.92}
+{"stage": "visvol", "state": "storm", "dims": [484, 77, 111], "s": 39.06}

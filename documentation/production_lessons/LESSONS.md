@@ -67,3 +67,17 @@
   Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
 - Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
 - Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).
+
+## video_006 (the captain who flooded his own ship, 2026-11-22)
+- AgX cannot display saturated bright colours: a design yellow (0.96, 0.78, 0.14) came out pale beige. Keep character colours inside the
+  AgX gamut (oilskin yellow ≈ (0.82, 0.70, 0.32), safety orange ≈ (0.80, 0.44, 0.20)); check with `colour.js agx(toScene(c))` before a board.
+- `tools/style_board.py` runs must be sequential: parallel runs share a temp shot and write each other's designs.
+- A big hull object marked `collide` swallowed the whole deck in its bounding box and pushed every hand up out of it (arms straight up).
+  Only mark compact objects as colliders; floors/hulls/shells never.
+- The ocean reflected the harbour probe (orange cranes) 3 km away: water now picks the probe nearest its centre.
+- `visvol` over an open sea scene (harbour + hills kilometres apart) never finished at 0.25 m cells; skip visvol for open water
+  packages (DYNAMIC objects fall back to unmasked lights) or give an explicit small box.
+- Ship storms: hide the harbour in storm shots (`hide`), keep storm action ≥ 3 km from it; check cameras are not inside hatch coamings.
+- Spray: soft big points read as smoke; water jets need many small bright droplets (size 0.05–0.07) plus a few faint large mist points.
+- Never mix `--quality` between stages of one package: prepare's hash includes the preset, so a draft visvol after final bakes would
+  re-prepare (new atlas) and silently invalidate the final lightmaps. Use `--vv-cell` to coarsen only the visibility volume.
