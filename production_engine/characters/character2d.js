@@ -215,7 +215,8 @@ export function createCharacter(design, track, ctx) {
           cv.cap(HL(0, 0.0, -0.005), R * 1.04, H.u.clone().multiplyScalar(0.92).addScaledVector(H.f, -0.4).normalize(), 0.3, c, OW);
         } else if (hw.type === 'officer') {         // peaked officer's cap: black band, white flat crown, black visor, gold badge (video_006)
           const bc = hw.band || [0.05, 0.05, 0.06];
-          cv.ell3(HL(0, 0.085, 0.15), H.r.clone().multiplyScalar(0.125 * k), H.f.clone().multiplyScalar(0.085 * k), [0.03, 0.03, 0.035], OW, 2, 0);
+          { const vp = HL(0, 0.085, 0.15); const vv = sm(vp.clone().sub(hc).normalize().dot(toCam(vp)), -0.25, 0.1);   // visor hidden when seen from behind
+            if (vv > 0) cv.ell3(vp, H.r.clone().multiplyScalar(0.125 * k), H.f.clone().multiplyScalar(0.085 * k), [0.03, 0.03, 0.035], OW, 2, 0, { alpha: vv }); }
           cv.band(HL(0, 0.07, 0), HL(0, 0.15, 0), 0.158 * k, 0.162 * k, bc, bc, OW, 2, 1);
           cv.band(HL(0, 0.145, -0.005), HL(0, 0.205, -0.015), 0.165 * k, 0.205 * k, c, cs, OW, 3, 1);
           cv.ell3(HL(0, 0.205, -0.015), H.r.clone().multiplyScalar(0.205 * k), H.f.clone().multiplyScalar(0.2 * k), c, OW, 2, 0, { shade: cs });

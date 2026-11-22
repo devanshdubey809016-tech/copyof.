@@ -5,7 +5,7 @@
 // shot effect:
 // { "type": "ocean", "level": z | "level_keys": [[t, z], ...], "center": [x, y], "radius": 2500, "bounds": [x0, x1, y0, y1] (rect patch),
 //   "waves": [[dir_deg, length_m, amp_m, steep, phase], ...], "time_offset": s, "detail": 0.35 (ripple normal strength),
-//   "deep": [r,g,b], "scatter": [r,g,b], "foam": [r,g,b], "foam_amount": 0.5, "foam_bias": 0.0, "rough": 0.12, "env_intensity": 1,
+//   "detail_scale": 1 (ripple/foam noise frequency; ~6-10 for close-ups of small floating props), "deep": [r,g,b], "scatter": [r,g,b], "foam": [r,g,b], "foam_amount": 0.5, "foam_bias": 0.0, "rough": 0.12, "env_intensity": 1,
 //   "fog": { "color": [r,g,b], "density": 0.002 }, "motion": { "pivot": [x,y,z], "roll": [deg, period, phase], "pitch": [...], "heave": [m, period, phase] } }
 // { "type": "sky", "zenith": [..], "horizon": [..], "cloud": [..], "cloud_dark": [..], "cover": 0.7, "wall": { "dir": deg, "width": deg, "height": 0.35 },
 //   "sun": { "dir": deg, "elev": deg, "color": [..], "size": 0.02 }, "flash": [[t, decay_s, strength, dir_deg, elev_deg]], "speed": 0.01, "motion": (same as ocean) }
@@ -87,7 +87,7 @@ export function createOcean(d, ctx) {
   const U = { ...waveUniforms(d.waves), uT: { value: 0 }, uC: { value: new THREE.Vector2(cx, cy) }, uLevel: { value: d.level ?? 0 },
     uDeep: { value: new THREE.Color(...(d.deep || [0.006, 0.014, 0.017])) }, uScat: { value: new THREE.Color(...(d.scatter || [0.012, 0.035, 0.032])) },
     uFoam: { value: new THREE.Color(...(d.foam || [0.75, 0.78, 0.78])) }, uFoamAmt: { value: d.foam_amount ?? 0.5 }, uFoamBias: { value: d.foam_bias ?? 0 },
-    uDetail: { value: d.detail ?? 0.35 }, uRot: { value: new THREE.Matrix3() }, uEdge: { value: d.bounds ? 1 : 0 },
+    uDetail: { value: d.detail ?? 0.35 }, uDS: { value: d.detail_scale ?? 1 }, uRot: { value: new THREE.Matrix3() }, uEdge: { value: d.bounds ? 1 : 0 },
     uHalf: { value: new THREE.Vector2(d.bounds ? (d.bounds[1] - d.bounds[0]) / 2 : 1e6, d.bounds ? (d.bounds[3] - d.bounds[2]) / 2 : 1e6) } };
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: d.rough ?? 0.12, metalness: 0, envMapIntensity: d.env_intensity ?? 1 });
   if (d.env !== false && ctx.env) {   // reflection probe nearest to the patch centre (a harbour probe would tint open water)
@@ -100,11 +100,11 @@ export function createOcean(d, ctx) {
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3( 0.0, 1.0, 0.0 );')
       .replace('#include <begin_vertex>', `vec2 pb = vec2( position.x, - position.z ) + uC; vSea = pb; vec3 dd = gerstner( pb ); vH = dd.z;
         vec3 transformed = vec3( pb.x + dd.x, uLevel + dd.z, - ( pb.y + dd.y ) );`);
-    s.fragmentShader = GERSTNER + 'uniform vec3 uDeep; uniform vec3 uScat; uniform vec3 uFoam; uniform float uFoamAmt; uniform float uFoamBias; uniform float uDetail; uniform mat3 uRot; uniform float uEdge; uniform vec2 uHalf; uniform vec2 uC; varying vec2 vSea; varying float vH;\n'
+    s.fragmentShader = GERSTNER + 'uniform vec3 uDeep; uniform vec3 uScat; uniform vec3 uFoam; uniform float uFoamAmt; uniform float uFoamBias; uniform float uDetail; uniform float uDS; uniform mat3 uRot; uniform float uEdge; uniform vec2 uHalf; uniform vec2 uC; varying vec2 vSea; varying float vH;\n'
       + s.fragmentShader
       .replace('#include <normal_fragment_begin>', `
         vec3 nb = gn.xyz;
-        vec2 rp = vSea * 0.9 + vec2( uT * 0.6, uT * 0.25 ); float e = 0.08;
+        vec2 rp = vSea * 0.9 * uDS + vec2( uT * 0.6, uT * 0.25 ); float e = 0.08;
         float r0 = fbm( rp ), rx = fbm( rp + vec2( e, 0.0 ) ), ry = fbm( rp + vec2( 0.0, e ) );
         nb = normalize( nb + uDetail * vec3( -( rx - r0 ) / e, -( ry - r0 ) / e, 0.0 ) * 0.35 );
         vec3 nw = uRot * vec3( nb.x, nb.z, - nb.y );
@@ -112,8 +112,8 @@ export function createOcean(d, ctx) {
         float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec4 gn = gerstnerN( vSea );
-        float jac = gn.w; vec2 wd = uWA[ 0 ].xy; vec2 sp = vec2( dot( vSea, wd ), dot( vSea, vec2( - wd.y, wd.x ) ) );
-        float lace = fbm( vSea * 1.9 + vec2( uT * 0.15, - uT * 0.1 ) ); float lace2 = vnoise( vSea * 7.0 - uT * 0.3 );
+        float jac = gn.w; vec2 wd = uWA[ 0 ].xy; vec2 vS = vSea * uDS; vec2 sp = vec2( dot( vS, wd ), dot( vS, vec2( - wd.y, wd.x ) ) );
+        float lace = fbm( vS * 1.9 + vec2( uT * 0.15, - uT * 0.1 ) ); float lace2 = vnoise( vS * 7.0 - uT * 0.3 );
         float crest = smoothstep( 0.82 + uFoamBias, 0.36 + uFoamBias, jac );
         float streak = smoothstep( 0.58, 0.78, fbm( sp * vec2( 0.045, 0.55 ) + vec2( - uT * 0.02, 0.0 ) ) ) * smoothstep( 0.35, 0.75, fbm( sp * vec2( 0.012, 0.09 ) + 3.1 ) );
         float foam = uFoamAmt * ( crest * smoothstep( 0.25, 0.65, lace + 0.25 * crest ) + 0.75 * streak * smoothstep( 0.4, 0.62, lace * 0.7 + lace2 * 0.3 ) );

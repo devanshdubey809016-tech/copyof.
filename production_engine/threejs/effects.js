@@ -41,7 +41,7 @@ export function createEffects(defs, ctx) {   // ctx: { scene, env, fps }
           if (d.type === 'dust' && d.lit !== false && ctx.env) { const vis = ctx.env.sampleVis(new THREE.Vector3(x, y, z)); const ch = ctx.env.key ? ctx.env.key.userData.maskChannel : -1;
             b *= (d.ambient ?? 0.08) + (ch >= 0 ? vis[ch] : 1); }
           if (d.type === 'embers') b *= 0.6 + 0.4 * Math.sin(t * 9 + q.ph[2]);
-          if (cp && d.type !== 'rain') { const dc = cp.distanceTo(new THREE.Vector3(x, y, z)); b *= THREE.MathUtils.smoothstep(dc, 0.35, 1.1); }   // no blobs in front of the lens
+          if (cp) { const dc = cp.distanceTo(new THREE.Vector3(x, y, z)); b *= d.type === 'rain' ? THREE.MathUtils.smoothstep(dc, 1.2, 3.0) : THREE.MathUtils.smoothstep(dc, 0.35, 1.1); }   // no blobs / giant streaks in front of the lens
           im.setColorAt(i, col.clone().multiplyScalar(b)); }
         im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; } });
     } else if (d.type === 'sparks') {

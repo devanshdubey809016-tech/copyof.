@@ -16,7 +16,7 @@ MORNING_SKY = dict(type='sky', zenith=[0.16, 0.30, 0.55], horizon=[0.75, 0.70, 0
 DAWN_SKY = dict(type='sky', zenith=[0.10, 0.17, 0.34], horizon=[0.95, 0.62, 0.40], cloud=[1.0, 0.66, 0.46], cloud_dark=[0.22, 0.18, 0.26], cover=0.55, speed=0.01,
                 sun=dict(dir=48, elev=6, color=[8.0, 4.6, 2.3], size=0.04))
 OCEAN_STORM = dict(deep=[0.006, 0.013, 0.016], scatter=[0.010, 0.028, 0.026], foam=[0.62, 0.66, 0.68], foam_amount=0.95, env_intensity=0.55, rough=0.14)
-OCEAN_DAWN = dict(deep=[0.01, 0.025, 0.04], scatter=[0.02, 0.04, 0.045], foam=[0.9, 0.85, 0.8], foam_amount=0.35, env_intensity=0.9, rough=0.08)
+OCEAN_DAWN = dict(deep=[0.012, 0.04, 0.07], scatter=[0.02, 0.06, 0.07], foam=[0.9, 0.85, 0.8], foam_amount=0.35, env_intensity=0.55, rough=0.1)
 
 
 def cam(t, pos, target, fov=40, roll=0):
@@ -83,8 +83,8 @@ def capsize_keys(W, t0, t1, pos, heading, roll_fn, level=0.0, pivot_local=(0, 0,
             return mm(Rz, mm(Ry, Rx))
         p = pivot_local; R0 = R(k['rot'][0], pt, yw); R1 = R(rl, pt, yw)
         w0 = [k['pos'][i] + sum(R0[i][j] * p[j] for j in range(3)) for i in range(3)]
-        # upside down the hull floats with its (red) bottom about 3 m proud: lift the pivot as the roll passes 90 deg
-        lift = 3.2 * max(0.0, -math.cos(math.radians(roll_fn(t))))
+        # upside down the hull floats low, its (red) bottom ~2.5 m proud: sink the pivot as the roll passes 90 deg
+        lift = -3.3 * max(0.0, -math.cos(math.radians(roll_fn(t))))
         pos2 = [w0[i] - sum(R1[i][j] * p[j] for j in range(3)) + (lift if i == 2 else 0) for i in range(3)]
         out.append(dict(t=t, pos=[round(v, 4) for v in pos2], rot=[round(rl, 3), round(pt, 3), round(yw, 3)]))
     return out
@@ -141,7 +141,7 @@ hero_s03 = O.ride_keys(W_STORM, 0, 2.30, FPS, pos=(HX, HY), heading=25, length=1
 shot('s03', 3.92, 6.22, 'right as a category five hurricane rolled in', 'sea', 'storm',
      dict(keys=[cam(0, (HX - 290, HY - 115, 7.0), (HX + 60, HY + 40, 34), 48), cam(2.3, (HX - 275, HY - 108, 7.6), (HX + 60, HY + 40, 38), 45)], shake=0.4, far=6000, near=0.3),
      objects=[dict(name='hero', keys=hero_s03)],
-     effects=[STORM_SKY | dict(horizon=[0.32, 0.33, 0.35], cloud=[0.36, 0.37, 0.39], cloud_dark=[0.012, 0.014, 0.018], wall=dict(dir=23, width=55, height=0.75), cover=0.55, flash=flashes([1.05, 1.32], 3.2, {1.05: 30, 1.32: 10})),
+     effects=[STORM_SKY | dict(horizon=[0.32, 0.33, 0.35], cloud=[0.36, 0.37, 0.39], cloud_dark=[0.012, 0.014, 0.018], wall=dict(dir=23, width=55, height=0.32), cover=0.55, flash=flashes([1.05, 1.32], 3.2, {1.05: 30, 1.32: 10})),
               dict(type='ocean', level=0, center=[HX - 290, HY - 115], waves=W_STORM, fog=STORM_FOG | dict(density=0.0012), time_offset=30, **OCEAN_STORM),
               rain((HX - 290, HY - 115, 7), n=1500, wind=4)],
      grade=dict(exposure=1.2, vignette=0.35, flash=[[1.05, 0.25, 0.9], [1.32, 0.2, 0.6]]), hide=SEA_HIDE, caption=dict(y=0.8))
@@ -174,8 +174,8 @@ shot('s05', 8.46, 10.80, "broken and they'd sink before the storm even hit.", 'd
      grade=dict(exposure=1.25, vignette=0.34), hide=DECK_HIDE, caption=dict(y=0.16))
 
 # ================================================================== s06 deck: every sailor stares at him
-crew = [('sailor1', (-36.72, -0.32), 'surprised', 0.0), ('sailor2', (-35.58, -1.53), 'worried', 0.4), ('sailor3', (-37.49, 0.19), 'afraid', 0.8), ('sailor4', (-34.1, -1.6), 'surprised', 1.2),
-        ('mate', (-38.03, -0.68), 'angry', 0.2)]
+crew = [('sailor1', (-38.08, -0.2), 'surprised', 0.0), ('sailor2', (-36.67, 0.03), 'worried', 0.4), ('sailor3', (-37.48, 0.47), 'afraid', 0.8), ('sailor4', (-36.45, 0.62), 'surprised', 1.2),
+        ('mate', (-38.6, 0.31), 'angry', 0.2)]   # all clear of hatch 1 (x > -36 is inside its coaming)
 chars = [dict(id='captain', path=[dict(t=0, pos=list(CAPT), yaw=-12)], actions=[dict(type='gesture', kind='hips', hand='both', t0=0, t1=9)], expr=[dict(t=0, face='determined')])]
 for cid, p, face, tf in crew:
     yaw = math.degrees(math.atan2(CAPT[1] - p[1], CAPT[0] - p[0]))
@@ -185,7 +185,7 @@ for cid, p, face, tf in crew:
     if cid == 'sailor4': a.append(dict(type='tilt', angle=-10, t0=0.8, t1=9))
     chars.append(dict(id=cid, path=[dict(t=0, pos=list(p), yaw=round(yaw, 1))], actions=a, expr=[dict(t=0, face='neutral'), dict(t=tf, face=face)]))
 shot('s06', 10.80, 13.64, "Every sailor on deck stared at him like he'd lost his mind.", 'deck', 'storm',
-     dict(keys=[cam(0, (-40.9, 0.75, 2.2), (-35.9, -0.9, 1.35), 42), cam(2.84, (-40.7, 0.68, 2.15), (-35.9, -0.9, 1.35), 40)], shake=0.3, far=3000, near=0.05),
+     dict(keys=[cam(0, (-41.2, -1.0, 1.75), (-37.0, 0.6, 1.45), 44), cam(2.84, (-41.0, -0.9, 1.72), (-37.0, 0.6, 1.45), 41)], shake=0.3, far=3000, near=0.05),
      characters=chars,
      effects=[STORM_SKY | dict(flash=flashes([2.2], 1.8)), deck_ocean(-7.5, W_DECK_STORM, ROLL, (-35, -1), time_offset=12.6), rain((-36, 0, 2))],
      grade=dict(exposure=1.25, vignette=0.32, flash=[[2.2, 0.2, 0.4]]), hide=DECK_HIDE, caption=dict(y=0.13))
@@ -209,12 +209,12 @@ shot('s08', 16.32, 18.44, 'And an empty cargo ship sits high out of the water', 
 
 # ================================================================== s09 sea macro: an empty plastic bottle bobbing high
 BX, BY = -3200.0, -400.0
-W_MACRO = O.preset('macro', scale=1.0, seed_dir=170)
+W_MACRO = O.preset('macro', scale=0.7, seed_dir=170)
 bottle = O.ride_keys(W_MACRO, 0, 2.54, FPS, pos=(BX, BY), heading=35, length=0.22, beam=0.07, draft_z=0.022, response=1.0, damping=0.08, step=1, time_offset=5)
 shot('s09', 18.44, 20.98, 'like an empty plastic bottle bobbing on the surface.', 'sea', 'storm',
-     dict(keys=[cam(0, (BX + 0.52, BY - 0.42, 0.16), (BX, BY, 0.0), 40), cam(2.54, (BX + 0.48, BY - 0.38, 0.15), (BX, BY, 0.0), 38)], shake=0.15, far=3000, near=0.01),
+     dict(keys=[cam(0, (BX + 0.75, BY - 0.6, 0.36), (BX, BY, 0.02), 40), cam(2.54, (BX + 0.7, BY - 0.56, 0.35), (BX, BY, 0.02), 38)], shake=0.15, far=3000, near=0.01),
      objects=[dict(name='bottle', keys=bottle)],
-     effects=[STORM_SKY | dict(cover=0.8), dict(type='ocean', level=0, center=[BX, BY], waves=W_MACRO, radius=900, r0=0.02, rings=220, fog=STORM_FOG, time_offset=5, detail=0.15, **(OCEAN_STORM | dict(foam_amount=0.5))),
+     effects=[STORM_SKY | dict(cover=0.8), dict(type='ocean', level=0, center=[BX, BY], waves=W_MACRO, radius=900, r0=0.02, rings=220, fog=STORM_FOG, time_offset=5, detail=0.5, detail_scale=7, **(OCEAN_STORM | dict(foam_amount=0.45, env_intensity=1.1, rough=0.06))),
               rain((BX, BY, 0.5), n=500, size=2)],
      grade=dict(exposure=1.25, vignette=0.3), hide=SEA_HIDE, caption=dict(y=0.2))
 
@@ -289,35 +289,35 @@ for k in dart: k['pos'][2] = round(k['pos'][2] * 0.25 + 0.62, 4)   # barrel top 
 shot('s14', 33.12, 35.44, 'turning the hull into a heavy dart instead of a cork.', 'sea', 'storm',
      dict(keys=[cam(0, (KX + 1.45, KY - 5.6, 1.5), (KX + 0.6, KY - 0.3, 0.35), 40), cam(2.32, (KX + 1.4, KY - 5.3, 1.45), (KX + 0.6, KY - 0.3, 0.35), 38)], shake=0.2, far=3000, near=0.02),
      objects=[dict(name='cork', keys=cork), dict(name='dart', keys=dart)],
-     effects=[STORM_SKY, dict(type='ocean', level=0, center=[KX + 0.6, KY - 1.0], waves=W_M2, radius=1200, r0=0.03, rings=230, fog=STORM_FOG, time_offset=9, detail=0.2, **(OCEAN_STORM | dict(foam_amount=0.8))),
+     effects=[STORM_SKY, dict(type='ocean', level=0, center=[KX + 0.6, KY - 1.0], waves=W_M2, radius=1200, r0=0.03, rings=230, fog=STORM_FOG, time_offset=9, detail=0.45, detail_scale=4, **(OCEAN_STORM | dict(foam_amount=0.7, env_intensity=0.9))),
               rain((KX, KY, 1), n=600, size=3)],
      grade=dict(exposure=1.25, vignette=0.3), hide=SEA_HIDE, caption=dict(y=0.17))
 
 # ================================================================== s15 deck night: swells over the deck, the ship doesn't budge
 W_NIGHT = O.preset('storm', scale=0.62, seed_dir=175)
 shot('s15', 35.44, 39.12, "All night, giant swells crashed right over the deck, and the ship didn't budge.", 'deck', 'night',
-     dict(keys=[cam(0, (-44.9, -8.7, 10.55), (-22, -2.4, 0.4), 46), cam(3.68, (-44.7, -8.6, 10.45), (-21, -2.0, 0.4), 44)], shake=0.08, far=3000, near=0.05),
-     characters=[dict(id='captain', path=[dict(t=0, pos=[-42.5, -7.6], yaw=8)], actions=[dict(type='reach2', L=[-42.0, -7.95, 9.6], R=[-42.0, -7.25, 9.6], t0=0, t1=9, ease_in=0.01, pose='grip'),
-                      dict(type='look', target=[-25, -4, 1], t0=0, t1=9)], expr=[dict(t=0, face='determined')], blinks=[1.2, 3.0])],
+     dict(keys=[cam(0, (-37.9, -7.3, 1.75), (-20, -2.5, 1.5), 46), cam(3.68, (-37.8, -7.25, 1.72), (-20, -2.7, 1.5), 44)], shake=0.08, far=3000, near=0.05),
+     characters=[dict(id='captain', path=[dict(t=0, pos=[-35.1, -6.2], yaw=12)], actions=[dict(type='gesture', kind='hips', hand='both', t0=0, t1=9),
+                      dict(type='look', target=[-20, -2, 1.5], t0=0, t1=9)], expr=[dict(t=0, face='determined')], blinks=[1.2, 3.0])],
      effects=[NIGHT_SKY | dict(flash=flashes([0.8, 2.95], 3.0, {0.8: 30, 2.95: -10})),
               deck_ocean(-1.55, W_NIGHT, dict(pivot=[-20, 0, -2], heading=0, roll=[0.6, 10, 0], pitch=[0.3, 8, 0], heave=[0.15, 9, 0]), (-30, -3), time_offset=20,
                          deep=[0.004, 0.008, 0.01], scatter=[0.004, 0.012, 0.012], foam=[0.55, 0.58, 0.6], fog=dict(color=[0.015, 0.018, 0.024], density=0.006)),
               dict(type='splash', line=[[-34, -9.6, 1.0], [-10, -9.6, 1.0]], t0=0.4, spread=0.6, count=420, dir=80, elev=62, cone=40, speed=10, life=2.0, size=2.2, color=[0.75, 0.75, 0.72], opacity=0.55),
               dict(type='splash', line=[[-30, 9.6, 1.0], [-6, 9.6, 1.0]], t0=2.1, spread=0.6, count=420, dir=-80, elev=62, cone=40, speed=10, life=2.0, size=2.2, color=[0.75, 0.75, 0.72], opacity=0.55),
               rain((-40, -6, 9), n=1500, wind=4.5)],
-     grade=dict(exposure=1.35, vignette=0.38, flash=[[0.8, 0.2, 0.7], [2.95, 0.2, 0.6]]), hide=DECK_HIDE, ground_height=8.625, caption=dict(y=0.85))
+     grade=dict(exposure=1.35, vignette=0.38, flash=[[0.8, 0.2, 0.7], [2.95, 0.2, 0.6]]), hide=DECK_HIDE, caption=dict(y=0.12))
 
 # ================================================================== s16 sea dawn: three lighter ships rolled over
 W_DAWN = O.preset('swell', scale=0.8, seed_dir=190)
 def upside(t): return 180.0
 hulls = []
-for nm, (x, y, hd) in (('shipB', (-2816.0, 49.0, 40)), ('shipC', (-2734.0, 89.0, -25)), ('shipD', (-2686.0, 214.0, 70))):
+for nm, (x, y, hd) in (('shipB', (-2752.0, -14.0, 35)), ('shipC', (-2687.0, 71.0, -25)), ('shipD', (-2714.0, 177.0, 70))):
     hulls.append(dict(name=nm, keys=capsize_keys(W_DAWN, 0, 3.32, (x, y), hd, upside, response=0.8, damping=0.8, step=2, time_offset=200)))
-hero_s16 = O.ride_keys(W_DAWN, 0, 3.32, FPS, pos=(-2455.0, 445.0), heading=185, length=120, beam=18, draft_z=1.4, response=0.4, damping=0.8, step=2, time_offset=200, drift=(-6.0, -0.5))
+hero_s16 = O.ride_keys(W_DAWN, 0, 3.32, FPS, pos=(-2618.0, 436.0), heading=185, length=120, beam=18, draft_z=1.4, response=0.4, damping=0.8, step=2, time_offset=200, drift=(-6.0, -0.5))
 shot('s16', 39.12, 42.44, 'By morning, three lighter ships in the same storm had rolled completely over,', 'sea', 'dawn',
-     dict(keys=[cam(0, (-2880, -60, 9), (-2650, 250, 0), 46), cam(3.32, (-2876, -64, 8.5), (-2648, 252, 0), 45)], shake=0.05, far=6000, near=0.3),
+     dict(keys=[cam(0, (-2760, -170, 75), (-2700, 170, 0), 50), cam(3.32, (-2758, -176, 72), (-2700, 172, 0), 49)], shake=0.05, far=6000, near=0.3),
      objects=hulls + [dict(name='hero', keys=hero_s16)],
-     effects=[DAWN_SKY, dict(type='ocean', level=0, center=[-2960, -140], waves=W_DAWN, fog=dict(color=[0.7, 0.55, 0.45], density=0.0006), time_offset=200, **OCEAN_DAWN)],
+     effects=[DAWN_SKY, dict(type='ocean', level=0, center=[-2740, -60], waves=W_DAWN, fog=dict(color=[0.7, 0.55, 0.45], density=0.0006), time_offset=200, **OCEAN_DAWN)],
      grade=dict(exposure=1.3, vignette=0.3), caption=dict(y=0.82), transition_in=dict(type='fade_black', frames=10))
 
 # ================================================================== s17 sea: into port past the lighthouse
@@ -368,6 +368,20 @@ SFX = {
  's18': [L('cheer', 1.9, -9, 4)],
 }
 for s_ in SHOTS: s_['sfx'] = SFX.get(s_['id'], [])
+# rain boxes follow the whole camera move (a box around the first key only left late frames dry); sea shots hide every parked prop
+DYN = ('hero', 'shipB', 'shipC', 'shipD', 'bottle', 'cork', 'dart')
+for s_ in SHOTS:
+    ks = s_['camera']['keys']; mx = sum(k['pos'][0] for k in ks) / len(ks); my = sum(k['pos'][1] for k in ks) / len(ks); mz = sum(k['pos'][2] for k in ks) / len(ks)
+    span = max(abs(ks[-1]['pos'][0] - ks[0]['pos'][0]), abs(ks[-1]['pos'][1] - ks[0]['pos'][1]))
+    for e in s_.get('effects', []):
+        if e['type'] == 'rain':
+            h = max(9.0, span / 2 + 8.0) if s_['env'] != 'sea' or span > 2 else (e['box'][1] - e['box'][0]) / 2
+            e['box'] = [round(mx - h, 2), round(mx + h, 2), round(my - h, 2), round(my + h, 2), round(mz - 6, 2), round(mz + 9, 2)]
+            e['count'] = int(e['count'] * (h / 9.0) ** 2) if h > 9 else e['count']
+    if s_['env'] == 'sea':
+        used = {o['name'] for o in s_.get('objects', [])}
+        s_['hide'] = (SEA_HIDE if s_['id'] != 's17' else []) + [n for n in DYN if n not in used]
+
 
 plan = dict(fps=FPS, width=720, height=1280, output=[1080, 1920], fade_in=6, fade_out=14,
             music=dict(file='audio/music.mp3', gain_db=0), shots=SHOTS)
