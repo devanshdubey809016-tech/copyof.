@@ -1,0 +1,15 @@
+{
+ "bake:indirect": "12486e609a169c9d98c7a41d8853dabadc9b35c4",
+ "bake:direct": "228eb43ca726804de047bdfd7f486872d97eea60",
+ "bake:sun__sh": "0a46f513ca15b41a6b5b7748de22b02db85709ef",
+ "bake:sun__unsh": "19f4703ba8b2edb2a7088fd6d2dae0e63a1b3458",
+ "bake:island_key__sh": "682b1140b6c52725d85cb2d3fe41a2f9c96c5b73",
+ "bake:island_key__unsh": "a7700a8876d26d52724db17f25d11dfbf0765904",
+ "bake:vault_key__sh": "1f2020ff278f72d683b46640220d45aa17218221",
+ "bake:vault_key__unsh": "4db71239e3b9ad23f9ff30908da575796b3d8637",
+ "bake:ao": "66f915685044f0188c51a6e8dd86e4261783fd5d",
+ "pano:hall": "1c5f6d69e47b51e5df5d6afda360727cb0a8b844",
+ "pano:island": "7f25f39d0bc8a33c196fc6a28373636c708bf9ce",
+ "pano:vault": "27cc0d790d001fb4678185de0e93cf9587501565",
+ "visvol": "4cd8bb6846ad091ac592061ebc5fdc4614e65af3"
+}

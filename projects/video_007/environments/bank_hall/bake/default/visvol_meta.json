@@ -1,0 +1,20 @@
+{
+ "dims_xyz_blender": [
+  127,
+  158,
+  48
+ ],
+ "min_blender": [
+  -7.500000095367431,
+  -7.519999599456787,
+  -0.2099999025464058
+ ],
+ "cell": 0.12,
+ "rays": 12,
+ "channels": {
+  "1": "sun",
+  "0": "island_key",
+  "2": "vault_key"
+ },
+ "layout": "uint8 [z][y][x][rgba], Blender axes"
+}

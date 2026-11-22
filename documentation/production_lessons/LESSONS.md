@@ -67,3 +67,15 @@
   Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
 - Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
 - Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).
+
+## video_007 (why banks chain their pens, 2026-11-22)
+- Lathe rings: `K.lathe` closes the first profile ring with an n-gon by default and does not connect the last point back to the
+  first. A ring (r0..r1) profile must repeat its first point and pass `close_bottom=False`, or it renders as a filled disc
+  (the vault opening was sealed on the first build).
+- Changing any DYNAMIC object (even a decal on a prop) re-runs every bake stage (the bake cache keys on the whole scene): settle
+  dynamic props during the draft pass, before the final bake.
+- Thin hero props (a bead chain) need slightly exaggerated scale to read on a 720x1280 frame: 2.5 mm beads vanished beyond ~1 m,
+  3.4 mm beads read. Tiny links are simulated per shot (PBD, numpy) and keyed per frame as rigid segments.
+- Hand-held 3D props that must drive other geometry (the chain) are keyed in world space and the hand `reach`es `obj:NAME@local`
+  — the reverse of `attach` — so the prop path is known when the shot plan is generated.
+- 2D hands in macro shots grow to many times the size of a pen; grip at the far end of the prop and keep the camera >1 m away.

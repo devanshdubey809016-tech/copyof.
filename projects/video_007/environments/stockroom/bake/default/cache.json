@@ -1,0 +1,14 @@
+{
+ "bake:indirect": "a4b0cd4ec1fece06205fce6fadce334ed0cbca39",
+ "bake:direct": "5ca25de819916619b9f022fe04edd9887b53ca3b",
+ "bake:key__sh": "4db3f01c7d564ae2504577c7e1646235c147fb9d",
+ "bake:key__unsh": "43bc300041de2a757ae0ab334e5162d542b7692a",
+ "bake:bench_lamp__sh": "0a71db4b27b01d561aed42a22e76341fa43de18e",
+ "bake:bench_lamp__unsh": "a042a52bd324bbc8123887aeae17a9a0a11e0b33",
+ "bake:desk_lamp__sh": "a9256d9bb5c5afc7619f16321a9d488df844b15d",
+ "bake:desk_lamp__unsh": "b7206ed4ada0ad689ab342bf6d764544bc5157be",
+ "bake:ao": "e10fcf24dee3429acc2bb4d44d679c8ddfbecdb5",
+ "pano:room": "930d6299d82b565db76b20ed7a4f60773b5cea89",
+ "pano:bench": "36572b3e8bc3222be4237a882689b3d0ec4698d9",
+ "visvol": "885859fcec6007a538c69bff1cee24e4688ebbc1"
+}

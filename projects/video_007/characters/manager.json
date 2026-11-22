@@ -1,0 +1,69 @@
+{
+ "id": "manager",
+ "height": 1.72,
+ "build": {
+  "shoulders": 1.05,
+  "hips": 1.15
+ },
+ "palette": {
+  "skin": [
+   0.93,
+   0.76,
+   0.64
+  ],
+  "skinShade": [
+   0.75,
+   0.58,
+   0.48
+  ]
+ },
+ "hair": {
+  "style": "bald",
+  "color": [
+   0.55,
+   0.52,
+   0.5
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "vest",
+  "color": [
+   0.3,
+   0.3,
+   0.34
+  ],
+  "buttons": 5,
+  "collar": "shirt",
+  "collarColor": [
+   0.94,
+   0.95,
+   0.98
+  ]
+ },
+ "sleeveColor": [
+  0.86,
+  0.9,
+  0.97
+ ],
+ "sleeves": "long",
+ "pants": [
+  0.22,
+  0.22,
+  0.25
+ ],
+ "accessories": [
+  {
+   "type": "glasses"
+  },
+  {
+   "type": "tie",
+   "color": [
+    0.12,
+    0.22,
+    0.45
+   ]
+  }
+ ],
+ "_note": "branch manager, 1960s: charcoal waistcoat over pale blue shirt, navy tie, glasses, balding, grey mustache; guards the stationery budget"
+}

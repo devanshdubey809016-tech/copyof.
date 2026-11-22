@@ -1,0 +1,56 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 62.85, "mean": 0.21064186096191406, "max": 5.16940450668335}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 48.83, "mean": 0.17581593990325928, "max": 10.179749488830566}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 56.36, "mean": 0.047381311655044556, "max": 1.2999393939971924}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 50.59, "mean": 0.18676722049713135, "max": 1.5900784730911255}
+{"stage": "bake", "state": "default", "pass_": "island_key__sh", "size": 1024, "material_override": "white diffuse", "s": 54.6, "mean": 0.0024855555966496468, "max": 1.2849417924880981}
+{"stage": "bake", "state": "default", "pass_": "island_key__unsh", "size": 1024, "material_override": "white diffuse", "s": 54.37, "mean": 0.0042585027404129505, "max": 1.2825528383255005}
+{"stage": "bake", "state": "default", "pass_": "vault_key__sh", "size": 1024, "material_override": "white diffuse", "s": 57.68, "mean": 0.0038732755929231644, "max": 4.008625507354736}
+{"stage": "bake", "state": "default", "pass_": "vault_key__unsh", "size": 1024, "material_override": "white diffuse", "s": 51.08, "mean": 0.011275313794612885, "max": 4.091667175292969}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 65.57, "mean": 0.3130570650100708, "max": 1.0}
+{"stage": "export", "state": "default", "s": 11.12}
+{"stage": "pano", "state": "default", "probe": "hall", "w": 512, "h": 256, "spp": 32, "s": 26.02}
+{"stage": "pano", "state": "default", "probe": "island", "w": 512, "h": 256, "spp": 32, "s": 24.06}
+{"stage": "pano", "state": "default", "probe": "vault", "w": 512, "h": 256, "spp": 32, "s": 18.86}
+{"stage": "visvol", "state": "default", "dims": [62, 77, 24], "s": 6.61}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 68.22, "mean": 0.21064186096191406, "max": 5.16940450668335}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 52.45, "mean": 0.17581593990325928, "max": 10.179749488830566}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 55.83, "mean": 0.047381311655044556, "max": 1.2999393939971924}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 50.67, "mean": 0.18676722049713135, "max": 1.5900784730911255}
+{"stage": "bake", "state": "default", "pass_": "island_key__sh", "size": 1024, "material_override": "white diffuse", "s": 55.65, "mean": 0.0024855555966496468, "max": 1.2849417924880981}
+{"stage": "bake", "state": "default", "pass_": "island_key__unsh", "size": 1024, "material_override": "white diffuse", "s": 49.78, "mean": 0.0042585027404129505, "max": 1.2825528383255005}
+{"stage": "bake", "state": "default", "pass_": "vault_key__sh", "size": 1024, "material_override": "white diffuse", "s": 55.63, "mean": 0.0038732755929231644, "max": 4.008625507354736}
+{"stage": "bake", "state": "default", "pass_": "vault_key__unsh", "size": 1024, "material_override": "white diffuse", "s": 51.99, "mean": 0.011275313794612885, "max": 4.091667175292969}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 61.26, "mean": 0.3130570650100708, "max": 1.0}
+{"stage": "export", "state": "default", "s": 10.14}
+{"stage": "pano", "state": "default", "probe": "hall", "w": 512, "h": 256, "spp": 32, "s": 24.71}
+{"stage": "pano", "state": "default", "probe": "island", "w": 512, "h": 256, "spp": 32, "s": 21.5}
+{"stage": "pano", "state": "default", "probe": "vault", "w": 512, "h": 256, "spp": 32, "s": 17.69}
+{"stage": "visvol", "state": "default", "dims": [62, 77, 24], "s": 6.05}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 56.81, "mean": 0.1280454695224762, "max": 5.193340301513672}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 45.68, "mean": 0.1594848483800888, "max": 8.766000747680664}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 58.78, "mean": 0.04959269240498543, "max": 1.2684440612792969}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 51.08, "mean": 0.19159428775310516, "max": 1.5913931131362915}
+{"stage": "bake", "state": "default", "pass_": "island_key__sh", "size": 1024, "material_override": "white diffuse", "s": 56.99, "mean": 0.002468789229169488, "max": 1.282152771949768}
+{"stage": "bake", "state": "default", "pass_": "island_key__unsh", "size": 1024, "material_override": "white diffuse", "s": 54.34, "mean": 0.004163791891187429, "max": 1.2881029844284058}
+{"stage": "bake", "state": "default", "pass_": "vault_key__sh", "size": 1024, "material_override": "white diffuse", "s": 56.25, "mean": 0.003962090238928795, "max": 3.995105028152466}
+{"stage": "bake", "state": "default", "pass_": "vault_key__unsh", "size": 1024, "material_override": "white diffuse", "s": 54.6, "mean": 0.011574464850127697, "max": 4.172244071960449}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 65.74, "mean": 0.3250112235546112, "max": 1.0}
+{"stage": "export", "state": "default", "s": 10.87}
+{"stage": "pano", "state": "default", "probe": "hall", "w": 512, "h": 256, "spp": 32, "s": 21.91}
+{"stage": "pano", "state": "default", "probe": "island", "w": 512, "h": 256, "spp": 32, "s": 18.14}
+{"stage": "pano", "state": "default", "probe": "vault", "w": 512, "h": 256, "spp": 32, "s": 15.92}
+{"stage": "visvol", "state": "default", "dims": [62, 77, 24], "s": 6.06}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 180.6, "mean": 0.10393921285867691, "max": 4.045130252838135}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 105.11, "mean": 0.14451651275157928, "max": 7.982931137084961}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 222.0, "mean": 0.05787687376141548, "max": 1.2913336753845215}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 174.83, "mean": 0.214622363448143, "max": 1.5914406776428223}
+{"stage": "bake", "state": "default", "pass_": "island_key__sh", "size": 2048, "material_override": "white diffuse", "s": 211.12, "mean": 0.0029052107129245996, "max": 1.2810144424438477}
+{"stage": "bake", "state": "default", "pass_": "island_key__unsh", "size": 2048, "material_override": "white diffuse", "s": 173.87, "mean": 0.0047265104949474335, "max": 1.2800993919372559}
+{"stage": "bake", "state": "default", "pass_": "vault_key__sh", "size": 2048, "material_override": "white diffuse", "s": 203.83, "mean": 0.004197865724563599, "max": 4.083378791809082}
+{"stage": "bake", "state": "default", "pass_": "vault_key__unsh", "size": 2048, "material_override": "white diffuse", "s": 168.98, "mean": 0.013173331506550312, "max": 4.130265712738037}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 209.65, "mean": 0.3698340952396393, "max": 1.0}
+{"stage": "export", "state": "default", "s": 43.71}
+{"stage": "pano", "state": "default", "probe": "hall", "w": 1024, "h": 512, "spp": 128, "s": 303.84}
+{"stage": "pano", "state": "default", "probe": "island", "w": 1024, "h": 512, "spp": 128, "s": 287.24}
+{"stage": "pano", "state": "default", "probe": "vault", "w": 1024, "h": 512, "spp": 128, "s": 255.5}
+{"stage": "visvol", "state": "default", "dims": [127, 158, 48], "s": 92.91}

@@ -1,0 +1,20 @@
+{
+ "dims_xyz_blender": [
+  50,
+  43,
+  29
+ ],
+ "min_blender": [
+  -2.8999999523162843,
+  -2.4999998569488526,
+  -0.20000000149011612
+ ],
+ "cell": 0.12,
+ "rays": 12,
+ "channels": {
+  "2": "key",
+  "0": "bench_lamp",
+  "1": "desk_lamp"
+ },
+ "layout": "uint8 [z][y][x][rgba], Blender axes"
+}

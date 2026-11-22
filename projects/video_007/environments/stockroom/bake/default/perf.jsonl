@@ -1,0 +1,26 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 28.59, "mean": 0.36572548747062683, "max": 4.723001003265381}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 15.5, "mean": 0.4813385009765625, "max": 12.120059967041016}
+{"stage": "bake", "state": "default", "pass_": "key__sh", "size": 1024, "material_override": "white diffuse", "s": 21.83, "mean": 0.025544004514813423, "max": 2.015925407409668}
+{"stage": "bake", "state": "default", "pass_": "key__unsh", "size": 1024, "material_override": "white diffuse", "s": 17.03, "mean": 0.06516729295253754, "max": 2.5125460624694824}
+{"stage": "bake", "state": "default", "pass_": "bench_lamp__sh", "size": 1024, "material_override": "white diffuse", "s": 20.01, "mean": 0.006546055432409048, "max": 3.961998462677002}
+{"stage": "bake", "state": "default", "pass_": "bench_lamp__unsh", "size": 1024, "material_override": "white diffuse", "s": 16.07, "mean": 0.013658988289535046, "max": 4.052805423736572}
+{"stage": "bake", "state": "default", "pass_": "desk_lamp__sh", "size": 1024, "material_override": "white diffuse", "s": 20.29, "mean": 0.001254660077393055, "max": 4.8235297203063965}
+{"stage": "bake", "state": "default", "pass_": "desk_lamp__unsh", "size": 1024, "material_override": "white diffuse", "s": 15.82, "mean": 0.00906823854893446, "max": 5.951511383056641}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 21.8, "mean": 0.48355832695961, "max": 1.0}
+{"stage": "export", "state": "default", "s": 11.51}
+{"stage": "pano", "state": "default", "probe": "room", "w": 512, "h": 256, "spp": 32, "s": 19.29}
+{"stage": "pano", "state": "default", "probe": "bench", "w": 512, "h": 256, "spp": 32, "s": 17.61}
+{"stage": "visvol", "state": "default", "dims": [25, 21, 15], "s": 0.51}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 136.55, "mean": 0.33676275610923767, "max": 4.700901031494141}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 106.07, "mean": 0.45928144454956055, "max": 13.013361930847168}
+{"stage": "bake", "state": "default", "pass_": "key__sh", "size": 2048, "material_override": "white diffuse", "s": 136.7, "mean": 0.02731197513639927, "max": 1.9911905527114868}
+{"stage": "bake", "state": "default", "pass_": "key__unsh", "size": 2048, "material_override": "white diffuse", "s": 93.08, "mean": 0.06961282342672348, "max": 2.0762224197387695}
+{"stage": "bake", "state": "default", "pass_": "bench_lamp__sh", "size": 2048, "material_override": "white diffuse", "s": 148.35, "mean": 0.006925456691533327, "max": 3.9610249996185303}
+{"stage": "bake", "state": "default", "pass_": "bench_lamp__unsh", "size": 2048, "material_override": "white diffuse", "s": 86.97, "mean": 0.014770145528018475, "max": 4.0150885581970215}
+{"stage": "bake", "state": "default", "pass_": "desk_lamp__sh", "size": 2048, "material_override": "white diffuse", "s": 153.29, "mean": 0.0013742167502641678, "max": 4.151752948760986}
+{"stage": "bake", "state": "default", "pass_": "desk_lamp__unsh", "size": 2048, "material_override": "white diffuse", "s": 91.64, "mean": 0.009673361666500568, "max": 5.875861167907715}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 164.21, "mean": 0.5197911262512207, "max": 1.0}
+{"stage": "export", "state": "default", "s": 90.13}
+{"stage": "pano", "state": "default", "probe": "room", "w": 1024, "h": 512, "spp": 128, "s": 563.64}
+{"stage": "pano", "state": "default", "probe": "bench", "w": 1024, "h": 512, "spp": 128, "s": 575.67}
+{"stage": "visvol", "state": "default", "dims": [50, 43, 29], "s": 4.28}

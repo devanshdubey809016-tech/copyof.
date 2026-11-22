@@ -1,0 +1,15 @@
+{
+ "id": "video_007",
+ "title": "Why Banks Chain Their Pens",
+ "created": "2026-11-22",
+ "engine_commit": "38fdd7d",
+ "fps": 30,
+ "render": [
+  720,
+  1280
+ ],
+ "output": [
+  1080,
+  1920
+ ]
+}

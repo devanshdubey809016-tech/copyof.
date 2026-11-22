@@ -173,7 +173,12 @@ export function createCharacter(design, track, ctx) {
         const e = HL(sx, -0.0, 0.155); const vis = sm(e.clone().sub(hc).normalize().dot(toCam(e)), 0.05, 0.3);
         if (vis > 0) {
           const up = H.u.clone(), rt = H.r.clone();
-          cv.ell3(e, rt.multiplyScalar(0.02 * R / 0.17 * (F.eye > 1.1 ? 1.15 : 1)), up.multiplyScalar(0.03 * R / 0.17 * Math.max(0.08, F.eye * blink)), P.ink, 0, 2, 0, { alpha: vis });
+          const mask = design.accessories?.find(a => a.type === 'mask');   // burglar domino mask: dark band, white eye holes, smaller pupils
+          if (mask) { const mc = mask.color || [0.06, 0.06, 0.07]; const k = R / 0.17;
+            cv.ell3(e, H.r.clone().multiplyScalar(0.058 * k), H.u.clone().multiplyScalar(0.042 * k), mc, 0, 2, 0, { alpha: vis, sm: 0 });
+            if (sx > 0) cv.seg(HL(-0.03, 0.005, 0.163), HL(0.03, 0.005, 0.163), 0.02 * k, mc, 0, { alpha: sm(hdot, 0.1, 0.35) });
+            cv.ell3(e, H.r.clone().multiplyScalar(0.03 * k), H.u.clone().multiplyScalar(0.034 * k * Math.max(0.15, F.eye * blink)), [0.97, 0.97, 0.95], 0, 2, 0, { alpha: vis, sm: 0 }); }
+          cv.ell3(e, rt.multiplyScalar(0.02 * R / 0.17 * (F.eye > 1.1 ? 1.15 : 1) * (mask ? 0.62 : 1)), up.multiplyScalar(0.03 * R / 0.17 * Math.max(0.08, F.eye * blink) * (mask ? 0.62 : 1)), P.ink, 0, 2, 0, { alpha: vis });
           const raise = 0.012 * F.brow + (F.asym && sx > 0 ? 0.012 : 0); const ang = 0.015 * F.browAng * Math.sign(sx);   // inner end up when worried
           const b0 = HL(sx - 0.035 * Math.sign(sx) * -1 * -1, 0.075 + raise + (sx > 0 ? -ang : ang), 0.15), b1 = HL(sx + 0.035 * Math.sign(sx), 0.075 + raise - (sx > 0 ? -ang : ang) * 0, 0.15);
           const inner = HL(sx * 0.4, 0.075 + raise + ang * Math.sign(sx) * 1.5, 0.158), outer = HL(sx * 1.6, 0.075 + raise, 0.148);

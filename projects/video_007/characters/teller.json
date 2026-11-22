@@ -1,0 +1,67 @@
+{
+ "id": "teller",
+ "height": 1.7,
+ "build": {
+  "shoulders": 0.95
+ },
+ "palette": {
+  "skin": [
+   0.97,
+   0.83,
+   0.72
+  ],
+  "skinShade": [
+   0.8,
+   0.64,
+   0.55
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.75,
+   0.55,
+   0.25
+  ]
+ },
+ "garment": {
+  "type": "vest",
+  "color": [
+   0.2,
+   0.24,
+   0.22
+  ],
+  "buttons": 4,
+  "collar": "shirt",
+  "collarColor": [
+   0.96,
+   0.96,
+   0.94
+  ]
+ },
+ "sleeveColor": [
+  0.96,
+  0.96,
+  0.94
+ ],
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.2,
+  0.22
+ ],
+ "accessories": [
+  {
+   "type": "glasses"
+  },
+  {
+   "type": "bowtie",
+   "color": [
+    0.2,
+    0.3,
+    0.55
+   ]
+  }
+ ],
+ "_note": "bank teller, 1960s: dark green vest over white shirt, navy bow tie, glasses, sandy hair"
+}
