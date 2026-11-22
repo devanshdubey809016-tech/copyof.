@@ -101,7 +101,7 @@ HAR = [0.06, -0.22]     # harold's writing place (north side of the island, faci
 
 # =========================================================== S01 0.00-4.10 "Banks guard millions of dollars behind reinforced steel and armed security,"
 shot('s01', 0.0, 4.10, 'bank_hall', 'Banks guard millions of dollars behind reinforced steel and armed security,',
-     cam((0, (0.2, 0.5, 0.38), (0.55, 7.0, 2.05), 54), (2.2, (0.15, 1.6, 0.85), (0.6, 7.2, 1.75), 52), (4.1, (0.05, 2.55, 1.25), (0.55, 7.4, 1.55), 50)),
+     cam((0, (0.2, 0.5, 0.38), (0.55, 7.0, 2.05), 54), (2.2, (0.15, 1.6, 0.85), (0.4, 7.2, 1.75), 52), (4.1, (0.0, 2.55, 1.25), (0.1, 7.4, 1.55), 50)),
      [guard_post(actions=[dict(type='nod', t0=3.15, t1=3.7)], expr=[dict(t=-1, face='determined')])],
      free_desk(free_pen=False, logo=False), [dust_hall], caption=dict(y=0.80), lights_off=['island_key'],
      note='low crane up the terrazzo to the open round vault door: steel bolt-work, cash shelves and gold inside, an armed guard with crossed arms nods on "security"',
@@ -110,7 +110,7 @@ shot('s01', 0.0, 4.10, 'bank_hall', 'Banks guard millions of dollars behind rein
 # S02 4.10-6.06 "yet the only thing they physically chain to the"  chained pen foreground, vault behind
 shot('s02', 4.10, 6.06, 'bank_hall', 'yet the only thing they physically chain to the',
      cam((0, (0.22, -1.58, 1.31), (0.26, 3.0, 0.86), 48), (1.96, (0.2, -1.46, 1.29), (0.26, 3.0, 0.88), 44)),
-     [guard_post()], chained_desk(), [dust_hall, dust_desk], caption=dict(y=0.86),
+     [guard_post()], chained_desk(), [dust_hall, dust_desk], caption=dict(y=0.6),
      note='rack from the vault down to the foreground: on the marble writing island lies a cheap pen on a bead chain; vault and guard behind')
 
 # S03 6.06-8.40 "counter is a fifty-cent plastic pen."  macro along the chain to the pen
@@ -182,7 +182,7 @@ shot('s08', 17.10, 18.65, 'bank_hall', 'your hand drops to your side,',
            actions=[dict(type='reach', hand='R', target=wr_tg(2, True), t0=-1, t1=0.5, ease=0.25, pose='grip'), dict(type='hand', hand='R', pose='grip', t0=-1, t1=99),
                     dict(type='look', target=[-1.4, -1.8, 2.7], t0=-1, t1=99, ease=0.4)],
            expr=[dict(t=-1, face='relieved')], blinks=[1.1])],
-     free_desk(free_pen=False, sig=True), [dust_hall], caption=dict(y=0.16),
+     free_desk(free_pen=False, sig=True), [dust_hall], caption=dict(y=0.76),
      note='side view from the west: still gazing away, his writing hand swings down to his side, pen still in it')
 
 # S09 18.65-20.62 "and the pen slides straight into your pocket"  hip close-up
@@ -193,7 +193,7 @@ shot('s09', 18.65, 20.62, 'bank_hall', 'and the pen slides straight into your po
            actions=[dict(type='hold', hand='R', at=[0.21, -0.47, 0.1], t0=0.3, t1=99, ease=0.45), dict(type='hold', hand='R', at=[0.2, -0.55, 0.07], t0=1.05, t1=99, ease=0.25), dict(type='hand', hand='R', pose='grip', t0=-1, t1=99),
                     dict(type='look', target=[-1.4, -1.8, 2.7], t0=-1, t1=99)],
            expr=[dict(t=-1, face='relieved')])],
-     free_desk(free_pen=False, sig=True), [dust_desk], caption=dict(y=0.16),
+     free_desk(free_pen=False, sig=True), [dust_desk], caption=dict(y=0.86),
      note='hip height: the hand slips the pen into his jacket pocket without a glance', sfx=[dict(f=int(1.1 * FPS), kind='paper', gain_db=-16)])
 
 # S10 20.62-22.40 "without you ever noticing."  he strolls off; the empty tray in the foreground
@@ -245,7 +245,7 @@ shot('s14', s14, 35.50, 'bank_hall', 'they assumed the pens were free promotiona
      cam((0, (-0.5, -2.4, 1.85), (-0.56, -0.5, 1.2), 38), (4.5, (-0.52, -2.2, 1.82), (-0.56, -0.5, 1.22), 35)),
      [dict(id='margaret', path=[dict(t=0, pos=[-0.6, -0.16], yaw=-90)], actions=m_act,
            expr=[dict(t=-1, face='smile'), dict(t=t_free, face='happy'), dict(t=t_more, face='laugh')], talk=[[t_more, t_more + 0.6]])],
-     free_desk(free_pen=False, extra=m_obj), [dust_desk], caption=dict(y=0.14),
+     free_desk(free_pen=False, extra=m_obj), [dust_desk], caption=dict(y=0.09),
      note='she grabs pen after pen from the cup into a growing fistful, delighted; laughs at the camera on "take even more"',
      sfx=[dict(f=int((g + 0.02) * FPS), kind='clack', gain_db=-16) for g in GR])
 
@@ -261,7 +261,7 @@ shot('s15', 35.50, 38.20, 'bank_hall', 'So banks tried bolting heavy metal bases
      cam((0, (0.88, -2.35, 1.5), (0.16, -0.55, 1.22), 36), (2.7, (0.8, -2.2, 1.48), (0.16, -0.55, 1.22), 33), impulses=[dict(t=t, amp=0.35, decay=0.12) for t in TURNS]),
      [dict(id='manager', path=[dict(t=0, pos=[0.18, -0.22], yaw=-90)], props=[dict(type='tool', hand='R', color=[0.55, 0.56, 0.58], handle=[0.5, 0.52, 0.55])], actions=b_act,
            expr=[dict(t=-1, face='determined')])],
-     free_desk(free_pen=False, logo=False, base=True), [dust_desk], caption=dict(y=0.15),
+     free_desk(free_pen=False, logo=False, base=True), [dust_desk], caption=dict(y=0.09),
      note='the branch manager, wrench in hand, bolts a heavy cast-iron pen base to the marble',
      sfx=[dict(f=int(t * FPS), kind='clack', gain_db=-10) for t in TURNS])
 
@@ -330,14 +330,14 @@ shot('s19', s19, 47.95, 'bank_hall', "so the pen couldn't leave a two-foot radiu
                     dict(type='look', target=[1.0, 3.0, 1.5], t0=0.4, t1=t_taut + 0.15, ease=0.2), dict(type='look', target='obj:chained_pen', t0=t_taut + 0.1, t1=99, ease=0.2)],
            expr=[dict(t=-1, face='focused'), dict(t=0.45, face='relieved'), dict(t=t_taut + 0.05, face='surprised')])],
      CS.seg_keys(sim19, FPS) + [dict(name='chained_pen', keys=pk19), dict(name='anchor', keys=[rest_key('bank_hall', 'anchor', 0)]), dict(name='radius_ring', keys=ring)]
-     + hide('bank_hall', ['free_pen'] + LOGO + BASE + SIG), [dust_desk], caption=dict(y=0.12),
+     + hide('bank_hall', ['free_pen'] + LOGO + BASE + SIG), [dust_desk], caption=dict(y=0.08),
      note='high angle over the island: he writes, turns to go - the bead chain snaps taut; a dashed 2-FT circle rings the anchor',
      sfx=[dict(f=int(t_taut * FPS), kind='clack', gain_db=-9), dict(f=int((t_rad + 0.05) * FPS), kind='chime', gain_db=-16)])
 
 # S20 47.95-51.62 "Which means that little metal chain isn't there to stop bank robbers—"  macro along the chain, rack up to the vault
 shot('s20', 47.95, 51.62, 'bank_hall', "Which means that little metal chain isn't there to stop bank robbers—",
      cam((0, (0.06, -1.0, 1.105), (0.15, -0.68, 1.066), 32), (1.6, (0.3, -1.08, 1.11), (0.4, -0.77, 1.075), 32), (3.67, (0.42, -1.3, 1.2), (0.2, 3.0, 1.25), 44)),
-     [guard_post(actions=[dict(type='look', target='camera', t0=2.2, t1=99, ease=0.4)], expr=[dict(t=-1, face='determined')])], chained_desk(), [dust_desk, dust_hall], caption=dict(y=0.82),
+     [guard_post(actions=[dict(type='look', target='camera', t0=2.2, t1=99, ease=0.4)], expr=[dict(t=-1, face='determined')])], chained_desk(), [dust_desk, dust_hall], caption=dict(y=0.6),
      note='macro glides along the bead chain to the anchor, then racks up to the vault and the guard far behind',
      sfx=[dict(f=int(2.3 * FPS), kind='whoosh', gain_db=-18)])
 
@@ -362,7 +362,7 @@ shot('s22', s22, 55.95, 'bank_hall', 'from your own subconscious.',
                     dict(type='look', target='obj:chained_pen', t0=t_t22, t1=t_t22 + 0.55, ease=0.2), dict(type='look', target='camera', t0=t_t22 + 0.5, t1=99, ease=0.25)],
            expr=[dict(t=-1, face='relieved'), dict(t=t_t22 + 0.05, face='surprised'), dict(t=t_t22 + 0.6, face='awkward')], blinks=[0.3])],
      CS.seg_keys(sim22, FPS) + [dict(name='chained_pen', keys=[pen_key(f / FPS, *pen22(f / FPS)) for f in range(f22 + 1)]), dict(name='anchor', keys=[rest_key('bank_hall', 'anchor', 0)])]
-     + hide('bank_hall', ['free_pen', 'radius_ring'] + LOGO + BASE + SIG), [dust_desk], caption=dict(y=0.14),
+     + hide('bank_hall', ['free_pen', 'radius_ring'] + LOGO + BASE + SIG), [dust_desk], caption=dict(y=0.07),
      note='his hand drifts toward his pocket with the pen again - the chain jerks it to a stop; he looks down, then gives the camera an awkward grin',
      sfx=[dict(f=int(t_t22 * FPS), kind='clack', gain_db=-9)])
 
@@ -392,7 +392,7 @@ shot('s11', s11, 26.75, 'stockroom', 'In the 1960s, branches were burning throug
          (4.35, (1.3, -1.15, 1.56), (0.2, 2.0, 1.22), 44)),
      [],
      stock([cal_flip(CALP[k], 0.35 + 0.42 * k) for k in range(3)] + [pop_out(f'box_{b}', t) for b, t in zip(gone, vt)]),
-     [dust_room], grade=dict(saturation=0.92, warmth=0.06), transition=dict(type='dissolve', dur=0.35), caption=dict(y=0.17),
+     [dust_room], grade=dict(saturation=0.92, warmth=0.06), transition=dict(type='dissolve', frames=10), caption=dict(y=0.17),
      note='1962 stockroom: the wall calendar flips January-February-March, then the camera swings to the shelf where the pen cartons vanish one after another',
      sfx=[dict(f=int((0.35 + 0.42 * k) * FPS), kind='paper', gain_db=-14) for k in range(3)] + [dict(f=int(t * FPS), kind='tick', gain_db=-18) for t in vt])
 
@@ -443,7 +443,7 @@ shot('s21', s21, 54.00, 'stockroom', "it's just there to protect the branch's st
            expr=[dict(t=-1, face='relieved'), dict(t=t_bud, face='happy')])],
      stock([dict(name='ledger_over', keys=[rest_key('stockroom', 'ledger_over', 0), rest_key('stockroom', 'ledger_over', t_bud), rest_key('stockroom', 'ledger_over', t_bud + 0.04, scale=0.001)]),
             dict(name='ledger_ok', keys=[hidden('stockroom', 'ledger_ok', 0), hidden('stockroom', 'ledger_ok', t_bud), rest_key('stockroom', 'ledger_ok', t_bud + 0.04)])]),
-     [dust_room], grade=dict(saturation=0.92, warmth=0.06), caption=dict(y=0.14),
+     [dust_room], grade=dict(saturation=0.92, warmth=0.06), caption=dict(y=0.08),
      note='the manager, shelves full again behind him, rubber-stamps the stationery ledger: OVER BUDGET becomes ON BUDGET',
      sfx=[dict(f=int(t_bud * FPS), kind='thud', gain_db=-8)])
 

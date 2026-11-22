@@ -48,7 +48,7 @@
        0.85
       ],
       "target": [
-       0.6,
+       0.4,
        7.2,
        1.75
       ],
@@ -57,12 +57,12 @@
      {
       "t": 4.1,
       "pos": [
-       0.05,
+       0.0,
        2.55,
        1.25
       ],
       "target": [
-       0.55,
+       0.1,
        7.4,
        1.55
       ],
@@ -1707,7 +1707,7 @@
    "note": "rack from the vault down to the foreground: on the marble writing island lies a cheap pen on a bead chain; vault and guard behind",
    "sfx": [],
    "caption": {
-    "y": 0.86
+    "y": 0.6
    }
   },
   {
@@ -7031,7 +7031,7 @@
    "note": "side view from the west: still gazing away, his writing hand swings down to his side, pen still in it",
    "sfx": [],
    "caption": {
-    "y": 0.16
+    "y": 0.76
    }
   },
   {
@@ -7902,7 +7902,7 @@
     }
    ],
    "caption": {
-    "y": 0.16
+    "y": 0.86
    }
   },
   {
@@ -10089,7 +10089,7 @@
    ],
    "transition_in": {
     "type": "dissolve",
-    "dur": 0.35
+    "frames": 10
    },
    "caption": {
     "y": 0.17
@@ -12884,7 +12884,7 @@
     }
    ],
    "caption": {
-    "y": 0.14
+    "y": 0.09
    }
   },
   {
@@ -13925,7 +13925,7 @@
     }
    ],
    "caption": {
-    "y": 0.15
+    "y": 0.09
    }
   },
   {
@@ -40639,7 +40639,7 @@
     }
    ],
    "caption": {
-    "y": 0.12
+    "y": 0.08
    }
   },
   {
@@ -41503,7 +41503,7 @@
     }
    ],
    "caption": {
-    "y": 0.82
+    "y": 0.6
    }
   },
   {
@@ -42171,7 +42171,7 @@
     }
    ],
    "caption": {
-    "y": 0.14
+    "y": 0.08
    }
   },
   {
@@ -60387,7 +60387,7 @@
     }
    ],
    "caption": {
-    "y": 0.14
+    "y": 0.07
    }
   }
  ]

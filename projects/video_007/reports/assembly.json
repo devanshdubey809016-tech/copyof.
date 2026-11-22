@@ -1,0 +1,162 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "frames": 123,
+   "tail": 0,
+   "start_frame": 0
+  },
+  {
+   "id": "s02",
+   "frames": 59,
+   "tail": 0,
+   "start_frame": 123
+  },
+  {
+   "id": "s03",
+   "frames": 70,
+   "tail": 0,
+   "start_frame": 182
+  },
+  {
+   "id": "s04",
+   "frames": 66,
+   "tail": 0,
+   "start_frame": 252
+  },
+  {
+   "id": "s05",
+   "frames": 75,
+   "tail": 0,
+   "start_frame": 318
+  },
+  {
+   "id": "s06",
+   "frames": 72,
+   "tail": 0,
+   "start_frame": 393
+  },
+  {
+   "id": "s07",
+   "frames": 48,
+   "tail": 0,
+   "start_frame": 465
+  },
+  {
+   "id": "s08",
+   "frames": 46,
+   "tail": 0,
+   "start_frame": 513
+  },
+  {
+   "id": "s09",
+   "frames": 59,
+   "tail": 0,
+   "start_frame": 559
+  },
+  {
+   "id": "s10",
+   "frames": 53,
+   "tail": 10,
+   "start_frame": 618
+  },
+  {
+   "id": "s11",
+   "frames": 131,
+   "tail": 0,
+   "start_frame": 671
+  },
+  {
+   "id": "s12",
+   "frames": 78,
+   "tail": 0,
+   "start_frame": 802
+  },
+  {
+   "id": "s13",
+   "frames": 49,
+   "tail": 0,
+   "start_frame": 880
+  },
+  {
+   "id": "s14",
+   "frames": 135,
+   "tail": 0,
+   "start_frame": 929
+  },
+  {
+   "id": "s15",
+   "frames": 81,
+   "tail": 0,
+   "start_frame": 1064
+  },
+  {
+   "id": "s16",
+   "frames": 64,
+   "tail": 0,
+   "start_frame": 1145
+  },
+  {
+   "id": "s17",
+   "frames": 64,
+   "tail": 0,
+   "start_frame": 1209
+  },
+  {
+   "id": "s18",
+   "frames": 55,
+   "tail": 0,
+   "start_frame": 1273
+  },
+  {
+   "id": "s18b",
+   "frames": 48,
+   "tail": 0,
+   "start_frame": 1328
+  },
+  {
+   "id": "s19",
+   "frames": 62,
+   "tail": 0,
+   "start_frame": 1376
+  },
+  {
+   "id": "s20",
+   "frames": 110,
+   "tail": 0,
+   "start_frame": 1438
+  },
+  {
+   "id": "s21",
+   "frames": 71,
+   "tail": 0,
+   "start_frame": 1548
+  },
+  {
+   "id": "s22",
+   "frames": 59,
+   "tail": 0,
+   "start_frame": 1619
+  }
+ ],
+ "problems": [],
+ "sequence_frames": 1678,
+ "sequence_s": 1.01,
+ "voiceover_s": 55.954286,
+ "video_s": 55.93333333333333,
+ "av_diff_frames": -0.63,
+ "sfx_count": 60,
+ "encode": {
+  "stage": "upscale_encode",
+  "exit": 0,
+  "wall_s": 67.416,
+  "cpu_seconds": 125.47,
+  "avg_cpu_util_pct": 93.1,
+  "peak_rss_mb": 383.7,
+  "peak_pss_mb": 379.3,
+  "peak_system_delta_mb": 320.7,
+  "cores": 2
+ },
+ "output": "final/final.mp4",
+ "output_mb": 48.17
+}
