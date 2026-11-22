@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { LAYERS } from './engine.js';
 import { createCharacter } from '../characters/character2d.js';
+import { createQuadruped } from '../characters/quadruped2d.js';
 import { createEffects } from './effects.js';
 
 const B2T = v => new THREE.Vector3(v[0], v[2], -v[1]);
@@ -81,7 +82,7 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     // shTint: out-of-key-light tint (keeps skin readable)
     const sampleLight = (p) => { const vis = ctx.env.sampleVis(p); const v = keyCh >= 0 ? vis[keyCh] : 1; const amb = (shot.grade && shot.grade.characterAmbient) ?? 0.0;
       return shTint.map(s => (s + (1 - s) * Math.min(1, v + amb)) * ex); };
-    const ch = createCharacter(design, cd, { W: ctx.W, H: ctx.H, fps, frames: N, root: ctx.scene, proxyLayer: LAYERS.PROXY, colliders: ctx.env.meta.colliders, ground, resolveTarget, sampleLight });
+    const ch = (design.kind === 'quadruped' ? createQuadruped : createCharacter)(design, cd, { W: ctx.W, H: ctx.H, fps, frames: N, root: ctx.scene, proxyLayer: LAYERS.PROXY, colliders: ctx.env.meta.colliders, ground, resolveTarget, sampleLight });
     ch.mesh.layers.set(LAYERS.CHAR); ch.depthMesh.layers.set(LAYERS.CHAR); ch.mesh.renderOrder = 10; ch.depthMesh.renderOrder = 11; ctx.scene.add(ch.mesh); ctx.scene.add(ch.depthMesh);
     ch.canvas.exposure = (shot.grade && shot.grade.exposure) ?? 1; chars[cd.id] = ch;
   }
@@ -112,6 +113,12 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     ctx.scene.traverse(o => { if (o.isMesh && (pre ? (o.name.startsWith(pre) || (o.parent && o.parent.name.startsWith(pre))) : (o.name === pat || (o.parent && o.parent.name === pat)))) o.visible = false; }); }
   // ---------------- lights not needed by this shot (performance: fewer light loops per pixel); keeps baked light
   if ((shot.lights_off || []).length) { for (const L of ctx.env.lights) if (shot.lights_off.includes(L.userData.name)) L.visible = false; ctx.env.updateSelectors(); }
+  // ---------------- sun shadow refit: shot.sun_shadow = {center: [x,y,z] Blender, radius: m} focuses the directional shadow map on the
+  // action (large outdoor environments: the default box covers the whole environment and character shadows get too soft)
+  if (shot.sun_shadow) { const c = B2T(shot.sun_shadow.center), R = shot.sun_shadow.radius || 20;
+    for (const L of ctx.env.lights) if (L.isDirectionalLight && L.castShadow) { const d = L.target.position.clone().sub(L.position).normalize();
+      L.position.copy(c).addScaledVector(d, -R * 3); L.target.position.copy(c); L.target.updateMatrixWorld(); const sc = L.shadow.camera;
+      sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 0.1; sc.far = R * 6; sc.updateProjectionMatrix(); } }
   // ---------------- effects
   const fx = createEffects(shot.effects, { scene: ctx.scene, env: ctx.env, fps });
   const grade = shot.grade || {}; ctx.stage.renderer.toneMappingExposure = grade.exposure ?? 1; ctx.stage.outMat.uniforms.uVig.value = grade.vignette ?? 0.25;

@@ -387,6 +387,14 @@ def probe(name, loc, box_min=None, box_max=None):
     return ob
 
 
+def visvol_box(bmin, bmax, cell=None):
+    """Large outdoor environments: restrict the DYNAMIC/character visibility volume to the action area (Blender metres) and
+    optionally coarsen its cell. Outside the box the volume clamps to its edge values (keep the box edges in open light)."""
+    bpy.context.scene['visvol_box'] = [float(v) for v in (*bmin, *bmax)]
+    if cell:
+        bpy.context.scene['visvol_cell'] = float(cell)
+
+
 def save(script_file=None, path=None):
     path = path or os.path.join(os.path.dirname(os.path.abspath(script_file)), 'env.blend')
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)

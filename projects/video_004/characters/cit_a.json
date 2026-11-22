@@ -1,0 +1,55 @@
+{
+ "id": "cit_a",
+ "height": 1.75,
+ "palette": {
+  "skin": [
+   0.93,
+   0.77,
+   0.64
+  ],
+  "skinShade": [
+   0.75,
+   0.58,
+   0.48
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.3,
+   0.2,
+   0.12
+  ]
+ },
+ "facial_hair": "mustache",
+ "headwear": {
+  "type": "bowler",
+  "color": [
+   0.08,
+   0.08,
+   0.09
+  ]
+ },
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.42,
+   0.43,
+   0.45
+  ],
+  "shade": [
+   0.3,
+   0.31,
+   0.34
+  ],
+  "collar": "shirt",
+  "buttons": 3
+ },
+ "sleeves": "long",
+ "pants": [
+  0.24,
+  0.24,
+  0.27
+ ],
+ "_note": "townsman: grey sack coat, black bowler"
+}

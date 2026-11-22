@@ -1,0 +1,77 @@
+{
+ "id": "councilman",
+ "height": 1.77,
+ "build": {
+  "shoulders": 0.95,
+  "hips": 0.95
+ },
+ "palette": {
+  "skin": [
+   0.9,
+   0.74,
+   0.6
+  ],
+  "skinShade": [
+   0.72,
+   0.56,
+   0.45
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.18,
+   0.12,
+   0.08
+  ]
+ },
+ "facial_hair": "mustache",
+ "headwear": {
+  "type": "bowler",
+  "color": [
+   0.3,
+   0.2,
+   0.12
+  ]
+ },
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.45,
+   0.34,
+   0.22
+  ],
+  "shade": [
+   0.32,
+   0.23,
+   0.14
+  ],
+  "collar": "shirt",
+  "collarColor": [
+   0.95,
+   0.94,
+   0.9
+  ],
+  "buttons": 3
+ },
+ "sleeves": "long",
+ "pants": [
+  0.36,
+  0.3,
+  0.24
+ ],
+ "accessories": [
+  {
+   "type": "glasses"
+  },
+  {
+   "type": "tie",
+   "color": [
+    0.45,
+    0.1,
+    0.12
+   ]
+  }
+ ],
+ "_note": "city councilman, 1874: brown tweed sack coat, brown bowler, spectacles, dark mustache"
+}

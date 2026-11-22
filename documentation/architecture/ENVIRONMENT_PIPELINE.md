@@ -40,3 +40,16 @@ or raise mask size; check `scene_meta.json → lm_coverage` and texel density on
 Probe frames from 2–3 planned camera positions; check lightmap seams/bleed, leaks at wall joints, mask alignment, reflections
 during the planned camera moves (box volume fits the room), glass/liquid readability, character shadows and light level.
 Units are validated (hybrid benchmark: real-time vs baked diffuse ratio 1.003); re-check if light conversion code changes.
+
+## Large outdoor sets (video_004)
+- `K.visvol_box(bmin, bmax, cell)` limits the DYNAMIC / character visibility volume to the action area (else bounds = lightmapped
+  receivers only, and a 500 m bridge at 0.12 m cells is impossible). Outside the box the volume clamps to its edge values: keep the
+  box edges in open light. River set: 545×85×34 cells at 1 m in 17 s.
+- Sky: an emissive dome (`bridgekit.sky_dome`, UV = azimuth / elevation) put in **DYNAMIC** so it never occludes the sun or sky in the
+  bakes or the visibility-volume BVH; the world colour still provides the baked sky light. Shots need `camera.far` beyond the dome
+  radius. Two domes for two lighting states: each shot `hide`s the one it does not use (emissives that are "off" in a state still
+  render at 2 % and would block the other dome).
+- Thin, many-part steel (ribs, lacing, railings) and far scenery: `no_lightmap` (real-time sun × visibility volume + probe IBL) keeps
+  the atlas for big receivers (piers, deck, ground).
+- Same structure in several environments: build it from one shared module with an offset (`_shared/bridgekit.py`), so a wide river
+  shot and a close deck shot show identical geometry.

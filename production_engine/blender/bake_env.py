@@ -431,7 +431,12 @@ def stage_visvol(env_dir, state, q, prep_h, force):
     bvh = BVHTree.FromPolygons(verts, polys)
     act = state_lights(meta, state); masks = [l for l in act if l['mode'] == 'mask']
     bmin = np.array(meta['bounds_blender']['min']) - 0.1; bmax = np.array(meta['bounds_blender']['max']) + 0.1
-    cell = q['vv_cell']; n = np.maximum(2, np.ceil((bmax - bmin) / cell).astype(int) + 1)
+    cell = q['vv_cell']
+    vb = bpy.context.scene.get('visvol_box')   # large outdoor sets: limit the volume to the action area (outside it the edge values clamp)
+    if vb is not None:
+        bmin = np.array(vb[:3], float); bmax = np.array(vb[3:], float)
+        cell = max(cell, float(bpy.context.scene.get('visvol_cell', cell)))
+    n = np.maximum(2, np.ceil((bmax - bmin) / cell).astype(int) + 1)
     R = q['vv_rays']
     gold = math.pi * (3 - math.sqrt(5))
     sphere = [Vector((math.cos(gold * i) * math.sqrt(1 - (1 - 2 * (i + .5) / R) ** 2), math.sin(gold * i) * math.sqrt(1 - (1 - 2 * (i + .5) / R) ** 2), 1 - 2 * (i + .5) / R)) for i in range(R)]

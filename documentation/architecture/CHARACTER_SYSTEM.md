@@ -17,8 +17,8 @@ indirect light under feet / body. Depth: each primitive is placed at its true de
 { "id": "anna", "height": 1.65, "build": { "shoulders": 0.95, "head": 1.0, "hips": 1.0 },
   "palette": { "skin": [r,g,b], "skinShade": [], "ink": [0,0,0], "limb": [], "shoe": [] },
   "hair": { "style": "short|long|bun|ponytail|curly|buzz|bald", "color": [] },
-  "headwear": { "type": "none|fedora|cap|hardhat|helmet|beanie|turban", "color": [], "shade": [], "band": [] },
-  "facial_hair": "none|mustache|beard",
+  "headwear": { "type": "none|fedora|tophat|bowler|cap|hardhat|helmet|beanie|turban", "color": [], "shade": [], "band": [] },
+  "facial_hair": "none|mustache|beard|fullbeard", "beardColor": [],   // fullbeard: jaw-line beard below the eyes (19th c.)
   "garment": { "type": "coat|jacket|shirt|sweater|tunic|robe|dress|uniform|overalls|labcoat|vest", "color": [], "shade": [],
                "hem": 0.8, "top": 0.16, "bot": 0.19, "belt": true, "beltColor": [], "buttons": 3, "lapels": true, "opening": true,
                "collar": "none|round|shirt|high", "pockets": true, "emblem": [], "epaulettes": true, "bib": true },
@@ -54,3 +54,20 @@ and 1–3 telling details (keep the stick-figure clarity).
 New hand props: `registerProp(name, {draw, points})` in a project module or add to `props2d.js` if generic. New garment /
 headwear / gesture: add to the tables in `character2d.js` / `rig.js`, verify on a style board, record in LESSONS.md.
 Large or story-defining held objects are 3D DYNAMIC objects attached to the hand (shot `objects[].attach`).
+
+## Quadrupeds (video_004) — `characters/quadruped2d.js`
+A design with `"kind": "quadruped"` is drawn by the quadruped module in the same visual language (flat fills, constant ink outline,
+two-tone cel shading from the key light, true-depth placement, shadow proxy + contact spheres). Species: `elephant`, `horse`.
+```jsonc
+{ "id": "elephant", "kind": "quadruped", "species": "elephant", "height": 2.75,          // shoulder / withers height (m)
+  "palette": { "skin": [], "skinShade": [], "nail": [], "earInner": [], "tuft": [], "mane": [], "hoof": [], "blaze": [] },
+  "caparison": { "color": [], "trim": [] },  "headdress": { "color": [], "trim": [], "plume": [] },   // circus blanket / head cap
+  "harness": { "color": [], "blinker": [] }, "tusks": true, "shadowTint": [] }
+```
+Track: `path` keys as for people (`face` = keep that heading → backing up works; `ease` per segment: inOut|in|out|linear; `preroll`),
+`ground_height` honoured. Gait: four-beat lateral-sequence walk planned in distance (stance feet pinned → `footSlide` 0), lift scales
+with speed, body bob/roll, head nod, tail and ear motion. Actions: `look {target}`, `nod`, `shake`, `raise_head {angle}`, `lower_head {angle}`,
+`trunk {pose: up|reach|curl, target}` (elephant), `ears {speed}` (flapping). Expressions: neutral, calm, happy, worried, surprised,
+afraid, determined, focused, angry (eye openness, brow, mouth). `char:ID:head` / `char:ID:trunk` targets work. Style board:
+`tools/style_board.py` detects quadrupeds (wider framing, head close-ups, walk / trunk / back-away poses).
+Limits: no body-collider audit (penetrations list is empty), walk only (no trot/run), legs cross visually in a pure side view at mid-stride.

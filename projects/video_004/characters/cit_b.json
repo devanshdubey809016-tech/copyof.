@@ -1,0 +1,52 @@
+{
+ "id": "cit_b",
+ "height": 1.62,
+ "palette": {
+  "skin": [
+   0.95,
+   0.8,
+   0.7
+  ],
+  "skinShade": [
+   0.78,
+   0.62,
+   0.54
+  ]
+ },
+ "hair": {
+  "style": "bun",
+  "color": [
+   0.4,
+   0.25,
+   0.14
+  ]
+ },
+ "garment": {
+  "type": "dress",
+  "color": [
+   0.2,
+   0.3,
+   0.5
+  ],
+  "shade": [
+   0.13,
+   0.2,
+   0.36
+  ],
+  "hem": 0.05,
+  "collar": "high",
+  "buttons": 4
+ },
+ "sleeves": "long",
+ "accessories": [
+  {
+   "type": "apron",
+   "color": [
+    0.92,
+    0.9,
+    0.84
+   ]
+  }
+ ],
+ "_note": "townswoman: floor-length navy dress, high collar, light apron, hair in a bun"
+}

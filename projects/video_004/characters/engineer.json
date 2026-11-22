@@ -1,0 +1,90 @@
+{
+ "id": "engineer",
+ "height": 1.73,
+ "build": {
+  "shoulders": 1.02
+ },
+ "palette": {
+  "skin": [
+   0.93,
+   0.77,
+   0.64
+  ],
+  "skinShade": [
+   0.75,
+   0.58,
+   0.48
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.45,
+   0.38,
+   0.32
+  ]
+ },
+ "facial_hair": "fullbeard",
+ "headwear": {
+  "type": "tophat",
+  "color": [
+   0.08,
+   0.08,
+   0.09
+  ],
+  "shade": [
+   0.03,
+   0.03,
+   0.04
+  ],
+  "band": [
+   0.2,
+   0.2,
+   0.22
+  ]
+ },
+ "garment": {
+  "type": "coat",
+  "color": [
+   0.16,
+   0.18,
+   0.24
+  ],
+  "shade": [
+   0.1,
+   0.11,
+   0.16
+  ],
+  "hem": 0.55,
+  "collar": "shirt",
+  "collarColor": [
+   0.95,
+   0.94,
+   0.9
+  ],
+  "belt": false,
+  "buttons": 3
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.2,
+  0.22
+ ],
+ "accessories": [
+  {
+   "type": "tie",
+   "color": [
+    0.05,
+    0.05,
+    0.06
+   ]
+  }
+ ],
+ "_note": "bridge engineer, St. Louis 1874: long dark frock coat, black silk top hat, greying full beard, black cravat",
+ "beardColor": [
+  0.44,
+  0.37,
+  0.31
+ ]
+}

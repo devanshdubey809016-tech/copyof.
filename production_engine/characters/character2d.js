@@ -167,6 +167,7 @@ export function createCharacter(design, track, ctx) {
       if (hair.style === 'slick') { const vis = sm(Math.abs(H.r.dot(toCam(HL(0, 0.17, 0)))), 0.15, 0.5) * 0 + 1;   // side parting line
         cv.seg(HL(-0.06, 0.16, 0.09), HL(-0.075, 0.13, -0.08), 0, P.ink, 0, { r: DW * 0.5, alpha: 0.6 * vis }); }
       if (design.facial_hair === 'beard') cv.cap(hc, R * 1.01, capN(-0.75, 0.66), 0.42, hcol, OW);
+      if (design.facial_hair === 'fullbeard') cv.cap(hc, R * 1.012, capN(-0.84, 0.54), 0.6, design.beardColor || hcol, OW);   // jaw-line beard below the eyes (19th c.)
       // face from projected anchors (natural turn into profile / back view)
       const F = rig.pose(f).face; const blink = F.blink;
       for (const sx of [-0.06, 0.06]) {
@@ -186,7 +187,7 @@ export function createCharacter(design, track, ctx) {
         const m0 = HL(-0.035, -0.072, 0.158), m1 = HL(0.035, -0.072, 0.158), mm = HL(0, -0.072 - 0.022 * F.mouth, 0.162);
         if (F.open > 0.12) cv.ell3(HL(0, -0.08, 0.16), H.r.clone().multiplyScalar(0.022 * R / 0.17 * (1 + 0.3 * Math.max(F.mouth, 0))), H.u.clone().multiplyScalar(0.022 * R / 0.17 * F.open), [0.25, 0.05, 0.05], DW * 0.8, 2, 0, { alpha: mv, line: P.ink });
         else { cv.seg(m0, mm, 0, P.ink, 0, { r: DW * 0.75, alpha: mv }); cv.seg(mm, m1, 0, P.ink, 0, { r: DW * 0.75, alpha: mv }); }
-        if (design.facial_hair === 'mustache' || design.facial_hair === 'beard') cv.seg(HL(-0.04, -0.045, 0.165), HL(0.04, -0.045, 0.165), 0.014, hcol, DW, { alpha: mv });
+        if (design.facial_hair === 'mustache' || design.facial_hair === 'beard' || design.facial_hair === 'fullbeard') cv.seg(HL(-0.04, -0.045, 0.165), HL(0.04, -0.045, 0.165), 0.014, design.beardColor || hcol, DW, { alpha: mv });
       }
       const side = Math.abs(H.f.dot(camera.getWorldDirection(V()).cross(V(0, 1, 0)).normalize()));
       if (design.nose === true && Math.abs(hdot) < 0.35) cv.seg(HL(0, -0.01, 0.165), HL(0, -0.035, 0.19), 0.012 * R / 0.17, P.skin, DW, { shade: P.skinShade, alpha: sm(0.75 - Math.abs(hdot), 0, 0.2) * sm(hdot, -0.2, 0.1) });
@@ -199,6 +200,15 @@ export function createCharacter(design, track, ctx) {
           const hb = HL(0, 0.10, 0); cv.ell3(hb, H.r.clone().multiplyScalar(0.27 * k), H.f.clone().multiplyScalar(0.27 * k), c, OW, 2, 0, { shade: cs });
           cv.band(HL(0, 0.11, 0), HL(0, 0.255, 0), 0.155 * k, 0.125 * k, c, cs, OW, 4, 2); cv.band(HL(0, 0.112, 0), HL(0, 0.145, 0), 0.153 * k, 0.148 * k, hw.band || [0.06, 0.05, 0.05], hw.band || [0.06, 0.05, 0.05], DW, 1, 0);
           cv.ell3(HL(0, 0.255, 0), H.r.clone().multiplyScalar(0.125 * k), H.f.clone().multiplyScalar(0.125 * k), c, OW, 2, 0);
+        } else if (hw.type === 'tophat') {           // 19th-century silk top hat: flat brim, tall crown with a slight flare, band
+          cv.ell3(HL(0, 0.10, 0), H.r.clone().multiplyScalar(0.235 * k), H.f.clone().multiplyScalar(0.25 * k), cs, OW, 2, 0);
+          cv.band(HL(0, 0.105, 0), HL(0, 0.42, 0), 0.128 * k, 0.142 * k, c, cs, OW, 2, 2);
+          cv.band(HL(0, 0.11, 0), HL(0, 0.165, 0), 0.13 * k, 0.132 * k, hw.band || [0.06, 0.05, 0.05], hw.band || [0.06, 0.05, 0.05], DW, 1, 0);
+          cv.ell3(HL(0, 0.42, 0), H.r.clone().multiplyScalar(0.142 * k), H.f.clone().multiplyScalar(0.142 * k), c, OW, 2, 0);
+        } else if (hw.type === 'bowler') {           // bowler / derby: rounded dome, narrow curled brim
+          cv.ell3(HL(0, 0.085, 0), H.r.clone().multiplyScalar(0.205 * k), H.f.clone().multiplyScalar(0.215 * k), cs, OW, 2, 0);
+          cv.cap(HL(0, 0.07, 0), R * 1.04, H.u.clone(), 0.12, c, OW);
+          cv.band(HL(0, 0.09, 0), HL(0, 0.13, 0), 0.172 * k, 0.168 * k, hw.band || shade(c, 0.45), hw.band || shade(c, 0.45), DW, 1, 0);
         } else if (hw.type === 'hardhat') {          // brim (peak forward) + dome + ridge
           cv.ell3(HL(0, 0.055, 0.025), H.r.clone().multiplyScalar(0.205 * k), H.f.clone().multiplyScalar(0.225 * k), cs, OW, 2, 0);
           cv.cap(HL(0, 0.02, 0), R * 1.07, H.u.clone(), 0.12, c, OW);

@@ -24,8 +24,26 @@ shots.append(dict(id='pose_run', label='run', camera=dict(keys=[dict(t=0, pos=[0
 for g in ('explain', 'shrug', 'think', 'wave'):
     shots.append(dict(id=f'pose_{g}', label=g, camera=full, characters=[ch(yaw=-70, actions=[dict(type='gesture', kind=g, t0=-1, t1=5)], expr=[dict(t=-1, face='smile')])], frame=9))
 shots.append(dict(id='pose_point', label='point', camera=full, characters=[ch(yaw=-60, actions=[dict(type='point', hand='R', target=[1.5, -1.0, 1.6], t0=-1, t1=5)], expr=[dict(t=-1, face='determined')])], frame=9))
+DES = json.load(open(os.path.join(P, 'characters', f'{cid}.json')))
+if DES.get('kind') == 'quadruped':      # quadrupeds: wider framing, head close-ups, gait and trunk / head actions
+    import math
+    hf, hu = {'elephant': (1.72, 2.3), 'horse': (1.12, 1.9)}[DES.get('species', 'elephant')]; k = H / {'elephant': 2.8, 'horse': 1.6}[DES.get('species', 'elephant')]
+    D = 6.9 * H; full = dict(keys=[dict(t=0, pos=[0, -D, 0.75 * H], target=[0, 0, 0.62 * H], fov=30)])
+    q = lambda **kw: dict(id=cid, design=cid, path=[dict(t=0, pos=[0, 0], yaw=kw.pop('yaw', -90))], **kw)
+    shots = []
+    for y, n in ((-90, 'front'), (-35, '3/4'), (0, 'side'), (125, '3/4 back')):
+        shots.append(dict(id=f'turn_{n.replace("/", "").replace(" ", "")}', label=n, camera=full, characters=[q(yaw=y)]))
+    yE = -55; hx, hy = math.cos(math.radians(yE)) * hf * k, math.sin(math.radians(yE)) * hf * k
+    face = dict(keys=[dict(t=0, pos=[hx + 0.4 * H, hy - 2.1 * H, hu * k + 0.05 * H], target=[hx, hy, hu * k - 0.12 * H], fov=30)])
+    for e in ('neutral', 'happy', 'worried', 'surprised', 'determined', 'calm'):
+        shots.append(dict(id=f'expr_{e}', label=e, camera=face, characters=[q(yaw=yE, expr=[dict(t=-1, face=e)])], frame=4))
+    shots.append(dict(id='pose_walk', label='walk', camera=dict(keys=[dict(t=0, pos=[0.6 * H, -D, 0.75 * H], target=[0.6 * H, 0, 0.62 * H], fov=30)]), characters=[dict(id=cid, design=cid, path=[dict(t=-2, pos=[-2.0 * H, 0]), dict(t=3, pos=[2.0 * H, 0])], preroll=True)], frame=40, end=3.0))
+    shots.append(dict(id='pose_trunkup', label='trunk up', camera=full, characters=[q(yaw=-30, actions=[dict(type='trunk', pose='up', t0=-1, t1=5), dict(type='raise_head', t0=-1, t1=5)], expr=[dict(t=-1, face='happy')])], frame=9))
+    shots.append(dict(id='pose_reach', label='trunk reach', camera=full, characters=[q(yaw=-20, actions=[dict(type='trunk', pose='reach', target=[1.0 * H, -0.6 * H, 0.05], t0=-1, t1=5), dict(type='look', target=[1.0 * H, -0.6 * H, 0.05], t0=-1, t1=5)], expr=[dict(t=-1, face='worried')])], frame=9))
+    shots.append(dict(id='pose_ears', label='ears + look', camera=full, characters=[q(yaw=-60, actions=[dict(type='ears', t0=-1, t1=5), dict(type='look', target='camera', t0=-1, t1=5)], expr=[dict(t=-1, face='determined')])], frame=14))
+    shots.append(dict(id='pose_back', label='back away', camera=full, characters=[dict(id=cid, design=cid, path=[dict(t=0, pos=[0.4 * H, 0], face=0), dict(t=2, pos=[-0.6 * H, 0])], actions=[dict(type='shake', t0=0, t1=2)], expr=[dict(t=-1, face='afraid')])], frame=30, end=2.0))
 for s in shots:
-    s.update(start=0, end={'pose_walk': 2.4, 'pose_run': 2.8}.get(s['id'], 1.0), env='studio', state='default', grade=dict(exposure=1.0, vignette=0.15))
+    s.update(start=0, end=s.pop('end', {'pose_walk': 2.4, 'pose_run': 2.8}.get(s['id'], 1.0)), env='studio', state='default', grade=dict(exposure=1.0, vignette=0.15))
 json.dump(dict(fps=30, width=720, height=1280, shots=shots), open(os.path.join(ST, 'storyboard', 'shots.json'), 'w'), indent=1)
 tiles = []
 for s in shots:

@@ -1,0 +1,70 @@
+{
+ "id": "cit_c",
+ "height": 1.78,
+ "palette": {
+  "skin": [
+   0.82,
+   0.62,
+   0.48
+  ],
+  "skinShade": [
+   0.64,
+   0.46,
+   0.35
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.55,
+   0.35,
+   0.18
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.35,
+   0.28,
+   0.2
+  ]
+ },
+ "garment": {
+  "type": "vest",
+  "color": [
+   0.25,
+   0.22,
+   0.18
+  ],
+  "buttons": 4,
+  "collar": "shirt",
+  "collarColor": [
+   0.9,
+   0.88,
+   0.82
+  ]
+ },
+ "sleeveColor": [
+  0.86,
+  0.84,
+  0.76
+ ],
+ "sleeves": "long",
+ "pants": [
+  0.3,
+  0.27,
+  0.22
+ ],
+ "boots": true,
+ "accessories": [
+  {
+   "type": "suspenders",
+   "color": [
+    0.3,
+    0.12,
+    0.1
+   ]
+  }
+ ],
+ "_note": "dockworker: flat cap, dark vest over rolled shirt, boots"
+}

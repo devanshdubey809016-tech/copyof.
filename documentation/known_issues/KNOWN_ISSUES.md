@@ -19,3 +19,6 @@
   limit). Workaround: `preroll` so the character is already walking at frame 0, or gentler acceleration. Check with pose_pops.py.
 - lobby1990 (video_001) still has same-facing coplanar overlaps (ceiling T-bar crossings, entrance mullions vs wall) — not visible in the
   delivered shots; fix before reusing that environment for new angles.
+- Quadrupeds (video_004): walk gait only; no collider audit; legs visually cross in a pure side view at mid-stride; horse head detail
+  is basic (good at medium/wide distances).
+- Painted crowd cut-outs (DYNAMIC alpha decals) are flat: fine at > ~8 m or as backdrop behind real 2D characters, not for close angles.

@@ -1,0 +1,58 @@
+{
+ "id": "cit_f",
+ "height": 1.36,
+ "palette": {
+  "skin": [
+   0.95,
+   0.8,
+   0.68
+  ],
+  "skinShade": [
+   0.78,
+   0.62,
+   0.52
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.75,
+   0.55,
+   0.25
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.2,
+   0.28,
+   0.4
+  ]
+ },
+ "garment": {
+  "type": "shirt",
+  "color": [
+   0.88,
+   0.84,
+   0.72
+  ],
+  "buttons": 3
+ },
+ "sleeves": "long",
+ "pants": [
+  0.35,
+  0.28,
+  0.2
+ ],
+ "accessories": [
+  {
+   "type": "suspenders",
+   "color": [
+    0.2,
+    0.15,
+    0.1
+   ]
+  }
+ ],
+ "_note": "newsboy: cream shirt, suspenders, blue cap"
+}

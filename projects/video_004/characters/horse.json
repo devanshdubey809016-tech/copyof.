@@ -1,0 +1,46 @@
+{
+ "id": "horse",
+ "kind": "quadruped",
+ "species": "horse",
+ "height": 1.6,
+ "palette": {
+  "skin": [
+   0.5,
+   0.31,
+   0.18
+  ],
+  "skinShade": [
+   0.36,
+   0.21,
+   0.12
+  ],
+  "mane": [
+   0.1,
+   0.06,
+   0.04
+  ],
+  "hoof": [
+   0.12,
+   0.1,
+   0.08
+  ],
+  "blaze": [
+   0.95,
+   0.93,
+   0.88
+  ]
+ },
+ "harness": {
+  "color": [
+   0.08,
+   0.06,
+   0.05
+  ],
+  "blinker": [
+   0.05,
+   0.04,
+   0.04
+  ]
+ },
+ "_note": "carriage horse: bay with a white blaze, black harness and blinkers"
+}

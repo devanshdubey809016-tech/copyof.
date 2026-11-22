@@ -1,0 +1,77 @@
+{
+ "id": "handler",
+ "height": 1.7,
+ "build": {
+  "shoulders": 1.05
+ },
+ "palette": {
+  "skin": [
+   0.86,
+   0.66,
+   0.5
+  ],
+  "skinShade": [
+   0.68,
+   0.5,
+   0.37
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.1,
+   0.07,
+   0.05
+  ]
+ },
+ "facial_hair": "mustache",
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.72,
+   0.1,
+   0.13
+  ],
+  "shade": [
+   0.5,
+   0.06,
+   0.09
+  ]
+ },
+ "garment": {
+  "type": "uniform",
+  "color": [
+   0.74,
+   0.12,
+   0.14
+  ],
+  "shade": [
+   0.52,
+   0.07,
+   0.1
+  ],
+  "buttons": 5,
+  "belt": true,
+  "beltColor": [
+   0.12,
+   0.08,
+   0.05
+  ],
+  "epaulettes": true,
+  "epauletteColor": [
+   0.95,
+   0.76,
+   0.22
+  ],
+  "collar": "high"
+ },
+ "sleeves": "long",
+ "pants": [
+  0.12,
+  0.14,
+  0.26
+ ],
+ "boots": true,
+ "palette_note": "",
+ "_note": "circus elephant handler, 1874: red braided tunic with gold epaulettes, red cap, navy trousers, tall boots"
+}

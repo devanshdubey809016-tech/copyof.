@@ -1,0 +1,1131 @@
+{
+ "script": "script/script.txt",
+ "audio": "voiceover/voiceover.wav",
+ "duration_s": 50.426,
+ "frames_at_fps": 1513,
+ "fps": 30,
+ "audio_stream": {
+  "codec_name": "pcm_s16le",
+  "sample_rate": "44100",
+  "channels": 1
+ },
+ "loudness": {
+  "integrated_lufs": -16.1,
+  "lra_lu": 1.6,
+  "true_peak_dbtp": 0.1
+ },
+ "asr": {
+  "model": "small.en",
+  "language": "en",
+  "seconds": 22.4,
+  "words": 177
+ },
+ "match_rate": 1.0,
+ "speech_start": 0.0,
+ "speech_end": 49.98,
+ "pauses": [
+  {
+   "start": 50.18,
+   "end": 50.426,
+   "dur": 0.246
+  }
+ ],
+ "sentences": [
+  {
+   "i": 1,
+   "text": "After spending years building the first giant steel arch bridge across the Mississippi River, the engineer refused to let a single carriage cross\u2014until he rented a circus elephant to march over first.",
+   "start": 0.0,
+   "end": 9.62,
+   "gap_after": 0.3
+  },
+  {
+   "i": 2,
+   "text": "City officials thought he was stalling because the bridge was unstable.",
+   "start": 9.92,
+   "end": 13.02,
+   "gap_after": 0.34
+  },
+  {
+   "i": 3,
+   "text": "One newspaper mocked him on the front page, asking why a modern engineer needed a zoo animal to inspect his math.",
+   "start": 13.36,
+   "end": 18.6,
+   "gap_after": 0.28
+  },
+  {
+   "i": 4,
+   "text": "You see, steel had never been used to build a bridge that huge before, and the entire city was terrified the spindly metal arches would snap and dump everyone into the river.",
+   "start": 18.88,
+   "end": 27.8,
+   "gap_after": 0.0
+  },
+  {
+   "i": 5,
+   "text": "No matter how many load tests he ran, nobody dared step onto the deck.",
+   "start": 27.8,
+   "end": 31.1,
+   "gap_after": 0.26
+  },
+  {
+   "i": 6,
+   "text": "He knew a strange piece of folk wisdom that every citizen believed: elephants supposedly had an instinct that stopped them from ever stepping onto a weak structure.",
+   "start": 31.36,
+   "end": 38.7,
+   "gap_after": 0.18
+  },
+  {
+   "i": 7,
+   "text": "So he marched a ten-thousand-pound circus elephant right across the center span.",
+   "start": 38.88,
+   "end": 43.12,
+   "gap_after": 0.26
+  },
+  {
+   "i": 8,
+   "text": "The moment that elephant reached the other side without a single creak, twenty thousand people rushed onto the bridge\u2014and never doubted his steel again.",
+   "start": 43.38,
+   "end": 49.98
+  }
+ ],
+ "words": [
+  {
+   "w": "After",
+   "start": 0.0,
+   "end": 0.26,
+   "matched": true
+  },
+  {
+   "w": "spending",
+   "start": 0.26,
+   "end": 0.52,
+   "matched": true
+  },
+  {
+   "w": "years",
+   "start": 0.52,
+   "end": 0.88,
+   "matched": true
+  },
+  {
+   "w": "building",
+   "start": 0.88,
+   "end": 1.18,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 1.18,
+   "end": 1.42,
+   "matched": true
+  },
+  {
+   "w": "first",
+   "start": 1.42,
+   "end": 1.7,
+   "matched": true
+  },
+  {
+   "w": "giant",
+   "start": 1.7,
+   "end": 2.06,
+   "matched": true
+  },
+  {
+   "w": "steel",
+   "start": 2.06,
+   "end": 2.32,
+   "matched": true
+  },
+  {
+   "w": "arch",
+   "start": 2.32,
+   "end": 2.58,
+   "matched": true
+  },
+  {
+   "w": "bridge",
+   "start": 2.58,
+   "end": 2.92,
+   "matched": true
+  },
+  {
+   "w": "across",
+   "start": 2.92,
+   "end": 3.3,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 3.3,
+   "end": 3.5,
+   "matched": true
+  },
+  {
+   "w": "Mississippi",
+   "start": 3.5,
+   "end": 3.86,
+   "matched": true
+  },
+  {
+   "w": "River,",
+   "start": 3.86,
+   "end": 4.22,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 4.56,
+   "end": 4.58,
+   "matched": true
+  },
+  {
+   "w": "engineer",
+   "start": 4.58,
+   "end": 4.82,
+   "matched": true
+  },
+  {
+   "w": "refused",
+   "start": 4.82,
+   "end": 5.16,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 5.16,
+   "end": 5.42,
+   "matched": true
+  },
+  {
+   "w": "let",
+   "start": 5.42,
+   "end": 5.52,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 5.52,
+   "end": 5.7,
+   "matched": true
+  },
+  {
+   "w": "single",
+   "start": 5.7,
+   "end": 5.94,
+   "matched": true
+  },
+  {
+   "w": "carriage",
+   "start": 5.94,
+   "end": 6.36,
+   "matched": true
+  },
+  {
+   "w": "cross\u2014until",
+   "start": 6.36,
+   "end": 7.28,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 7.28,
+   "end": 7.42,
+   "matched": true
+  },
+  {
+   "w": "rented",
+   "start": 7.42,
+   "end": 7.6,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 7.6,
+   "end": 7.82,
+   "matched": true
+  },
+  {
+   "w": "circus",
+   "start": 7.82,
+   "end": 8.08,
+   "matched": true
+  },
+  {
+   "w": "elephant",
+   "start": 8.08,
+   "end": 8.46,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 8.46,
+   "end": 8.8,
+   "matched": true
+  },
+  {
+   "w": "march",
+   "start": 8.8,
+   "end": 8.96,
+   "matched": true
+  },
+  {
+   "w": "over",
+   "start": 8.96,
+   "end": 9.28,
+   "matched": true
+  },
+  {
+   "w": "first.",
+   "start": 9.28,
+   "end": 9.62,
+   "matched": true
+  },
+  {
+   "w": "City",
+   "start": 9.92,
+   "end": 10.06,
+   "matched": true
+  },
+  {
+   "w": "officials",
+   "start": 10.06,
+   "end": 10.4,
+   "matched": true
+  },
+  {
+   "w": "thought",
+   "start": 10.4,
+   "end": 10.74,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 10.74,
+   "end": 10.9,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 10.9,
+   "end": 11.06,
+   "matched": true
+  },
+  {
+   "w": "stalling",
+   "start": 11.06,
+   "end": 11.44,
+   "matched": true
+  },
+  {
+   "w": "because",
+   "start": 11.44,
+   "end": 11.82,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 11.82,
+   "end": 12.04,
+   "matched": true
+  },
+  {
+   "w": "bridge",
+   "start": 12.04,
+   "end": 12.28,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 12.28,
+   "end": 12.54,
+   "matched": true
+  },
+  {
+   "w": "unstable.",
+   "start": 12.54,
+   "end": 13.02,
+   "matched": true
+  },
+  {
+   "w": "One",
+   "start": 13.36,
+   "end": 13.48,
+   "matched": true
+  },
+  {
+   "w": "newspaper",
+   "start": 13.48,
+   "end": 13.8,
+   "matched": true
+  },
+  {
+   "w": "mocked",
+   "start": 13.8,
+   "end": 14.2,
+   "matched": true
+  },
+  {
+   "w": "him",
+   "start": 14.2,
+   "end": 14.34,
+   "matched": true
+  },
+  {
+   "w": "on",
+   "start": 14.34,
+   "end": 14.46,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 14.46,
+   "end": 14.56,
+   "matched": true
+  },
+  {
+   "w": "front",
+   "start": 14.56,
+   "end": 14.74,
+   "matched": true
+  },
+  {
+   "w": "page,",
+   "start": 14.74,
+   "end": 15.1,
+   "matched": true
+  },
+  {
+   "w": "asking",
+   "start": 15.1,
+   "end": 15.4,
+   "matched": true
+  },
+  {
+   "w": "why",
+   "start": 15.4,
+   "end": 15.64,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 15.64,
+   "end": 15.76,
+   "matched": true
+  },
+  {
+   "w": "modern",
+   "start": 15.76,
+   "end": 16.02,
+   "matched": true
+  },
+  {
+   "w": "engineer",
+   "start": 16.02,
+   "end": 16.48,
+   "matched": true
+  },
+  {
+   "w": "needed",
+   "start": 16.48,
+   "end": 16.8,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 16.8,
+   "end": 16.98,
+   "matched": true
+  },
+  {
+   "w": "zoo",
+   "start": 16.98,
+   "end": 17.12,
+   "matched": true
+  },
+  {
+   "w": "animal",
+   "start": 17.12,
+   "end": 17.42,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 17.42,
+   "end": 17.66,
+   "matched": true
+  },
+  {
+   "w": "inspect",
+   "start": 17.66,
+   "end": 18.04,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 18.04,
+   "end": 18.26,
+   "matched": true
+  },
+  {
+   "w": "math.",
+   "start": 18.26,
+   "end": 18.6,
+   "matched": true
+  },
+  {
+   "w": "You",
+   "start": 18.88,
+   "end": 18.94,
+   "matched": true
+  },
+  {
+   "w": "see,",
+   "start": 18.94,
+   "end": 19.12,
+   "matched": true
+  },
+  {
+   "w": "steel",
+   "start": 19.54,
+   "end": 19.54,
+   "matched": true
+  },
+  {
+   "w": "had",
+   "start": 19.54,
+   "end": 19.7,
+   "matched": true
+  },
+  {
+   "w": "never",
+   "start": 19.7,
+   "end": 19.96,
+   "matched": true
+  },
+  {
+   "w": "been",
+   "start": 19.96,
+   "end": 20.14,
+   "matched": true
+  },
+  {
+   "w": "used",
+   "start": 20.14,
+   "end": 20.38,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 20.38,
+   "end": 20.56,
+   "matched": true
+  },
+  {
+   "w": "build",
+   "start": 20.56,
+   "end": 20.7,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 20.7,
+   "end": 20.84,
+   "matched": true
+  },
+  {
+   "w": "bridge",
+   "start": 20.84,
+   "end": 21.14,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 21.14,
+   "end": 21.36,
+   "matched": true
+  },
+  {
+   "w": "huge",
+   "start": 21.36,
+   "end": 21.64,
+   "matched": true
+  },
+  {
+   "w": "before,",
+   "start": 21.64,
+   "end": 22.04,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 22.04,
+   "end": 22.24,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 22.24,
+   "end": 22.34,
+   "matched": true
+  },
+  {
+   "w": "entire",
+   "start": 22.34,
+   "end": 22.68,
+   "matched": true
+  },
+  {
+   "w": "city",
+   "start": 22.68,
+   "end": 23.02,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 23.02,
+   "end": 23.34,
+   "matched": true
+  },
+  {
+   "w": "terrified",
+   "start": 23.34,
+   "end": 23.92,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 23.92,
+   "end": 24.34,
+   "matched": true
+  },
+  {
+   "w": "spindly",
+   "start": 24.34,
+   "end": 24.76,
+   "matched": true
+  },
+  {
+   "w": "metal",
+   "start": 24.76,
+   "end": 25.0,
+   "matched": true
+  },
+  {
+   "w": "arches",
+   "start": 25.0,
+   "end": 25.4,
+   "matched": true
+  },
+  {
+   "w": "would",
+   "start": 25.4,
+   "end": 25.62,
+   "matched": true
+  },
+  {
+   "w": "snap",
+   "start": 25.62,
+   "end": 25.96,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 25.96,
+   "end": 26.36,
+   "matched": true
+  },
+  {
+   "w": "dump",
+   "start": 26.36,
+   "end": 26.58,
+   "matched": true
+  },
+  {
+   "w": "everyone",
+   "start": 26.58,
+   "end": 27.08,
+   "matched": true
+  },
+  {
+   "w": "into",
+   "start": 27.08,
+   "end": 27.44,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 27.44,
+   "end": 27.58,
+   "matched": true
+  },
+  {
+   "w": "river.",
+   "start": 27.58,
+   "end": 27.8,
+   "matched": true
+  },
+  {
+   "w": "No",
+   "start": 27.8,
+   "end": 28.06,
+   "matched": true
+  },
+  {
+   "w": "matter",
+   "start": 28.06,
+   "end": 28.2,
+   "matched": true
+  },
+  {
+   "w": "how",
+   "start": 28.2,
+   "end": 28.36,
+   "matched": true
+  },
+  {
+   "w": "many",
+   "start": 28.36,
+   "end": 28.48,
+   "matched": true
+  },
+  {
+   "w": "load",
+   "start": 28.48,
+   "end": 28.72,
+   "matched": true
+  },
+  {
+   "w": "tests",
+   "start": 28.72,
+   "end": 28.94,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 28.94,
+   "end": 29.1,
+   "matched": true
+  },
+  {
+   "w": "ran,",
+   "start": 29.1,
+   "end": 29.32,
+   "matched": true
+  },
+  {
+   "w": "nobody",
+   "start": 29.54,
+   "end": 29.7,
+   "matched": true
+  },
+  {
+   "w": "dared",
+   "start": 29.7,
+   "end": 30.08,
+   "matched": true
+  },
+  {
+   "w": "step",
+   "start": 30.08,
+   "end": 30.36,
+   "matched": true
+  },
+  {
+   "w": "onto",
+   "start": 30.36,
+   "end": 30.68,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 30.68,
+   "end": 30.84,
+   "matched": true
+  },
+  {
+   "w": "deck.",
+   "start": 30.84,
+   "end": 31.1,
+   "matched": true
+  },
+  {
+   "w": "He",
+   "start": 31.36,
+   "end": 31.42,
+   "matched": true
+  },
+  {
+   "w": "knew",
+   "start": 31.42,
+   "end": 31.56,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 31.56,
+   "end": 31.72,
+   "matched": true
+  },
+  {
+   "w": "strange",
+   "start": 31.72,
+   "end": 32.14,
+   "matched": true
+  },
+  {
+   "w": "piece",
+   "start": 32.14,
+   "end": 32.4,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 32.4,
+   "end": 32.58,
+   "matched": true
+  },
+  {
+   "w": "folk",
+   "start": 32.58,
+   "end": 32.78,
+   "matched": true
+  },
+  {
+   "w": "wisdom",
+   "start": 32.78,
+   "end": 33.12,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 33.12,
+   "end": 33.44,
+   "matched": true
+  },
+  {
+   "w": "every",
+   "start": 33.44,
+   "end": 33.76,
+   "matched": true
+  },
+  {
+   "w": "citizen",
+   "start": 33.76,
+   "end": 34.06,
+   "matched": true
+  },
+  {
+   "w": "believed:",
+   "start": 34.06,
+   "end": 34.48,
+   "matched": true
+  },
+  {
+   "w": "elephants",
+   "start": 34.48,
+   "end": 34.9,
+   "matched": true
+  },
+  {
+   "w": "supposedly",
+   "start": 34.9,
+   "end": 35.4,
+   "matched": true
+  },
+  {
+   "w": "had",
+   "start": 35.4,
+   "end": 35.68,
+   "matched": true
+  },
+  {
+   "w": "an",
+   "start": 35.68,
+   "end": 35.8,
+   "matched": true
+  },
+  {
+   "w": "instinct",
+   "start": 35.8,
+   "end": 36.16,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 36.16,
+   "end": 36.38,
+   "matched": true
+  },
+  {
+   "w": "stopped",
+   "start": 36.38,
+   "end": 36.64,
+   "matched": true
+  },
+  {
+   "w": "them",
+   "start": 36.64,
+   "end": 36.86,
+   "matched": true
+  },
+  {
+   "w": "from",
+   "start": 36.86,
+   "end": 36.96,
+   "matched": true
+  },
+  {
+   "w": "ever",
+   "start": 36.96,
+   "end": 37.2,
+   "matched": true
+  },
+  {
+   "w": "stepping",
+   "start": 37.2,
+   "end": 37.56,
+   "matched": true
+  },
+  {
+   "w": "onto",
+   "start": 37.56,
+   "end": 37.9,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 37.9,
+   "end": 38.04,
+   "matched": true
+  },
+  {
+   "w": "weak",
+   "start": 38.04,
+   "end": 38.2,
+   "matched": true
+  },
+  {
+   "w": "structure.",
+   "start": 38.2,
+   "end": 38.7,
+   "matched": true
+  },
+  {
+   "w": "So",
+   "start": 38.88,
+   "end": 39.04,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 39.04,
+   "end": 39.16,
+   "matched": true
+  },
+  {
+   "w": "marched",
+   "start": 39.16,
+   "end": 39.38,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 39.38,
+   "end": 39.66,
+   "matched": true
+  },
+  {
+   "w": "ten-thousand-pound",
+   "start": 39.66,
+   "end": 40.56,
+   "matched": true
+  },
+  {
+   "w": "circus",
+   "start": 40.56,
+   "end": 40.96,
+   "matched": true
+  },
+  {
+   "w": "elephant",
+   "start": 40.96,
+   "end": 41.52,
+   "matched": true
+  },
+  {
+   "w": "right",
+   "start": 41.52,
+   "end": 41.9,
+   "matched": true
+  },
+  {
+   "w": "across",
+   "start": 41.9,
+   "end": 42.24,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 42.24,
+   "end": 42.56,
+   "matched": true
+  },
+  {
+   "w": "center",
+   "start": 42.56,
+   "end": 42.78,
+   "matched": true
+  },
+  {
+   "w": "span.",
+   "start": 42.78,
+   "end": 43.12,
+   "matched": true
+  },
+  {
+   "w": "The",
+   "start": 43.38,
+   "end": 43.5,
+   "matched": true
+  },
+  {
+   "w": "moment",
+   "start": 43.5,
+   "end": 43.7,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 43.7,
+   "end": 43.9,
+   "matched": true
+  },
+  {
+   "w": "elephant",
+   "start": 43.9,
+   "end": 44.18,
+   "matched": true
+  },
+  {
+   "w": "reached",
+   "start": 44.18,
+   "end": 44.46,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 44.46,
+   "end": 44.68,
+   "matched": true
+  },
+  {
+   "w": "other",
+   "start": 44.68,
+   "end": 44.88,
+   "matched": true
+  },
+  {
+   "w": "side",
+   "start": 44.88,
+   "end": 45.22,
+   "matched": true
+  },
+  {
+   "w": "without",
+   "start": 45.22,
+   "end": 45.44,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 45.44,
+   "end": 45.62,
+   "matched": true
+  },
+  {
+   "w": "single",
+   "start": 45.62,
+   "end": 45.86,
+   "matched": true
+  },
+  {
+   "w": "creak,",
+   "start": 45.86,
+   "end": 46.227,
+   "matched": true
+  },
+  {
+   "w": "twenty",
+   "start": 46.227,
+   "end": 46.593,
+   "matched": true
+  },
+  {
+   "w": "thousand",
+   "start": 46.593,
+   "end": 46.96,
+   "matched": true
+  },
+  {
+   "w": "people",
+   "start": 46.96,
+   "end": 47.22,
+   "matched": true
+  },
+  {
+   "w": "rushed",
+   "start": 47.22,
+   "end": 47.48,
+   "matched": true
+  },
+  {
+   "w": "onto",
+   "start": 47.48,
+   "end": 47.7,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 47.7,
+   "end": 47.86,
+   "matched": true
+  },
+  {
+   "w": "bridge\u2014and",
+   "start": 47.86,
+   "end": 48.44,
+   "matched": true
+  },
+  {
+   "w": "never",
+   "start": 48.44,
+   "end": 48.68,
+   "matched": true
+  },
+  {
+   "w": "doubted",
+   "start": 48.68,
+   "end": 49.0,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 49.0,
+   "end": 49.16,
+   "matched": true
+  },
+  {
+   "w": "steel",
+   "start": 49.16,
+   "end": 49.52,
+   "matched": true
+  },
+  {
+   "w": "again.",
+   "start": 49.52,
+   "end": 49.98,
+   "matched": true
+  }
+ ],
+ "analysis_s": 23.4
+}

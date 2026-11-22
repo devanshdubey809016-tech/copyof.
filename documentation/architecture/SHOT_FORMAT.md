@@ -65,3 +65,7 @@ attach ends, object `keys` from that time hold it where released.
 **Captions** (mandatory): each shot carries `"caption": {"y": 0.74}` — the caption block centre as a fraction of the frame height.
 Pick it per shot so captions never cover faces, hands or the story object (e.g. 0.16–0.22 when the action is low in frame).
 `plan.captions.override` may change the style (font, size, accent colour) for a video. **Grade flash**: `grade.flash: [[t, decay_s, strength]]`.
+
+**Outdoor (video_004)**: `"sun_shadow": {"center": [x, y, z], "radius": m}` refits the directional (sun) shadow map to the action for
+that shot (large sets: the default box covers the whole environment and character shadows go soft). Set `camera.far` beyond any sky
+dome (e.g. 4000). Quadruped characters (`kind: quadruped` designs) use the same `path` / `actions` / `expr` fields (see CHARACTER_SYSTEM.md).

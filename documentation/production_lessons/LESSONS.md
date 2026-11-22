@@ -58,3 +58,16 @@
   object). Hero props must face the lens (the moth read as a speck edge-on).
 - Writing close-ups: keep the hand right of / below the words being written so the text stays readable; pencil tip just ahead of the hand.
 - Captions: place per shot; recheck on the assembled video (they covered a head and two hands on first pass).
+
+## video_004 (the elephant on the bridge, 2026-11-22)
+- A 9:16 frame is narrow: at fov 40 the horizontal half-angle is only ~11.5°. Characters planned "beside" each other fell out of frame in
+  half the first probes. Check framing numerically before probing (project each character's chest/head through the shot camera;
+  |x| <= 0.8) and stack subjects in depth instead of side by side.
+- Sky domes larger than the default camera far plane (200 m) render black: set `camera.far`.
+- A brown ripple texture on water seen straight down from 27 m reads as wood planks; show structure (ribs, pier, shore) in the same frame.
+- New character kinds (animals) fit the visual identity when built from the same SDF primitives: ellipsoid silhouettes need the
+  projected-ellipse (Jacobian) form, tubes need an ink pass under a fill pass for one continuous outline (trunk, legs).
+- Quadruped footsteps must be offset in the body frame, not along the path, or legs cross when the animal backs up.
+- Characters standing on a raised deck: honour `ground_height` in every character kind (the elephant first rendered at water level).
+- `visvol` bounds default to the lightmapped receivers: give large outdoor sets an explicit `visvol_box` (else far shadows clamp wrongly).
+- Probe names must not collide with object names (Blender renamed 'street' to 'street.001').

@@ -1,0 +1,68 @@
+{
+ "id": "elephant",
+ "kind": "quadruped",
+ "species": "elephant",
+ "height": 2.75,
+ "palette": {
+  "skin": [
+   0.64,
+   0.63,
+   0.67
+  ],
+  "skinShade": [
+   0.47,
+   0.46,
+   0.53
+  ],
+  "nail": [
+   0.93,
+   0.9,
+   0.82
+  ],
+  "earInner": [
+   0.8,
+   0.66,
+   0.66
+  ],
+  "tuft": [
+   0.15,
+   0.14,
+   0.15
+  ]
+ },
+ "caparison": {
+  "color": [
+   0.74,
+   0.1,
+   0.13
+  ],
+  "trim": [
+   0.96,
+   0.76,
+   0.22
+  ]
+ },
+ "headdress": {
+  "color": [
+   0.74,
+   0.1,
+   0.13
+  ],
+  "trim": [
+   0.96,
+   0.76,
+   0.22
+  ],
+  "plume": [
+   0.98,
+   0.96,
+   0.92
+  ]
+ },
+ "shadowTint": [
+  0.78,
+  0.8,
+  0.88
+ ],
+ "_note": "circus elephant, 1874: grey, red caparison with gold fringe and star, red head cap with a white plume, short tusks"
+}
