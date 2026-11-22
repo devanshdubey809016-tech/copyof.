@@ -7,7 +7,7 @@
 Timeline entries (storyboard/shots.json): in a shot  "sfx": [ {"f": 12, "kind": "click", "gain_db": -6, "pan": 0.0, "pitch": 1.0}, ... ]
 (f = frame inside the shot) or master-level  "sfx": [ {"t": 12.4, "kind": ...} ] (seconds). Put each effect on the visible action frame.
 Kinds: click relay tick button thock whoosh thud impact door_slide ding beep alarm paper tape shutter footstep scratch knock pop buzz chime
-       clack drawer typing
+       clack drawer typing brush rustle moo growl clank zap hoof
 Gain: effects are generated at about -14 dBFS peak; gain_db is relative to that. Narration stays dominant: use -6..-14 in the plan."""
 import numpy as np
 from scipy import signal
@@ -147,9 +147,58 @@ def typing(p=1.0, count=8):
     n = int((0.12 * count + 0.1) * SR); return sum(_shift(_click(p * (0.8 + 0.4 * _rng.random()), 1100, 0.025), i * 0.12 + 0.02 * _rng.random(), n) for i in range(int(count)))
 
 
+def brush(p=1.0, d=0.32):
+    """Paint-brush stroke: soft wet bristle swish (band-passed noise, slow attack, tiny squelch)."""
+    t = _t(d); u = t / d; env = np.sin(np.pi * u) ** 1.5
+    x = _bp(_noise(len(t)), 900 * p, 4200 * p) * env + _bp(_noise(len(t)), 250, 600) * env * 0.35
+    return x
+
+
+def rustle(p=1.0, d=0.7):
+    """Dry grass rustle: crackly low-passed noise bursts."""
+    t = _t(d); env = np.sin(np.pi * t / d) ** 2; g = (_rng.random(len(t)) < 0.02).astype(float) * _rng.random(len(t))
+    crk = _bp(np.convolve(g, np.exp(-np.arange(200) / 30.0), 'same'), 1500 * p, 7000)
+    return (_bp(_noise(len(t)), 600 * p, 3500 * p) * 0.5 + crk * 3.0) * env
+
+
+def moo(p=1.0, d=1.1):
+    """Cow moo: buzzy glottal tone sliding 120->95 Hz through an 'm-oo' formant (closed then open)."""
+    t = _t(d); f = (118 - 26 * t / d) * p; ph = 2 * np.pi * np.cumsum(f) / SR
+    src = signal.sawtooth(ph) + 0.4 * np.sin(ph * 2); u = t / d
+    open_ = np.clip((u - 0.12) / 0.25, 0, 1)
+    v = _lp(src, 380) * (1 - open_) + (_bp(src, 220, 520) * 1.2 + _bp(src, 600, 900) * 0.5) * open_
+    env = np.minimum(t / 0.08, 1) * np.clip((d - t) / 0.3, 0, 1) * (0.85 + 0.15 * np.sin(2 * np.pi * 5.5 * t))
+    return v * env
+
+
+def growl(p=1.0, d=0.9):
+    """Low big-cat growl: rumbling low-passed noise + 55 Hz body, amplitude-modulated (~22 Hz flutter)."""
+    t = _t(d); env = np.minimum(t / 0.12, 1) * np.clip((d - t) / 0.25, 0, 1)
+    body = _lp(_noise(len(t)), 260 * p) * 3 + np.sin(2 * np.pi * 55 * p * t + 2 * np.sin(2 * np.pi * 3 * t)) * 0.5
+    return body * (0.6 + 0.4 * np.sin(2 * np.pi * 22 * t)) * env
+
+
+def clank(p=1.0):
+    """Metal pail / wire handle clank: short inharmonic ring."""
+    t = _t(0.5); o = sum(a * np.sin(2 * np.pi * f * p * t) * np.exp(-t / dd) for f, a, dd in ((520, 1, 0.12), (1340, 0.6, 0.08), (2470, 0.4, 0.05), (3810, 0.2, 0.03)))
+    return o * np.minimum(t / 0.001, 1) + _shift(_click(p, 2400, 0.03) * 0.5, 0, len(t))
+
+
+def zap(p=1.0, d=0.25):
+    """Electric-fence pulse: sharp crackle + 50 Hz buzz tail."""
+    t = _t(d); crack = _hp(_noise(len(t)), 2500) * np.exp(-t / 0.012) * 1.2
+    hum = signal.sawtooth(2 * np.pi * 100 * p * t) * np.exp(-t / 0.08) * 0.5
+    return crack + _lp(hum, 3000)
+
+
+def hoof(p=1.0):
+    """Soft hoof/paw fall on dry earth."""
+    t = _t(0.12); return _lp(_noise(len(t)), 900 * p) * np.exp(-t / 0.02) + np.sin(2 * np.pi * 90 * p * t) * np.exp(-t / 0.03) * 0.6
+
+
 KINDS = dict(click=click, relay=relay, tick=tick, button=button, thock=thock, whoosh=whoosh, thud=thud, impact=impact, door_slide=door_slide, ding=ding,
              beep=beep, alarm=alarm, paper=paper, tape=tape, shutter=shutter, footstep=footstep, scratch=scratch, knock=knock, pop=pop, buzz=buzz,
-             chime=chime, clack=clack, drawer=drawer, typing=typing)
+             chime=chime, clack=clack, drawer=drawer, typing=typing, brush=brush, rustle=rustle, moo=moo, growl=growl, clank=clank, zap=zap, hoof=hoof)
 
 
 def render(kind, pitch=1.0, **kw):

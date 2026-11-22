@@ -1,0 +1,28 @@
+{
+ "metallic": 0.0,
+ "tile_m": 1.0,
+ "size": 1024,
+ "tags": [
+  "thatch",
+  "straw",
+  "roof",
+  "grass",
+  "hut",
+  "africa",
+  "rural",
+  "traditional"
+ ],
+ "description": "Grass thatch roofing: layered straw strands (strands run along V), sun-bleached",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 21.37,
+  "normal.png": 23.85,
+  "roughness.png": 20.68
+ },
+ "total_s": 66.3
+}

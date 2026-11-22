@@ -36,7 +36,10 @@ void main(){
   if (uDepthOnly > 0.5) { if (alpha < 0.5 || vLine.w < 0.5) discard; gl_FragColor = vec4(0.0); return; }
   vec3 fill = vFill; float sm = vR.w;
   if (sm > 0.5 && sm < 1.5) { vec2 c = vA.xy; float r = vB.z; if (length(p - (c + vL.xy * r * 0.42)) > r * 1.02) fill = vShade; }
-  else if (sm > 1.5) { vec2 c = (vA.xy + vA.zw + vB.xy + vB.zw) * 0.25; vec2 n = normalize(vA.xy - vB.zw + 1e-5);   // cylinder band: shade the side away from the key light
+  else if (sm > 2.5 && type > 1.5 && type < 2.5) {   // ellipse cel shading (silhouettes of ellipsoids): light-offset ellipse in the ellipse's own frame
+    mat2 Mi = inverse(mat2(vA.zw, vB.xy)); vec2 q = Mi * (p - vA.xy); vec2 lq = Mi * vL.xy; lq = lq / max(length(lq), 1e-5);
+    if (length(q - lq * 0.42) > 1.02) fill = vShade; }
+  else if (sm > 1.5 && sm < 2.5) { vec2 c = (vA.xy + vA.zw + vB.xy + vB.zw) * 0.25; vec2 n = normalize(vA.xy - vB.zw + 1e-5);   // cylinder band: shade the side away from the key light
     float sd = dot(vL.xy, n) >= 0.0 ? 1.0 : -1.0; if (dot(p - c, n) * sd < -vL.z) fill = vShade; }
   float ow = vR.y;
   vec3 col = ow > 0.0 ? mix(fill, vLine.rgb, smoothstep(-ow - 0.6, -ow + 0.6, d)) : fill;

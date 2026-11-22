@@ -1,0 +1,29 @@
+{
+ "metallic": 0.0,
+ "tile_m": 2.0,
+ "size": 1024,
+ "tags": [
+  "mud",
+  "plaster",
+  "daub",
+  "wall",
+  "adobe",
+  "hut",
+  "africa",
+  "rural",
+  "earth"
+ ],
+ "description": "Hand-smoothed ochre mud plaster with trowel swirls and hairline cracks",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 113.29,
+  "normal.png": 80.47,
+  "roughness.png": 78.36
+ },
+ "total_s": 272.3
+}

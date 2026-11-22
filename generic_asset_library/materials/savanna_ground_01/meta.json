@@ -1,0 +1,28 @@
+{
+ "metallic": 0.0,
+ "tile_m": 4.0,
+ "size": 1024,
+ "tags": [
+  "ground",
+  "grass",
+  "dry",
+  "savanna",
+  "africa",
+  "pasture",
+  "outdoor",
+  "field"
+ ],
+ "description": "Dry savanna ground: straw-coloured short grass in patches over reddish sand",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 27.39,
+  "normal.png": 28.32,
+  "roughness.png": 28.72
+ },
+ "total_s": 84.7
+}

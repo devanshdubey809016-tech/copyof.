@@ -1,0 +1,15 @@
+{
+ "id": "video_005",
+ "title": "Eyes on the Cows",
+ "created": "2026-11-22",
+ "engine_commit": "5dd51cf",
+ "fps": 30,
+ "render": [
+  720,
+  1280
+ ],
+ "output": [
+  1080,
+  1920
+ ]
+}

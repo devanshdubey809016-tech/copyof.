@@ -1,0 +1,18 @@
+{
+ "dims_xyz_blender": [
+  370,
+  337,
+  34
+ ],
+ "min_blender": [
+  -22.1,
+  -20.1,
+  -0.45128045082092283
+ ],
+ "cell": 0.12,
+ "rays": 12,
+ "channels": {
+  "0": "sun"
+ },
+ "layout": "uint8 [z][y][x][rgba], Blender axes"
+}

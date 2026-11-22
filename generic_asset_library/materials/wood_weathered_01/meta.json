@@ -1,0 +1,30 @@
+{
+ "metallic": 0.0,
+ "tile_m": 1.0,
+ "size": 1024,
+ "tags": [
+  "wood",
+  "weathered",
+  "grey",
+  "fence",
+  "post",
+  "rail",
+  "barn",
+  "rural",
+  "outdoor",
+  "gate"
+ ],
+ "description": "Sun-bleached silver-grey weathered wood: open grain, checks along the grain (grain runs along V)",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 16.17,
+  "normal.png": 16.36,
+  "roughness.png": 17.43
+ },
+ "total_s": 50.1
+}

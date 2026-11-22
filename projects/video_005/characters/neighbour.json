@@ -1,0 +1,91 @@
+{
+ "id": "neighbour",
+ "height": 1.78,
+ "build": {
+  "shoulders": 1.05,
+  "head": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.36,
+   0.23,
+   0.15
+  ],
+  "skinShade": [
+   0.24,
+   0.15,
+   0.1
+  ],
+  "ink": [
+   0,
+   0,
+   0
+  ],
+  "limb": [
+   0.1,
+   0.08,
+   0.07
+  ],
+  "shoe": [
+   0.12,
+   0.08,
+   0.05
+  ]
+ },
+ "hair": {
+  "style": "buzz",
+  "color": [
+   0.06,
+   0.05,
+   0.05
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.8,
+   0.22,
+   0.16
+  ],
+  "shade": [
+   0.56,
+   0.14,
+   0.1
+  ]
+ },
+ "garment": {
+  "type": "overalls",
+  "color": [
+   0.2,
+   0.33,
+   0.55
+  ],
+  "shade": [
+   0.13,
+   0.22,
+   0.38
+  ],
+  "collarColor": [
+   0.9,
+   0.88,
+   0.8
+  ]
+ },
+ "sleeveColor": [
+  0.9,
+  0.88,
+  0.8
+ ],
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.33,
+  0.55
+ ],
+ "boots": true,
+ "shadowTint": [
+  0.78,
+  0.78,
+  0.86
+ ]
+}

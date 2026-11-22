@@ -67,3 +67,23 @@
   Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
 - Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
 - Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).
+
+## video_005 (eyes on the cows, 2026-11-22)
+- Animals as 2D toon quadrupeds (animal2d.js): a single torso ellipsoid + tube legs reads as a cartoon cow/lion; the exact ellipsoid
+  silhouette keeps the body solid from every angle (a band between two points collapses when seen end-on).
+- Draw tube chains (legs, tails) as ink pass + fill pass: per-segment outlines leave lines across the joints.
+- A lion's mane must go behind the skull unless the head faces away (dot(head fwd, to camera) < -0.3); depth of the mane centre alone
+  put it over the face in profile.
+- Outdoor sets: an emissive sky dome is the sky light of the bake; turn its shadow visibility off (`visible_shadow = False`) or it
+  blocks the sun. Keep the lightmapped ground to the play area; far ground, hills, grass, wires, thorn branches, crowns `no_lightmap`.
+- Tall grass at the lens turns into planks: clear grass within ~1.3-2.7 m of every planned camera spot (density × clearance) and thin a
+  sight line for long-lens shots. Lions behind 1 m grass vanish: keep stalking cover at 0.45-0.95 m.
+- 9:16 frames: two subjects side by side rarely fit; stack them in depth (over-the-shoulder of the predator toward the prey).
+- Compute framing before probing (subject angle vs half horizontal FOV ≈ 0.28 × vertical FOV); most probe failures were subjects
+  outside the frame.
+- `bpy` 5.x: bmesh operators take the BMesh positionally (`bmesh.ops.create_icosphere(bm, ...)`).
+- Rig: an action that hands over to another (reach -> hold, attach) must overlap it; a reach that eases out exactly at the attach time
+  leaves the object attached with the hand already gone (bucket floated). Attach at the reach's full-weight frames.
+- Animal `face` path keys (walk backwards) are not supported: the animal turned 180° into the lens. Keep frightened animals frozen.
+- Story SFX (video_005): added brush, rustle, moo, growl, clank, zap, hoof to sfx_synth.py; synthesised laughter is not convincing, so the
+  laughing beat uses claps + head-bob animation instead.

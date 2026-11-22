@@ -19,3 +19,8 @@
   limit). Workaround: `preroll` so the character is already walking at frame 0, or gentler acceleration. Check with pose_pops.py.
 - lobby1990 (video_001) still has same-facing coplanar overlaps (ceiling T-bar crossings, entrance mullions vs wall) — not visible in the
   delivered shots; fix before reusing that environment for new angles.
+- Quadrupeds (animal2d.js): walk/trot only (lateral gait at all speeds — no gallop, no lying/sitting); no collider contacts for animals;
+  character-vs-character overlap (farmer hand at the cow's rump) relies on staging. Animal patches/spots are not supported (they
+  would overhang the silhouette); use solid coats + muzzle/face colours.
+- `char:ID:joint` targets resolve to the target's start position (+1.5 m) when that character is created later in the shot's list:
+  order characters so targets come first, or use coordinates.

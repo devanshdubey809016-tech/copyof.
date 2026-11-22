@@ -1,0 +1,3184 @@
+{
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "output": [
+  1080,
+  1920
+ ],
+ "fade_in": 6,
+ "fade_out": 14,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 2.8,
+   "env": "homestead",
+   "narration": "While his neighbors spent thousands of dollars on electric fences",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       8.55,
+       -2.75,
+       1.05
+      ],
+      "target": [
+       11.0,
+       1.4,
+       1.15
+      ],
+      "fov": 40
+     },
+     {
+      "t": 2.8,
+      "pos": [
+       8.95,
+       -2.05,
+       1.1
+      ],
+      "target": [
+       11.0,
+       1.45,
+       1.2
+      ],
+      "fov": 38
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "neighbour",
+     "design": "neighbour",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        11.0,
+        0.95
+       ],
+       "yaw": 205
+      }
+     ],
+     "actions": [
+      {
+       "type": "look",
+       "target": [
+        10.47,
+        1.3,
+        1.25
+       ],
+       "t0": 0,
+       "t1": 1.4
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        10.5,
+        1.3,
+        1.36
+       ],
+       "t0": 0.1,
+       "t1": 1.4,
+       "pose": "open"
+      },
+      {
+       "type": "gesture",
+       "kind": "hips",
+       "hand": "L",
+       "t0": -1,
+       "t1": 9
+      },
+      {
+       "type": "gesture",
+       "kind": "hips",
+       "hand": "R",
+       "t0": 1.45,
+       "t1": 9
+      },
+      {
+       "type": "look",
+       "target": "camera",
+       "t0": 1.5,
+       "t1": 9
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "smile"
+      },
+      {
+       "t": 1.6,
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.17
+   },
+   "sfx": [
+    {
+     "f": 20,
+     "kind": "zap",
+     "gain_db": -13
+    },
+    {
+     "f": 30,
+     "kind": "clack",
+     "gain_db": -13,
+     "pitch": 0.8
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s02",
+   "start": 2.8,
+   "end": 5.3,
+   "env": "homestead",
+   "narration": "and rifles to stop lions from killing their cattle,",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       19.2,
+       -2.4,
+       0.9
+      ],
+      "target": [
+       21.45,
+       2.3,
+       2.95
+      ],
+      "fov": 32
+     },
+     {
+      "t": 2.5,
+      "pos": [
+       19.5,
+       -2.0,
+       0.95
+      ],
+      "target": [
+       21.45,
+       2.3,
+       3.0
+      ],
+      "fov": 29
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "rifleman",
+     "design": "rifleman",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        21.5,
+        2.25
+       ],
+       "yaw": -60
+      },
+      {
+       "t": 1.1,
+       "pos": [
+        21.5,
+        2.25
+       ],
+       "yaw": -60
+      },
+      {
+       "t": 1.9,
+       "pos": [
+        21.5,
+        2.25
+       ],
+       "yaw": -115
+      }
+     ],
+     "props": [
+      {
+       "type": "rifle",
+       "hand": "R",
+       "t0": -1,
+       "t1": 99,
+       "angle": 78
+      }
+     ],
+     "actions": [
+      {
+       "type": "hold",
+       "hand": "R",
+       "at": [
+        0.2,
+        -0.1,
+        0.18
+       ],
+       "t0": -1,
+       "t1": 99
+      },
+      {
+       "type": "look",
+       "target": [
+        30,
+        -14,
+        2.0
+       ],
+       "t0": 0,
+       "t1": 1.2
+      },
+      {
+       "type": "look",
+       "target": [
+        12,
+        -10,
+        1.0
+       ],
+       "t0": 1.3,
+       "t1": 9
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "determined"
+      },
+      {
+       "t": 1.4,
+       "face": "focused"
+      }
+     ]
+    }
+   ],
+   "ground_height": 2.0,
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.82
+   },
+   "sfx": [
+    {
+     "f": 8,
+     "kind": "clack",
+     "gain_db": -12,
+     "pitch": 0.9
+    },
+    {
+     "f": 46,
+     "kind": "footstep",
+     "gain_db": -15
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s03",
+   "start": 5.3,
+   "end": 7.55,
+   "env": "homestead",
+   "narration": "one farmer grabbed a bucket of white paint",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       -2.45,
+       -1.25,
+       1.25
+      ],
+      "target": [
+       -3.95,
+       2.1,
+       0.95
+      ],
+      "fov": 40
+     },
+     {
+      "t": 2.25,
+      "pos": [
+       -2.3,
+       -1.15,
+       1.25
+      ],
+      "target": [
+       -3.3,
+       1.4,
+       1.0
+      ],
+      "fov": 40
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "farmer",
+     "design": "farmer",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -3.82,
+        2.68
+       ],
+       "yaw": -105
+      },
+      {
+       "t": 1.2,
+       "pos": [
+        -3.82,
+        2.68
+       ],
+       "yaw": -105
+      },
+      {
+       "t": 2.25,
+       "pos": [
+        -3.05,
+        1.35
+       ]
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        -2.6,
+        0.6
+       ]
+      }
+     ],
+     "props": [
+      {
+       "type": "brush",
+       "hand": "L",
+       "t0": -1,
+       "t1": 99,
+       "angle": 20
+      }
+     ],
+     "actions": [
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": "obj:paint_bucket:grip:farmer",
+       "t0": 0.05,
+       "t1": 1.2,
+       "ease_in": 0.4,
+       "ease_out": 0.5,
+       "pose": "grip"
+      },
+      {
+       "type": "hold",
+       "hand": "R",
+       "at": [
+        0.22,
+        -0.52,
+        0.05
+       ],
+       "t0": 0.7,
+       "t1": 99,
+       "ease_in": 0.5
+      },
+      {
+       "type": "look",
+       "target": [
+        -4.15,
+        2.0,
+        0.2
+       ],
+       "t0": 0,
+       "t1": 1.0
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "determined"
+      },
+      {
+       "t": 1.0,
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "name": "paint_bucket",
+     "attach": [
+      {
+       "t0": 0.6,
+       "t1": 99,
+       "char": "farmer",
+       "hand": "R",
+       "orient": "upright"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.17
+   },
+   "sfx": [
+    {
+     "f": 18,
+     "kind": "clank",
+     "gain_db": -11
+    },
+    {
+     "f": 40,
+     "kind": "footstep",
+     "gain_db": -15
+    },
+    {
+     "f": 50,
+     "kind": "footstep",
+     "gain_db": -15
+    },
+    {
+     "f": 52,
+     "kind": "clank",
+     "gain_db": -17,
+     "pitch": 1.2
+    },
+    {
+     "f": 60,
+     "kind": "footstep",
+     "gain_db": -15
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s04",
+   "start": 7.55,
+   "end": 11.0,
+   "env": "homestead",
+   "narration": "and painted giant cartoon eyeballs on his cows' rear ends.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       -4.6,
+       4.85,
+       1.45
+      ],
+      "target": [
+       -0.6,
+       3.7,
+       0.95
+      ],
+      "fov": 36
+     },
+     {
+      "t": 3.45,
+      "pos": [
+       -4.2,
+       4.75,
+       1.4
+      ],
+      "target": [
+       -0.6,
+       3.7,
+       0.95
+      ],
+      "fov": 32
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "cow_hero",
+     "design": "cow_hero",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        0.0,
+        4.0
+       ],
+       "yaw": 0
+      }
+     ],
+     "actions": [
+      {
+       "type": "look",
+       "target": "char:farmer:head",
+       "t0": 1.0,
+       "t1": 3.3
+      }
+     ],
+     "chew": [
+      [
+       0,
+       1.0
+      ],
+      [
+       3.0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0.2,
+       "L": 0,
+       "R": 0
+      },
+      {
+       "t": 1.6,
+       "L": 1,
+       "R": 0
+      },
+      {
+       "t": 1.75,
+       "L": 1,
+       "R": 0
+      },
+      {
+       "t": 3.15,
+       "L": 1,
+       "R": 1
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 1.3,
+       "face": "puzzled"
+      }
+     ]
+    },
+    {
+     "id": "cow_b",
+     "design": "cow_b",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        3.2,
+        9.8
+       ],
+       "yaw": 60
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 0,
+       "R": 0
+      }
+     ]
+    },
+    {
+     "id": "farmer",
+     "design": "farmer",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -1.1,
+        3.35
+       ],
+       "yaw": 30
+      }
+     ],
+     "props": [
+      {
+       "type": "brush",
+       "hand": "R",
+       "t0": -1,
+       "t1": 99,
+       "angle": 8
+      }
+     ],
+     "actions": [
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        4.186773493043677,
+        1.0975249731376526
+       ],
+       "t0": 0.2,
+       "t1": 0.6000000000000001,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        4.109262507915943,
+        1.1251597454300701
+       ],
+       "t0": 0.48000000000000004,
+       "t1": 0.88,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        4.059028065995693,
+        1.0599820322139213
+       ],
+       "t0": 0.76,
+       "t1": 1.1600000000000001,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        4.10549245861083,
+        0.9920652178449305
+       ],
+       "t0": 1.04,
+       "t1": 1.44,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        4.184443474433854,
+        1.0152680313734257
+       ],
+       "t0": 1.32,
+       "t1": 1.7200000000000002,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        3.9287734930436775,
+        1.0975249731376526
+       ],
+       "t0": 1.75,
+       "t1": 2.15,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        3.8512625079159437,
+        1.1251597454300701
+       ],
+       "t0": 2.03,
+       "t1": 2.43,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        3.801028065995694,
+        1.0599820322139213
+       ],
+       "t0": 2.31,
+       "t1": 2.71,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        3.8474924586108306,
+        0.9920652178449305
+       ],
+       "t0": 2.59,
+       "t1": 2.99,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "reach",
+       "hand": "R",
+       "target": [
+        -0.78310018757133,
+        3.9264434744338543,
+        1.0152680313734257
+       ],
+       "t0": 2.87,
+       "t1": 3.27,
+       "ease": 0.12,
+       "pose": "grip"
+      },
+      {
+       "type": "look",
+       "target": [
+        -0.62,
+        4.0,
+        1.06
+       ],
+       "t0": 0,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "focused"
+      },
+      {
+       "t": 3.2,
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "name": "paint_bucket",
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -1.5,
+        2.85,
+        0.0
+       ],
+       "rot": [
+        0,
+        0,
+        30
+       ]
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.1
+   },
+   "sfx": [
+    {
+     "f": 6,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9
+    },
+    {
+     "f": 14,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9500000000000001
+    },
+    {
+     "f": 23,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 1.0
+    },
+    {
+     "f": 31,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9
+    },
+    {
+     "f": 40,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9500000000000001
+    },
+    {
+     "f": 53,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 1.0
+    },
+    {
+     "f": 61,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9
+    },
+    {
+     "f": 70,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9500000000000001
+    },
+    {
+     "f": 78,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 1.0
+    },
+    {
+     "f": 86,
+     "kind": "brush",
+     "gain_db": -12,
+     "pitch": 0.9
+    },
+    {
+     "f": 95,
+     "kind": "moo",
+     "gain_db": -14,
+     "pitch": 1.15,
+     "params": {
+      "d": 0.75
+     }
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s05",
+   "start": 11.0,
+   "end": 12.42,
+   "env": "homestead",
+   "narration": "The whole village laughed at him.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       4.3,
+       3.1,
+       1.5
+      ],
+      "target": [
+       8.2,
+       3.45,
+       1.3
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1.42,
+      "pos": [
+       4.5,
+       3.15,
+       1.5
+      ],
+      "target": [
+       8.2,
+       3.45,
+       1.3
+      ],
+      "fov": 42
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "villager_w",
+     "design": "villager_w",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        8.35,
+        2.85
+       ],
+       "yaw": 170
+      }
+     ],
+     "actions": [
+      {
+       "type": "gesture",
+       "kind": "clap",
+       "hand": "both",
+       "t0": -1,
+       "t1": 9
+      },
+      {
+       "type": "nod",
+       "t0": -1,
+       "t1": 9
+      },
+      {
+       "type": "lean",
+       "angle": -10,
+       "t0": -1,
+       "t1": 9
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "laugh"
+      }
+     ],
+     "talk": [
+      [
+       0,
+       1.4
+      ]
+     ]
+    },
+    {
+     "id": "villager_m",
+     "design": "villager_m",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        7.75,
+        3.4
+       ],
+       "yaw": 185
+      }
+     ],
+     "actions": [
+      {
+       "type": "point",
+       "hand": "R",
+       "target": [
+        0,
+        4,
+        1.1
+       ],
+       "t0": -1,
+       "t1": 9
+      },
+      {
+       "type": "nod",
+       "t0": -0.6,
+       "t1": 9
+      },
+      {
+       "type": "gesture",
+       "kind": "hips",
+       "hand": "L",
+       "t0": -1,
+       "t1": 9
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "laugh"
+      }
+     ],
+     "talk": [
+      [
+       0.1,
+       1.4
+      ]
+     ]
+    },
+    {
+     "id": "neighbour",
+     "design": "neighbour",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        8.6,
+        4.05
+       ],
+       "yaw": 195
+      }
+     ],
+     "actions": [
+      {
+       "type": "gesture",
+       "kind": "hips",
+       "hand": "both",
+       "t0": -1,
+       "t1": 9
+      },
+      {
+       "type": "lean",
+       "angle": -12,
+       "t0": -1,
+       "t1": 9
+      },
+      {
+       "type": "nod",
+       "t0": -0.3,
+       "t1": 9
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "laugh"
+      }
+     ],
+     "talk": [
+      [
+       0,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.17
+   },
+   "sfx": [
+    {
+     "f": 4,
+     "kind": "clack",
+     "gain_db": -16,
+     "pitch": 1.4
+    },
+    {
+     "f": 12,
+     "kind": "clack",
+     "gain_db": -16,
+     "pitch": 1.4
+    },
+    {
+     "f": 20,
+     "kind": "clack",
+     "gain_db": -16,
+     "pitch": 1.4
+    },
+    {
+     "f": 28,
+     "kind": "clack",
+     "gain_db": -16,
+     "pitch": 1.4
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s06",
+   "start": 12.42,
+   "end": 17.0,
+   "env": "homestead",
+   "narration": "His neighbor leaned over the fence and asked if he was trying to scare the lions away or make them die laughing.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       3.5,
+       1.8,
+       1.75
+      ],
+      "target": [
+       7.3,
+       4.6,
+       1.42
+      ],
+      "fov": 31
+     },
+     {
+      "t": 4.58,
+      "pos": [
+       3.75,
+       2.0,
+       1.72
+      ],
+      "target": [
+       7.3,
+       4.6,
+       1.45
+      ],
+      "fov": 28
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "neighbour",
+     "design": "neighbour",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        7.62,
+        4.45
+       ],
+       "yaw": 180
+      }
+     ],
+     "actions": [
+      {
+       "type": "lean",
+       "angle": 22,
+       "t0": 0.15,
+       "t1": 99,
+       "ease_in": 0.5
+      },
+      {
+       "type": "reach2",
+       "L": [
+        7.09,
+        4.72,
+        1.12
+       ],
+       "R": [
+        7.09,
+        4.18,
+        1.12
+       ],
+       "t0": 0.15,
+       "t1": 1.6,
+       "ease_in": 0.5
+      },
+      {
+       "type": "gesture",
+       "kind": "explain",
+       "hand": "R",
+       "t0": 1.5,
+       "t1": 3.3
+      },
+      {
+       "type": "look",
+       "target": "char:farmer:head",
+       "t0": 0,
+       "t1": 99
+      }
+     ],
+     "talk": [
+      [
+       0.35,
+       1.6
+      ],
+      [
+       1.75,
+       3.0
+      ],
+      [
+       3.15,
+       4.3
+      ]
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "smile"
+      },
+      {
+       "t": 3.3,
+       "face": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "villager_w",
+     "design": "villager_w",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        8.45,
+        5.75
+       ],
+       "yaw": 200
+      }
+     ],
+     "actions": [
+      {
+       "type": "gesture",
+       "kind": "chin",
+       "hand": "R",
+       "t0": -1,
+       "t1": 9
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "smile"
+      },
+      {
+       "t": 3.4,
+       "face": "laugh"
+      }
+     ],
+     "talk": [
+      [
+       3.5,
+       4.5
+      ]
+     ]
+    },
+    {
+     "id": "farmer",
+     "design": "farmer",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        5.45,
+        3.98
+       ],
+       "yaw": 18
+      }
+     ],
+     "props": [
+      {
+       "type": "brush",
+       "hand": "R",
+       "t0": -1,
+       "t1": 99,
+       "angle": 40
+      }
+     ],
+     "actions": [
+      {
+       "type": "hold",
+       "hand": "R",
+       "at": [
+        0.16,
+        -0.32,
+        0.22
+       ],
+       "t0": -1,
+       "t1": 99
+      },
+      {
+       "type": "look",
+       "target": "char:neighbour:head",
+       "t0": 0,
+       "t1": 99
+      },
+      {
+       "type": "shake",
+       "t0": 3.9,
+       "t1": 4.5
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 3.6,
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.17
+   },
+   "sfx": [
+    {
+     "f": 9,
+     "kind": "thock",
+     "gain_db": -14,
+     "pitch": 0.7
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s07",
+   "start": 17.0,
+   "end": 19.45,
+   "env": "bush",
+   "narration": "You see, lions are ambush predators.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       0.0,
+       -10.3,
+       0.6
+      ],
+      "target": [
+       -3.35,
+       -7.45,
+       0.5
+      ],
+      "fov": 38
+     },
+     {
+      "t": 2.45,
+      "pos": [
+       -0.1,
+       -10.2,
+       0.6
+      ],
+      "target": [
+       -2.5,
+       -6.25,
+       0.5
+      ],
+      "fov": 37
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "lioness",
+     "design": "lioness",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -3.45,
+        -7.55
+       ]
+      },
+      {
+       "t": 2.45,
+       "pos": [
+        -2.55,
+        -6.15
+       ]
+      },
+      {
+       "t": 3.5,
+       "pos": [
+        -2.25,
+        -5.7
+       ]
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 99
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 10,
+     "kind": "rustle",
+     "gain_db": -13
+    },
+    {
+     "f": 42,
+     "kind": "rustle",
+     "gain_db": -14,
+     "pitch": 0.9
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s08",
+   "start": 19.45,
+   "end": 22.5,
+   "env": "bush",
+   "narration": "They never charge a prey animal that is looking straight at them\u2014",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       -1.6,
+       -5.6,
+       0.85
+      ],
+      "target": [
+       -0.4,
+       1.8,
+       0.75
+      ],
+      "fov": 36
+     },
+     {
+      "t": 3.05,
+      "pos": [
+       -1.55,
+       -5.3,
+       0.82
+      ],
+      "target": [
+       -0.4,
+       1.8,
+       0.8
+      ],
+      "fov": 32
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "lion_m",
+     "design": "lion_m",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -1.4,
+        -4.6
+       ]
+      },
+      {
+       "t": 1.85,
+       "pos": [
+        -0.85,
+        -2.95
+       ]
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        -0.85,
+        -2.95
+       ],
+       "stop": true
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 99
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 99
+      },
+      {
+       "type": "look",
+       "target": [
+        0.1,
+        1.75,
+        0.95
+       ],
+       "t0": 1.9,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      },
+      {
+       "t": 1.95,
+       "face": "surprised"
+      }
+     ]
+    },
+    {
+     "id": "cow_plain",
+     "design": "cow_plain",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -0.5,
+        2.05
+       ],
+       "yaw": 0
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 1.45,
+       "ease_out": 0.4
+      },
+      {
+       "type": "look",
+       "target": "char:lion_m:head",
+       "t0": 1.35,
+       "t1": 99,
+       "ease_in": 0.35
+      }
+     ],
+     "chew": [
+      [
+       0,
+       1.4
+      ]
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 1.6,
+       "face": "focused"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 15,
+     "kind": "rustle",
+     "gain_db": -14
+    },
+    {
+     "f": 44,
+     "kind": "rustle",
+     "gain_db": -15
+    },
+    {
+     "f": 58,
+     "kind": "whoosh",
+     "gain_db": -15,
+     "pitch": 1.4,
+     "params": {
+      "d": 0.3
+     }
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s09",
+   "start": 22.5,
+   "end": 26.4,
+   "env": "bush",
+   "narration": "because once they lose the element of surprise, the chase wastes too much energy and risks an injury.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       2.3,
+       -6.2,
+       0.9
+      ],
+      "target": [
+       -0.55,
+       -2.35,
+       0.65
+      ],
+      "fov": 38
+     },
+     {
+      "t": 3.9,
+      "pos": [
+       2.0,
+       -6.3,
+       0.9
+      ],
+      "target": [
+       -2.3,
+       -3.55,
+       0.6
+      ],
+      "fov": 38
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "lion_m",
+     "design": "lion_m",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -0.85,
+        -2.95
+       ],
+       "yaw": 75
+      },
+      {
+       "t": 1.3,
+       "pos": [
+        -0.85,
+        -2.95
+       ],
+       "yaw": 75
+      },
+      {
+       "t": 2.2,
+       "pos": [
+        -0.85,
+        -2.95
+       ],
+       "yaw": 205
+      },
+      {
+       "t": 3.9,
+       "pos": [
+        -2.9,
+        -3.75
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 0.9,
+       "ease_out": 0.6
+      },
+      {
+       "type": "look",
+       "target": [
+        0.1,
+        1.75,
+        0.95
+       ],
+       "t0": -1,
+       "t1": 1.3
+      },
+      {
+       "type": "tail",
+       "mode": "swish",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "surprised"
+      },
+      {
+       "t": 0.8,
+       "face": "annoyed"
+      }
+     ]
+    },
+    {
+     "id": "cow_plain",
+     "design": "cow_plain",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -0.5,
+        2.05
+       ],
+       "yaw": 0
+      }
+     ],
+     "actions": [
+      {
+       "type": "look",
+       "target": "char:lion_m:head",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 30,
+     "kind": "growl",
+     "gain_db": -15
+    },
+    {
+     "f": 70,
+     "kind": "rustle",
+     "gain_db": -13
+    },
+    {
+     "f": 95,
+     "kind": "rustle",
+     "gain_db": -14,
+     "pitch": 0.9
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s10",
+   "start": 26.4,
+   "end": 30.05,
+   "env": "bush",
+   "narration": "And since a cow's rear end is the exact shape of a head from a distance,",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       0.95,
+       -9.2,
+       0.72
+      ],
+      "target": [
+       1.0,
+       2.6,
+       1.02
+      ],
+      "fov": 13
+     },
+     {
+      "t": 3.65,
+      "pos": [
+       0.95,
+       -9.0,
+       0.72
+      ],
+      "target": [
+       1.0,
+       2.7,
+       1.02
+      ],
+      "fov": 9
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "cow_hero",
+     "design": "cow_hero",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        1.0,
+        3.0
+       ],
+       "yaw": 90
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "blink": false,
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 15,
+     "kind": "chime",
+     "gain_db": -17
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s11",
+   "start": 30.05,
+   "end": 33.85,
+   "env": "bush",
+   "narration": "those painted eyes tricked every stalking lion into thinking it had been spotted.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       0.55,
+       -4.35,
+       0.72
+      ],
+      "target": [
+       0.25,
+       -6.6,
+       0.74
+      ],
+      "fov": 30
+     },
+     {
+      "t": 3.8,
+      "pos": [
+       0.5,
+       -4.6,
+       0.7
+      ],
+      "target": [
+       0.25,
+       -6.75,
+       0.72
+      ],
+      "fov": 34
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "lion_m",
+     "design": "lion_m",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        0.3,
+        -7.75
+       ]
+      },
+      {
+       "t": 0.85,
+       "pos": [
+        0.27,
+        -6.75
+       ]
+      },
+      {
+       "t": 1.0,
+       "pos": [
+        0.27,
+        -6.75
+       ],
+       "stop": true
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 99
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 0.9
+      },
+      {
+       "type": "tail",
+       "mode": "tuck",
+       "t0": 0.9,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      },
+      {
+       "t": 0.85,
+       "face": "surprised"
+      },
+      {
+       "t": 2.4,
+       "face": "afraid"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 24,
+     "kind": "whoosh",
+     "gain_db": -12,
+     "pitch": 1.3,
+     "params": {
+      "d": 0.3
+     }
+    },
+    {
+     "f": 72,
+     "kind": "rustle",
+     "gain_db": -14
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s12",
+   "start": 33.85,
+   "end": 37.0,
+   "env": "bush",
+   "narration": "For four straight years, lions crept up behind his herd,",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       -3.8,
+       -8.9,
+       1.75
+      ],
+      "target": [
+       0.5,
+       1.2,
+       0.75
+      ],
+      "fov": 36
+     },
+     {
+      "t": 3.15,
+      "pos": [
+       -3.4,
+       -9.1,
+       1.7
+      ],
+      "target": [
+       0.5,
+       1.0,
+       0.75
+      ],
+      "fov": 35
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "lioness",
+     "design": "lioness",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -1.8,
+        -4.3
+       ]
+      },
+      {
+       "t": 3.15,
+       "pos": [
+        -0.9,
+        -1.6
+       ]
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 99
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      }
+     ]
+    },
+    {
+     "id": "lion_m",
+     "design": "lion_m",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -0.2,
+        -5.1
+       ]
+      },
+      {
+       "t": 3.15,
+       "pos": [
+        0.3,
+        -2.2
+       ]
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 99
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      }
+     ]
+    },
+    {
+     "id": "cow_hero",
+     "design": "cow_hero",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        0.6,
+        3.0
+       ],
+       "yaw": 90
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    },
+    {
+     "id": "cow_b",
+     "design": "cow_b",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -0.9,
+        4.2
+       ],
+       "yaw": 84
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    },
+    {
+     "id": "cow_c",
+     "design": "cow_c",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        2.0,
+        4.5
+       ],
+       "yaw": 98
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    },
+    {
+     "id": "cow_d",
+     "design": "cow_d",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        0.4,
+        5.9
+       ],
+       "yaw": 93
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 20,
+     "kind": "rustle",
+     "gain_db": -15
+    },
+    {
+     "f": 45,
+     "kind": "moo",
+     "gain_db": -19,
+     "pitch": 0.95
+    },
+    {
+     "f": 62,
+     "kind": "rustle",
+     "gain_db": -15,
+     "pitch": 0.9
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s13",
+   "start": 37.0,
+   "end": 40.85,
+   "env": "bush",
+   "narration": "saw two massive eyes staring right back at them, and turned around without attacking once.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       0.45,
+       -8.0,
+       0.85
+      ],
+      "target": [
+       0.45,
+       3.5,
+       0.95
+      ],
+      "fov": 30
+     },
+     {
+      "t": 3.85,
+      "pos": [
+       0.4,
+       -8.3,
+       0.85
+      ],
+      "target": [
+       0.4,
+       3.0,
+       0.9
+      ],
+      "fov": 32
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "lioness",
+     "design": "lioness",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -0.55,
+        -3.75
+       ]
+      },
+      {
+       "t": 0.6,
+       "pos": [
+        -0.35,
+        -2.6
+       ]
+      },
+      {
+       "t": 0.75,
+       "pos": [
+        -0.35,
+        -2.6
+       ],
+       "stop": true
+      },
+      {
+       "t": 2.1,
+       "pos": [
+        -0.35,
+        -2.6
+       ],
+       "yaw": 85
+      },
+      {
+       "t": 2.9,
+       "pos": [
+        -0.35,
+        -2.6
+       ],
+       "yaw": 260
+      },
+      {
+       "t": 3.85,
+       "pos": [
+        -1.2,
+        -5.2
+       ]
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 2.0,
+       "ease_out": 0.5
+      },
+      {
+       "type": "crouch",
+       "amount": 0.45,
+       "t0": 2.0,
+       "t1": 99,
+       "ease_in": 0.3
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 1.0
+      },
+      {
+       "type": "tail",
+       "mode": "tuck",
+       "t0": 1.0,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      },
+      {
+       "t": 0.8,
+       "face": "surprised"
+      },
+      {
+       "t": 2.3,
+       "face": "afraid"
+      }
+     ]
+    },
+    {
+     "id": "lion_m",
+     "design": "lion_m",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        1.35,
+        -4.2
+       ]
+      },
+      {
+       "t": 0.7,
+       "pos": [
+        1.2,
+        -3.0
+       ]
+      },
+      {
+       "t": 0.85,
+       "pos": [
+        1.2,
+        -3.0
+       ],
+       "stop": true
+      },
+      {
+       "t": 2.3,
+       "pos": [
+        1.2,
+        -3.0
+       ],
+       "yaw": 95
+      },
+      {
+       "t": 3.1,
+       "pos": [
+        1.2,
+        -3.0
+       ],
+       "yaw": 285
+      },
+      {
+       "t": 3.85,
+       "pos": [
+        2.0,
+        -5.3
+       ]
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "crouch",
+       "amount": 1.0,
+       "t0": -2,
+       "t1": 2.2,
+       "ease_out": 0.5
+      },
+      {
+       "type": "crouch",
+       "amount": 0.4,
+       "t0": 2.2,
+       "t1": 99,
+       "ease_in": 0.3
+      },
+      {
+       "type": "tail",
+       "mode": "low",
+       "t0": -2,
+       "t1": 1.0
+      },
+      {
+       "type": "tail",
+       "mode": "tuck",
+       "t0": 1.0,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "focused"
+      },
+      {
+       "t": 0.9,
+       "face": "surprised"
+      },
+      {
+       "t": 2.5,
+       "face": "annoyed"
+      }
+     ]
+    },
+    {
+     "id": "cow_hero",
+     "design": "cow_hero",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        0.6,
+        3.0
+       ],
+       "yaw": 90
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    },
+    {
+     "id": "cow_b",
+     "design": "cow_b",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -0.9,
+        4.2
+       ],
+       "yaw": 84
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    },
+    {
+     "id": "cow_c",
+     "design": "cow_c",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        2.0,
+        4.5
+       ],
+       "yaw": 98
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    },
+    {
+     "id": "cow_d",
+     "design": "cow_d",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        0.4,
+        5.9
+       ],
+       "yaw": 93
+      }
+     ],
+     "actions": [
+      {
+       "type": "graze",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "chew": [
+      [
+       0,
+       9
+      ]
+     ],
+     "paint": [
+      {
+       "t": 0,
+       "L": 1,
+       "R": 1
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 1.0,
+    "vignette": 0.3
+   },
+   "caption": {
+    "y": 0.16
+   },
+   "sfx": [
+    {
+     "f": 22,
+     "kind": "whoosh",
+     "gain_db": -13,
+     "pitch": 1.3,
+     "params": {
+      "d": 0.3
+     }
+    },
+    {
+     "f": 75,
+     "kind": "rustle",
+     "gain_db": -13
+    },
+    {
+     "f": 100,
+     "kind": "rustle",
+     "gain_db": -13,
+     "pitch": 0.9
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s14",
+   "start": 40.85,
+   "end": 44.15,
+   "env": "homestead",
+   "narration": "Meanwhile, his neighbors with the expensive electric fences lost forty cows\u2014",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       16.0,
+       -5.4,
+       1.55
+      ],
+      "target": [
+       16.0,
+       0.4,
+       1.55
+      ],
+      "fov": 36
+     },
+     {
+      "t": 3.3,
+      "pos": [
+       16.0,
+       -3.9,
+       1.5
+      ],
+      "target": [
+       16.0,
+       0.4,
+       1.6
+      ],
+      "fov": 33
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "neighbour",
+     "design": "neighbour",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        15.45,
+        -0.45
+       ],
+       "yaw": 262
+      }
+     ],
+     "actions": [
+      {
+       "type": "tilt",
+       "angle": -12,
+       "t0": -1,
+       "t1": 99
+      },
+      {
+       "type": "gesture",
+       "kind": "cross",
+       "hand": "both",
+       "t0": -1,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "id": "rifleman",
+     "design": "rifleman",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        16.6,
+        -0.4
+       ],
+       "yaw": 282
+      }
+     ],
+     "props": [
+      {
+       "type": "rifle",
+       "hand": "R",
+       "t0": -1,
+       "t1": 99,
+       "angle": -55
+      }
+     ],
+     "actions": [
+      {
+       "type": "look",
+       "target": [
+        16.3,
+        -2.0,
+        0.3
+       ],
+       "t0": -1,
+       "t1": 1.6
+      },
+      {
+       "type": "look",
+       "target": [
+        15.45,
+        -0.45,
+        1.6
+       ],
+       "t0": 1.7,
+       "t1": 99
+      },
+      {
+       "type": "shake",
+       "t0": 2.0,
+       "t1": 2.9
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "sad"
+      },
+      {
+       "t": 1.8,
+       "face": "worried"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.26
+   },
+   "caption": {
+    "y": 0.11
+   },
+   "sfx": [
+    {
+     "f": 20,
+     "kind": "zap",
+     "gain_db": -17
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s15",
+   "start": 44.15,
+   "end": 47.8,
+   "env": "homestead",
+   "narration": "and finally showed up at his gate asking to borrow his paintbrush.",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "pos": [
+       -3.75,
+       -2.55,
+       1.72
+      ],
+      "target": [
+       -1.95,
+       -7.2,
+       1.3
+      ],
+      "fov": 40
+     },
+     {
+      "t": 3.65,
+      "pos": [
+       -3.6,
+       -2.85,
+       1.7
+      ],
+      "target": [
+       -1.95,
+       -7.2,
+       1.3
+      ],
+      "fov": 37
+     }
+    ],
+    "ease": "inOut",
+    "shake": 0.0,
+    "near": 0.05,
+    "far": 400
+   },
+   "characters": [
+    {
+     "id": "farmer",
+     "design": "farmer",
+     "path": [
+      {
+       "t": 0,
+       "pos": [
+        -3.15,
+        -4.75
+       ],
+       "yaw": -63
+      }
+     ],
+     "props": [
+      {
+       "type": "brush",
+       "hand": "R",
+       "t0": -1,
+       "t1": 99,
+       "angle": 75
+      }
+     ],
+     "actions": [
+      {
+       "type": "hold",
+       "hand": "R",
+       "at": [
+        0.2,
+        -0.3,
+        0.2
+       ],
+       "t0": -1,
+       "t1": 2.9
+      },
+      {
+       "type": "hold",
+       "hand": "R",
+       "at": [
+        0.36,
+        0.12,
+        0.22
+       ],
+       "t0": 2.4,
+       "t1": 99,
+       "ease_in": 0.4
+      },
+      {
+       "type": "look",
+       "target": [
+        -2.0,
+        -7.0,
+        1.62
+       ],
+       "t0": 0.4,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": 0,
+       "face": "neutral"
+      },
+      {
+       "t": 1.4,
+       "face": "smile"
+      },
+      {
+       "t": 2.9,
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "neighbour",
+     "design": "neighbour",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -1.2,
+        -9.7
+       ]
+      },
+      {
+       "t": 1.3,
+       "pos": [
+        -2.0,
+        -7.0
+       ]
+      },
+      {
+       "t": 1.6,
+       "pos": [
+        -2.0,
+        -7.0
+       ],
+       "yaw": 115
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "point",
+       "hand": "R",
+       "target": [
+        -3.0,
+        -4.65,
+        1.4
+       ],
+       "t0": 2.55,
+       "t1": 99
+      },
+      {
+       "type": "look",
+       "target": "char:farmer:head",
+       "t0": 1.0,
+       "t1": 99
+      }
+     ],
+     "talk": [
+      [
+       1.95,
+       2.9
+      ]
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "awkward"
+      }
+     ]
+    },
+    {
+     "id": "rifleman",
+     "design": "rifleman",
+     "path": [
+      {
+       "t": -1.0,
+       "pos": [
+        -0.2,
+        -10.3
+       ]
+      },
+      {
+       "t": 1.5,
+       "pos": [
+        -1.2,
+        -7.7
+       ]
+      },
+      {
+       "t": 1.8,
+       "pos": [
+        -1.2,
+        -7.7
+       ],
+       "yaw": 120
+      }
+     ],
+     "preroll": true,
+     "actions": [
+      {
+       "type": "gesture",
+       "kind": "shrug",
+       "hand": "both",
+       "t0": 2.2,
+       "t1": 3.2
+      },
+      {
+       "type": "look",
+       "target": "char:farmer:head",
+       "t0": 1.2,
+       "t1": 99
+      }
+     ],
+     "expr": [
+      {
+       "t": -1,
+       "face": "awkward"
+      }
+     ]
+    }
+   ],
+   "grade": {
+    "exposure": 0.92,
+    "vignette": 0.22
+   },
+   "caption": {
+    "y": 0.17
+   },
+   "sfx": [
+    {
+     "f": 6,
+     "kind": "footstep",
+     "gain_db": -14,
+     "pitch": 0.9
+    },
+    {
+     "f": 16,
+     "kind": "footstep",
+     "gain_db": -14,
+     "pitch": 1.0
+    },
+    {
+     "f": 26,
+     "kind": "footstep",
+     "gain_db": -14,
+     "pitch": 0.9
+    },
+    {
+     "f": 36,
+     "kind": "footstep",
+     "gain_db": -14,
+     "pitch": 1.0
+    },
+    {
+     "f": 87,
+     "kind": "ding",
+     "gain_db": -15
+    }
+   ],
+   "transition_in": {
+    "type": "cut"
+   }
+  }
+ ],
+ "music": {
+  "file": "audio/music.mp3",
+  "gain_db": 0
+ }
+}

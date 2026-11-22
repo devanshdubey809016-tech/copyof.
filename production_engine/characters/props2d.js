@@ -104,4 +104,24 @@ PROPS2D.key = {   // small brass key pinched in the fingers, pointing along the 
     cv.seg(F.at(0, 0, 0.02 * s), F.at(0, 0, 0.065 * s), 0.006 * s, c, st.DW); cv.circ(F.at(0, 0, 0.012 * s), 0.014 * s, c, c, st.DW, 0); },
   points() { return []; },
 };
+PROPS2D.brush = {   // paint brush: wooden handle, steel ferrule, flat bristles (paint-loaded tip). {angle (deg from forearm toward up), paint: [r,g,b] | null}
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = THREE.MathUtils.degToRad(h.angle ?? 10);
+      const dir = F.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(F.u, Math.sin(a)); const at = k => F.o.clone().addScaledVector(dir, k * s);
+      cv.seg(at(-0.07), at(0.06), 0.011 * s, h.color || [0.62, 0.36, 0.16], st.OW);
+      cv.seg(at(0.06), at(0.1), 0.016 * s, [0.72, 0.72, 0.74], st.OW);
+      const w = F.r.clone().multiplyScalar(0.022 * s); const b0 = at(0.1), b1 = at(0.165);
+      const quad = (p0, p1, ww, col) => { const pts = [p0.clone().sub(ww), p0.clone().add(ww), p1.clone().add(ww.clone().multiplyScalar(0.85)), p1.clone().sub(ww.clone().multiplyScalar(0.85))].map(q => cv.proj(q)); cv.quad(pts, col, col, st.OW, 2, 0, cv.proj(p0).z); };
+      if (!cv.behind(b0) && !cv.behind(b1)) { quad(b0, b1, w, [0.18, 0.13, 0.08]); if (h.paint !== null) quad(at(0.135), b1, w, h.paint || [0.97, 0.97, 0.95]); } },
+    points(P, h, D) { const F = frame(P, h); const s = D.s; const a = THREE.MathUtils.degToRad(h.angle ?? 10);
+      const dir = F.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(F.u, Math.sin(a)); return [0.05, 0.12, 0.16].map(k => [F.o.clone().addScaledVector(dir, k * s), 0.015 * s]); },
+};
+PROPS2D.rifle = {   // bolt-action rifle held in one hand by the wrist of the stock: {angle (deg from forearm toward up), flip}
+    draw(cv, P, h, D, st) { const F = frame(P, h); const s = D.s; const a = THREE.MathUtils.degToRad(h.angle ?? 70);
+      const dir = F.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(F.u, Math.sin(a)); const at = k => F.o.clone().addScaledVector(dir, k * s);
+      const wood = h.color || [0.45, 0.24, 0.10], metal = [0.16, 0.16, 0.18];
+      cv.seg(at(-0.30), at(-0.05), 0.032 * s, wood, st.OW); cv.seg(at(-0.06), at(0.32), 0.022 * s, wood, st.OW);
+      cv.seg(at(0.0), at(0.72), 0.011 * s, metal, st.OW); cv.seg(at(-0.02), at(0.16), 0.019 * s, metal, st.OW); },
+    points(P, h, D) { const F = frame(P, h); const s = D.s; const a = THREE.MathUtils.degToRad(h.angle ?? 70);
+      const dir = F.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(F.u, Math.sin(a)); return [-0.25, 0.2, 0.5, 0.7].map(k => [F.o.clone().addScaledVector(dir, k * s), 0.02 * s]); },
+};
 export function registerProp(name, def) { PROPS2D[name] = def; }

@@ -1,0 +1,95 @@
+{
+ "id": "farmer",
+ "height": 1.74,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.45,
+   0.29,
+   0.19
+  ],
+  "skinShade": [
+   0.31,
+   0.19,
+   0.12
+  ],
+  "ink": [
+   0,
+   0,
+   0
+  ],
+  "limb": [
+   0.1,
+   0.08,
+   0.07
+  ],
+  "shoe": [
+   0.12,
+   0.08,
+   0.05
+  ]
+ },
+ "hair": {
+  "style": "buzz",
+  "color": [
+   0.08,
+   0.06,
+   0.05
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.72,
+   0.6,
+   0.4
+  ],
+  "shade": [
+   0.52,
+   0.42,
+   0.27
+  ],
+  "band": [
+   0.3,
+   0.16,
+   0.08
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "shirt",
+  "color": [
+   0.7,
+   0.62,
+   0.42
+  ],
+  "shade": [
+   0.52,
+   0.45,
+   0.29
+  ],
+  "buttons": 4,
+  "pockets": true,
+  "tucked": true,
+  "collarColor": [
+   0.62,
+   0.54,
+   0.36
+  ]
+ },
+ "sleeves": "short",
+ "pants": [
+  0.24,
+  0.2,
+  0.16
+ ],
+ "boots": true,
+ "shadowTint": [
+  0.78,
+  0.78,
+  0.86
+ ]
+}

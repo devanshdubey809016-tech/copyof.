@@ -99,6 +99,40 @@
    "added": "2026-11-21"
   },
   {
+   "id": "mud_plaster_01",
+   "name": "mud_plaster_01",
+   "category": "materials",
+   "path": "materials/mud_plaster_01",
+   "description": "",
+   "tags": [
+    "mud",
+    "plaster",
+    "daub",
+    "wall",
+    "adobe",
+    "hut",
+    "africa",
+    "rural",
+    "earth"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 2.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/mud_plaster_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_005",
+   "added": "2026-11-22"
+  },
+  {
    "id": "paint_enamel_grey_01",
    "name": "paint_enamel_grey_01",
    "category": "materials",
@@ -160,6 +194,40 @@
    },
    "source": "",
    "added": "2026-11-20"
+  },
+  {
+   "id": "sand_kalahari_01",
+   "name": "sand_kalahari_01",
+   "category": "materials",
+   "path": "materials/sand_kalahari_01",
+   "description": "",
+   "tags": [
+    "sand",
+    "ground",
+    "desert",
+    "kalahari",
+    "africa",
+    "savanna",
+    "outdoor",
+    "red",
+    "yard"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 3.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/sand_kalahari_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_005",
+   "added": "2026-11-22"
   },
   {
    "id": "slate_chalkboard_01",
@@ -317,6 +385,41 @@
    },
    "source": "video_001",
    "added": "2026-11-21"
+  },
+  {
+   "id": "wood_weathered_01",
+   "name": "wood_weathered_01",
+   "category": "materials",
+   "path": "materials/wood_weathered_01",
+   "description": "",
+   "tags": [
+    "wood",
+    "weathered",
+    "grey",
+    "fence",
+    "post",
+    "rail",
+    "barn",
+    "rural",
+    "outdoor",
+    "gate"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 1.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/wood_weathered_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "video_005",
+   "added": "2026-11-22"
   }
  ]
 }

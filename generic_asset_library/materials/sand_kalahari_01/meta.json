@@ -1,0 +1,29 @@
+{
+ "metallic": 0.0,
+ "tile_m": 3.0,
+ "size": 1024,
+ "tags": [
+  "sand",
+  "ground",
+  "desert",
+  "kalahari",
+  "africa",
+  "savanna",
+  "outdoor",
+  "red",
+  "yard"
+ ],
+ "description": "Red-orange Kalahari sand with wind ripples, darker grit and small pebbles",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 80.18,
+  "normal.png": 43.22,
+  "roughness.png": 38.18
+ },
+ "total_s": 161.8
+}

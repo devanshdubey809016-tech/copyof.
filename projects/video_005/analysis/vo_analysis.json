@@ -1,0 +1,1169 @@
+{
+ "script": "script/script.txt",
+ "audio": "voiceover/voiceover.wav",
+ "duration_s": 47.798,
+ "frames_at_fps": 1434,
+ "fps": 30,
+ "audio_stream": {
+  "codec_name": "pcm_s16le",
+  "sample_rate": "44100",
+  "channels": 1
+ },
+ "loudness": {
+  "integrated_lufs": -16.1,
+  "lra_lu": 1.4,
+  "true_peak_dbtp": 0.1
+ },
+ "asr": {
+  "model": "small.en",
+  "language": "en",
+  "seconds": 17.9,
+  "words": 178
+ },
+ "match_rate": 1.0,
+ "speech_start": 0.0,
+ "speech_end": 47.36,
+ "pauses": [
+  {
+   "start": 5.227,
+   "end": 5.412,
+   "dur": 0.185
+  },
+  {
+   "start": 10.811,
+   "end": 11.031,
+   "dur": 0.22
+  },
+  {
+   "start": 16.956,
+   "end": 17.153,
+   "dur": 0.198
+  },
+  {
+   "start": 19.401,
+   "end": 19.601,
+   "dur": 0.199
+  },
+  {
+   "start": 47.493,
+   "end": 47.797,
+   "dur": 0.304
+  }
+ ],
+ "sentences": [
+  {
+   "i": 1,
+   "text": "While his neighbors spent thousands of dollars on electric fences and rifles to stop lions from killing their cattle, one farmer grabbed a bucket of white paint and painted giant cartoon eyeballs on his cows' rear ends.",
+   "start": 0.0,
+   "end": 10.7,
+   "gap_after": 0.32
+  },
+  {
+   "i": 2,
+   "text": "The whole village laughed at him.",
+   "start": 11.02,
+   "end": 12.32,
+   "gap_after": 0.14
+  },
+  {
+   "i": 3,
+   "text": "His neighbor leaned over the fence and asked if he was trying to scare the lions away or make them die laughing.",
+   "start": 12.46,
+   "end": 16.84,
+   "gap_after": 0.3
+  },
+  {
+   "i": 4,
+   "text": "You see, lions are ambush predators.",
+   "start": 17.14,
+   "end": 19.22,
+   "gap_after": 0.34
+  },
+  {
+   "i": 5,
+   "text": "They never charge a prey animal that is looking straight at them\u2014because once they lose the element of surprise, the chase wastes too much energy and risks an injury.",
+   "start": 19.56,
+   "end": 26.48,
+   "gap_after": 0.0
+  },
+  {
+   "i": 6,
+   "text": "And since a cow's rear end is the exact shape of a head from a distance, those painted eyes tricked every stalking lion into thinking it had been spotted.",
+   "start": 26.48,
+   "end": 33.66,
+   "gap_after": 0.3
+  },
+  {
+   "i": 7,
+   "text": "For four straight years, lions crept up behind his herd, saw two massive eyes staring right back at them, and turned around without attacking once.",
+   "start": 33.96,
+   "end": 40.74,
+   "gap_after": 0.26
+  },
+  {
+   "i": 8,
+   "text": "Meanwhile, his neighbors with the expensive electric fences lost forty cows\u2014and finally showed up at his gate asking to borrow his paintbrush.",
+   "start": 41.0,
+   "end": 47.36
+  }
+ ],
+ "words": [
+  {
+   "w": "While",
+   "start": 0.0,
+   "end": 0.24,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 0.24,
+   "end": 0.38,
+   "matched": true
+  },
+  {
+   "w": "neighbors",
+   "start": 0.38,
+   "end": 0.64,
+   "matched": true
+  },
+  {
+   "w": "spent",
+   "start": 0.64,
+   "end": 1.04,
+   "matched": true
+  },
+  {
+   "w": "thousands",
+   "start": 1.04,
+   "end": 1.38,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 1.38,
+   "end": 1.62,
+   "matched": true
+  },
+  {
+   "w": "dollars",
+   "start": 1.62,
+   "end": 1.88,
+   "matched": true
+  },
+  {
+   "w": "on",
+   "start": 1.88,
+   "end": 2.16,
+   "matched": true
+  },
+  {
+   "w": "electric",
+   "start": 2.16,
+   "end": 2.48,
+   "matched": true
+  },
+  {
+   "w": "fences",
+   "start": 2.48,
+   "end": 2.84,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 2.84,
+   "end": 3.16,
+   "matched": true
+  },
+  {
+   "w": "rifles",
+   "start": 3.16,
+   "end": 3.4,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 3.4,
+   "end": 3.64,
+   "matched": true
+  },
+  {
+   "w": "stop",
+   "start": 3.64,
+   "end": 3.84,
+   "matched": true
+  },
+  {
+   "w": "lions",
+   "start": 3.84,
+   "end": 4.14,
+   "matched": true
+  },
+  {
+   "w": "from",
+   "start": 4.14,
+   "end": 4.38,
+   "matched": true
+  },
+  {
+   "w": "killing",
+   "start": 4.38,
+   "end": 4.6,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 4.6,
+   "end": 4.78,
+   "matched": true
+  },
+  {
+   "w": "cattle,",
+   "start": 4.78,
+   "end": 5.12,
+   "matched": true
+  },
+  {
+   "w": "one",
+   "start": 5.42,
+   "end": 5.56,
+   "matched": true
+  },
+  {
+   "w": "farmer",
+   "start": 5.56,
+   "end": 5.84,
+   "matched": true
+  },
+  {
+   "w": "grabbed",
+   "start": 5.84,
+   "end": 6.16,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 6.16,
+   "end": 6.36,
+   "matched": true
+  },
+  {
+   "w": "bucket",
+   "start": 6.36,
+   "end": 6.56,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 6.56,
+   "end": 6.72,
+   "matched": true
+  },
+  {
+   "w": "white",
+   "start": 6.72,
+   "end": 6.92,
+   "matched": true
+  },
+  {
+   "w": "paint",
+   "start": 6.92,
+   "end": 7.24,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 7.24,
+   "end": 7.7,
+   "matched": true
+  },
+  {
+   "w": "painted",
+   "start": 7.7,
+   "end": 7.94,
+   "matched": true
+  },
+  {
+   "w": "giant",
+   "start": 7.94,
+   "end": 8.3,
+   "matched": true
+  },
+  {
+   "w": "cartoon",
+   "start": 8.3,
+   "end": 8.72,
+   "matched": true
+  },
+  {
+   "w": "eyeballs",
+   "start": 8.72,
+   "end": 9.28,
+   "matched": true
+  },
+  {
+   "w": "on",
+   "start": 9.28,
+   "end": 9.48,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 9.48,
+   "end": 9.68,
+   "matched": true
+  },
+  {
+   "w": "cows'",
+   "start": 9.68,
+   "end": 10.0,
+   "matched": true
+  },
+  {
+   "w": "rear",
+   "start": 10.18,
+   "end": 10.3,
+   "matched": true
+  },
+  {
+   "w": "ends.",
+   "start": 10.3,
+   "end": 10.7,
+   "matched": true
+  },
+  {
+   "w": "The",
+   "start": 11.02,
+   "end": 11.12,
+   "matched": true
+  },
+  {
+   "w": "whole",
+   "start": 11.12,
+   "end": 11.32,
+   "matched": true
+  },
+  {
+   "w": "village",
+   "start": 11.32,
+   "end": 11.64,
+   "matched": true
+  },
+  {
+   "w": "laughed",
+   "start": 11.64,
+   "end": 11.96,
+   "matched": true
+  },
+  {
+   "w": "at",
+   "start": 11.96,
+   "end": 12.18,
+   "matched": true
+  },
+  {
+   "w": "him.",
+   "start": 12.18,
+   "end": 12.32,
+   "matched": true
+  },
+  {
+   "w": "His",
+   "start": 12.46,
+   "end": 12.54,
+   "matched": true
+  },
+  {
+   "w": "neighbor",
+   "start": 12.54,
+   "end": 12.8,
+   "matched": true
+  },
+  {
+   "w": "leaned",
+   "start": 12.8,
+   "end": 13.04,
+   "matched": true
+  },
+  {
+   "w": "over",
+   "start": 13.04,
+   "end": 13.22,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 13.22,
+   "end": 13.38,
+   "matched": true
+  },
+  {
+   "w": "fence",
+   "start": 13.38,
+   "end": 13.6,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 13.6,
+   "end": 13.78,
+   "matched": true
+  },
+  {
+   "w": "asked",
+   "start": 13.78,
+   "end": 13.96,
+   "matched": true
+  },
+  {
+   "w": "if",
+   "start": 13.96,
+   "end": 14.16,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 14.16,
+   "end": 14.26,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 14.26,
+   "end": 14.42,
+   "matched": true
+  },
+  {
+   "w": "trying",
+   "start": 14.42,
+   "end": 14.66,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 14.66,
+   "end": 14.8,
+   "matched": true
+  },
+  {
+   "w": "scare",
+   "start": 14.8,
+   "end": 15.02,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 15.02,
+   "end": 15.14,
+   "matched": true
+  },
+  {
+   "w": "lions",
+   "start": 15.14,
+   "end": 15.4,
+   "matched": true
+  },
+  {
+   "w": "away",
+   "start": 15.4,
+   "end": 15.68,
+   "matched": true
+  },
+  {
+   "w": "or",
+   "start": 15.68,
+   "end": 15.88,
+   "matched": true
+  },
+  {
+   "w": "make",
+   "start": 15.88,
+   "end": 16.02,
+   "matched": true
+  },
+  {
+   "w": "them",
+   "start": 16.02,
+   "end": 16.18,
+   "matched": true
+  },
+  {
+   "w": "die",
+   "start": 16.18,
+   "end": 16.44,
+   "matched": true
+  },
+  {
+   "w": "laughing.",
+   "start": 16.44,
+   "end": 16.84,
+   "matched": true
+  },
+  {
+   "w": "You",
+   "start": 17.14,
+   "end": 17.22,
+   "matched": true
+  },
+  {
+   "w": "see,",
+   "start": 17.22,
+   "end": 17.46,
+   "matched": true
+  },
+  {
+   "w": "lions",
+   "start": 17.7,
+   "end": 17.96,
+   "matched": true
+  },
+  {
+   "w": "are",
+   "start": 17.96,
+   "end": 18.28,
+   "matched": true
+  },
+  {
+   "w": "ambush",
+   "start": 18.28,
+   "end": 18.72,
+   "matched": true
+  },
+  {
+   "w": "predators.",
+   "start": 18.72,
+   "end": 19.22,
+   "matched": true
+  },
+  {
+   "w": "They",
+   "start": 19.56,
+   "end": 19.66,
+   "matched": true
+  },
+  {
+   "w": "never",
+   "start": 19.66,
+   "end": 19.86,
+   "matched": true
+  },
+  {
+   "w": "charge",
+   "start": 19.86,
+   "end": 20.14,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 20.14,
+   "end": 20.34,
+   "matched": true
+  },
+  {
+   "w": "prey",
+   "start": 20.34,
+   "end": 20.54,
+   "matched": true
+  },
+  {
+   "w": "animal",
+   "start": 20.54,
+   "end": 20.86,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 20.86,
+   "end": 21.08,
+   "matched": true
+  },
+  {
+   "w": "is",
+   "start": 21.08,
+   "end": 21.2,
+   "matched": true
+  },
+  {
+   "w": "looking",
+   "start": 21.2,
+   "end": 21.44,
+   "matched": true
+  },
+  {
+   "w": "straight",
+   "start": 21.44,
+   "end": 21.7,
+   "matched": true
+  },
+  {
+   "w": "at",
+   "start": 21.7,
+   "end": 21.92,
+   "matched": true
+  },
+  {
+   "w": "them\u2014because",
+   "start": 21.92,
+   "end": 22.42,
+   "matched": true
+  },
+  {
+   "w": "once",
+   "start": 22.6,
+   "end": 22.82,
+   "matched": true
+  },
+  {
+   "w": "they",
+   "start": 22.82,
+   "end": 23.02,
+   "matched": true
+  },
+  {
+   "w": "lose",
+   "start": 23.02,
+   "end": 23.16,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 23.16,
+   "end": 23.34,
+   "matched": true
+  },
+  {
+   "w": "element",
+   "start": 23.34,
+   "end": 23.56,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 23.56,
+   "end": 23.68,
+   "matched": true
+  },
+  {
+   "w": "surprise,",
+   "start": 23.68,
+   "end": 24.08,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 24.3,
+   "end": 24.36,
+   "matched": true
+  },
+  {
+   "w": "chase",
+   "start": 24.36,
+   "end": 24.54,
+   "matched": true
+  },
+  {
+   "w": "wastes",
+   "start": 24.54,
+   "end": 24.94,
+   "matched": true
+  },
+  {
+   "w": "too",
+   "start": 24.94,
+   "end": 25.22,
+   "matched": true
+  },
+  {
+   "w": "much",
+   "start": 25.22,
+   "end": 25.4,
+   "matched": true
+  },
+  {
+   "w": "energy",
+   "start": 25.4,
+   "end": 25.7,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 25.7,
+   "end": 25.9,
+   "matched": true
+  },
+  {
+   "w": "risks",
+   "start": 25.9,
+   "end": 26.02,
+   "matched": true
+  },
+  {
+   "w": "an",
+   "start": 26.02,
+   "end": 26.18,
+   "matched": true
+  },
+  {
+   "w": "injury.",
+   "start": 26.18,
+   "end": 26.48,
+   "matched": true
+  },
+  {
+   "w": "And",
+   "start": 26.48,
+   "end": 26.78,
+   "matched": true
+  },
+  {
+   "w": "since",
+   "start": 26.78,
+   "end": 27.0,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 27.0,
+   "end": 27.16,
+   "matched": true
+  },
+  {
+   "w": "cow's",
+   "start": 27.16,
+   "end": 27.5,
+   "matched": true
+  },
+  {
+   "w": "rear",
+   "start": 27.5,
+   "end": 27.62,
+   "matched": true
+  },
+  {
+   "w": "end",
+   "start": 27.62,
+   "end": 27.88,
+   "matched": true
+  },
+  {
+   "w": "is",
+   "start": 27.88,
+   "end": 28.04,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 28.04,
+   "end": 28.18,
+   "matched": true
+  },
+  {
+   "w": "exact",
+   "start": 28.18,
+   "end": 28.5,
+   "matched": true
+  },
+  {
+   "w": "shape",
+   "start": 28.5,
+   "end": 28.72,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 28.72,
+   "end": 28.88,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 28.88,
+   "end": 28.98,
+   "matched": true
+  },
+  {
+   "w": "head",
+   "start": 28.98,
+   "end": 29.16,
+   "matched": true
+  },
+  {
+   "w": "from",
+   "start": 29.16,
+   "end": 29.34,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 29.34,
+   "end": 29.48,
+   "matched": true
+  },
+  {
+   "w": "distance,",
+   "start": 29.48,
+   "end": 29.8,
+   "matched": true
+  },
+  {
+   "w": "those",
+   "start": 30.18,
+   "end": 30.3,
+   "matched": true
+  },
+  {
+   "w": "painted",
+   "start": 30.3,
+   "end": 30.58,
+   "matched": true
+  },
+  {
+   "w": "eyes",
+   "start": 30.58,
+   "end": 30.9,
+   "matched": true
+  },
+  {
+   "w": "tricked",
+   "start": 30.9,
+   "end": 31.26,
+   "matched": true
+  },
+  {
+   "w": "every",
+   "start": 31.26,
+   "end": 31.74,
+   "matched": true
+  },
+  {
+   "w": "stalking",
+   "start": 31.74,
+   "end": 32.16,
+   "matched": true
+  },
+  {
+   "w": "lion",
+   "start": 32.16,
+   "end": 32.48,
+   "matched": true
+  },
+  {
+   "w": "into",
+   "start": 32.48,
+   "end": 32.68,
+   "matched": true
+  },
+  {
+   "w": "thinking",
+   "start": 32.68,
+   "end": 32.94,
+   "matched": true
+  },
+  {
+   "w": "it",
+   "start": 32.94,
+   "end": 33.1,
+   "matched": true
+  },
+  {
+   "w": "had",
+   "start": 33.1,
+   "end": 33.2,
+   "matched": true
+  },
+  {
+   "w": "been",
+   "start": 33.2,
+   "end": 33.34,
+   "matched": true
+  },
+  {
+   "w": "spotted.",
+   "start": 33.34,
+   "end": 33.66,
+   "matched": true
+  },
+  {
+   "w": "For",
+   "start": 33.96,
+   "end": 34.08,
+   "matched": true
+  },
+  {
+   "w": "four",
+   "start": 34.08,
+   "end": 34.28,
+   "matched": true
+  },
+  {
+   "w": "straight",
+   "start": 34.28,
+   "end": 34.58,
+   "matched": true
+  },
+  {
+   "w": "years,",
+   "start": 34.58,
+   "end": 34.96,
+   "matched": true
+  },
+  {
+   "w": "lions",
+   "start": 35.26,
+   "end": 35.4,
+   "matched": true
+  },
+  {
+   "w": "crept",
+   "start": 35.4,
+   "end": 35.72,
+   "matched": true
+  },
+  {
+   "w": "up",
+   "start": 35.72,
+   "end": 35.94,
+   "matched": true
+  },
+  {
+   "w": "behind",
+   "start": 35.94,
+   "end": 36.16,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 36.16,
+   "end": 36.32,
+   "matched": true
+  },
+  {
+   "w": "herd,",
+   "start": 36.32,
+   "end": 36.58,
+   "matched": true
+  },
+  {
+   "w": "saw",
+   "start": 36.72,
+   "end": 36.9,
+   "matched": true
+  },
+  {
+   "w": "two",
+   "start": 36.9,
+   "end": 37.14,
+   "matched": true
+  },
+  {
+   "w": "massive",
+   "start": 37.14,
+   "end": 37.48,
+   "matched": true
+  },
+  {
+   "w": "eyes",
+   "start": 37.48,
+   "end": 37.86,
+   "matched": true
+  },
+  {
+   "w": "staring",
+   "start": 37.86,
+   "end": 38.26,
+   "matched": true
+  },
+  {
+   "w": "right",
+   "start": 38.26,
+   "end": 38.54,
+   "matched": true
+  },
+  {
+   "w": "back",
+   "start": 38.54,
+   "end": 38.82,
+   "matched": true
+  },
+  {
+   "w": "at",
+   "start": 38.82,
+   "end": 38.94,
+   "matched": true
+  },
+  {
+   "w": "them,",
+   "start": 38.94,
+   "end": 39.12,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 39.18,
+   "end": 39.38,
+   "matched": true
+  },
+  {
+   "w": "turned",
+   "start": 39.38,
+   "end": 39.58,
+   "matched": true
+  },
+  {
+   "w": "around",
+   "start": 39.58,
+   "end": 39.82,
+   "matched": true
+  },
+  {
+   "w": "without",
+   "start": 39.82,
+   "end": 40.04,
+   "matched": true
+  },
+  {
+   "w": "attacking",
+   "start": 40.04,
+   "end": 40.4,
+   "matched": true
+  },
+  {
+   "w": "once.",
+   "start": 40.4,
+   "end": 40.74,
+   "matched": true
+  },
+  {
+   "w": "Meanwhile,",
+   "start": 41.0,
+   "end": 41.18,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 41.36,
+   "end": 41.46,
+   "matched": true
+  },
+  {
+   "w": "neighbors",
+   "start": 41.46,
+   "end": 41.76,
+   "matched": true
+  },
+  {
+   "w": "with",
+   "start": 41.76,
+   "end": 42.04,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 42.04,
+   "end": 42.14,
+   "matched": true
+  },
+  {
+   "w": "expensive",
+   "start": 42.14,
+   "end": 42.48,
+   "matched": true
+  },
+  {
+   "w": "electric",
+   "start": 42.48,
+   "end": 42.86,
+   "matched": true
+  },
+  {
+   "w": "fences",
+   "start": 42.86,
+   "end": 43.28,
+   "matched": true
+  },
+  {
+   "w": "lost",
+   "start": 43.28,
+   "end": 43.68,
+   "matched": true
+  },
+  {
+   "w": "forty",
+   "start": 43.68,
+   "end": 44.18,
+   "matched": true
+  },
+  {
+   "w": "cows\u2014and",
+   "start": 44.18,
+   "end": 44.68,
+   "matched": true
+  },
+  {
+   "w": "finally",
+   "start": 44.68,
+   "end": 45.0,
+   "matched": true
+  },
+  {
+   "w": "showed",
+   "start": 45.0,
+   "end": 45.24,
+   "matched": true
+  },
+  {
+   "w": "up",
+   "start": 45.24,
+   "end": 45.4,
+   "matched": true
+  },
+  {
+   "w": "at",
+   "start": 45.4,
+   "end": 45.54,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 45.54,
+   "end": 45.68,
+   "matched": true
+  },
+  {
+   "w": "gate",
+   "start": 45.68,
+   "end": 45.98,
+   "matched": true
+  },
+  {
+   "w": "asking",
+   "start": 46.14,
+   "end": 46.38,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 46.38,
+   "end": 46.54,
+   "matched": true
+  },
+  {
+   "w": "borrow",
+   "start": 46.54,
+   "end": 46.7,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 46.7,
+   "end": 46.92,
+   "matched": true
+  },
+  {
+   "w": "paintbrush.",
+   "start": 46.92,
+   "end": 47.36,
+   "matched": true
+  }
+ ],
+ "analysis_s": 18.7
+}

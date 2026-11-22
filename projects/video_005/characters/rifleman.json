@@ -1,0 +1,98 @@
+{
+ "id": "rifleman",
+ "height": 1.7,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.42,
+   0.27,
+   0.18
+  ],
+  "skinShade": [
+   0.29,
+   0.18,
+   0.12
+  ],
+  "ink": [
+   0,
+   0,
+   0
+  ],
+  "limb": [
+   0.1,
+   0.08,
+   0.07
+  ],
+  "shoe": [
+   0.12,
+   0.08,
+   0.05
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.07,
+   0.05,
+   0.04
+  ]
+ },
+ "headwear": {
+  "type": "fedora",
+  "color": [
+   0.33,
+   0.36,
+   0.24
+  ],
+  "shade": [
+   0.22,
+   0.24,
+   0.16
+  ],
+  "band": [
+   0.12,
+   0.1,
+   0.07
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.4,
+   0.43,
+   0.28
+  ],
+  "shade": [
+   0.27,
+   0.29,
+   0.18
+  ],
+  "pockets": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.3,
+  0.26,
+  0.2
+ ],
+ "boots": true,
+ "accessories": [
+  {
+   "type": "strap",
+   "color": [
+    0.36,
+    0.22,
+    0.11
+   ]
+  }
+ ],
+ "shadowTint": [
+  0.78,
+  0.78,
+  0.86
+ ]
+}
