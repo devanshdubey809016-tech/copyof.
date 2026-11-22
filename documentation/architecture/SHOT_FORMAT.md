@@ -6,6 +6,7 @@ shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing 
 ```jsonc
 {
   "fps": 30, "width": 720, "height": 1280, "output": [1080, 1920],
+  "character_style": "3d",                      // MANDATORY for new videos (3D-shaded characters); "2d" only for legacy videos 001/002
   "fade_in": 6, "fade_out": 12,                 // frames, optional
   "music": { "file": "audio/music.mp3", "gain_db": 0 },   // MANDATORY: bed mastered at -28 LUFS by tools/make_music.py, mixed under the narration
   "sfx": [ { "t": 12.4, "kind": "buzz", "gain_db": -10 } ],  // optional master-level effects (seconds); per-shot lists below are preferred

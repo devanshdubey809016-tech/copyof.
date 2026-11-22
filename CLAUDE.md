@@ -12,8 +12,9 @@ Key rules (from the directive):
 - Quality first; save tokens by not rediscovering things, never by lowering visual quality, story clarity or QA.
 - Every video gets **completely new major environments and story-specific major assets**. Only small generic objects from
   `generic_asset_library/` may be reused, and only when they fit (scale, era, style, materials). Never edit a master asset.
-- Characters: 2D toon/stickman, bold clean outlines, flat colours with 2–3 tones, expressive, consistent; validate a style
-  board (`tools/style_board.py`) before use. Costumes fit the story.
+- Characters: **fully 3D-shaded** (user decision 2026-11-22; replaces the old 2D/stickman rule): set `"character_style": "3d"` in shots.json;
+  stylised, expressive, consistent, natural skin tones, lit by the scene (`production_engine/characters/character3d.js`); probe a close-up of
+  face/hands/costume before use. Costumes fit the story. (`"2d"` = legacy engine for videos 001/002 only.)
 - The voiceover is the timing authority; never alter it.
 - Never overwrite `reference/benchmarks/` or another project. Engine changes: test on `projects/_engine_test`, record them in
   `documentation/` (decision / lesson / known issue), then commit.

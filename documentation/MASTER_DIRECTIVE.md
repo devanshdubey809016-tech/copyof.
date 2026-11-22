@@ -62,22 +62,21 @@ Preserve:
 ## 3. Required visual identity
 
 ### Characters
-Use 2D illustrated toon/stickman characters:
-- Flat stylized proportions
-- Bold, clean black outlines
-- Two or three cel-shading tones
-- Expressive faces and readable body language
-- Natural gestures, clear silhouettes and smooth animation
-- Consistent proportions and style
+**USER DECISION 2026-11-22 (supersedes the earlier 2D/stickman rule): all new videos use fully 3D-shaded characters** — real 3D bodies, heads, hands,
+hair, headwear and costumes, lit by the scene's lights and shadows (`production_engine/characters/character3d.js`, `plan.character_style = "3d"`).
+- Stylised, expressive proportions (big readable head, simple limbs), readable faces (eyes, brows, mouth with blink / emotion / talk) and clear silhouettes
+- Natural, smooth animation and body language; consistent proportions and style across shots and videos
+- Costumes fit the story (period, place, job) through silhouette, colour and a few telling details; natural skin tones
+- Characters must sit in the environment lighting (shadows, contact, reflections) and stay readable in shade (`grade.characterAmbient3d`, default 0.22)
+- Avoid photorealistic human characters, inconsistent proportions, uncanny detail; keep them stylised
+The older 2D toon/stickman engine (`character2d.js`, `plan.character_style = "2d"`) is kept only so videos 001 and 002 can be re-rendered unchanged.
 
-Avoid conventional 3D cartoon, clay-like or toy-like characters; photorealistic human characters; unnecessary realistic character materials; inconsistent outlines or proportions.
-
-Before producing a new character, establish and validate its character style board.
+Before producing a new character, establish and validate its character style board (`tools/style_board.py`; for 3D designs check a close-up probe frame of face, hands and costume).
 
 ### Environments
 Use detailed cinematic 3D environments with detailed geometry, convincing materials, cinematic lighting, natural shadows, reflections, environmental depth, atmospheric effects and appropriate background detail.
 
-**Required visual contrast:** 2D illustrated toon characters inside detailed, cinematic 3D environments. Do not flatten the entire scene into 2D or turn characters into conventional realistic 3D humans. Maintain this visual identity across videos.
+**Required visual identity:** stylised, fully 3D-shaded characters inside detailed, cinematic 3D environments (user decision 2026-11-22). Do not flatten the scene into 2D or make the characters photorealistic. Maintain this identity across videos.
 
 ## 4. Completely new major environments for every video
 

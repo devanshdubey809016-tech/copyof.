@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { LAYERS } from './engine.js';
 import { createCharacter } from '../characters/character2d.js';
+import { createCharacter3D } from '../characters/character3d.js';
 import { createEffects } from './effects.js';
 
 const B2T = v => new THREE.Vector3(v[0], v[2], -v[1]);
@@ -81,8 +82,11 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     // shTint: out-of-key-light tint (keeps skin readable)
     const sampleLight = (p) => { const vis = ctx.env.sampleVis(p); const v = keyCh >= 0 ? vis[keyCh] : 1; const amb = (shot.grade && shot.grade.characterAmbient) ?? 0.0;
       return shTint.map(s => (s + (1 - s) * Math.min(1, v + amb)) * ex); };
-    const ch = createCharacter(design, cd, { W: ctx.W, H: ctx.H, fps, frames: N, root: ctx.scene, proxyLayer: LAYERS.PROXY, colliders: ctx.env.meta.colliders, ground, resolveTarget, sampleLight });
-    ch.mesh.layers.set(LAYERS.CHAR); ch.depthMesh.layers.set(LAYERS.CHAR); ch.mesh.renderOrder = 10; ch.depthMesh.renderOrder = 11; ctx.scene.add(ch.mesh); ctx.scene.add(ch.depthMesh);
+    const style = design.render || ctx.charStyle || '2d';    // plan.character_style: '3d' (default for new projects) | '2d' (legacy projects)
+    const make = style === '3d' ? createCharacter3D : createCharacter;
+    const ch = make(design, cd, { W: ctx.W, H: ctx.H, fps, frames: N, root: ctx.scene, proxyLayer: LAYERS.PROXY, colliders: ctx.env.meta.colliders, ground, resolveTarget, sampleLight, kit: ctx.kit, env: ctx.env, ambient: (shot.grade && shot.grade.characterAmbient3d) });
+    if (!ch.is3d) { ch.mesh.layers.set(LAYERS.CHAR); ch.depthMesh.layers.set(LAYERS.CHAR); ch.mesh.renderOrder = 10; ch.depthMesh.renderOrder = 11; }
+    ctx.scene.add(ch.mesh); ctx.scene.add(ch.depthMesh);
     ch.canvas.exposure = (shot.grade && shot.grade.exposure) ?? 1; chars[cd.id] = ch;
   }
   T.characters = performance.now() - tC;
@@ -127,7 +131,7 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     ctx.scene.updateMatrixWorld(true);
     // characters are separate transparent layers: draw far -> near so nearer characters overlap farther ones
     const camP = camera.position; const order = Object.values(chars).map(ch => [ch, ch.rig.pose(f).J.chest.distanceTo(camP)]).sort((a, b) => b[1] - a[1]);
-    order.forEach(([ch], i) => { ch.mesh.renderOrder = 10 + i * 0.01; ch.depthMesh.renderOrder = 12; });
+    order.forEach(([ch], i) => { if (ch.is3d) return; ch.mesh.renderOrder = 10 + i * 0.01; ch.depthMesh.renderOrder = 12; });
     let si = 0; for (const c of ctx.kit.CS.value) c.set(0, -100, 0, 0);
     for (const [id, ch] of Object.entries(chars)) { const r = ch.update(f, camera, keyPos); stats[id] = r.stats;
       for (const sp of r.spheres) if (si < ctx.kit.CS.value.length) ctx.kit.CS.value[si++].set(...sp); }

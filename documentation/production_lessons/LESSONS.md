@@ -67,3 +67,10 @@
   Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
 - Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
 - Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).
+
+## 3D characters (2026-11-22)
+- User decision: future videos use fully 3D-shaded characters (not 2D/stickman). Implemented as `character3d.js` reusing the 2D rig/animation, selected by
+  `plan.character_style`; verified on `_engine_test` shots t03/t04 (software SwiftShader, ~2.5 s per 720x1280 frame with two characters, same as 2D).
+- Lessons while building it: (1) facial/garment details must sit on the real garment surface, not at 2D "projection" offsets (use the `fz(y)` helper);
+  (2) hair/hat caps must be larger than the head ellipsoid or the head shows through (looked bald); (3) characters in shadow need a fill (`characterAmbient3d`);
+  (4) long smooth garments show shadow-map streaks: the lathe does not receive shadows; (5) mirrored bases (right x up != forward) are fine, three flips winding.

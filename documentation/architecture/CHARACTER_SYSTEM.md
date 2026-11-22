@@ -1,4 +1,13 @@
-# Character system (2D illustrated toon / stickman in 3D scenes)
+# Character system (fully 3D-shaded characters (default for new videos) · legacy 2D toon/stickman)
+
+**3D style (`plan.character_style = "3d"` or `design.render = "3d"`)** — `characters/character3d.js`: same design JSON, rig, actions, expressions and props as the
+2D character, but built from real meshes (garment lathe, capsule limbs, spherical head with ears/nose/eyes/brows/mouth, hair caps and pieces, hats, accessories,
+3D hand props) with materials patched by the engine's lighting kit, so they receive visibility-volume light, dynamic lights, shadows and reflection probes like
+any DYNAMIC object, and cast shadows. Extra optional design keys: `palette.skin` (natural tone, default [0.93,0.76,0.64]), `limbScale` (1.35), `nose` (default true),
+`eyes.iris`, `roughness`, `garmentRough`. Shot grade: `characterAmbient3d` (fill, default 0.22). Hair/helmet/hat parameters follow the 2D tables. Known limits (v1):
+rigid-segment limbs (no skinned cloth), garment is a single lathe (no folds), hands are simple (fist / open / point), speech uses the same mouth open/close values.
+
+## Legacy 2D look (videos 001, 002)
 
 Files: `production_engine/animation/rig.js` (skeleton, locomotion, actions, IK, contacts, audit), `characters/character2d.js`
 (drawing from a design), `characters/sdf2d.js` (GPU primitives), `characters/props2d.js` (hand props), `characters/colour.js`

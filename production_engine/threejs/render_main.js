@@ -18,7 +18,7 @@ async function init() {
   scene.environment = env.mainEnv; T.env = performance.now() - t1; T.envDetail = env.T;
   const designs = {}; for (const c of shot.characters || []) { const id = c.design || c.id; designs[id] = await (await fetch(proj + `characters/${id}.json`)).json(); }
   const t2 = performance.now();
-  const S = createShot(shot, { scene, env, kit, stage, designs, fps, frames, W, H }); T.shotSetup = performance.now() - t2; T.shotDetail = S.T;
+  const S = createShot(shot, { scene, env, kit, stage, designs, fps, frames, W, H, charStyle: plan.character_style }); T.shotSetup = performance.now() - t2; T.shotDetail = S.T;
   const glass = env.glassObjs;
   const t3 = performance.now(); S.setFrame(0); stage.renderer.compile(scene, S.camera); stage.render(scene, S.camera, glass); T.compile = performance.now() - t3;
   const charFix = Object.fromEntries(Object.entries(S.chars).map(([k, c]) => [k, c.fixStats]));
