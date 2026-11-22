@@ -58,3 +58,12 @@
   object). Hero props must face the lens (the moth read as a speck edge-on).
 - Writing close-ups: keep the hand right of / below the words being written so the text stays readable; pencil tip just ahead of the hand.
 - Captions: place per shot; recheck on the assembled video (they covered a head and two hands on first pass).
+
+## audio (2026-11-22)
+- Videos 001/002 shipped without music/SFX because the pipeline only mixed the voiceover. Music + SFX are now mandatory: `tools/make_music.py`
+  (cue sheet -> synthesised, royalty-free bed, -28 LUFS) and `audio/sfx_synth.py` (24 effects); `assemble.py` mixes them with the voiceover
+  (limiter 0.99 only trims a VO peak that would otherwise clip; voiceover timing/gain unchanged) and reports a MANDATORY problem if missing.
+- Music is composed from the timing sheet: one section per beat, sparse under key quoted lines, riser into the "something went wrong" beat.
+  Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
+- Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
+- Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).

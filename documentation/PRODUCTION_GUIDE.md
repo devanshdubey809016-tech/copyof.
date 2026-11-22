@@ -46,6 +46,12 @@ Report which one was used (`renders/<shot>/init.json → gl.renderer`). Never in
    lighting, readability). Fix, then render.
 7. **Render**: `python3 production_engine/rendering/render_shot.py projects/video_NNN s05 --budget 560` (resumable; repeat until
    `missing: 0`). Dissolve into the next shot needs `--tail N` on this shot.
+7b. **Music + SFX (mandatory)**: (a) from `analysis/timing_sheet.md` write `projects/video_NNN/audio/music_cue.json` — one section per story beat
+    on the bar grid (mood, chords, layers, a short hand-written melody; keep the music sparse where the voice carries a key line, e.g. a quoted
+    sentence), then `python3 tools/make_music.py projects/video_NNN/audio/music_cue.json projects/video_NNN/audio/music.mp3` (mastered to -28 LUFS,
+    ~12 dB under the voice; check the printed LUFS/peak and the per-second level). Set `"music": {"file": "audio/music.mp3"}` in shots.json.
+    (b) add `"sfx": [{"f": frame_in_shot, "kind": "click", "gain_db": -8}]` to shots at each visible action (press, tape, door, footstep…);
+    kinds: `python3 production_engine/audio/sfx_synth.py --list`. Keep SFX below the narration (-6…-14 dB); never on top of key words.
 8. **Assemble** (captions are burnt in by default — mandatory; per-shot `caption.y` = vertical centre as a fraction of the frame height,
    placed away from faces/hands/story objects): `python3 production_engine/rendering/assemble.py projects/video_NNN --name final` (refuses missing frames;
    upscales with Lanczos, H.264 CRF 18, AAC voiceover).

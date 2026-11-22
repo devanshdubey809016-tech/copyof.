@@ -21,6 +21,10 @@ Key rules (from the directive):
 - A finished render is not a finished video: run `qa_video.py` and do the visual review.
 - Every video has burnt-in captions (user rule): word-timed phrases from `assemble.py` (on by default). Set each shot's
   `caption.y` in make_shots so the text never covers faces, hands or the story object; check them in the visual review.
+- Every video has **background music AND sound effects** (user rule 2026-11-22). Music: write `audio/music_cue.json` from the timing sheet
+  (mood per sentence), `python3 tools/make_music.py` → mp3, set `plan.music`. SFX: add `sfx` lists to shots on the visible action frames
+  (`production_engine/audio/sfx_synth.py --list`). `assemble.py` mixes both under the narration and reports a MANDATORY problem if either is missing.
+  For past videos the user asked for music-only MP3s (no SFX), delivered as audio files, not new videos.
 - Keep user-facing messages short: deliver the MP4, no long reports unless asked.
 
 Layout: `production_engine/` (Layer A) · `generic_asset_library/` (Layer B) · `projects/` (Layer C, one folder per video) ·

@@ -6,7 +6,8 @@
 - transitions (shot.transition_in): cut (default) | dissolve {frames} (previous shot must be rendered with --tail frames) |
   fade_black {frames} | first shot fade_in / last shot fade_out via plan.fade_in / plan.fade_out (frames)
 - Lanczos upscale (plan.output, default 1080x1920), H.264 CRF 18 medium yuv420p, AAC 192k voiceover (unaltered timing),
-  optional music bed (plan.music: {file, gain_db}) mixed under the narration
+  music bed (plan.music: {file, gain_db}) + synthesised SFX (shots[].sfx / plan.sfx, see audio/sfx_synth.py) mixed under the narration;
+  both are MANDATORY for every video (user rule 2026-11-22): a missing layer is reported in rep.problems
 - logs measured stage times / CPU / memory to reports/assembly.json"""
 import sys, os, json, glob, time, subprocess, argparse, shutil
 import numpy as np
@@ -17,7 +18,7 @@ from monitor import run_monitored
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--name', default='final'); ap.add_argument('--no-audio', action='store_true')
-    ap.add_argument('--no-captions', action='store_true'); ap.add_argument('--crf', type=int, default=18)
+    ap.add_argument('--no-captions', action='store_true'); ap.add_argument('--no-sfx-render', action='store_true', help='tests only: skip SFX'); ap.add_argument('--crf', type=int, default=18)
     A = ap.parse_args(); P = os.path.abspath(A.project)
     plan = json.load(open(os.path.join(P, 'storyboard', 'shots.json'))); fps = plan.get('fps', 30)
     W, H = plan.get('width', 720), plan.get('height', 1280); OW, OH = plan.get('output', [1080, 1920])
@@ -71,12 +72,26 @@ def main():
         rep['voiceover_s'] = dur_a; rep['video_s'] = dur_v; rep['av_diff_frames'] = round((dur_v - dur_a) * fps, 2)
         if dur_v + 1 / fps < dur_a:
             rep['problems'].append(f'video ({dur_v:.3f}s) shorter than voiceover ({dur_a:.3f}s): narration would be cut')
-        m = plan.get('music')
-        if m:
-            aud_args = (f'-i "{vo[0]}" -i "{os.path.join(P, m["file"])}" -filter_complex "[2:a]volume={m.get("gain_db", -22)}dB,apad[mb];[1:a]apad[v];[v][mb]amix=inputs=2:normalize=0:duration=first[a]" '
-                        f'-map 0:v -map "[a]" -c:a aac -b:a 192k -t {dur_v:.3f}')
+        m = plan.get('music'); inputs = [f'-i "{vo[0]}"']; chain = ['[1:a]apad[v0]']; labels = ['[v0]']
+        if m:       # music bed: mastered ~ -28 LUFS by tools/make_music.py (about 12 dB under the -16 LUFS voiceover), so gain_db defaults to 0
+            inputs.append(f'-i "{os.path.join(P, m["file"])}"'); k = len(inputs)
+            chain.append(f'[{k}:a]volume={m.get("gain_db", 0)}dB,apad[mb]'); labels.append('[mb]')
         else:
-            aud_args = f'-i "{vo[0]}" -map 0:v -map 1:a -c:a aac -b:a 192k -af apad -t {dur_v:.3f}'
+            rep['problems'].append('MANDATORY audio missing: no music bed (plan.music) — every video needs background music')
+        sfx = list(plan.get('sfx', [])); st = {r['id']: r['start_frame'] / fps for r in rep['shots']}
+        for s_ in shots:
+            for e in s_.get('sfx', []):
+                sfx.append(dict(e, t=st[s_['id']] + (e['f'] / fps if 'f' in e else e.get('t', 0))))
+        if sfx and not A.no_sfx_render:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio'))
+            import sfx_synth; from scipy.io import wavfile
+            fx = sfx_synth.mix(sfx, dur_v, fps); fxp = os.path.join(P, 'renders', 'sfx_track.wav')
+            wavfile.write(fxp, sfx_synth.SR, fx.T.astype(np.float32)); inputs.append(f'-i "{fxp}"'); k = len(inputs)
+            chain.append(f'[{k}:a]apad[fx]'); labels.append('[fx]'); rep['sfx_count'] = len(sfx)
+        else:
+            rep['problems'].append('MANDATORY audio missing: no sound effects (shot "sfx" lists / plan.sfx) — every video needs SFX on its key actions')
+        chain.append(f'{"".join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.99:level=disabled[a]')
+        aud_args = ' '.join(inputs) + f' -filter_complex "{";".join(chain)}" -map 0:v -map "[a]" -c:a aac -b:a 192k -t {dur_v:.3f}'
     vf = f'scale={OW}:{OH}:flags=lanczos+accurate_rnd+full_chroma_int'
     if not A.no_captions:      # captions are mandatory (user rule, 2026-11-21); --no-captions only for tests
         ass = os.path.join(P, 'renders', 'captions.ass'); make_captions(P, ass, OW, OH)

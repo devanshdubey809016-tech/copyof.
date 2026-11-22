@@ -7,10 +7,12 @@ shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing 
 {
   "fps": 30, "width": 720, "height": 1280, "output": [1080, 1920],
   "fade_in": 6, "fade_out": 12,                 // frames, optional
-  "music": { "file": "audio/bed.wav", "gain_db": -24 },   // optional, mixed under the narration
+  "music": { "file": "audio/music.mp3", "gain_db": 0 },   // MANDATORY: bed mastered at -28 LUFS by tools/make_music.py, mixed under the narration
+  "sfx": [ { "t": 12.4, "kind": "buzz", "gain_db": -10 } ],  // optional master-level effects (seconds); per-shot lists below are preferred
   "shots": [ {
     "id": "s03", "start": 7.42, "end": 11.10,   // master timeline (from analysis/timing_sheet.md); shots tile it exactly
     "narration": "…the words this shot supports…",   // documentation only
+    "sfx": [ { "f": 12, "kind": "click", "gain_db": -8, "pan": 0.0, "pitch": 1.0 } ],   // MANDATORY: effects on the visible action frames (f = frame inside the shot)
     "env": "workshop", "state": "default",       // environments/<env>/bake/<state>/
     "background": [0, 0, 0],
     "transition_in": { "type": "cut" },          // cut | dissolve {frames} (render the previous shot with --tail frames) | fade_black {frames}
