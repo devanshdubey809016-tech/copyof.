@@ -3,6 +3,7 @@
 This repository is a production system for voiceover-driven animated videos: **2D illustrated toon/stickman characters inside
 detailed, Blender-lit 3D environments rendered by Three.js**. The user supplies a script + voiceover; we deliver the video.
 
+0. **New chat/session? Run `bash tools/setup_env.sh` first** (installs only what is missing: Three.js, bpy, Playwright, OpenCV, etc.). Do not reinstall piece by piece.
 1. Binding requirements: `documentation/MASTER_DIRECTIVE.md` (read once per session; key rules below).
 2. Procedure: `documentation/PRODUCTION_GUIDE.md` — read it, then only the specific docs a step needs.
 3. Resume point for a video: `projects/video_NNN/STATUS.md` (update it at the end of every session).
