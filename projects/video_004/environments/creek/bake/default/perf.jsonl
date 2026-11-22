@@ -1,0 +1,17 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 24.66, "mean": 0.02179303951561451, "max": 0.28220993280410767}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 12.22, "mean": 0.2472623586654663, "max": 0.5040000677108765}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 33.81, "mean": 0.20090842247009277, "max": 1.1457736492156982}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 21.05, "mean": 0.29115796089172363, "max": 1.1458792686462402}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 30.72, "mean": 0.7610318660736084, "max": 1.0}
+{"stage": "export", "state": "default", "s": 7.85}
+{"stage": "pano", "state": "default", "probe": "creek", "w": 512, "h": 256, "spp": 32, "s": 29.95}
+{"stage": "visvol", "state": "default", "dims": [97, 65, 27], "s": 1.8}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 218.13, "mean": 0.01896335743367672, "max": 0.33616164326667786}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 125.86, "mean": 0.25272703170776367, "max": 0.5040000677108765}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 377.72, "mean": 0.21192817389965057, "max": 1.1458626985549927}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 190.51, "mean": 0.30633988976478577, "max": 1.1458653211593628}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 346.68, "mean": 0.7995608448982239, "max": 1.0}
+{"stage": "export", "state": "default", "s": 61.03}
+{"stage": "export", "state": "default", "s": 70.63}
+{"stage": "pano", "state": "default", "probe": "creek", "w": 1024, "h": 512, "spp": 128, "s": 864.95}
+{"stage": "visvol", "state": "default", "dims": [97, 65, 27], "s": 5.4}

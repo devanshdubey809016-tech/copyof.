@@ -1,0 +1,8 @@
+{"stage": "bake", "state": "gold", "pass_": "indirect", "size": 1024, "spp": 64, "s": 137.72, "mean": 0.004686242435127497, "max": 0.29949378967285156}
+{"stage": "bake", "state": "gold", "pass_": "direct", "size": 1024, "s": 47.09, "mean": 0.03156713396310806, "max": 0.44000035524368286}
+{"stage": "bake", "state": "gold", "pass_": "sun_gold__sh", "size": 2048, "material_override": "white diffuse", "s": 119.98, "mean": 0.01459443662315607, "max": 0.9812333583831787}
+{"stage": "bake", "state": "gold", "pass_": "sun_gold__unsh", "size": 2048, "material_override": "white diffuse", "s": 186.42, "mean": 0.03934390842914581, "max": 1.0031956434249878}
+{"stage": "bake", "state": "gold", "pass_": "ao", "size": 2048, "s": 317.2, "mean": 0.23540876805782318, "max": 1.0}
+{"stage": "export", "state": "gold", "s": 92.59}
+{"stage": "pano", "state": "gold", "probe": "river", "w": 1024, "h": 512, "spp": 128, "s": 600.99}
+{"stage": "visvol", "state": "gold", "dims": [545, 85, 34], "s": 75.49}

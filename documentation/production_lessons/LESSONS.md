@@ -79,3 +79,7 @@
   Verified by per-second level + spectrogram (no listening possible in the workspace); synthesised sound is simple, not studio quality.
 - Past videos (001, 002): music-only MP3s delivered to the user for their own editor; no SFX, no new video.
 - Fresh sessions: run `bash tools/setup_env.sh` first (workspace installs do not persist between chats).
+- SFX library grew for outdoor / crowd / animal stories: creak, crowd, cheer, trumpet, snort, water, gate (`sfx_synth.py --list`;
+  long ones take `params: {"d": seconds}`). Quadruped footfalls for SFX are computed in make_shots from the same distance-planned gait
+  (`footfalls()` in video_004/storyboard/make_shots.py) — an over-fast path showed up as a footfall every 3 frames (the elephant was
+  "running" at 4.4 m/s): check path speeds (elephant walk 1.2–1.8 m/s).

@@ -1,0 +1,41 @@
+{
+ "state": "gold",
+ "lm_size": 1024,
+ "mask_size": 2048,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "sun_gold"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "sun_gold",
+   "type": "SUN",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "dir": [
+    0.963287353515625,
+    -0.2079116553068161,
+    0.1698535531759262
+   ],
+   "power": 3.200000047683716,
+   "color": [
+    1.0,
+    0.699999988079071,
+    0.41999998688697815
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "gold"
+   ],
+   "energy_by_state": {},
+   "angle": 0.013962633907794952,
+   "energy": 3.200000047683716,
+   "mask_channel": 0
+  }
+ ]
+}

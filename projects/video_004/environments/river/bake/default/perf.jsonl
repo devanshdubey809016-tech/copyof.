@@ -1,0 +1,34 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 14.19, "mean": 0.012822568416595459, "max": 0.4087710678577423}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 7.93, "mean": 0.06469523161649704, "max": 0.663000226020813}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 14.99, "mean": 0.08611767739057541, "max": 1.2270549535751343}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 12.29, "mean": 0.1803656965494156, "max": 1.2352603673934937}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 13.92, "mean": 0.2707066237926483, "max": 1.0}
+{"stage": "export", "state": "default", "s": 4.64}
+{"stage": "pano", "state": "default", "probe": "river", "w": 512, "h": 256, "spp": 32, "s": 12.0}
+{"stage": "visvol", "state": "default", "dims": [545, 36, 30], "s": 8.01}
+{"stage": "visvol", "state": "default", "dims": [545, 85, 34], "s": 16.37}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 27.23, "mean": 0.013617047108709812, "max": 0.4386696517467499}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 15.7, "mean": 0.04094390943646431, "max": 0.4400002062320709}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 23.17, "mean": 0.10072872042655945, "max": 1.4607796669006348}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 17.55, "mean": 0.21096722781658173, "max": 1.470548152923584}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 19.54, "mean": 0.2707066237926483, "max": 1.0}
+{"stage": "export", "state": "default", "s": 4.55}
+{"stage": "pano", "state": "default", "probe": "river", "w": 512, "h": 256, "spp": 32, "s": 12.28}
+{"stage": "visvol", "state": "default", "dims": [545, 85, 34], "s": 16.73}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 25.76, "mean": 0.01332343090325594, "max": 0.43502941727638245}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 14.01, "mean": 0.04094383493065834, "max": 0.4400002062320709}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 23.28, "mean": 0.10072872042655945, "max": 1.4607796669006348}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 18.15, "mean": 0.21096722781658173, "max": 1.470548152923584}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 23.1, "mean": 0.2707066237926483, "max": 1.0}
+{"stage": "export", "state": "default", "s": 7.46}
+{"stage": "pano", "state": "default", "probe": "river", "w": 512, "h": 256, "spp": 32, "s": 22.42}
+{"stage": "visvol", "state": "default", "dims": [545, 85, 34], "s": 21.7}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 179.92, "mean": 0.01235515158623457, "max": 0.4693247973918915}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 84.01, "mean": 0.03156713396310806, "max": 0.44000035524368286}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 259.55, "mean": 0.08495783805847168, "max": 1.3930879831314087}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 161.94, "mean": 0.18222427368164062, "max": 1.4666893482208252}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 264.01, "mean": 0.23540876805782318, "max": 1.0}
+{"stage": "export", "state": "default", "s": 84.45}
+{"stage": "pano", "state": "default", "probe": "river", "w": 1024, "h": 512, "spp": 128, "s": 693.94}
+{"stage": "visvol", "state": "default", "dims": [545, 85, 34], "s": 46.11}
+{"stage": "export", "state": "default", "s": 76.59}

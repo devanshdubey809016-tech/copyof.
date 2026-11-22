@@ -19,6 +19,30 @@ def hidden(env, n, t=0): return rest_key(env, n, t, scale=0.001)
 cam = lambda *ks, **kw: dict(keys=[dict(t=k[0], pos=list(k[1]), target=list(k[2]), fov=k[3]) for k in ks], **kw)
 yaw_to = lambda a, b: round(math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), 1)
 
+# ---------------------------------------------------------------- sound: music bed (audio/music.mp3) + per-shot SFX on the visible action frames
+def footfalls(path, height=2.75, species='elephant', dur=3.0, fps=30, phase=(0, 0.25, 0.5, 0.75)):
+    """Frames (inside the shot) where a foot lands — mirrors quadruped2d.js (gait planned in distance: lands when arc/S + phase wraps)."""
+    ref, stride = {'elephant': (2.8, 1.75), 'horse': (1.6, 1.45)}[species]; S = stride * height / ref
+    ks = sorted(path, key=lambda k: k['t'])
+    def ease(u, k): return u if k in (None, 'linear') else u * u if k == 'in' else 1 - (1 - u) ** 2 if k == 'out' else u * u * (3 - 2 * u)
+    def pos(t):
+        if t <= ks[0]['t']: return ks[0]['pos']
+        for a, b in zip(ks[:-1], ks[1:]):
+            if t <= b['t']:
+                u = ease((t - a['t']) / max(b['t'] - a['t'], 1e-6), a.get('ease')); return [a['pos'][i] + (b['pos'][i] - a['pos'][i]) * u for i in (0, 1)]
+        return ks[-1]['pos']
+    t0 = min(0.0, ks[0]['t']); arc = 0.0; prev = pos(t0); out = []; t = t0; last = None
+    while t <= dur + 1e-6:
+        q = pos(t); arc += math.hypot(q[0] - prev[0], q[1] - prev[1]); prev = q
+        cur = [math.floor(arc / S + ph) for ph in phase]
+        if last is not None and t >= 0 and any(c != l for c, l in zip(cur, last)): out.append(int(round(t * fps)))
+        last = cur; t += 1 / fps
+    return out
+def fx(f, kind, gain=-10, pan=0.0, pitch=1.0, **params):
+    e = dict(f=max(0, int(f)), kind=kind, gain_db=gain, pan=pan, pitch=pitch)
+    if params: e['params'] = params
+    return e
+
 SH = []
 EXPO = {'river': 1.0, 'deck': 1.0, 'office': 1.0, 'creek': 1.0}
 def shot(id, start, end, env, words, camera, chars=(), objects=(), effects=(), grade=None, transition=None, note='', hide=(), caption=0.8, state='default', extra=None):
@@ -56,7 +80,7 @@ shot('s01', 0.0, 4.50, 'river', 'After spending years building the first giant s
 # S02 4.50-7.20 deck: the engineer at the closed gate stops a carriage
 shot('s02', 4.50, 7.20, 'deck', 'the engineer refused to let a single carriage cross—',
      cam((0, (8.6, 0.4, 1.95), (-6.0, -2.6, 1.55), 40), (2.7, (8.2, 0.3, 1.93), (-6.0, -2.6, 1.55), 38)),
-     [C('engineer', [dict(t=0, pos=[4.3, -0.15], yaw=195)], actions=[A('gesture', kind='hand_up', hand='R', t0=-1, ease=0.3), A('shake', t0=0.55, t1=1.4, ease=0.15), A('look', target='char:horse:head')],
+     [C('engineer', [dict(t=0, pos=[4.3, -0.15], yaw=195)], actions=[A('reach', hand='R', target=[3.86, 0.18, 1.86], pose='open', t0=-1, ease=0.3), A('shake', t0=0.55, t1=1.4, ease=0.15), A('look', target='char:horse:head')],
         expr=E((-1, 'determined')), talk=[[0.5, 1.6]]),
       C('horse', [dict(t=0, pos=[-1.25, CY], yaw=0)], actions=[A('nod', t0=1.2, t1=1.9, ease=0.2), A('look', target=[4.3, -0.15, 1.6], t0=0.2)]),
       C('driver', [dict(t=0, pos=[CX + 0.5, CY], yaw=0)], design='cit_e', actions=[A('sit', seat=[CX + 0.52, CY, 1.53], feet=[CX + 1.05, CY, 0.98]), A('gesture', kind='shrug', hand='both', t0=1.1, t1=2.4, ease=0.3)],
@@ -68,11 +92,11 @@ shot('s02', 4.50, 7.20, 'deck', 'the engineer refused to let a single carriage c
 t_ele = word_t('elephant', 7.2) - 7.20
 shot('s03', 7.20, 9.77, 'deck', 'until he rented a circus elephant to march over first.',
      cam((0, (8.4, -1.2, 2.0), (-8.0, 2.2, 1.9), 38), (2.57, (8.0, -1.1, 2.0), (-8.0, 2.2, 1.95), 36)),
-     [C('elephant', [dict(t=-2.0, pos=[-26.0, 2.6]), dict(t=2.2, pos=[-7.4, 2.6], ease='out'), dict(t=2.57, pos=[-7.4, 2.6], yaw=0)], preroll=True,
+     [C('elephant', [dict(t=-2.0, pos=[-13.6, 2.6]), dict(t=2.2, pos=[-7.4, 2.6], ease='out'), dict(t=2.57, pos=[-7.4, 2.6], yaw=0)], preroll=True,
         actions=[A('ears', t0=1.6, t1=2.6), A('trunk', pose='curl', t0=1.9, t1=2.57, ease=0.4)], expr=E((-1, 'calm'), (1.8, 'happy'))),
-      C('handler', [dict(t=-2.0, pos=[-24.6, 4.3]), dict(t=2.1, pos=[-5.8, 4.2], ease='out'), dict(t=2.57, pos=[-5.8, 4.2], yaw=0)], preroll=True,
+      C('handler', [dict(t=-2.0, pos=[-12.0, 4.3]), dict(t=2.1, pos=[-5.8, 4.2], ease='out'), dict(t=2.57, pos=[-5.8, 4.2], yaw=0)], preroll=True,
         props=[dict(type='rod', hand='R')], expr=E((-1, 'smile'))),
-      C('engineer', [dict(t=0, pos=[4.3, 0.2], yaw=180)], actions=[A('gesture', kind='present', hand='R', t0=t_ele - 0.4, ease=0.4), A('look', target='char:elephant:head', t0=0.3)],
+      C('engineer', [dict(t=0, pos=[4.3, -0.75], yaw=180)], actions=[A('gesture', kind='present', hand='R', t0=t_ele - 0.4, ease=0.4), A('look', target='char:elephant:head', t0=0.3)],
         expr=E((-1, 'smile'))),
       C('horse', [dict(t=0, pos=[-1.25, CY], yaw=0)], actions=[A('look', target='char:elephant:head', t0=1.0)])],
      [gate_down()] + [dict(name=n, keys=[hidden('deck', n)]) for n in CROWD_PLAZA], [dust_deck], caption=0.82, hide=['crowd_run_*'],
@@ -83,19 +107,19 @@ shot('s04', 9.77, 13.19, 'office', 'City officials thought he was stalling becau
      cam((0, (2.0, -3.25, 1.95), (0.25, 1.4, 1.3), 46), (3.42, (1.8, -3.05, 1.92), (0.25, 1.4, 1.33), 43)),
      [C('mayor', [dict(t=0, pos=[-0.55, 1.5], yaw=-80)], actions=[A('point', hand='R', target='char:engineer:head', t0=0.2, ease=0.3), A('look', target='char:engineer:head')],
         expr=E((-1, 'angry')), talk=[[0.3, 1.7], [2.1, 3.2]]),
-      C('councilman', [dict(t=0, pos=[0.95, 1.55], yaw=-105)], actions=[A('gesture', kind='cross', hand='both'), A('look', target='char:engineer:head'), A('shake', t0=1.8, t1=2.6)],
+      C('councilman', [dict(t=0, pos=[1.05, 1.9], yaw=-105)], actions=[A('gesture', kind='cross', hand='both'), A('look', target='char:engineer:head'), A('shake', t0=1.8, t1=2.6)],
         expr=E((-1, 'impatient'))),
-      C('engineer', [dict(t=0, pos=[0.35, -1.45], yaw=95)], actions=[A('gesture', kind='explain', hand='R', t0=1.5, t1=3.0, ease=0.35), A('look', target='char:mayor:head')],
+      C('engineer', [dict(t=0, pos=[0.05, -1.3], yaw=80)], actions=[A('gesture', kind='explain', hand='R', t0=1.5, t1=3.0, ease=0.35), A('look', target='char:mayor:head')],
         expr=E((-1, 'determined')))],
-     [dict(name='news_table', keys=[hidden('office', 'news_table')])], caption=0.18,
+     [dict(name='news_table', keys=[hidden('office', 'news_table')])], caption=0.86,
      note='over the engineer\'s shoulder across the drawing-strewn table: the portly official jabs a finger, the councilman folds his arms')
 
 # S05 13.19-15.95 office: the newspaper slaps onto the table; push in on the headline
 shot('s05', 13.19, 15.95, 'office', 'One newspaper mocked him on the front page, asking',
-     cam((0, (0.25, -0.62, 1.62), (0.25, -0.02, 0.78), 42), (2.76, (0.25, -0.44, 1.34), (0.25, 0.0, 0.78), 38)),
+     cam((0, (0.25, -0.78, 1.98), (0.25, 0.1, 0.78), 46), (2.76, (0.25, -0.58, 1.72), (0.25, 0.1, 0.78), 44)),
      objects=[dict(name='news_table', keys=[rest_key('office', 'news_table', 0, dpos=(0.5, 0.9, 0.5), drot=(-40, 10, 35)), rest_key('office', 'news_table', 0.32, dpos=(0.03, 0.02, 0.01), drot=(0, 0, 4)),
                                             rest_key('office', 'news_table', 0.45), rest_key('office', 'news_table', 2.76)])],
-     caption=0.12, note='top-down on the table: the Riverfront Gazette lands on the bridge drawing, the camera pushes in to "A ZOO ANIMAL TO CHECK HIS MATH?"')
+     caption=0.88, note='top-down on the table: the Riverfront Gazette lands on the bridge drawing, the camera pushes in to "A ZOO ANIMAL TO CHECK HIS MATH?"')
 SH[-1]['camera']['impulses'] = [dict(t=0.34, amp=0.8, decay=0.2)]
 
 # S06 15.95-18.74 office: the engineer at the drafting table, calculations vs. the newspaper
@@ -104,7 +128,7 @@ shot('s06', 15.95, 18.74, 'office', 'why a modern engineer needed a zoo animal t
      [C('engineer', [dict(t=0, pos=[2.72, -2.25], yaw=0)], actions=[A('look', target=[3.3, -2.25, 1.0], t1=1.3), A('look', target=[2.35, -2.1, 0.8], t0=1.3, t1=2.2, ease=0.3),
                                                                 A('bend', angle=10), A('press', hand='R', target=[3.28, -2.2, 1.04], t0=0.3, t1=1.4, times=[0.7, 1.05]), A('gesture', kind='hips', hand='L', t0=1.8, ease=0.4)],
         expr=E((-1, 'focused'), (1.4, 'awkward'), (2.2, 'determined')))],
-     caption=0.86, note='side light from the window: he taps his stress figures, glances at the mocking paper on the side table, sets his jaw')
+     caption=0.13, note='side light from the window: he taps his stress figures, glances at the mocking paper on the side table, sets his jaw')
 
 # S07 18.74-22.00 river: under the centre span, looking up at the steel tube arches
 shot('s07', 18.74, 22.00, 'river', 'You see, steel had never been used to build a bridge that huge before,',
@@ -133,7 +157,7 @@ shot('s10', 27.80, 29.45, 'deck', 'No matter how many load tests he ran,',
      cam((0, (25.6, -6.9, 1.7), (36.0, -3.2, 1.2), 46), (1.65, (26.0, -6.8, 1.7), (36.0, -3.2, 1.25), 44)),
      [C('engineer', [dict(t=0, pos=[29.28, -6.05], yaw=0)], actions=[A('look', target=[LV[0] + 0.4, LV[1], 1.47]), A('bend', angle=14), A('reach', hand='R', target=[LV[0] - 0.05, LV[1] - 0.06, 1.41], pose='grip'),
                                                                 A('reach', hand='L', target=[LV[0] - 0.22, LV[1] + 0.05, 1.5], pose='grip')], expr=E((-1, 'focused')))],
-     [gate_down()], [dict(dust_deck, box=[22, 50, -7, 7, 0.2, 4])], caption=0.85, hide=['crowd_*'], note='on the deck: two wagons heaped with stone, the levelling staff beyond; the engineer bent to the eyepiece of his level')
+     [gate_down()], [dict(dust_deck, box=[22, 50, -7, 7, 0.2, 4])], caption=0.85, hide=['crowd_*'], extra=dict(ground_height=0.2), note='on the deck: two wagons heaped with stone, the levelling staff beyond; the engineer bent to the eyepiece of his level')
 
 # S11 29.45-31.23 deck: nobody dares to step onto the deck
 shot('s11', 29.45, 31.23, 'deck', 'nobody dared step onto the deck.',
@@ -183,7 +207,7 @@ shot('s14', 38.79, 41.40, 'deck', 'So he marched a ten-thousand-pound circus ele
      [C('elephant', [dict(t=-2.0, pos=[-4.6, -1.3]), dict(t=2.61, pos=[1.5, -1.3])], preroll=True, actions=[A('ears', t0=0.5, t1=2.0, speed=4)], expr=E((-1, 'determined'))),
       C('handler', [dict(t=-2.0, pos=[-2.8, 0.6]), dict(t=2.61, pos=[3.2, 0.6])], preroll=True, props=[dict(type='rod', hand='R')], expr=E((-1, 'focused'))),
       C('engineer', [dict(t=-2.0, pos=[-0.4, 2.6]), dict(t=2.61, pos=[5.4, 2.6])], preroll=True, actions=[A('look', target='char:elephant:head')], expr=E((-1, 'determined')))],
-     [gate_up()], [dust_deck], caption=0.14, hide=['crowd_run_*'], extra=dict(),
+     [gate_up()], [dust_deck], caption=0.86, hide=['crowd_run_*'],
      note='from the planks: the great grey foot lands on the deck as the elephant passes the lifted barrier, handler and engineer beside it; crowd behind')
 SH[-1]['camera']['impulses'] = [dict(t=0.55, amp=0.35, decay=0.25), dict(t=1.45, amp=0.35, decay=0.25), dict(t=2.35, amp=0.35, decay=0.25)]
 
@@ -199,12 +223,12 @@ shot('s15', 41.40, 43.25, 'river', 'right across the center span.',
 # S16 43.25-46.10 deck: the elephant reaches the far side — trunk up; the engineer beams
 t_side = word_t('side', 43.3) - 43.25
 shot('s16', 43.25, 46.10, 'deck', 'The moment that elephant reached the other side without a single creak,',
-     cam((0, (-5.6, 2.6, 1.7), (5.0, -0.55, 2.1), 44), (2.85, (-5.1, 2.45, 1.7), (5.0, -0.55, 2.35), 42)),
-     [C('elephant', [dict(t=-2.0, pos=[12.8, -1.4]), dict(t=t_side, pos=[4.6, -1.4], ease='out'), dict(t=2.85, pos=[4.6, -1.4], yaw=180)], preroll=True,
+     cam((0, (-5.8, 2.6, 1.7), (5.0, -1.45, 2.2), 48), (2.85, (-5.4, 2.5, 1.7), (5.0, -1.45, 2.5), 47)),
+     [C('elephant', [dict(t=-2.0, pos=[11.0, -1.4]), dict(t=t_side, pos=[4.6, -1.4], ease='out'), dict(t=2.85, pos=[4.6, -1.4], yaw=180)], preroll=True,
         actions=[A('trunk', pose='up', t0=t_side + 0.1, ease=0.4), A('raise_head', t0=t_side + 0.05, ease=0.4, angle=0.3), A('ears', t0=t_side, speed=6)], expr=E((-1, 'calm'), (t_side, 'happy'))),
-      C('handler', [dict(t=-2.0, pos=[14.2, 0.6]), dict(t=t_side, pos=[6.0, 0.7], ease='out'), dict(t=2.85, pos=[6.0, 0.7], yaw=190)], preroll=True, props=[dict(type='rod', hand='R')],
+      C('handler', [dict(t=-2.0, pos=[12.4, 0.6]), dict(t=t_side, pos=[6.0, 0.7], ease='out'), dict(t=2.85, pos=[6.0, 0.7], yaw=190)], preroll=True, props=[dict(type='rod', hand='R')],
         actions=[A('gesture', kind='wave', hand='L', t0=t_side + 0.4, ease=0.3)], expr=E((-1, 'smile'), (t_side, 'laugh'))),
-      C('engineer', [dict(t=0, pos=[2.3, 1.3], yaw=-20)], actions=[A('look', target='char:elephant:head'), A('gesture', kind='arms_out', hand='both', t0=t_side + 0.2, ease=0.35)],
+      C('engineer', [dict(t=0, pos=[2.4, 0.55], yaw=-20)], actions=[A('look', target='char:elephant:head'), A('gesture', kind='arms_out', hand='both', t0=t_side + 0.2, ease=0.35)],
         expr=E((-1, 'focused'), (t_side + 0.1, 'happy')))],
      [gate_up()], [dust_deck], caption=0.17, hide=['crowd_*'],
      note='looking onto the deck: the elephant plods up and stops beside the engineer, then lifts its trunk; not a creak')
@@ -224,20 +248,50 @@ shot('s17', 46.10, 48.35, 'deck', 'twenty thousand people rushed onto the bridge
 
 # S18 48.35-50.93 river (gold): the bridge full of people; pull back into the sunset
 shot('s18', 48.35, 50.93, 'river', 'and never doubted his steel again.',
-     cam((0, (-120, -150, 52), (-30, 0, 24), 40), (2.58, (-168, -222, 76), (-25, 0, 20), 42), near=0.5, far=4000),
+     cam((0, (58, -66, 5.0), (-40, 0, 27), 46), (2.58, (78, -92, 7.0), (-40, 0, 27), 46), near=0.5, far=4000),
      hide=['sky_day'], state='gold', caption=0.84, transition=dict(type='dissolve', frames=10),
-     objects=[dict(name='boat_moving', keys=[rest_key('river', 'boat_moving', 0, dpos=(0, 52, 0)), rest_key('river', 'boat_moving', 2.58, dpos=(0, 60, 0))])],
+     objects=[dict(name='boat_moving', keys=[hidden('river', 'boat_moving')])], grade=dict(exposure=0.9, vignette=0.38),
      note='evening gold: the deck crowded end to end with people, the steamboat passing under the centre span; the camera pulls away and the picture fades')
 
+
+# ---------------------------------------------------------------- SFX per shot (frames inside the shot; narration stays dominant)
+SX = {x['id']: x for x in SH}
+def ele_steps(sid, gain=-12, pitch=0.55, pan=0.0):
+    sh = SX[sid]; c = [c for c in sh['characters'] if c.get('design', c['id']) == 'elephant'][0]
+    return [fx(f, 'thud', gain + (2 if i % 2 else 0), pan, pitch * (1.0 if i % 2 else 0.92)) for i, f in enumerate(footfalls(c['path'], dur=sh['end'] - sh['start']))]
+F = lambda sid, t: round(t * 30)
+SFX = {
+ 's01': [fx(0, 'water', -14, d=4.6), fx(20, 'thock', -18, pitch=0.5), fx(60, 'thock', -18, pitch=0.5), fx(100, 'thock', -18, pitch=0.5)],
+ 's02': [fx(0, 'crowd', -20, d=2.7), fx(4, 'creak', -16, pitch=0.8), fx(F('s02', 1.2), 'snort', -11, pan=-0.3), fx(F('s02', 0.6), 'footstep', -18)],
+ 's03': [fx(0, 'crowd', -20, d=2.6), fx(F('s03', 1.0), 'snort', -14, pan=-0.4)] + ele_steps('s03', -14),
+ 's04': [fx(4, 'paper', -18), fx(F('s04', 0.3), 'thock', -16, pitch=0.7)],
+ 's05': [fx(0, 'whoosh', -12, pitch=1.2), fx(9, 'paper', -8), fx(10, 'thud', -10, pitch=1.8)],
+ 's06': [fx(F('s06', 0.7), 'tick', -12), fx(F('s06', 1.05), 'tick', -12), fx(F('s06', 1.4), 'paper', -18)],
+ 's07': [fx(0, 'water', -14, d=3.3), fx(0, 'whoosh', -16, pitch=0.6)],
+ 's08': [fx(0, 'crowd', -11, d=3.6)],
+ 's09': [fx(0, 'water', -16, d=2.4), fx(F('s09', t_snap) - 2, 'creak', -6, pitch=0.45, d=0.9), fx(F('s09', t_snap), 'impact', -9, pitch=0.7), fx(F('s09', 1.1), 'whoosh', -10, pitch=0.7)],
+ 's10': [fx(0, 'crowd', -22, d=1.7), fx(6, 'creak', -16, pitch=0.7), fx(22, 'tick', -16), fx(36, 'tick', -16)],
+ 's11': [fx(0, 'crowd', -13, d=1.8), fx(F('s11', 0.5), 'footstep', -10), fx(F('s11', 1.15), 'footstep', -12), fx(F('s11', 1.35), 'footstep', -13)],
+ 's12': [fx(0, 'crowd', -18, d=3.1), fx(F('s12', t_bel), 'ding', -12)],
+ 's13': [fx(0, 'water', -15, d=4.5), fx(F('s13', creak) - 1, 'creak', -6, pitch=1.0, d=0.8), fx(F('s13', creak + 0.45), 'trumpet', -11, pitch=1.25, d=0.6)] + [e for e in ele_steps('s13', -13) if e['f'] < F('s13', 1.3) or e['f'] > F('s13', creak + 0.6)],
+ 's14': [fx(0, 'crowd', -16, d=2.6)] + [dict(e, kind='impact', gain_db=-7, pitch=0.55) if i % 2 == 0 else e for i, e in enumerate(ele_steps('s14', -10, pan=-0.2))],
+ 's15': [fx(0, 'water', -16, d=1.9)] + ele_steps('s15', -18),
+ 's16': [e for e in ele_steps('s16', -12) if e['f'] < F('s16', t_side) + 2] + [fx(F('s16', t_side + 0.1), 'trumpet', -8, d=1.3), fx(F('s16', 2.55), 'cheer', -12, d=1.0)],
+ 's17': [fx(0, 'cheer', -7, d=2.4), fx(0, 'crowd', -12, d=2.4)] + [fx(f, 'footstep', -15, pan=(-0.4 + 0.1 * (k % 9)), pitch=0.9 + 0.05 * (k % 5)) for k, f in enumerate(range(2, 66, 5))],
+ 's18': [fx(0, 'cheer', -13, d=2.6), fx(0, 'water', -17, d=2.6)],
+}
+for k, v in SFX.items():
+    SX[k]['sfx'] = v
+
 # ---------------------------------------------------------------- write
-plan = dict(fps=30, width=720, height=1280, output=[1080, 1920], fade_in=6, fade_out=14, shots=SH)
+plan = dict(fps=30, width=720, height=1280, output=[1080, 1920], fade_in=6, fade_out=14, music=dict(file='audio/music.mp3', gain_db=0), shots=SH)
 for i in range(len(SH) - 1):
     assert abs(SH[i]['end'] - SH[i + 1]['start']) < 1e-6, (SH[i]['id'], SH[i]['end'], SH[i + 1]['start'])
 json.dump(plan, open(os.path.join(HERE, 'shots.json'), 'w'), indent=1)
-L = ['# video_004 — shot breakdown', '', 'Timeline from the voiceover (analysis/timing_sheet.md). Cuts on sentence / phrase boundaries; captions are burnt in.', '',
-     '| shot | start–end | env | narration | camera | action | caption y |', '|---|---|---|---|---|---|---|']
+L = ['# video_004 — shot breakdown', '', 'Timeline from the voiceover (analysis/timing_sheet.md). Cuts on sentence / phrase boundaries; captions are burnt in. Music: audio/music_cue.json -> audio/music.mp3.', '',
+     '| shot | start–end | env | narration | camera | action | sfx | caption y |', '|---|---|---|---|---|---|---|---|']
 for s in SH:
     k0, k1 = s['camera']['keys'][0], s['camera']['keys'][-1]
-    L.append(f"| {s['id']} | {s['start']:.2f}–{s['end']:.2f} | {s['env']}{'/' + s['state'] if s['state'] != 'default' else ''} | {s['narration']} | fov {k0['fov']}→{k1['fov']}, {('move' if k0['pos'] != k1['pos'] else 'locked')} | {s['note']} | {s['caption']['y']} |")
+    L.append(f"| {s['id']} | {s['start']:.2f}–{s['end']:.2f} | {s['env']}{'/' + s['state'] if s['state'] != 'default' else ''} | {s['narration']} | fov {k0['fov']}→{k1['fov']}, {('move' if k0['pos'] != k1['pos'] else 'locked')} | {s['note']} | {', '.join(sorted({e['kind'] for e in s.get('sfx', [])}))} | {s['caption']['y']} |")
 open(os.path.join(HERE, 'shot_breakdown.md'), 'w').write('\n'.join(L) + '\n')
 print(len(SH), 'shots,', round(SH[-1]['end'] * 30), 'frames')

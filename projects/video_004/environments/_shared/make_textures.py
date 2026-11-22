@@ -275,6 +275,6 @@ if __name__ == '__main__':
     crowd('crowd_stand', 2048, 512, 3, seed=1); crowd('crowd_cheer', 2048, 512, 3, cheer=True, seed=2); crowd('crowd_dense', 2048, 512, 4, cheer=True, seed=5, dens=1.25)
     facade('wh_cotton', 'COTTON FACTORS', seed=1); facade('wh_grain', 'GRAIN & FLOUR', base=(150, 92, 60), seed=2); facade('wh_plain', None, base=(120, 70, 52), seed=3, floors=4)
     facade('wh_hardware', 'IRON WORKS', base=(110, 60, 48), seed=4, arched=False)
-    sky('sky_day', clouds=14); sky('sky_gold', zen=(96, 120, 170), hor=(246, 200, 140), seed=7, clouds=30, warm=(255, 226, 190)); sky('sky_folk', zen=(120, 160, 190), hor=(250, 220, 160), seed=9, clouds=25, warm=(255, 240, 210))
+    sky('sky_day', clouds=14); sky('sky_gold', zen=(52, 70, 140), hor=(255, 150, 60), seed=7, clouds=22, warm=(255, 196, 120)); sky('sky_folk', zen=(120, 160, 190), hor=(250, 220, 160), seed=9, clouds=25, warm=(255, 240, 210))
     portrait('portrait_a', seed=1); portrait('portrait_b', coat=(50, 30, 30), bg=(40, 50, 44), seed=2)
     print(sorted(os.listdir(OUT)))

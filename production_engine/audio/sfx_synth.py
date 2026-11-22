@@ -7,7 +7,7 @@
 Timeline entries (storyboard/shots.json): in a shot  "sfx": [ {"f": 12, "kind": "click", "gain_db": -6, "pan": 0.0, "pitch": 1.0}, ... ]
 (f = frame inside the shot) or master-level  "sfx": [ {"t": 12.4, "kind": ...} ] (seconds). Put each effect on the visible action frame.
 Kinds: click relay tick button thock whoosh thud impact door_slide ding beep alarm paper tape shutter footstep scratch knock pop buzz chime
-       clack drawer typing
+       clack drawer typing creak crowd cheer trumpet snort water gate (params: {"d": seconds} for the long ones)
 Gain: effects are generated at about -14 dBFS peak; gain_db is relative to that. Narration stays dominant: use -6..-14 in the plan."""
 import numpy as np
 from scipy import signal
@@ -150,6 +150,65 @@ def typing(p=1.0, count=8):
 KINDS = dict(click=click, relay=relay, tick=tick, button=button, thock=thock, whoosh=whoosh, thud=thud, impact=impact, door_slide=door_slide, ding=ding,
              beep=beep, alarm=alarm, paper=paper, tape=tape, shutter=shutter, footstep=footstep, scratch=scratch, knock=knock, pop=pop, buzz=buzz,
              chime=chime, clack=clack, drawer=drawer, typing=typing)
+
+
+# ---- added for video_004 (outdoor / crowd / animal scenes)
+def creak(p=1.0, d=0.7):
+    """Wood creak: stick-slip friction (pulse train with wandering rate) through a resonant wood body."""
+    t = _t(d); rate = 55 * p * (1 + 0.6 * np.sin(2 * np.pi * 1.3 * t / d) + 0.25 * _lp(_noise(len(t)), 8) * 20)
+    ph = np.cumsum(np.clip(rate, 20, 200)) / SR; pulses = (np.diff(np.floor(ph), prepend=0) > 0).astype(float)
+    body = _bp(pulses + 0.02 * _noise(len(t)), 300 * p, 1400 * p) + 0.5 * _bp(pulses, 1800 * p, 3200 * p)
+    return body * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.6
+
+
+def crowd(p=1.0, d=3.0):
+    """Murmuring crowd bed: many band-limited voices with slow syllable modulation."""
+    t = _t(d); out = np.zeros(len(t))
+    for k in range(14):
+        f0 = _rng.uniform(250, 900) * p; v = _bp(_noise(len(t)), f0, f0 * 2.2)
+        am = np.clip(_lp(_noise(len(t)), _rng.uniform(3, 6)) * 25, 0, None)
+        out += v * am
+    return out * np.minimum(t / 0.4, 1) * np.clip((d - t) / 0.5, 0, 1)
+
+
+def cheer(p=1.0, d=2.5):
+    """Crowd cheer swell: bright voiced noise + whistles, fast rise, long tail."""
+    t = _t(d); u = t / d; env = np.minimum(t / 0.25, 1) * (1 - 0.55 * u) * np.clip((d - t) / 0.6, 0, 1)
+    out = (_bp(_noise(len(t)), 500 * p, 2600 * p) * 1.2 + _bp(_noise(len(t)), 2600 * p, 6000 * p) * 0.35) * env
+    for k in range(3):   # a few whistles
+        t0 = _rng.uniform(0.2, d * 0.6); w = np.sin(2 * np.pi * np.cumsum(2200 * p + 500 * np.sin(2 * np.pi * 1.5 * t)) / SR) * np.exp(-np.abs(t - t0 - 0.25) / 0.12)
+        out += w * 0.25
+    return out + crowd(p * 1.2, d) * 0.6
+
+
+def trumpet(p=1.0, d=1.3):
+    """Elephant trumpet: brassy pitch-swept sawtooth with rough vibrato through nasal formants."""
+    t = _t(d); u = t / d
+    f = (330 + 380 * np.sin(np.pi * np.clip(u * 1.2, 0, 1)) ** 0.7) * p * (1 + 0.025 * np.sin(2 * np.pi * 9 * t) + 0.01 * _lp(_noise(len(t)), 30) * 30)
+    s_ = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR); s_ = s_ + 0.4 * np.sign(s_) * np.abs(s_) ** 3
+    v = _bp(s_, 600 * p, 1500 * p) * 1.2 + _bp(s_, 2000 * p, 3800 * p) * 0.6 + _hp(_noise(len(t)), 2500) * 0.15
+    return v * np.minimum(t / 0.05, 1) * np.clip((d - t) / 0.25, 0, 1)
+
+
+def snort(p=1.0, d=0.45):
+    """Horse snort / blow: two noisy nasal bursts."""
+    t = _t(d); env = np.exp(-((t - 0.08) / 0.05) ** 2) + 0.8 * np.exp(-((t - 0.26) / 0.08) ** 2)
+    return (_bp(_noise(len(t)), 250 * p, 1800 * p) + 0.4 * np.sin(2 * np.pi * 95 * p * t)) * env
+
+
+def water(p=1.0, d=4.0):
+    """River ambience: low wash + soft laps."""
+    t = _t(d); wash = _lp(_noise(len(t)), 500 * p) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.35 * t))
+    laps = _bp(_noise(len(t)), 900 * p, 2600 * p) * np.clip(_lp(_noise(len(t)), 2.5) * 30, 0, None)
+    return (wash + laps * 0.6) * np.minimum(t / 0.6, 1) * np.clip((d - t) / 0.8, 0, 1)
+
+
+def gate(p=1.0, d=0.9):
+    """Wooden barrier arm swinging up: creak + a knock at the stop."""
+    n = int((d + 0.25) * SR); return _shift(creak(p * 1.3, d) * 0.8, 0, n) + _shift(knock(p * 0.8) * 0.6, d - 0.05, n)
+
+
+KINDS.update(creak=creak, crowd=crowd, cheer=cheer, trumpet=trumpet, snort=snort, water=water, gate=gate)
 
 
 def render(kind, pitch=1.0, **kw):

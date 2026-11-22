@@ -8,6 +8,10 @@
  ],
  "fade_in": 6,
  "fade_out": 14,
+ "music": {
+  "file": "audio/music.mp3",
+  "gain_db": 0
+ },
  "shots": [
   {
    "id": "s01",
@@ -98,6 +102,39 @@
    "hide": [
     "sky_gold",
     "crowdr_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "water",
+     "gain_db": -14,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 4.6
+     }
+    },
+    {
+     "f": 20,
+     "kind": "thock",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 0.5
+    },
+    {
+     "f": 60,
+     "kind": "thock",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 0.5
+    },
+    {
+     "f": 100,
+     "kind": "thock",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 0.5
+    }
    ]
   },
   {
@@ -156,11 +193,16 @@
      ],
      "actions": [
       {
-       "type": "gesture",
+       "type": "reach",
        "t0": -1,
        "t1": 99,
-       "kind": "hand_up",
        "hand": "R",
+       "target": [
+        3.86,
+        0.18,
+        1.86
+       ],
+       "pose": "open",
        "ease": 0.3
       },
       {
@@ -394,6 +436,39 @@
    },
    "hide": [
     "crowd_run_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -20,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.7
+     }
+    },
+    {
+     "f": 4,
+     "kind": "creak",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.8
+    },
+    {
+     "f": 36,
+     "kind": "snort",
+     "gain_db": -11,
+     "pan": -0.3,
+     "pitch": 1.0
+    },
+    {
+     "f": 18,
+     "kind": "footstep",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 1.0
+    }
    ]
   },
   {
@@ -444,7 +519,7 @@
       {
        "t": -2.0,
        "pos": [
-        -26.0,
+        -13.6,
         2.6
        ]
       },
@@ -498,7 +573,7 @@
       {
        "t": -2.0,
        "pos": [
-        -24.6,
+        -12.0,
         4.3
        ]
       },
@@ -541,7 +616,7 @@
        "t": 0,
        "pos": [
         4.3,
-        0.2
+        -0.75
        ],
        "yaw": 180
       }
@@ -715,6 +790,81 @@
    },
    "hide": [
     "crowd_run_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -20,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.6
+     }
+    },
+    {
+     "f": 30,
+     "kind": "snort",
+     "gain_db": -14,
+     "pan": -0.4,
+     "pitch": 1.0
+    },
+    {
+     "f": 2,
+     "kind": "thud",
+     "gain_db": -14,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 10,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 19,
+     "kind": "thud",
+     "gain_db": -14,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 28,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 37,
+     "kind": "thud",
+     "gain_db": -14,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 45,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 54,
+     "kind": "thud",
+     "gain_db": -14,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 63,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.55
+    }
    ]
   },
   {
@@ -810,8 +960,8 @@
       {
        "t": 0,
        "pos": [
-        0.95,
-        1.55
+        1.05,
+        1.9
        ],
        "yaw": -105
       }
@@ -850,10 +1000,10 @@
       {
        "t": 0,
        "pos": [
-        0.35,
-        -1.45
+        0.05,
+        -1.3
        ],
-       "yaw": 95
+       "yaw": 80
       }
      ],
      "actions": [
@@ -908,8 +1058,24 @@
    },
    "note": "over the engineer's shoulder across the drawing-strewn table: the portly official jabs a finger, the councilman folds his arms",
    "caption": {
-    "y": 0.18
-   }
+    "y": 0.86
+   },
+   "sfx": [
+    {
+     "f": 4,
+     "kind": "paper",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 9,
+     "kind": "thock",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.7
+    }
+   ]
   },
   {
    "id": "s05",
@@ -924,29 +1090,29 @@
       "t": 0,
       "pos": [
        0.25,
-       -0.62,
-       1.62
+       -0.78,
+       1.98
       ],
       "target": [
        0.25,
-       -0.02,
+       0.1,
        0.78
       ],
-      "fov": 42
+      "fov": 46
      },
      {
       "t": 2.76,
       "pos": [
        0.25,
-       -0.44,
-       1.34
+       -0.58,
+       1.72
       ],
       "target": [
        0.25,
-       0.0,
+       0.1,
        0.78
       ],
-      "fov": 38
+      "fov": 44
      }
     ],
     "impulses": [
@@ -1028,8 +1194,31 @@
    },
    "note": "top-down on the table: the Riverfront Gazette lands on the bridge drawing, the camera pushes in to \"A ZOO ANIMAL TO CHECK HIS MATH?\"",
    "caption": {
-    "y": 0.12
-   }
+    "y": 0.88
+   },
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "whoosh",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.2
+    },
+    {
+     "f": 9,
+     "kind": "paper",
+     "gain_db": -8,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 10,
+     "kind": "thud",
+     "gain_db": -10,
+     "pan": 0.0,
+     "pitch": 1.8
+    }
+   ]
   },
   {
    "id": "s06",
@@ -1160,8 +1349,31 @@
    },
    "note": "side light from the window: he taps his stress figures, glances at the mocking paper on the side table, sets his jaw",
    "caption": {
-    "y": 0.86
-   }
+    "y": 0.13
+   },
+   "sfx": [
+    {
+     "f": 21,
+     "kind": "tick",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 32,
+     "kind": "tick",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 42,
+     "kind": "paper",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 1.0
+    }
+   ]
   },
   {
    "id": "s07",
@@ -1218,6 +1430,25 @@
    "hide": [
     "sky_gold",
     "crowdr_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "water",
+     "gain_db": -14,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 3.3
+     }
+    },
+    {
+     "f": 0,
+     "kind": "whoosh",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.6
+    }
    ]
   },
   {
@@ -1516,6 +1747,18 @@
    },
    "hide": [
     "crowd_run_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 3.6
+     }
+    }
    ]
   },
   {
@@ -1595,6 +1838,42 @@
    "hide": [
     "sky_gold",
     "crowdr_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "water",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.4
+     }
+    },
+    {
+     "f": 2,
+     "kind": "creak",
+     "gain_db": -6,
+     "pan": 0.0,
+     "pitch": 0.45,
+     "params": {
+      "d": 0.9
+     }
+    },
+    {
+     "f": 4,
+     "kind": "impact",
+     "gain_db": -9,
+     "pan": 0.0,
+     "pitch": 0.7
+    },
+    {
+     "f": 33,
+     "kind": "whoosh",
+     "gain_db": -10,
+     "pan": 0.0,
+     "pitch": 0.7
+    }
    ]
   },
   {
@@ -1748,6 +2027,40 @@
    },
    "hide": [
     "crowd_*"
+   ],
+   "ground_height": 0.2,
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -22,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 1.7
+     }
+    },
+    {
+     "f": 6,
+     "kind": "creak",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.7
+    },
+    {
+     "f": 22,
+     "kind": "tick",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 36,
+     "kind": "tick",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 1.0
+    }
    ]
   },
   {
@@ -2005,6 +2318,39 @@
    },
    "hide": [
     "crowd_run_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 1.8
+     }
+    },
+    {
+     "f": 15,
+     "kind": "footstep",
+     "gain_db": -10,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 34,
+     "kind": "footstep",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.0
+    },
+    {
+     "f": 40,
+     "kind": "footstep",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 1.0
+    }
    ]
   },
   {
@@ -2250,6 +2596,25 @@
    },
    "hide": [
     "crowd_run_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 3.1
+     }
+    },
+    {
+     "f": 85,
+     "kind": "ding",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.0
+    }
    ]
   },
   {
@@ -2521,7 +2886,109 @@
    "transition_in": {
     "type": "dissolve",
     "frames": 10
-   }
+   },
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "water",
+     "gain_db": -15,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 4.5
+     }
+    },
+    {
+     "f": 61,
+     "kind": "creak",
+     "gain_db": -6,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 0.8
+     }
+    },
+    {
+     "f": 76,
+     "kind": "trumpet",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 1.25,
+     "params": {
+      "d": 0.6
+     }
+    },
+    {
+     "f": 3,
+     "kind": "thud",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 11,
+     "kind": "thud",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 19,
+     "kind": "thud",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 27,
+     "kind": "thud",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 35,
+     "kind": "thud",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 90,
+     "kind": "thud",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 96,
+     "kind": "thud",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 102,
+     "kind": "thud",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 108,
+     "kind": "thud",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 115,
+     "kind": "thud",
+     "gain_db": -11,
+     "pan": 0.0,
+     "pitch": 0.55
+    }
+   ]
   },
   {
    "id": "s14",
@@ -2728,10 +3195,78 @@
    },
    "note": "from the planks: the great grey foot lands on the deck as the elephant passes the lifted barrier, handler and engineer beside it; crowd behind",
    "caption": {
-    "y": 0.14
+    "y": 0.86
    },
    "hide": [
     "crowd_run_*"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.6
+     }
+    },
+    {
+     "f": 9,
+     "kind": "impact",
+     "gain_db": -7,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 18,
+     "kind": "thud",
+     "gain_db": -8,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 28,
+     "kind": "impact",
+     "gain_db": -7,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 38,
+     "kind": "thud",
+     "gain_db": -8,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 48,
+     "kind": "impact",
+     "gain_db": -7,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 57,
+     "kind": "thud",
+     "gain_db": -8,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 67,
+     "kind": "impact",
+     "gain_db": -7,
+     "pan": -0.2,
+     "pitch": 0.55
+    },
+    {
+     "f": 77,
+     "kind": "thud",
+     "gain_db": -8,
+     "pan": -0.2,
+     "pitch": 0.55
+    }
    ]
   },
   {
@@ -2874,7 +3409,61 @@
      27
     ],
     "radius": 14
-   }
+   },
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "water",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 1.9
+     }
+    },
+    {
+     "f": 0,
+     "kind": "thud",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 10,
+     "kind": "thud",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 20,
+     "kind": "thud",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 30,
+     "kind": "thud",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 40,
+     "kind": "thud",
+     "gain_db": -18,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 50,
+     "kind": "thud",
+     "gain_db": -16,
+     "pan": 0.0,
+     "pitch": 0.55
+    }
+   ]
   },
   {
    "id": "s16",
@@ -2888,30 +3477,30 @@
      {
       "t": 0,
       "pos": [
-       -5.6,
+       -5.8,
        2.6,
        1.7
       ],
       "target": [
        5.0,
-       -0.55,
-       2.1
+       -1.45,
+       2.2
       ],
-      "fov": 44
+      "fov": 48
      },
      {
       "t": 2.85,
       "pos": [
-       -5.1,
-       2.45,
+       -5.4,
+       2.5,
        1.7
       ],
       "target": [
        5.0,
-       -0.55,
-       2.35
+       -1.45,
+       2.5
       ],
-      "fov": 42
+      "fov": 47
      }
     ],
     "far": 4000
@@ -2924,7 +3513,7 @@
       {
        "t": -2.0,
        "pos": [
-        12.8,
+        11.0,
         -1.4
        ]
       },
@@ -2986,7 +3575,7 @@
       {
        "t": -2.0,
        "pos": [
-        14.2,
+        12.4,
         0.6
        ]
       },
@@ -3042,8 +3631,8 @@
       {
        "t": 0,
        "pos": [
-        2.3,
-        1.3
+        2.4,
+        0.55
        ],
        "yaw": -20
       }
@@ -3123,6 +3712,70 @@
    },
    "hide": [
     "crowd_*"
+   ],
+   "sfx": [
+    {
+     "f": 6,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 14,
+     "kind": "thud",
+     "gain_db": -10,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 21,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 28,
+     "kind": "thud",
+     "gain_db": -10,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 36,
+     "kind": "thud",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 0.5060000000000001
+    },
+    {
+     "f": 43,
+     "kind": "thud",
+     "gain_db": -10,
+     "pan": 0.0,
+     "pitch": 0.55
+    },
+    {
+     "f": 52,
+     "kind": "trumpet",
+     "gain_db": -8,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 1.3
+     }
+    },
+    {
+     "f": 76,
+     "kind": "cheer",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 1.0
+     }
+    }
    ]
   },
   {
@@ -3570,7 +4223,120 @@
    "note": "from the deck back toward the entrance: the barrier up, a tide of cheering townsfolk pours onto the bridge past the elephant",
    "caption": {
     "y": 0.86
-   }
+   },
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "cheer",
+     "gain_db": -7,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.4
+     }
+    },
+    {
+     "f": 0,
+     "kind": "crowd",
+     "gain_db": -12,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.4
+     }
+    },
+    {
+     "f": 2,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.4,
+     "pitch": 0.9
+    },
+    {
+     "f": 7,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.30000000000000004,
+     "pitch": 0.9500000000000001
+    },
+    {
+     "f": 12,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.2,
+     "pitch": 1.0
+    },
+    {
+     "f": 17,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.09999999999999998,
+     "pitch": 1.05
+    },
+    {
+     "f": 22,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": 0.0,
+     "pitch": 1.1
+    },
+    {
+     "f": 27,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": 0.09999999999999998,
+     "pitch": 0.9
+    },
+    {
+     "f": 32,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": 0.20000000000000007,
+     "pitch": 0.9500000000000001
+    },
+    {
+     "f": 37,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": 0.30000000000000004,
+     "pitch": 1.0
+    },
+    {
+     "f": 42,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": 0.4,
+     "pitch": 1.05
+    },
+    {
+     "f": 47,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.4,
+     "pitch": 1.1
+    },
+    {
+     "f": 52,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.30000000000000004,
+     "pitch": 0.9
+    },
+    {
+     "f": 57,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.2,
+     "pitch": 0.9500000000000001
+    },
+    {
+     "f": 62,
+     "kind": "footstep",
+     "gain_db": -15,
+     "pan": -0.09999999999999998,
+     "pitch": 1.0
+    }
+   ]
   },
   {
    "id": "s18",
@@ -3584,30 +4350,30 @@
      {
       "t": 0,
       "pos": [
-       -120,
-       -150,
-       52
+       58,
+       -66,
+       5.0
       ],
       "target": [
-       -30,
+       -40,
        0,
-       24
+       27
       ],
-      "fov": 40
+      "fov": 46
      },
      {
       "t": 2.58,
       "pos": [
-       -168,
-       -222,
-       76
+       78,
+       -92,
+       7.0
       ],
       "target": [
-       -25,
+       -40,
        0,
-       20
+       27
       ],
-      "fov": 42
+      "fov": 46
      }
     ],
     "near": 0.5,
@@ -3622,7 +4388,7 @@
        "t": 0,
        "pos": [
         -22.0,
-        -18.0,
+        -70.0,
         0.0
        ],
        "rot": [
@@ -3630,29 +4396,15 @@
         0.0,
         90.0
        ],
-       "scale": 1.0
-      },
-      {
-       "t": 2.58,
-       "pos": [
-        -22.0,
-        -10.0,
-        0.0
-       ],
-       "rot": [
-        0.0,
-        0.0,
-        90.0
-       ],
-       "scale": 1.0
+       "scale": 0.001
       }
      ]
     }
    ],
    "effects": [],
    "grade": {
-    "exposure": 1.0,
-    "vignette": 0.28
+    "exposure": 0.9,
+    "vignette": 0.38
    },
    "note": "evening gold: the deck crowded end to end with people, the steamboat passing under the centre span; the camera pulls away and the picture fades",
    "caption": {
@@ -3664,6 +4416,28 @@
    },
    "hide": [
     "sky_day"
+   ],
+   "sfx": [
+    {
+     "f": 0,
+     "kind": "cheer",
+     "gain_db": -13,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.6
+     }
+    },
+    {
+     "f": 0,
+     "kind": "water",
+     "gain_db": -17,
+     "pan": 0.0,
+     "pitch": 1.0,
+     "params": {
+      "d": 2.6
+     }
+    }
    ]
   }
  ]

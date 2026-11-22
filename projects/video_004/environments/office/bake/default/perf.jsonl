@@ -1,0 +1,18 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 60.92, "mean": 0.03207968547940254, "max": 2.345893621444702}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 49.33, "mean": 0.13556461036205292, "max": 9.86548137664795}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 1024, "material_override": "white diffuse", "s": 53.98, "mean": 0.03633708879351616, "max": 1.0640126466751099}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 1024, "material_override": "white diffuse", "s": 60.83, "mean": 0.1529015451669693, "max": 1.2722376585006714}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 85.13, "mean": 0.3418913781642914, "max": 1.0}
+{"stage": "export", "state": "default", "s": 9.17}
+{"stage": "pano", "state": "default", "probe": "room", "w": 512, "h": 256, "spp": 32, "s": 36.16}
+{"stage": "pano", "state": "default", "probe": "table", "w": 512, "h": 256, "spp": 32, "s": 36.53}
+{"stage": "visvol", "state": "default", "dims": [40, 32, 22], "s": 0.44}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 211.56, "mean": 0.024375731125473976, "max": 1.986149787902832}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 233.91, "mean": 0.1118052676320076, "max": 9.302204132080078}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 359.2, "mean": 0.042880237102508545, "max": 1.0638502836227417}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 246.81, "mean": 0.17619919776916504, "max": 1.269523024559021}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 426.76, "mean": 0.40077415108680725, "max": 1.0}
+{"stage": "export", "state": "default", "s": 36.13}
+{"stage": "pano", "state": "default", "probe": "room", "w": 1024, "h": 512, "spp": 128, "s": 599.17}
+{"stage": "pano", "state": "default", "probe": "table", "w": 1024, "h": 512, "spp": 128, "s": 646.97}
+{"stage": "visvol", "state": "default", "dims": [82, 65, 43], "s": 4.83}
