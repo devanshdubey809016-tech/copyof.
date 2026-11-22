@@ -11,6 +11,19 @@ def _blob(bm, c, r, seed, squash=0.8, sub=2, rough=0.22):
         v.co = Vector((p.x, p.y, p.z * squash)) * (1 + rough * n) + Vector(c)
 
 
+def _organic(ob, voxel=0.16, smooth_iter=6):
+    """fuse overlapping lobes into one continuous smooth foliage mass (voxel remesh + smooth, applied): no internal
+    intersection creases / dark seams that made canopies look like broken shards (video_003 user note)."""
+    r = ob.modifiers.new('remesh', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel; r.use_smooth_shade = True
+    sm = ob.modifiers.new('smooth', 'SMOOTH'); sm.factor = 0.6; sm.iterations = smooth_iter
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    old = ob.data; mats = list(old.materials); ob.modifiers.clear(); ob.data = me
+    for m in mats:
+        if m.name not in [x.name for x in me.materials]: me.materials.append(m)
+    for pg in me.polygons: pg.use_smooth = True
+    bpy.data.meshes.remove(old)
+
+
 def tree(K, name, loc, h=7.0, spread=3.2, seed=1, leaf=None, bark=None, blobs=11):
     r = random.Random(seed); x0, y0 = loc[0], loc[1]; parts = []
     trunk_h = h * 0.42
@@ -25,7 +38,8 @@ def tree(K, name, loc, h=7.0, spread=3.2, seed=1, leaf=None, bark=None, blobs=11
         a = r.uniform(0, 2 * math.pi); rr = spread * math.sqrt(r.uniform(0.0, 1.0)) * 0.8
         z = trunk_h + h * 0.16 + r.uniform(-0.12, 0.36) * h * (1 - 0.7 * rr / spread)
         _blob(bm, (x0 + rr * math.cos(a), y0 + rr * math.sin(a), z), r.uniform(0.24, 0.36) * spread, seed + k, squash=0.8, sub=3, rough=0.3)
-    canopy = K.from_bmesh(f'{name}_canopy', bm, leaf, collide=False, smooth=True); parts.append(canopy)
+    canopy = K.from_bmesh(f'{name}_canopy', bm, leaf, collide=False, smooth=True)
+    _organic(canopy, voxel=0.16 * spread / 3.2); parts.append(canopy)
     ob = K.join(parts, name); ob['no_lightmap'] = True; ob['collide'] = False
     return ob
 
@@ -102,5 +116,5 @@ def tree_line(K, name, mat, pts, seed=13, r0=3.0, r1=6.0):
     r = random.Random(seed); bm = bmesh.new()
     for (x, y) in pts:
         rr = r.uniform(r0, r1); _blob(bm, (x, y, rr * 0.9), rr, seed + int(x), squash=0.75, sub=2, rough=0.25)
-    ob = K.from_bmesh(name, bm, mat, collide=False, smooth=True); ob['no_lightmap'] = True
+    ob = K.from_bmesh(name, bm, mat, collide=False, smooth=True); _organic(ob, voxel=0.45, smooth_iter=4); ob['no_lightmap'] = True
     return ob

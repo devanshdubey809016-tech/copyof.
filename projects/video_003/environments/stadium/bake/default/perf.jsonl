@@ -22,3 +22,11 @@
 {"stage": "export", "state": "default", "s": 16.86}
 {"stage": "pano", "state": "default", "probe": "field", "w": 1024, "h": 512, "spp": 128, "s": 44.09}
 {"stage": "visvol", "state": "default", "dims": [703, 340, 92], "s": 315.55}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 64, "s": 418.19, "mean": 0.02754449099302292, "max": 0.8378793001174927}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 184.76, "mean": 0.0889800563454628, "max": 0.5280001759529114}
+{"stage": "bake", "state": "default", "pass_": "sun__sh", "size": 2048, "material_override": "white diffuse", "s": 397.74, "mean": 0.2401334047317505, "max": 1.789040446281433}
+{"stage": "bake", "state": "default", "pass_": "sun__unsh", "size": 2048, "material_override": "white diffuse", "s": 228.39, "mean": 0.4623894691467285, "max": 1.7891172170639038}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 2048, "s": 280.5, "mean": 0.42604684829711914, "max": 1.0}
+{"stage": "export", "state": "default", "s": 77.18}
+{"stage": "pano", "state": "default", "probe": "field", "w": 1024, "h": 512, "spp": 128, "s": 136.96}
+{"stage": "visvol", "state": "default", "dims": [703, 340, 92], "s": 474.63}

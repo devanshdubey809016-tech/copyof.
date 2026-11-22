@@ -4,3 +4,5 @@
 {"stage": "prepare", "s": 0.54, "receivers": 8, "lm_coverage": 0.7401}
 {"stage": "prepare", "s": 0.6, "receivers": 8, "lm_coverage": 0.7401}
 {"stage": "prepare", "s": 0.6, "receivers": 8, "lm_coverage": 0.7416}
+{"stage": "prepare", "s": 1.75, "receivers": 8, "lm_coverage": 0.7401}
+{"stage": "prepare", "s": 1.1, "receivers": 8, "lm_coverage": 0.7416}

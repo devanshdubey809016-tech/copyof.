@@ -74,3 +74,8 @@
 - Two characters walking side by side seen from one side: stagger them (0.8 m along the path) or the near one hides the far one's action.
 - Portrait frames and wide signage: a 12 m fascia banner never fits a 9:16 frame — hang a portrait-proportioned banner for the title beat.
 - Text textures: measure the line width against the canvas (Gelasio 800 at 230 px overflowed a 2000 px banner).
+- (user review of video_003) **Overlapping canopy lobes read as "broken trees"**: intersecting noisy icospheres leave hard creases and
+  dark seams. `nature._organic` fuses them (voxel remesh + smooth, applied) into one continuous foliage mass — use it for every
+  procedural canopy / tree line.
+- (user review) **A carried cup flew into the air**: `orient='upright'` attaches keep the hand→object gap at attach time; when the
+  reach never touched the cup the cup floated with the hand. For anything picked up, attach with `snap` (object in the hand frame).

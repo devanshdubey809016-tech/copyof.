@@ -1,2 +1,3 @@
 {"stage": "upscale_encode", "exit": 0, "wall_s": 50.271, "cpu_seconds": 94.97, "avg_cpu_util_pct": 94.5, "peak_rss_mb": 387.8, "peak_pss_mb": 383.3, "peak_system_delta_mb": 335.2, "cores": 2}
 {"stage": "upscale_encode", "exit": 0, "wall_s": 50.807, "cpu_seconds": 96.18, "avg_cpu_util_pct": 94.7, "peak_rss_mb": 387.9, "peak_pss_mb": 383.3, "peak_system_delta_mb": 338.5, "cores": 2}
+{"stage": "upscale_encode", "exit": 0, "wall_s": 51.744, "cpu_seconds": 97.57, "avg_cpu_util_pct": 94.3, "peak_rss_mb": 388.6, "peak_pss_mb": 384.2, "peak_system_delta_mb": 341.7, "cores": 2}

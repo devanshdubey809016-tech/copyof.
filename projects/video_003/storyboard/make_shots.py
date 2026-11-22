@@ -158,12 +158,12 @@ shot('s05', T0, T1, 'farm', 'and there was only one water station along the enti
      cam((0, (6.2, -1.8, 1.6), (1.4, 3.3, 1.45), 50), (T1 - T0, (4.9, -1.2, 1.5), (1.9, 3.4, 1.4), 44)),
      [dict(id='runner_a', preroll=True, path=[dict(t=-1, pos=[-3.2, 1.3]), dict(t=0.55, pos=[0.7, 1.7]), dict(t=1.05, pos=RAa, stop=True), dict(t=1.25, pos=RAa, yaw=62), dict(t=1.75, pos=RAa, yaw=62), dict(t=2.2, pos=RAa, yaw=-12)],
            actions=[dict(type='reach', hand='R', target=f'obj:cup_drink:grip:runner_a', t0=1.15, t1=1.6, ease=0.2, pose='grip'),
-                    dict(type='hold', hand='R', at=[0.05, 0.27, 0.17], t0=1.6, t1=99, ease=0.3), dict(type='tilt', angle=-12, t0=1.9, t1=99, ease=0.3)],
+                    dict(type='hold', hand='R', at=[0.05, 0.19, 0.2], t0=1.6, t1=99, ease=0.3), dict(type='tilt', angle=-12, t0=1.9, t1=99, ease=0.3)],
            expr=[dict(t=-1, face='worried'), dict(t=1.0, face='relieved')]),
       dict(id='farmer', path=[dict(t=-1, pos=[2.7, 4.12], yaw=-122)], actions=[dict(type='point', hand='R', target=[2.85, 3.8, 3.2], t0=t_one - 0.35, t1=t_one + 1.3, ease=0.25),
            dict(type='look', target='camera', t0=-1, t1=t_one + 1.3, ease=0.3), dict(type='look', target='char:runner_a:head', t0=t_one + 1.3, t1=99, ease=0.3)],
            expr=[dict(t=-1, face='smile'), dict(t=t_one, face='awkward')], talk=[[t_one - 0.2, t_one + 0.7]])],
-     [dict(name='cup_drink', attach=[dict(t0=1.6, t1=99, char='runner_a', hand='R', orient='upright')])],
+     [dict(name='cup_drink', attach=[dict(t0=1.6, t1=99, char='runner_a', hand='R', snap=True, offset=[0, -0.03, 0.02], rot=[0, 0, 0])])],
      [dict(type='dust', box=[-3, 5, 0, 5, 0.1, 2.5], count=140, strength=0.8, ambient=0.08)],
      sun=((2.0, 2.8, 0), 6), caption=dict(y=0.20), note='push-in on the roadside WATER table; the farmer holds up ONE finger, a parched runner gulps from a tin cup')
 

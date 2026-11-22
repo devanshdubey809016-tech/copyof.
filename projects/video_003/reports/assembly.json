@@ -105,21 +105,21 @@
  ],
  "problems": [],
  "sequence_frames": 1426,
- "sequence_s": 1.31,
+ "sequence_s": 1.28,
  "voiceover_s": 47.046531,
  "video_s": 47.53333333333333,
  "av_diff_frames": 14.6,
  "encode": {
   "stage": "upscale_encode",
   "exit": 0,
-  "wall_s": 50.807,
-  "cpu_seconds": 96.18,
-  "avg_cpu_util_pct": 94.7,
-  "peak_rss_mb": 387.9,
-  "peak_pss_mb": 383.3,
-  "peak_system_delta_mb": 338.5,
+  "wall_s": 51.744,
+  "cpu_seconds": 97.57,
+  "avg_cpu_util_pct": 94.3,
+  "peak_rss_mb": 388.6,
+  "peak_pss_mb": 384.2,
+  "peak_system_delta_mb": 341.7,
   "cores": 2
  },
  "output": "final/video_003_1904_marathon.mp4",
- "output_mb": 63.22
+ "output_mb": 63.02
 }

@@ -25,3 +25,9 @@ the camera with the officials behind him. Captions placed per shot (top in s05/s
 - The 2D crowd in the grandstand is small in frame; the grandstand interior is dark under its roof (physically lit).
 - Rendering was software (SwiftShader, 2 CPU cores): 14 241 s render, 3 293 s final bakes (plus draft iterations).
 - No generic assets promoted to the library: every prop here is period/story-specific (1904 tin cups, barrel, car, banner).
+
+## Revision 1 (2026-11-22, user review)
+- "Trees are broken": overlapping canopy lobes left creases/dark seams → canopies and tree lines fused with `nature._organic`
+  (voxel remesh + smooth). All three envs rebuilt + final-baked, all 17 shots re-rendered.
+- "Glass went in the air" (s05 ~15 s): the tin cup was attached with `orient='upright'` and kept the hand→cup gap → now `snap`
+  attach, held at the mouth. QA after revision: no problems; renders 11 168 s + final bakes 4 989 s (software, SwiftShader).

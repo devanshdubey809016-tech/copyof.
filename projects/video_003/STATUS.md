@@ -21,5 +21,7 @@ Engine commit 5dd51cf. Follow documentation/PRODUCTION_GUIDE.md. Update this fil
 17 shots, 1426 frames, 3 new envs (road, farm, stadium; final bakes), 17 character designs + 3 dogs, captions burnt in.
 QA: no problems (see reports/QA_REPORT.md). Software rendering (SwiftShader): 14 241 s render, 3 293 s final bakes.
 
+## Revision 1 delivered 2026-11-22: smooth tree canopies (all envs rebaked, all shots re-rendered), cup snapped to hand in s05.
+
 ## Next action
 - None (delivered). If the user asks for changes: edit storyboard/make_shots.py, re-render only the affected shots, re-assemble, re-run QA.
