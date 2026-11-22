@@ -1,0 +1,107 @@
+{
+ "state": "night",
+ "lm_size": 1024,
+ "mask_size": 2048,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "flood_a",
+  "1": "flood_b",
+  "2": "flood_c"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "flood_a",
+   "type": "SPOT",
+   "pos": [
+    -41.400001525878906,
+    8.0,
+    -4.5
+   ],
+   "dir": [
+    0.7658454775810242,
+    -0.5891117453575134,
+    0.2577364146709442
+   ],
+   "power": 9000.0,
+   "color": [
+    1.0,
+    0.8999999761581421,
+    0.7200000286102295
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "night"
+   ],
+   "energy_by_state": {},
+   "radius": 0.25,
+   "spot_angle": 1.6580628156661987,
+   "spot_blend": 0.6000000238418579,
+   "energy": 9000.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "flood_b",
+   "type": "SPOT",
+   "pos": [
+    -41.400001525878906,
+    8.0,
+    4.5
+   ],
+   "dir": [
+    0.7658455967903137,
+    -0.5891116261482239,
+    -0.25773635506629944
+   ],
+   "power": 9000.0,
+   "color": [
+    1.0,
+    0.8999999761581421,
+    0.7200000286102295
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "night"
+   ],
+   "energy_by_state": {},
+   "radius": 0.25,
+   "spot_angle": 1.6580628156661987,
+   "spot_blend": 0.6000000238418579,
+   "energy": 9000.0,
+   "mask_channel": 1
+  },
+  {
+   "name": "flood_c",
+   "type": "SPOT",
+   "pos": [
+    -21.600000381469727,
+    7.400000095367432,
+    -0.0
+   ],
+   "dir": [
+    0.9035019278526306,
+    -0.42858409881591797,
+    -4.485809057541701e-08
+   ],
+   "power": 9000.0,
+   "color": [
+    1.0,
+    0.8999999761581421,
+    0.7200000286102295
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "night"
+   ],
+   "energy_by_state": {},
+   "radius": 0.25,
+   "spot_angle": 1.7453292608261108,
+   "spot_blend": 0.6000000238418579,
+   "energy": 9000.0,
+   "mask_channel": 2
+  }
+ ]
+}

@@ -1,21 +1,21 @@
 {
  "version": "bake_env/1.0",
  "quality": {
-  "lm": 512,
-  "lm_spp": 32,
-  "mask": 1024,
-  "sh_spp": 8,
-  "unsh_spp": 2,
-  "ao": 1024,
-  "ao_spp": 8,
+  "lm": 1024,
+  "lm_spp": 64,
+  "mask": 2048,
+  "sh_spp": 16,
+  "unsh_spp": 4,
+  "ao": 2048,
+  "ao_spp": 16,
   "pano": [
-   512,
-   256
+   1024,
+   512
   ],
-  "pano_spp": 32,
-  "vv_cell": 0.25,
-  "vv_rays": 6,
-  "margin": 0.008
+  "pano_spp": 128,
+  "vv_cell": 0.12,
+  "vv_rays": 12,
+  "margin": 0.006
  },
  "receivers": [
   "hero_hull_bottom",
@@ -199,7 +199,7 @@
   "flood_fix_1",
   "flood_fix_2"
  ],
- "lm_coverage": 0.2252,
+ "lm_coverage": 0.2265,
  "lights": [
   {
    "name": "sun_storm",

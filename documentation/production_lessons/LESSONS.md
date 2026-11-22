@@ -81,3 +81,7 @@
 - Spray: soft big points read as smoke; water jets need many small bright droplets (size 0.05–0.07) plus a few faint large mist points.
 - Never mix `--quality` between stages of one package: prepare's hash includes the preset, so a draft visvol after final bakes would
   re-prepare (new atlas) and silently invalidate the final lightmaps. Use `--vv-cell` to coarsen only the visibility volume.
+- Supplied voiceovers can exceed 0 dBTP (+3.5 here); assemble now limits at 4x oversampling (≈ −1 dBTP) instead of a sample-peak limiter.
+- Ship decks are full of coamings/stairs/roofs: before rendering, check every camera and character position against hatch and house
+  footprints (two shots had the camera inside a coaming, one OTS hid two sailors inside it, a bridge-wing shot was under the roof).
+- Macro water (props < 0.5 m): keep the camera above the highest crest (else it sees the surface from below) and raise `detail_scale`.

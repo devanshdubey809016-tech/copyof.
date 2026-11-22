@@ -14,3 +14,11 @@
 {"stage": "export", "state": "storm", "s": 5.29}
 {"stage": "pano", "state": "storm", "probe": "probe_deck", "w": 512, "h": 256, "spp": 32, "s": 4.92}
 {"stage": "visvol", "state": "storm", "dims": [484, 77, 111], "s": 39.06}
+{"stage": "bake", "state": "storm", "pass_": "indirect", "size": 1024, "spp": 64, "s": 240.43, "mean": 0.007696205284446478, "max": 0.41016727685928345}
+{"stage": "bake", "state": "storm", "pass_": "direct", "size": 1024, "s": 149.96, "mean": 0.03994505852460861, "max": 0.2500000298023224}
+{"stage": "bake", "state": "storm", "pass_": "sun_storm__sh", "size": 2048, "material_override": "white diffuse", "s": 478.01, "mean": 0.016178520396351814, "max": 0.285553902387619}
+{"stage": "bake", "state": "storm", "pass_": "sun_storm__unsh", "size": 2048, "material_override": "white diffuse", "s": 340.68, "mean": 0.029802417382597923, "max": 0.28828975558280945}
+{"stage": "bake", "state": "storm", "pass_": "ao", "size": 2048, "s": 411.65, "mean": 0.2846478223800659, "max": 1.0}
+{"stage": "export", "state": "storm", "s": 46.85}
+{"stage": "pano", "state": "storm", "probe": "probe_deck", "w": 1024, "h": 512, "spp": 128, "s": 104.36}
+{"stage": "visvol", "state": "storm", "dims": [484, 77, 111], "s": 73.04}

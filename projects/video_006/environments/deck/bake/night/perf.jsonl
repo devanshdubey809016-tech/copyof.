@@ -2,3 +2,15 @@
 {"stage": "bake", "state": "night", "pass_": "direct", "size": 512, "s": 41.56, "mean": 0.021421663463115692, "max": 43.768577575683594}
 {"stage": "bake", "state": "night", "pass_": "flood_a__sh", "size": 1024, "material_override": "white diffuse", "s": 71.36, "mean": 0.006690341979265213, "max": 23.431459426879883}
 {"stage": "bake", "state": "night", "pass_": "flood_a__unsh", "size": 1024, "material_override": "white diffuse", "s": 54.43, "mean": 0.01728733815252781, "max": 28.4521427154541}
+{"stage": "bake", "state": "night", "pass_": "indirect", "size": 1024, "spp": 64, "s": 280.47, "mean": 0.004614310804754496, "max": 10.318441390991211}
+{"stage": "bake", "state": "night", "pass_": "direct", "size": 1024, "s": 164.24, "mean": 0.008793906308710575, "max": 40.12178421020508}
+{"stage": "bake", "state": "night", "pass_": "flood_a__sh", "size": 2048, "material_override": "white diffuse", "s": 439.86, "mean": 0.0065918900072574615, "max": 20.060565948486328}
+{"stage": "bake", "state": "night", "pass_": "flood_a__unsh", "size": 2048, "material_override": "white diffuse", "s": 343.83, "mean": 0.016833918169140816, "max": 28.964994430541992}
+{"stage": "bake", "state": "night", "pass_": "flood_b__sh", "size": 2048, "material_override": "white diffuse", "s": 469.11, "mean": 0.006437983829528093, "max": 19.99504280090332}
+{"stage": "bake", "state": "night", "pass_": "flood_b__unsh", "size": 2048, "material_override": "white diffuse", "s": 331.83, "mean": 0.016667434945702553, "max": 28.99276351928711}
+{"stage": "bake", "state": "night", "pass_": "flood_c__sh", "size": 2048, "material_override": "white diffuse", "s": 398.98, "mean": 0.003731815842911601, "max": 386.98309326171875}
+{"stage": "bake", "state": "night", "pass_": "flood_c__unsh", "size": 2048, "material_override": "white diffuse", "s": 320.18, "mean": 0.024047285318374634, "max": 465.1625061035156}
+{"stage": "bake", "state": "night", "pass_": "ao", "size": 2048, "s": 379.77, "mean": 0.2846478223800659, "max": 1.0}
+{"stage": "export", "state": "night", "s": 42.07}
+{"stage": "pano", "state": "night", "probe": "probe_deck", "w": 1024, "h": 512, "spp": 128, "s": 82.34}
+{"stage": "visvol", "state": "night", "dims": [484, 77, 111], "s": 314.5}

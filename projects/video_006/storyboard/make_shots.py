@@ -329,40 +329,40 @@ shot('s17', 42.44, 44.30, 'while his crew sailed into port', 'sea', 'dawn',
      grade=dict(exposure=1.25, vignette=0.3), caption=dict(y=0.85))
 
 # ================================================================== s18 deck morning: dry, safe, still floating
-cheer = [('captain', (-38.23, 0.48), -35, [dict(type='gesture', kind='hips', hand='L', t0=0, t1=9), dict(type='gesture', kind='wave', hand='R', t0=0.4, t1=9, ease_in=0.3)], 'smile'),
-         ('mate', (-37.7, -1.01), -40, [dict(type='gesture', kind='fist_pump', hand='R', t0=0.1, t1=9)], 'laugh'),
-         ('sailor1', (-37.18, 0.74), -55, [dict(type='gesture', kind='wave_big', hand='R', t0=0.0, t1=9)], 'happy'),
-         ('sailor3', (-39.03, 1.98), -30, [dict(type='gesture', kind='clap', hand='both', t0=0.2, t1=9)], 'laugh'),
-         ('sailor2', (-36.15, -1.25), -60, [dict(type='gesture', kind='fist_pump', hand='R', t0=0.3, t1=9)], 'happy'),
-         ('sailor4', (-39.86, 0.47), -25, [dict(type='gesture', kind='wave_big', hand='R', t0=0.5, t1=9)], 'relieved')]
+cheer = [('captain', (-39.48, -0.92), -60, [dict(type='gesture', kind='hips', hand='L', t0=0, t1=9), dict(type='gesture', kind='wave', hand='R', t0=0.4, t1=9, ease_in=0.3)], 'smile'),
+         ('mate', (-39.48, -2.25), -55, [dict(type='gesture', kind='fist_pump', hand='R', t0=0.1, t1=9)], 'laugh'),
+         ('sailor1', (-38.59, -1.16), -70, [dict(type='gesture', kind='wave_big', hand='R', t0=0.0, t1=9)], 'happy'),
+         ('sailor3', (-39.6, 0.36), -50, [dict(type='gesture', kind='clap', hand='both', t0=0.2, t1=9)], 'laugh'),
+         ('sailor2', (-38.09, -2.25), -75, [dict(type='gesture', kind='fist_pump', hand='R', t0=0.3, t1=9)], 'happy'),
+         ('sailor4', (-40.68, -0.38), -45, [dict(type='gesture', kind='wave_big', hand='R', t0=0.5, t1=9)], 'relieved')]
 shot('s18', 44.30, 46.30, 'dry, safe, and still floating.', 'deck', 'morning',
-     dict(keys=[cam(0, (-31.6, -5.6, 1.55), (-38.7, 0.9, 1.75), 40), cam(2.0, (-31.2, -5.95, 1.6), (-38.7, 0.9, 1.8), 42)], far=3000, near=0.05),
-     characters=[dict(id=c, path=[dict(t=0, pos=list(p), yaw=yw)], actions=a + [dict(type='look', target=[-20, -6, 2.0], t0=0, t1=9)], expr=[dict(t=0, face=f)], talk=[[0.2, 1.4]] if c == 'mate' else [])
+     dict(keys=[cam(0, (-36.3, -7.6, 2.0), (-40.2, 0.6, 1.55), 40), cam(2.0, (-36.25, -7.9, 2.05), (-40.2, 0.6, 1.6), 42)], far=3000, near=0.05),
+     characters=[dict(id=c, path=[dict(t=0, pos=list(p), yaw=yw)], actions=a + [dict(type='look', target=[-33, -9, 2.2], t0=0, t1=9)], expr=[dict(t=0, face=f)], talk=[[0.2, 1.4]] if c == 'mate' else [])
                  for c, p, yw, a, f in cheer],
      effects=[MORNING_SKY, deck_ocean(-1.4, O.preset('calm', seed_dir=160), dict(pivot=[-20, 0, -2], heading=0, roll=[0.8, 9, 0], pitch=[0.3, 7, 0], heave=[0.2, 8, 0]), (-35, -4),
                                       deep=[0.01, 0.03, 0.045], scatter=[0.02, 0.045, 0.05], foam=[0.9, 0.88, 0.85], foam_amount=0.3, env_intensity=1.0, rough=0.08,
                                       fog=dict(color=[0.75, 0.7, 0.62], density=0.0007))],
-     grade=dict(exposure=1.05, vignette=0.28), caption=dict(y=0.14))
+     grade=dict(exposure=0.88, vignette=0.28), caption=dict(y=0.14))
 
 # ------------------------------------------------------------------ sound effects (f = frame inside the shot)
 def L(kind, d, g, f=0, pan=0.0): return dict(f=f, kind=kind, gain_db=g, pan=pan, params=dict(d=d))
 def E(kind, f, g, pan=0.0, pitch=1.0): return dict(f=f, kind=kind, gain_db=g, pan=pan, pitch=pitch)
 SFX = {
- 's01': [L('wind', 2.2, -10), L('rain', 2.2, -15), E('thunder', 16, -8), E('wave', 18, -13, 0.5)],
- 's02': [E('squeak', 3, -13), E('squeak', 22, -13, 0.3), E('squeak', 41, -13), L('gush', 1.1, -6, 27), E('splash', 28, -10)],
- 's03': [L('wind', 2.3, -9), E('thunder', 31, -5), E('wave', 8, -12), L('rain', 2.3, -15)],
+ 's01': [L('wind', 2.2, -10), L('rain', 2.2, -15), E('thunder', 16, -11), E('wave', 18, -13, 0.5)],
+ 's02': [E('squeak', 3, -13), E('squeak', 22, -13, 0.3), E('squeak', 41, -13), L('gush', 1.1, -9, 27), E('splash', 28, -10)],
+ 's03': [L('wind', 2.3, -9), E('thunder', 31, -10), E('wave', 8, -12), L('rain', 2.3, -15)],
  's04': [E('footstep', 2, -13, 0.4), E('footstep', 9, -13, 0.3), E('footstep', 16, -13, 0.2), L('wind', 2.2, -12), L('rain', 2.2, -16), E('thunder', 48, -12)],
  's05': [L('wind', 2.3, -13), L('rain', 2.3, -17), E('wave', 28, -15, -0.4)],
  's06': [L('wind', 2.8, -12), E('creak', 18, -12), E('thunder', 66, -12)],
  's07': [E('creak', 6, -10), E('footstep', 4, -18), E('footstep', 19, -18), E('footstep', 34, -18), E('footstep', 49, -18)],
  's08': [L('wind', 2.1, -12), E('wave', 18, -10), E('creak', 34, -12)],
  's09': [L('wind', 2.5, -17), E('splash', 14, -14), E('splash', 46, -15)],
- 's10': [L('wind', 4.3, -11), E('wave', 28, -4), E('impact', 31, -7), E('creak', 64, -8), E('splash', 92, -9), E('thunder', 90, -10)],
+ 's10': [L('wind', 4.3, -11), E('wave', 28, -9), E('impact', 31, -11), E('creak', 64, -8), E('splash', 92, -9), E('thunder', 90, -10)],
  's11': [L('gush', 2.8, -10, 0, 0.3), L('wind', 2.8, -12)],
- 's12': [L('gush', 2.9, -6), E('splash', 40, -14)],
+ 's12': [L('gush', 2.9, -9), E('splash', 40, -14)],
  's13': [E('creak', 6, -8), E('wave', 40, -12), L('wind', 2.1, -14)],
  's14': [E('splash', 8, -14, -0.3), E('splash', 34, -14, -0.3), E('splash', 58, -15, -0.3), L('wind', 2.3, -17)],
- 's15': [L('wind', 3.7, -10), L('rain', 3.7, -14), E('wave', 10, -6, -0.3), E('thunder', 24, -8), E('wave', 61, -6, 0.3), E('thunder', 88, -10)],
+ 's15': [L('wind', 3.7, -10), L('rain', 3.7, -14), E('wave', 10, -10, -0.3), E('thunder', 24, -11), E('wave', 61, -10, 0.3), E('thunder', 88, -12)],
  's16': [E('whoosh', 0, -20), E('splash', 50, -22)],
  's17': [E('horn', 8, -9)],
  's18': [L('cheer', 1.9, -9, 4)],

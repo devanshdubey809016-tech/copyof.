@@ -1,0 +1,8 @@
+{"stage": "bake", "state": "morning", "pass_": "indirect", "size": 1024, "spp": 64, "s": 307.49, "mean": 0.020043300464749336, "max": 0.8913366198539734}
+{"stage": "bake", "state": "morning", "pass_": "direct", "size": 1024, "s": 190.99, "mean": 0.10731508582830429, "max": 0.7200005054473877}
+{"stage": "bake", "state": "morning", "pass_": "sun_morning__sh", "size": 2048, "material_override": "white diffuse", "s": 426.04, "mean": 0.040241535753011703, "max": 1.0013896226882935}
+{"stage": "bake", "state": "morning", "pass_": "sun_morning__unsh", "size": 2048, "material_override": "white diffuse", "s": 316.46, "mean": 0.07489176839590073, "max": 1.0142861604690552}
+{"stage": "bake", "state": "morning", "pass_": "ao", "size": 2048, "s": 397.4, "mean": 0.2846478223800659, "max": 1.0}
+{"stage": "export", "state": "morning", "s": 43.48}
+{"stage": "pano", "state": "morning", "probe": "probe_deck", "w": 1024, "h": 512, "spp": 128, "s": 80.22}
+{"stage": "visvol", "state": "morning", "dims": [484, 77, 111], "s": 70.32}
