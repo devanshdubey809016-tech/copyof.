@@ -1,7 +1,7 @@
 # Video production ecosystem — instructions for Claude
 
-This repository is a production system for voiceover-driven animated videos: **2D illustrated toon/stickman characters inside
-detailed, Blender-lit 3D environments rendered by Three.js**. The user supplies a script + voiceover; we deliver the video.
+This repository is a production system for voiceover-driven animated videos: **fully 3D-shaded characters (legacy 2D
+stickman engine kept for videos 001/002) inside detailed, Blender-baked (Cycles) 3D environments rendered by Three.js**. The user supplies a script + voiceover; we deliver the video.
 
 0. **New chat/session? Run `bash tools/setup_env.sh` first** (installs only what is missing: Three.js, bpy, Playwright, OpenCV, etc.). Do not reinstall piece by piece.
 1. Binding requirements: `documentation/MASTER_DIRECTIVE.md` (read once per session; key rules below).
