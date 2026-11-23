@@ -1,0 +1,16 @@
+{
+ "bake:indirect": "70cd8fc4b667c3f38e6ee66feaddf16ed3883635",
+ "bake:direct": "9a3c0ac8e8cf16a032b75537f555e98fe38bdc5f",
+ "bake:lamp_bay__sh": "3591c36f6fccc43114ad3cd4ddd5cb4fd58f1fdf",
+ "bake:lamp_bay__unsh": "9651c1fc3977cb35c731b8ff9c524e4dc351ff3f",
+ "bake:lamp_wing__sh": "b3455b9403b012f51db39d8a99a02cbe4dda1b22",
+ "bake:lamp_wing__unsh": "c5920dabe9bea87d70661ebac9ae0f7259d71bc6",
+ "bake:lamp_office__sh": "707f629da483ba35b16b4832f4334325a04d927f",
+ "bake:lamp_office__unsh": "a920a04d4bf0ce2bb5a81fdddf2d95420cef0b53",
+ "bake:ao": "6ee8e0c8c83fcf6ba8daeab88761448a72bf0551",
+ "pano:hangar": "6293388b9aaf741b917221d45b5e24163b5ad415",
+ "pano:wingwork": "d39109994513f2781e4ac8e5780214f6af59cdc7",
+ "pano:office": "587295c1a255c469483ff2a0da8ab90af41ca86d",
+ "visvol": "0ef8d35ba127afc017910128aa1b944cc081ee49",
+ "pano:apron.001": "1153f3436f638b4302109db0c5f60f45a903755a"
+}

@@ -59,7 +59,7 @@ export function createCharacter3D(design, track, ctx) {
   const pantsCol = design.pants || P.limb; const legs = {}; const feet = {};
   for (const sd of ['L', 'R']) {
     const lr = (design.pants ? 0.03 : 0.026) * LS * s, sr = (design.pants ? 0.028 : 0.024) * LS * s;
-    legs[sd] = { th: capsule(lr, 0.4, pantsCol, null), sh: capsule(sr, 0.4, pantsCol, null), boot: design.boots ? capsule(0.036 * s * 1.1, 0.1, P.shoe, null) : null };
+    legs[sd] = { th: capsule(lr, 0.4, pantsCol, null), sh: capsule(sr, 0.4, pantsCol, null), kn: sphere(Math.max(lr, sr) * 0.98, pantsCol, null), boot: design.boots ? capsule(0.036 * s * 1.1, 0.1, P.shoe, null) : null };
     feet[sd] = capsule(0.034 * s * 1.15, 0.1, P.shoe, null);
   }
   const pelvisM = sphere(1, pantsCol, null);
@@ -105,7 +105,7 @@ export function createCharacter3D(design, track, ctx) {
     const uc = sleevesT === 'none' ? bare : slc, fc = sleevesT === 'long' ? slc : bare;
     const hg = group(); const palm = sphere(D.hand * 1.05, hcol, hg); place(palm, 0, 0, 0, 1, 0.8, 1.1);
     const thumb = capsule(0.011 * s, 0.025 * s, hcol, hg); const fingers = [-1, 0, 1].map(() => capsule(0.008 * s, 0.03 * s, hcol, hg)); const idx = capsule(0.01 * s, 0.05 * s, hcol, hg);
-    arms[sd] = { up: capsule((sleevesT === 'none' ? 0.022 : 0.03) * LS * s, 0.2, uc, null), fo: capsule((sleevesT === 'long' ? 0.027 : 0.02) * LS * s, 0.2, fc, null), sh: sphere((sleevesT === 'none' ? 0.026 : 0.034) * LS * s, uc, null), hg, palm, thumb, fingers, idx };
+    arms[sd] = { up: capsule((sleevesT === 'none' ? 0.022 : 0.03) * LS * s, 0.2, uc, null), fo: capsule((sleevesT === 'long' ? 0.027 : 0.02) * LS * s, 0.2, fc, null), sh: sphere((sleevesT === 'none' ? 0.026 : 0.034) * LS * s, uc, null), hg, palm, thumb, fingers, idx, el: sphere((sleevesT === 'long' ? 0.028 : 0.022) * LS * s, sleevesT === 'long' ? slc : (sleevesT === 'none' ? bare : bare), null) };
   }
   // ---------- head (head-local group, units R/0.17)
   const R = D.headR; const HS = R / 0.17; const HG = group(); const HC = new THREE.Group(); HC.matrixAutoUpdate = false; HG.add(HC);
@@ -140,6 +140,13 @@ export function createCharacter3D(design, track, ctx) {
     else if (hw.type === 'helmet') { if (hw.brim !== false) disc(0.23, 0.245, 0.04, -0.012, cs, 0.014); capAt(0.187, 0.9, -0.25, -0.1, c, { rough: 0.35 }); const m = capsule(0.016, 0.2, cs, HC, { rough: 0.35 }); between(m, V(0, 0.153, 0.129), V(0, 0.2, 0)); const m2 = capsule(0.016, 0.2, cs, HC, { rough: 0.35 }); between(m2, V(0, 0.2, 0), V(0, 0.164, -0.115));
       if (hw.badge) hm(new THREE.SphereGeometry(0.04, 14, 10), hw.badge, 0, 0.125, 0.18, 1, 1.1, 0.25); }
     else if (hw.type === 'cap') { hm(new THREE.CylinderGeometry(1, 1, 0.01, 24), cs, 0, 0.075, 0.16, 0.12, 1, 0.12 * 1.3); capAt(0.177, 0.92, -0.4, 0.3, c, { rough: 0.7 }); }
+    else if (hw.type === 'officer') {   // peaked service cap: band, wide stiff crown, dark visor tilted down, badge (video_009)
+      const bc = hw.band || sh(c, 0.55);
+      hm(new THREE.CylinderGeometry(0.171, 0.168, 0.062, 32), bc, 0, 0.1, -0.005, 1, 1, 1, { rough: 0.7 });
+      hm(new THREE.CylinderGeometry(0.212, 0.171, 0.05, 32), c, 0, 0.152, 0.004, 1, 1, 1.02, { rough: 0.75 });
+      hm(new THREE.SphereGeometry(1, 28, 12), c, 0, 0.176, 0.004, 0.212, 0.028, 0.216, { rough: 0.75 });
+      { const g = new THREE.CylinderGeometry(1, 1, 0.012, 24, 1, false, -Math.PI / 2, Math.PI); g.scale(0.152, 1, 0.095); g.rotateX(0.32); hm(g, hw.visor || [0.04, 0.035, 0.03], 0, 0.083, 0.128, 1, 1, 1, { rough: 0.25 }); }
+      hm(new THREE.SphereGeometry(0.019, 14, 10), hw.badge || [0.85, 0.66, 0.22], 0, 0.15, 0.205, 1, 1.15, 0.35, { rough: 0.3, metal: 0.8 }); }
     else if (hw.type === 'beanie') { capAt(0.18, 1, 0, 0.12, cs, { rough: 0.9 }); capAt(0.18, 1, 0, 0.34, c, { rough: 0.9 }); }
     else if (hw.type === 'turban' || hw.type === 'wrap') capAt(0.194, 0.95, -0.3, 0.05, c, { rough: 0.85 });
   }
@@ -153,17 +160,18 @@ export function createCharacter3D(design, track, ctx) {
     const tU = performance.now(); const Pz = rig.pose(f); const J = Pz.J; const H = Pz.frames.head, C = Pz.frames.chest;
     const down = J.pelvis.clone().sub(J.chest).normalize(); const hem = J.pelvis.clone().addScaledVector(down, hemLen); const top = J.chest.clone().addScaledVector(C.u, 0.04 * s);
     for (const sd of ['L', 'R']) {
-      const g = legs[sd]; between(g.th, J['hip' + sd], J['knee' + sd]); between(g.sh, J['knee' + sd], J['ankle' + sd]);
+      const g = legs[sd]; between(g.th, J['hip' + sd], J['knee' + sd]); between(g.sh, J['knee' + sd], J['ankle' + sd]); place(g.kn, ...J['knee' + sd].toArray());   // joint spheres close the knee / elbow gaps (video_009)
       if (g.boot) between(g.boot, J['ankle' + sd].clone().lerp(J['knee' + sd], 0.25), J['ankle' + sd]);
       between(feet[sd], J['heel' + sd], J['toe' + sd]);
-      const a = arms[sd]; between(a.up, J['shoulder' + sd], J['elbow' + sd]); between(a.fo, J['elbow' + sd], J['wrist' + sd]); place(a.sh, ...J['shoulder' + sd].toArray());
+      const a = arms[sd]; between(a.up, J['shoulder' + sd], J['elbow' + sd]); between(a.fo, J['elbow' + sd], J['wrist' + sd]); place(a.sh, ...J['shoulder' + sd].toArray()); place(a.el, ...J['elbow' + sd].toArray());
       const hd = J['hand' + sd]; const dir = hd.clone().sub(J['wrist' + sd]).normalize(); const side = dir.clone().cross(C.u).normalize().multiplyScalar(sd === 'L' ? -1 : 1); const u2 = side.clone().cross(dir).normalize();
       a.hg.matrix.makeBasis(side, u2, dir).setPosition(hd); const pose = Pz.hand[sd].pose;
       const rr = pose === 'fist' ? 0.04 / D.hand * s : 1; a.palm.matrix.compose(V(0, 0, 0), new THREE.Quaternion(), V(rr, 0.8 * rr, 1.1 * rr));
       const loc = (m, p, d2, vis = true) => { m.visible = vis; if (vis) between(m, p, d2); };
-      loc(a.thumb, V(0.026 * s, 0, 0.012 * s), V(0.04 * s, 0, 0.04 * s), pose !== 'fist'); a.thumb.matrix.premultiply(a.hg.matrix);
-      loc(a.idx, V(0, 0, 0.03 * s), V(0, 0, 0.085 * s), pose === 'point'); a.idx.matrix.premultiply(a.hg.matrix);
-      a.fingers.forEach((m, i) => { const k = i - 1; loc(m, V(k * 0.012 * s, 0, 0.03 * s), V(k * 0.022 * s, 0, 0.07 * s), pose === 'open'); m.matrix.premultiply(a.hg.matrix); });
+      // thumb / index / fingers are children of hg: hand-local matrices only (they were premultiplied by hg too = drawn twice-transformed, floating; fixed video_009)
+      loc(a.thumb, V(0.026 * s, 0, 0.012 * s), V(0.04 * s, 0, 0.04 * s), pose !== 'fist');
+      loc(a.idx, V(0, 0, 0.03 * s), V(0, 0, 0.085 * s), pose === 'point');
+      a.fingers.forEach((m, i) => { const k = i - 1; loc(m, V(k * 0.012 * s, 0, 0.03 * s), V(k * 0.022 * s, 0, 0.07 * s), pose === 'open'); });
     }
     pelvisM.matrix.compose(J.pelvis.clone().addScaledVector(down, hemLen * 0.15), new THREE.Quaternion(), V(0.115 * s * 1.1, 0.1 * s, 0.1 * s));
     // torso lathe: base at hem, y toward the chest top; width along chest right, depth along chest forward
@@ -235,6 +243,12 @@ const PROP3D = {
     return (g, P, h) => { const sd = h.hand; const hd = P.J['hand' + sd], wr = P.J['wrist' + sd], el = P.J['elbow' + sd]; const fw = P.frames.body.f; const tip = hd.clone().addScaledVector(fw, (h.tip_fwd ?? 0.14) * D.s); tip.y = 0.012;
       const top = el.clone().lerp(wr, 0.35); g.matrix.identity(); K.between(a, top, hd); K.between(b, hd, tip); t.matrix.setPosition(tip.x, tip.y + 0.025 * D.s, tip.z);
       const fd = wr.clone().sub(el).normalize(); const q = new THREE.Quaternion().setFromUnitVectors(K.V(0, 0, 1), fd); cuff.matrix.compose(top, q, K.V(1, 1, 1)); }; },
+  torch(g, h, D, K) { const s = D.s; const hd = K.capsule(0.017 * s, 0.2 * s, h.color || [0.62, 0.48, 0.22], g, { metal: 0.7, rough: 0.35 }); K.between(hd, K.V(0, -0.08 * s, 0), K.V(0, 0.14 * s, 0));   // welding torch (video_009)
+    const nz = K.capsule(0.008 * s, 0.09 * s, [0.55, 0.42, 0.2], g, { metal: 0.8, rough: 0.3 }); K.between(nz, K.V(0, 0.14 * s, 0), K.V(0, 0.2 * s, 0.075 * s));
+    const vl = K.mesh(new THREE.CylinderGeometry(0.012 * s, 0.012 * s, 0.03 * s, 12), [0.2, 0.2, 0.22], g, { metal: 0.6, rough: 0.4 }); vl.matrix.setPosition(0.02 * s, 0.02 * s, 0);
+    const hose = K.capsule(0.01 * s, 0.25 * s, [0.12, 0.12, 0.13], g, { rough: 0.8 }); K.between(hose, K.V(0, -0.08 * s, 0), K.V(0.02 * s, -0.3 * s, -0.08 * s));
+    const tip = K.mesh(new THREE.SphereGeometry(0.012 * s, 12, 8), [1, 1, 1], g, { material: new THREE.MeshBasicMaterial({ color: new THREE.Color(4.0, 3.2, 2.2) }), shadow: false }); tip.matrix.setPosition(0, 0.206 * s, 0.084 * s);
+    return (g, P, h) => { toHand(g, P, h); tip.visible = !h.arc || (P.t >= h.arc[0] && P.t <= h.arc[1]); }; },
   key(g, h, D, K) { const s = D.s; const c = h.color || [0.85, 0.66, 0.3]; const sh = K.capsule(0.006 * s, 0.045 * s, c, g, { metal: 0.7, rough: 0.35 }); K.between(sh, K.V(0, 0, 0.02 * s), K.V(0, 0, 0.065 * s));
     const bow = K.mesh(new THREE.TorusGeometry(0.012 * s, 0.004 * s, 8, 14), c, g, { metal: 0.7, rough: 0.35 }); bow.matrix.setPosition(0, 0, 0.012 * s); return (g, P, h) => toHand(g, P, h); },
 };

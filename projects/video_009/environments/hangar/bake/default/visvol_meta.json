@@ -1,0 +1,20 @@
+{
+ "dims_xyz_blender": [
+  189,
+  171,
+  55
+ ],
+ "min_blender": [
+  -23.5,
+  -24.0,
+  -0.1
+ ],
+ "cell": 0.25,
+ "rays": 8,
+ "channels": {
+  "0": "lamp_bay",
+  "2": "lamp_wing",
+  "1": "lamp_office"
+ },
+ "layout": "uint8 [z][y][x][rgba], Blender axes"
+}

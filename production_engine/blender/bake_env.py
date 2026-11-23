@@ -20,6 +20,7 @@ import numpy as np
 ENGINE_BAKE_VERSION = 'bake_env/1.0'
 QUALITY = {
     'draft': dict(lm=512, lm_spp=32, mask=1024, sh_spp=8, unsh_spp=2, ao=1024, ao_spp=8, pano=(512, 256), pano_spp=32, vv_cell=0.25, vv_rays=6, margin=0.008),
+    'medium': dict(lm=1024, lm_spp=48, mask=1024, sh_spp=8, unsh_spp=2, ao=1024, ao_spp=12, pano=(1024, 512), pano_spp=64, vv_cell=0.25, vv_rays=8, margin=0.006),   # video_009: big sets on 2 CPU cores
     'final': dict(lm=1024, lm_spp=64, mask=2048, sh_spp=16, unsh_spp=4, ao=2048, ao_spp=16, pano=(1024, 512), pano_spp=128, vv_cell=0.12, vv_rays=12, margin=0.006),
 }
 yup = lambda v: [float(v[0]), float(v[2]), float(-v[1])]
@@ -213,6 +214,9 @@ def open_work(env_dir, state, meta):
     bpy.ops.wm.open_mainfile(filepath=os.path.join(env_dir, 'bake', 'work.blend'))
     sc = bpy.context.scene; sc.cycles.device = 'CPU'; sc.render.threads_mode = 'AUTO'
     act = {l['name']: l for l in state_lights(meta, state)}
+    ws = sc.get('world_' + state)      # per-state sky (envkit.world_state): [r, g, b, strength]
+    if ws is not None and sc.world and sc.world.node_tree:
+        bg = sc.world.node_tree.nodes.get('Background'); bg.inputs[0].default_value = (ws[0], ws[1], ws[2], 1); bg.inputs[1].default_value = ws[3]
     LO = {o.name: o for o in bpy.data.collections['LIGHTS'].all_objects if o.type == 'LIGHT'}
     E0 = {n: (act[n]['energy'] if n in act else 0.0) for n in LO}
     S0 = {n: o.data.use_shadow for n, o in LO.items()}
@@ -411,7 +415,8 @@ def stage_visvol(env_dir, state, q, prep_h, force):
     from mathutils.bvhtree import BVHTree
     meta = json.load(open(os.path.join(env_dir, 'bake', 'scene_meta.json')))
     out = os.path.join(env_dir, 'bake', state); cache = Cache(os.path.join(out, 'cache.json'))
-    h = hashlib.sha1(f'{prep_h}|{state}|visvol|{q["vv_cell"]}|{q["vv_rays"]}'.encode()).hexdigest()
+    _vb = os.path.join(env_dir, 'vv_box.json'); _vbs = open(_vb).read() if os.path.exists(_vb) else ''
+    h = hashlib.sha1(f'{prep_h}|{state}|visvol|{q["vv_cell"]}|{q["vv_rays"]}{"|" + _vbs if _vbs else ""}'.encode()).hexdigest()
     f = os.path.join(out, 'visvol.u8.bin')
     if not force and cache.ok('visvol', h, [f]):
         print('visvol cached'); return
@@ -431,6 +436,9 @@ def stage_visvol(env_dir, state, q, prep_h, force):
     bvh = BVHTree.FromPolygons(verts, polys)
     act = state_lights(meta, state); masks = [l for l in act if l['mode'] == 'mask']
     bmin = np.array(meta['bounds_blender']['min']) - 0.1; bmax = np.array(meta['bounds_blender']['max']) + 0.1
+    vb = os.path.join(env_dir, 'vv_box.json')      # optional explicit volume [xmin, xmax, ymin, ymax, zmin, zmax] (Blender): large / open sets (video_009)
+    if os.path.exists(vb):
+        b = json.load(open(vb)); bmin = np.array([b[0], b[2], b[4]], float); bmax = np.array([b[1], b[3], b[5]], float)
     cell = q['vv_cell']; n = np.maximum(2, np.ceil((bmax - bmin) / cell).astype(int) + 1)
     R = q['vv_rays']
     gold = math.pi * (3 - math.sqrt(5))
@@ -464,6 +472,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('env_dir'); ap.add_argument('--state', default='default'); ap.add_argument('--quality', default='final', choices=list(QUALITY))
     ap.add_argument('--stage', default='all'); ap.add_argument('--force', action='store_true')
+    ap.add_argument('--vv-cell', type=float, default=None, help='override the visibility-volume cell (m) for large sets without changing the prepare hash')
     a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     q = QUALITY[a.quality]; env = os.path.abspath(a.env_dir)
@@ -476,4 +485,4 @@ if __name__ == '__main__':
     if st in ('all', 'pano'):
         stage_pano(env, a.state, q, prep_h, a.force)
     if st in ('all', 'visvol'):
-        stage_visvol(env, a.state, q, prep_h, a.force)
+        stage_visvol(env, a.state, dict(q, vv_cell=a.vv_cell) if a.vv_cell else q, prep_h, a.force)

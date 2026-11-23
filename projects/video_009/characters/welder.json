@@ -1,0 +1,84 @@
+{
+ "id": "welder",
+ "height": 1.75,
+ "build": {
+  "shoulders": 1.08,
+  "head": 1.0,
+  "hips": 1.02
+ },
+ "palette": {
+  "skin": [
+   0.8,
+   0.6,
+   0.46
+  ],
+  "skinShade": [
+   0.6,
+   0.43,
+   0.33
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.2,
+   0.13,
+   0.08
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.12,
+   0.12,
+   0.13
+  ]
+ },
+ "garment": {
+  "type": "overalls",
+  "color": [
+   0.2,
+   0.23,
+   0.27
+  ],
+  "bibColor": [
+   0.2,
+   0.23,
+   0.27
+  ],
+  "collarColor": [
+   0.2,
+   0.23,
+   0.27
+  ]
+ },
+ "sleeves": "long",
+ "sleeveColor": [
+  0.2,
+  0.23,
+  0.27
+ ],
+ "pants": [
+  0.2,
+  0.23,
+  0.27
+ ],
+ "boots": true,
+ "gloves": [
+  0.42,
+  0.3,
+  0.18
+ ],
+ "accessories": [
+  {
+   "type": "glasses",
+   "color": [
+    0.03,
+    0.05,
+    0.04
+   ]
+  }
+ ],
+ "_note": "welder: dark blue-grey coveralls, leather gauntlets, dark welding goggles, dark cap",
+ "render": "3d"
+}

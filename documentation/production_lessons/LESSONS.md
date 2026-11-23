@@ -74,3 +74,19 @@
 - Lessons while building it: (1) facial/garment details must sit on the real garment surface, not at 2D "projection" offsets (use the `fz(y)` helper);
   (2) hair/hat caps must be larger than the head ellipsoid or the head shows through (looked bald); (3) characters in shadow need a fill (`characterAmbient3d`);
   (4) long smooth garments show shadow-map streaks: the lathe does not receive shadows; (5) mirrored bases (right x up != forward) are fine, three flips winding.
+
+## video_009 (survivorship bias: WWII bombers, 2026-11-23) — first production with 3D characters
+- 3D character hands: thumb / index / finger capsules are children of the hand group and were ALSO premultiplied by its matrix, so they
+  floated ~10-30 cm away (visible as loose skin-coloured dots on every style board; pointing hands had no index finger). Fixed in
+  character3d.js; knee / elbow joint spheres added (rigid capsules left visible gaps). Always look for stray parts on the style board.
+- A reflection probe placed inside a large DYNAMIC/STATIC object (probe at the bomber fuselage) captures a black pano: every
+  probe-lit (no_lightmap / DYNAMIC) surface goes black. Place probes in open air; add an outdoor probe for apron/grass seen through doors.
+- A huge joined hero object (a 31 m bomber, ~7k faces + 120 bullet holes) lightmapped poorly at 1024 (blotchy, dark fin): keep such
+  objects DYNAMIC (probe + visibility volume + real-time shadows) and lightmap only the architecture.
+- Many small parts (trusses, purlins, lamp shades, holes) starve the atlas: mark structural lattices no_lightmap (coverage 0.07 -> 0.19).
+- Visibility volume of open sets: `vv_box.json` limits it to the action area (the python ray loop over an apron+grass bound would take hours).
+- 9:16 frames and 31 m wingspans: plan aircraft shots as 3/4 rear or 3/4 front views with fov 38-44 and accept wingtip crops; head-on
+  only when the plane is far. A chase camera at the aircraft's speed passes flak puffs in ~0.4 s: spawn them 45-110 m ahead and 25-170 m
+  to the far side so they drift across the background.
+- Decals: K.decal default rot (90,0,0) faces -Y; a chalkboard on a +Y wall seen from the room needs (90,0,0), not (90,0,180) (mirrored).
+- Medium bake preset (lm 1024 / masks 1024 / pano 1024) for big interiors on 2 cores: hangar ~40 min instead of ~2.5 h final.

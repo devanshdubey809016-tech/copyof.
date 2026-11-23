@@ -1,0 +1,98 @@
+{
+ "id": "general_a",
+ "height": 1.8,
+ "build": {
+  "shoulders": 1.12,
+  "head": 1.05,
+  "hips": 1.2
+ },
+ "palette": {
+  "skin": [
+   0.94,
+   0.74,
+   0.64
+  ],
+  "skinShade": [
+   0.7332,
+   0.5476,
+   0.4736
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.62,
+   0.6,
+   0.58
+  ]
+ },
+ "headwear": {
+  "type": "officer",
+  "color": [
+   0.29,
+   0.27,
+   0.18
+  ],
+  "band": [
+   0.24,
+   0.17,
+   0.1
+  ],
+  "badge": [
+   0.88,
+   0.7,
+   0.25
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "uniform",
+  "color": [
+   0.29,
+   0.27,
+   0.18
+  ],
+  "buttons": 4,
+  "belt": true,
+  "beltColor": [
+   0.29,
+   0.27,
+   0.18
+  ],
+  "collar": "shirt",
+  "collarColor": [
+   0.66,
+   0.59,
+   0.44
+  ],
+  "epaulettes": true,
+  "pockets": true,
+  "lapels": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.6,
+  0.53,
+  0.46
+ ],
+ "accessories": [
+  {
+   "type": "tie",
+   "color": [
+    0.3,
+    0.27,
+    0.18
+   ]
+  },
+  {
+   "type": "badge",
+   "color": [
+    0.7,
+    0.18,
+    0.16
+   ]
+  }
+ ],
+ "_note": "lead general: big build, grey hair + mustache, olive service coat, pinks, officer cap (shouts the line)",
+ "render": "3d"
+}

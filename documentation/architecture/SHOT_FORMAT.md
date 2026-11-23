@@ -40,6 +40,9 @@ shot start**. Character yaw is degrees CCW from +X seen from above (90 = facing 
     ],
     "effects": [ { "type": "dust", "box": [x0, x1, y0, y1, z0, z1], "count": 220 }, { "type": "shaft", "from": [], "to": [], "r0": 0.1, "r1": 0.8 } ],
     //  dust | rain | snow | embers (box, count, speed, size, color, strength) · sparks (at, t0, count, speed, life) · smoke (at, count, life, rise, size, opacity, wind) · shaft
+    //  trail (path [[t,x,y,z]...], t0, t1, rate, life, size, grow, jitter, vel, spread, rise, color, color_end, color_rate, opacity, additive, strength) - particles
+    //    emitted from a MOVING point: smoke / fire trails behind aircraft, flak puffs (one-point path, short t0..t1), welding glow (video_009)
+    //  splash / ocean / sky: see below
     "grade": { "exposure": 1.0, "vignette": 0.25, "characterExposure": 1.0, "characterAmbient": 0.0 },
     "ground_height": 0.0
   } ]
@@ -68,3 +71,9 @@ attach ends, object `keys` from that time hold it where released.
 **Captions** (mandatory): each shot carries `"caption": {"y": 0.74}` — the caption block centre as a fraction of the frame height.
 Pick it per shot so captions never cover faces, hands or the story object (e.g. 0.16–0.22 when the action is low in frame).
 `plan.captions.override` may change the style (font, size, accent colour) for a video. **Grade flash**: `grade.flash: [[t, decay_s, strength]]`.
+
+**video_009 additions**: `light_keys: [{name, keys: [[t, mult]], flicker: {amp, freq}}]` animates named environment lights (welding arcs, flashes;
+a `realtime` light baked at power P is multiplied by `mult`, keys hold their last value). `ground_boxes: [[xmin, xmax, ymin, ymax, h]]` raises the
+ground for characters inside a box (work stands, decks) while the rest of the shot stays at `ground_height`. 3D characters: headwear `officer`
+(peaked service cap: `color`, `band`, `visor`, `badge`), hand prop `torch` (welding torch; `arc: [t0, t1]` lights the tip). Environment packages may
+hold `vv_box.json` = [xmin, xmax, ymin, ymax, zmin, zmax] (Blender) to limit the visibility volume to the action area (open / large sets).

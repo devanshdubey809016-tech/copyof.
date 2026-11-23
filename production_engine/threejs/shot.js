@@ -75,7 +75,9 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
       const cd = (shot.characters || []).find(x => x.id === id); return cd ? B2T([...cd.path[0].pos, 1.5]) : null; }
     return null; };
   const keyCh = ctx.env.key ? ctx.env.key.userData.maskChannel : -1;
-  const ground = shot.ground_height !== undefined ? () => shot.ground_height : () => 0;
+  // ground: shot.ground_height (one level) and/or ground_boxes [[xmin, xmax, ymin, ymax, h], ...] (Blender): raised decks, stands, steps (video_009)
+  const g0 = shot.ground_height ?? 0; const gb = shot.ground_boxes || [];
+  const ground = (x, z) => { for (const b of gb) if (x >= b[0] && x <= b[1] && -z >= b[2] && -z <= b[3]) return b[4]; return g0; };
   for (const cd of shot.characters || []) {
     const design = ctx.designs[cd.design || cd.id]; if (!design) throw new Error('missing character design ' + (cd.design || cd.id));
     const shTint = design.shadowTint || [0.8, 0.82, 0.9]; const ex = (shot.grade && shot.grade.characterExposure) ?? 1;
@@ -116,6 +118,9 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     ctx.scene.traverse(o => { if (o.isMesh && (pre ? (o.name.startsWith(pre) || (o.parent && o.parent.name.startsWith(pre))) : (o.name === pat || (o.parent && o.parent.name === pat)))) o.visible = false; }); }
   // ---------------- lights not needed by this shot (performance: fewer light loops per pixel); keeps baked light
   if ((shot.lights_off || []).length) { for (const L of ctx.env.lights) if (shot.lights_off.includes(L.userData.name)) L.visible = false; ctx.env.updateSelectors(); }
+  // ---------------- light_keys: animate named env lights (welding arcs, flashes, flicker) [{name, keys: [[t, mult]], flicker: {amp, freq}}] (video_009)
+  const lightAnim = (shot.light_keys || []).map(def => { const L = ctx.env.lights.find(l => l.userData.name === def.name); return L ? { def, L, base: L.intensity } : null; }).filter(Boolean);
+  const lkAt = (keys, t) => { if (!keys || !keys.length) return 1; if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [ta, a] = keys[i - 1], [tb, b] = keys[i]; return a + (b - a) * (t - ta) / Math.max(1e-6, tb - ta); } return keys[keys.length - 1][1]; };
   // ---------------- effects
   const fx = createEffects(shot.effects, { scene: ctx.scene, env: ctx.env, fps });
   const grade = shot.grade || {}; ctx.stage.renderer.toneMappingExposure = grade.exposure ?? 1; ctx.stage.outMat.uniforms.uVig.value = grade.vignette ?? 0.25;
@@ -127,6 +132,9 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     const t = f / fps; setCamera(t);
     { const k = flashAt(t); ctx.stage.renderer.toneMappingExposure = (grade.exposure ?? 1) * (1 + k); for (const ch of Object.values(chars)) ch.canvas.tint.set(1 + 0.6 * k, 1 + 0.6 * k, 1 + 0.6 * k); }
     for (const r of Object.values(objs)) { r.o.matrix.copy(r.mats[Math.min(f, N - 1)]); r.o.updateMatrixWorld(true); }
+    for (const a of lightAnim) { const fl = a.def.flicker; let m = lkAt(a.def.keys, t);
+      if (fl) { const ph = t * (fl.freq ?? 18); m *= 1 - (fl.amp ?? 0.5) * (0.5 + 0.5 * Math.sin(ph * 6.283) * Math.sin(ph * 2.71 + 1.3) * Math.sin(ph * 0.77 + 0.4)); }
+      a.L.intensity = a.base * Math.max(0, m); }
     fx.update(t, camera);
     ctx.scene.updateMatrixWorld(true);
     // characters are separate transparent layers: draw far -> near so nearer characters overlap farther ones

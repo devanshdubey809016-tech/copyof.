@@ -1,0 +1,70 @@
+{
+ "id": "mechanic",
+ "height": 1.72,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.86,
+   0.66,
+   0.52
+  ],
+  "skinShade": [
+   0.66,
+   0.48,
+   0.38
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.08,
+   0.06,
+   0.05
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.3,
+   0.31,
+   0.21
+  ]
+ },
+ "garment": {
+  "type": "overalls",
+  "color": [
+   0.33,
+   0.34,
+   0.23
+  ],
+  "bibColor": [
+   0.33,
+   0.34,
+   0.23
+  ],
+  "collarColor": [
+   0.33,
+   0.34,
+   0.23
+  ],
+  "pockets": true
+ },
+ "sleeves": "long",
+ "sleeveColor": [
+  0.33,
+  0.34,
+  0.23
+ ],
+ "pants": [
+  0.33,
+  0.34,
+  0.23
+ ],
+ "boots": true,
+ "_note": "ground-crew mechanic: olive coveralls, olive cap",
+ "render": "3d"
+}

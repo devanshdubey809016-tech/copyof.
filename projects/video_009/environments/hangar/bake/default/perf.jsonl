@@ -1,0 +1,32 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 126.57, "mean": 0.2468510866165161, "max": 11.992148399353027}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 112.43, "mean": 0.6877582669258118, "max": 94.1102523803711}
+{"stage": "bake", "state": "default", "pass_": "lamp_bay__sh", "size": 1024, "material_override": "white diffuse", "s": 134.15, "mean": 0.020985834300518036, "max": 13.14185905456543}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 126.79, "mean": 0.24855375289916992, "max": 15.919262886047363}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 111.26, "mean": 0.6741285920143127, "max": 106.19892883300781}
+{"stage": "bake", "state": "default", "pass_": "lamp_bay__sh", "size": 1024, "material_override": "white diffuse", "s": 137.62, "mean": 0.021681075915694237, "max": 13.97262191772461}
+{"stage": "bake", "state": "default", "pass_": "lamp_bay__unsh", "size": 1024, "material_override": "white diffuse", "s": 124.87, "mean": 0.03287828713655472, "max": 14.94344711303711}
+{"stage": "bake", "state": "default", "pass_": "lamp_wing__sh", "size": 1024, "material_override": "white diffuse", "s": 139.93, "mean": 0.004837352316826582, "max": 9.14291000366211}
+{"stage": "bake", "state": "default", "pass_": "lamp_wing__unsh", "size": 1024, "material_override": "white diffuse", "s": 133.57, "mean": 0.009235232137143612, "max": 9.403302192687988}
+{"stage": "bake", "state": "default", "pass_": "lamp_office__sh", "size": 1024, "material_override": "white diffuse", "s": 143.4, "mean": 0.0028030823450535536, "max": 7.020960330963135}
+{"stage": "bake", "state": "default", "pass_": "lamp_office__unsh", "size": 1024, "material_override": "white diffuse", "s": 131.49, "mean": 0.004190394189208746, "max": 7.085093021392822}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 172.37, "mean": 0.2895180881023407, "max": 1.0}
+{"stage": "export", "state": "default", "s": 9.27}
+{"stage": "pano", "state": "default", "probe": "hangar", "w": 512, "h": 256, "spp": 32, "s": 13.46}
+{"stage": "pano", "state": "default", "probe": "wingwork", "w": 512, "h": 256, "spp": 32, "s": 14.26}
+{"stage": "pano", "state": "default", "probe": "office", "w": 512, "h": 256, "spp": 32, "s": 15.36}
+{"stage": "visvol", "state": "default", "dims": [189, 171, 55], "s": 78.2}
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 1024, "spp": 48, "s": 384.76, "mean": 0.11793636530637741, "max": 11.2494535446167}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 1024, "s": 228.15, "mean": 0.2989075481891632, "max": 100.50716400146484}
+{"stage": "bake", "state": "default", "pass_": "lamp_bay__sh", "size": 1024, "material_override": "white diffuse", "s": 141.12, "mean": 0.031623806804418564, "max": 13.598390579223633}
+{"stage": "bake", "state": "default", "pass_": "lamp_bay__unsh", "size": 1024, "material_override": "white diffuse", "s": 149.19, "mean": 0.037046726793050766, "max": 13.21500015258789}
+{"stage": "bake", "state": "default", "pass_": "lamp_wing__sh", "size": 1024, "material_override": "white diffuse", "s": 196.75, "mean": 0.008712994866073132, "max": 9.086511611938477}
+{"stage": "bake", "state": "default", "pass_": "lamp_wing__unsh", "size": 1024, "material_override": "white diffuse", "s": 170.89, "mean": 0.010923142544925213, "max": 9.69847297668457}
+{"stage": "bake", "state": "default", "pass_": "lamp_office__sh", "size": 1024, "material_override": "white diffuse", "s": 208.86, "mean": 0.00352557678706944, "max": 7.063708305358887}
+{"stage": "bake", "state": "default", "pass_": "lamp_office__unsh", "size": 1024, "material_override": "white diffuse", "s": 170.34, "mean": 0.005239371210336685, "max": 7.08076286315918}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 240.95, "mean": 0.36780574917793274, "max": 1.0}
+{"stage": "export", "state": "default", "s": 20.49}
+{"stage": "pano", "state": "default", "probe": "hangar", "w": 1024, "h": 512, "spp": 64, "s": 216.61}
+{"stage": "pano", "state": "default", "probe": "apron.001", "w": 1024, "h": 512, "spp": 64, "s": 83.39}
+{"stage": "pano", "state": "default", "probe": "wingwork", "w": 1024, "h": 512, "spp": 64, "s": 154.2}
+{"stage": "pano", "state": "default", "probe": "office", "w": 1024, "h": 512, "spp": 64, "s": 118.05}
+{"stage": "visvol", "state": "default", "dims": [189, 171, 55], "s": 97.1}

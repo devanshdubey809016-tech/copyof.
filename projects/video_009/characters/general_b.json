@@ -1,0 +1,106 @@
+{
+ "id": "general_b",
+ "height": 1.75,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.9,
+   0.72,
+   0.6
+  ],
+  "skinShade": [
+   0.7020000000000001,
+   0.5327999999999999,
+   0.444
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.32,
+   0.22,
+   0.14
+  ]
+ },
+ "headwear": {
+  "type": "officer",
+  "color": [
+   0.29,
+   0.27,
+   0.18
+  ],
+  "band": [
+   0.24,
+   0.17,
+   0.1
+  ],
+  "badge": [
+   0.88,
+   0.7,
+   0.25
+  ]
+ },
+ "facial_hair": "none",
+ "garment": {
+  "type": "uniform",
+  "color": [
+   0.29,
+   0.27,
+   0.18
+  ],
+  "buttons": 4,
+  "belt": true,
+  "beltColor": [
+   0.29,
+   0.27,
+   0.18
+  ],
+  "collar": "shirt",
+  "collarColor": [
+   0.66,
+   0.59,
+   0.44
+  ],
+  "epaulettes": true,
+  "pockets": true,
+  "lapels": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.6,
+  0.53,
+  0.46
+ ],
+ "accessories": [
+  {
+   "type": "tie",
+   "color": [
+    0.3,
+    0.27,
+    0.18
+   ]
+  },
+  {
+   "type": "badge",
+   "color": [
+    0.7,
+    0.18,
+    0.16
+   ]
+  },
+  {
+   "type": "glasses",
+   "color": [
+    0.6,
+    0.5,
+    0.25
+   ]
+  }
+ ],
+ "_note": "general, wiry, brown hair, wire glasses",
+ "render": "3d"
+}

@@ -1,0 +1,24 @@
+{ "title": "Survivorship Bias - wartime resolve, a quiet idea, the hidden losses, homecoming", "duration": 46.6, "bpm": 84, "seed": 9, "fade_out": 2.4, "lowpass_hz": 7200, "reverb": 1.1,
+  "sections": [
+    {"bar": 1, "name": "WWII, bombers return (0-5.7s)", "chords": ["Dm", "Bb"], "layers": {"pad": 0.5, "bass": 0.5, "pulse": 0.5},
+     "bass_style": "sustain", "mel_inst": "pluck", "mel": [[2,"A3",2,0.35],[6,"D4",2,0.35]]},
+    {"bar": 3, "name": "armour welded over the holes (5.7-8.6s)", "chords": ["Gm", "A7"], "layers": {"pad": 0.5, "bass": 0.6, "pulse": 0.65, "arp": 0.35},
+     "bass_style": "root", "arp": "pizz", "arp_inst": "pizz"},
+    {"bar": 4, "name": "a quiet mathematician (8.6-14.3s)", "chords": ["Dm", "Dm", "Bb", "C"], "layers": {"pad": 0.4, "mel": 0.45, "bass": 0.3},
+     "bass_style": "sustain", "mel_inst": "vibe", "mel": [[1,"F5",1,0.35],[2,"E5",1,0.3],[3,"D5",2,0.35],[6,"A4",1,0.3],[7,"C5",1,0.3]]},
+    {"bar": 6, "name": "move it to the engines (14.3-17.1s)", "chords": ["F", "C"], "layers": {"pad": 0.45, "bass": 0.4, "arp": 0.4},
+     "bass_style": "root", "arp": "pizz", "arp_inst": "pizz"},
+    {"bar": 7, "name": "the generals laugh (17.1-22.9s)", "chords": ["Dm", "A7"], "layers": {"pad": 0.3, "bass": 0.25},
+     "bass_style": "sustain"},
+    {"bar": 9, "name": "only the survivors (22.9-28.6s)", "chords": ["Am", "F", "C", "G"], "layers": {"pad": 0.5, "bass": 0.6, "pulse": 0.45, "arp": 0.45},
+     "bass_style": "groove", "arp": "up8", "arp_inst": "pluck"},
+    {"bar": 11, "name": "they could take a beating / the board (28.6-34.3s)", "chords": ["F", "C", "Dm", "A7"], "layers": {"pad": 0.45, "bass": 0.45, "mel": 0.4},
+     "bass_style": "sustain", "mel_inst": "vibe", "mel": [[0,"A4",2,0.35],[2,"C5",2,0.35],[4,"D5",2,0.35],[6,"E5",2,0.4]]},
+    {"bar": 13, "name": "hit in the engine, into the ocean (34.3-40s)", "chords": ["Dm", "Bb", "Gm", "A7"], "layers": {"pad": 0.6, "bass": 0.7, "pulse": 0.75},
+     "bass_style": "root"},
+    {"bar": 15, "name": "armour on the engines, they come home (40-46.6s)", "chords": ["D", "G", "Bm", "A", "Dadd9"], "layers": {"pad": 0.6, "bass": 0.5, "mel": 0.7, "arp": 0.3},
+     "bass_style": "sustain", "arp": "sparkle", "arp_inst": "vibe", "mel_inst": "vibe",
+     "mel": [[0,"F#5",1,0.5],[1,"A5",1,0.5],[2,"D6",2,0.55],[4,"B5",1,0.5],[5,"A5",1,0.45],[6,"G5",2,0.5],[8,"A5",4,0.55]]}
+  ],
+  "risers": [ {"t0": 32.6, "t1": 34.5, "level": 0.5, "f0": 140, "f1": 1100} ]
+}

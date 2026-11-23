@@ -1,0 +1,412 @@
+{
+ "state": "default",
+ "lm_size": 1024,
+ "mask_size": 1024,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "lamp_bay",
+  "2": "lamp_wing",
+  "1": "lamp_office"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "lamp_fill0",
+   "type": "POINT",
+   "pos": [
+    -12.0,
+    6.849999904632568,
+    9.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill1",
+   "type": "POINT",
+   "pos": [
+    -12.0,
+    6.849999904632568,
+    -3.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill2",
+   "type": "POINT",
+   "pos": [
+    -12.0,
+    6.849999904632568,
+    -15.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill3",
+   "type": "POINT",
+   "pos": [
+    0.0,
+    6.849999904632568,
+    9.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill4",
+   "type": "POINT",
+   "pos": [
+    0.0,
+    6.849999904632568,
+    -3.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill5",
+   "type": "POINT",
+   "pos": [
+    0.0,
+    6.849999904632568,
+    -15.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill6",
+   "type": "POINT",
+   "pos": [
+    12.0,
+    6.849999904632568,
+    9.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill7",
+   "type": "POINT",
+   "pos": [
+    12.0,
+    6.849999904632568,
+    -3.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_fill8",
+   "type": "POINT",
+   "pos": [
+    12.0,
+    6.849999904632568,
+    -15.0
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 900.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "energy": 900.0
+  },
+  {
+   "name": "lamp_bay",
+   "type": "SPOT",
+   "pos": [
+    0.0,
+    12.199999809265137,
+    6.0
+   ],
+   "dir": [
+    0.0,
+    -0.9868276715278625,
+    -0.16177499294281006
+   ],
+   "power": 26000.0,
+   "color": [
+    1.0,
+    0.8500000238418579,
+    0.6399999856948853
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 1.2000000476837158,
+   "spot_angle": 2.094395160675049,
+   "spot_blend": 0.8999999761581421,
+   "energy": 26000.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "lamp_wing",
+   "type": "SPOT",
+   "pos": [
+    -12.0,
+    11.0,
+    -6.0
+   ],
+   "dir": [
+    0.044280797243118286,
+    -0.9741763472557068,
+    0.22140386700630188
+   ],
+   "power": 9000.0,
+   "color": [
+    1.0,
+    0.8500000238418579,
+    0.6399999856948853
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.800000011920929,
+   "spot_angle": 1.6580628156661987,
+   "spot_blend": 0.8999999761581421,
+   "energy": 9000.0,
+   "mask_channel": 2
+  },
+  {
+   "name": "lamp_office",
+   "type": "SPOT",
+   "pos": [
+    17.0,
+    3.0999999046325684,
+    -13.399999618530273
+   ],
+   "dir": [
+    0.0,
+    -0.9979252815246582,
+    -0.06438271701335907
+   ],
+   "power": 1400.0,
+   "color": [
+    1.0,
+    0.8399999737739563,
+    0.6200000047683716
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.20000000298023224,
+   "spot_angle": 2.268928050994873,
+   "spot_blend": 0.800000011920929,
+   "energy": 1400.0,
+   "mask_channel": 1
+  },
+  {
+   "name": "door_fill",
+   "type": "AREA",
+   "pos": [
+    0.0,
+    5.0,
+    18.600000381469727
+   ],
+   "dir": [
+    0.0,
+    4.371138828673793e-08,
+    -1.0
+   ],
+   "power": 22000.0,
+   "color": [
+    0.800000011920929,
+    0.8600000143051147,
+    0.949999988079071
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 22000.0
+  },
+  {
+   "name": "weld_arc_w",
+   "type": "POINT",
+   "pos": [
+    -14.418133735656738,
+    3.029491424560547,
+    -2.4372265338897705
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 60.0,
+   "color": [
+    0.7200000286102295,
+    0.8399999737739563,
+    1.0
+   ],
+   "shadow": false,
+   "mode": "realtime",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.03999999910593033,
+   "energy": 60.0
+  },
+  {
+   "name": "weld_arc_e",
+   "type": "POINT",
+   "pos": [
+    -4.949999809265137,
+    2.96136474609375,
+    0.8573609590530396
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 60.0,
+   "color": [
+    0.7200000286102295,
+    0.8399999737739563,
+    1.0
+   ],
+   "shadow": false,
+   "mode": "realtime",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.03999999910593033,
+   "energy": 60.0
+  }
+ ]
+}
