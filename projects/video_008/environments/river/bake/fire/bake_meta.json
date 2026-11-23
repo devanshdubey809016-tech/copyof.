@@ -1,0 +1,71 @@
+{
+ "state": "fire",
+ "lm_size": 1024,
+ "mask_size": 2048,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "fire_boats",
+  "1": "fire_camp"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "fire_boats",
+   "type": "POINT",
+   "pos": [
+    2.0,
+    4.199999809265137,
+    1.2000000476837158
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 4200.0,
+   "color": [
+    1.0,
+    0.5,
+    0.18000000715255737
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "fire"
+   ],
+   "energy_by_state": {},
+   "radius": 3.5,
+   "energy": 4200.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "fire_camp",
+   "type": "POINT",
+   "pos": [
+    3.0,
+    1.149999976158142,
+    -16.5
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "power": 380.0,
+   "color": [
+    1.0,
+    0.550000011920929,
+    0.23999999463558197
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "fire"
+   ],
+   "energy_by_state": {},
+   "radius": 0.6000000238418579,
+   "energy": 380.0,
+   "mask_channel": 1
+  }
+ ]
+}

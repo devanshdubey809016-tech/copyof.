@@ -1,0 +1,150 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "frames": 100,
+   "tail": 0,
+   "start_frame": 0
+  },
+  {
+   "id": "s02",
+   "frames": 62,
+   "tail": 0,
+   "start_frame": 100
+  },
+  {
+   "id": "s03",
+   "frames": 45,
+   "tail": 0,
+   "start_frame": 162
+  },
+  {
+   "id": "s04",
+   "frames": 50,
+   "tail": 0,
+   "start_frame": 207
+  },
+  {
+   "id": "s05",
+   "frames": 62,
+   "tail": 0,
+   "start_frame": 257
+  },
+  {
+   "id": "s06",
+   "frames": 81,
+   "tail": 0,
+   "start_frame": 319
+  },
+  {
+   "id": "s07",
+   "frames": 53,
+   "tail": 0,
+   "start_frame": 400
+  },
+  {
+   "id": "s08",
+   "frames": 40,
+   "tail": 0,
+   "start_frame": 453
+  },
+  {
+   "id": "s09",
+   "frames": 94,
+   "tail": 0,
+   "start_frame": 493
+  },
+  {
+   "id": "s10",
+   "frames": 79,
+   "tail": 0,
+   "start_frame": 587
+  },
+  {
+   "id": "s11",
+   "frames": 104,
+   "tail": 0,
+   "start_frame": 666
+  },
+  {
+   "id": "s12",
+   "frames": 74,
+   "tail": 0,
+   "start_frame": 770
+  },
+  {
+   "id": "s13",
+   "frames": 64,
+   "tail": 0,
+   "start_frame": 844
+  },
+  {
+   "id": "s14",
+   "frames": 52,
+   "tail": 0,
+   "start_frame": 908
+  },
+  {
+   "id": "s15",
+   "frames": 74,
+   "tail": 0,
+   "start_frame": 960
+  },
+  {
+   "id": "s16",
+   "frames": 56,
+   "tail": 0,
+   "start_frame": 1034
+  },
+  {
+   "id": "s17",
+   "frames": 59,
+   "tail": 0,
+   "start_frame": 1090
+  },
+  {
+   "id": "s18",
+   "frames": 53,
+   "tail": 0,
+   "start_frame": 1149
+  },
+  {
+   "id": "s19",
+   "frames": 82,
+   "tail": 0,
+   "start_frame": 1202
+  },
+  {
+   "id": "s20",
+   "frames": 37,
+   "tail": 0,
+   "start_frame": 1284
+  },
+  {
+   "id": "s21",
+   "frames": 107,
+   "tail": 0,
+   "start_frame": 1321
+  }
+ ],
+ "problems": [],
+ "sequence_frames": 1428,
+ "sequence_s": 1.41,
+ "voiceover_s": 47.306712,
+ "video_s": 47.6,
+ "av_diff_frames": 8.8,
+ "sfx_count": 106,
+ "encode": {
+  "stage": "upscale_encode",
+  "exit": 0,
+  "wall_s": 64.916,
+  "cpu_seconds": 122.35,
+  "avg_cpu_util_pct": 94.2,
+  "peak_rss_mb": 396.3,
+  "peak_pss_mb": 391.8,
+  "peak_system_delta_mb": 362.1,
+  "cores": 2
+ },
+ "output": "final/final.mp4",
+ "output_mb": 66.94
+}

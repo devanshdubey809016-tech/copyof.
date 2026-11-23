@@ -68,3 +68,11 @@ attach ends, object `keys` from that time hold it where released.
 **Captions** (mandatory): each shot carries `"caption": {"y": 0.74}` — the caption block centre as a fraction of the frame height.
 Pick it per shot so captions never cover faces, hands or the story object (e.g. 0.16–0.22 when the action is low in frame).
 `plan.captions.override` may change the style (font, size, accent colour) for a video. **Grade flash**: `grade.flash: [[t, decay_s, strength]]`.
+
+**Outdoor / effects (video_006, video_008)**: `ocean` (Gerstner water: level, center, waves from `utilities/ocean.py` presets, colours, fog),
+`sky` (procedural dome: zenith/horizon/cloud colours, cover, sun {dir, elev, color, size}, flash), `splash` (spray/debris points: at|line,
+t0, spread, dir, elev, cone, speed, life, size, count, color, opacity, gravity), `fire` (flames: at+radius | line | box, height, count, size,
+strength, t0, grow, t1, fade, hot/mid/cool colours, wind [x, y]). **`light_anim`**: `[{"name": "fire_boats", "keys": [[t, mult], ...],
+"flicker": 0.25, "rate": 1.0}]` scales an environment light per frame. **`ground_grid`**: `{"x0", "y0", "dx", "nx", "ny", "h": [...]}`
+(Blender metres, rows along y) replaces `ground_height` for sloped terrain (generate it from the env's height function).
+Long hand props (spear, torch) accept `"tilt"` (deg from vertical toward the body's forward) and `"side"` (deg toward its right).

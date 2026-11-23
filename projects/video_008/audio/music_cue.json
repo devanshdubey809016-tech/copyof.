@@ -1,0 +1,28 @@
+{ "title": "Burn the Boats - war-drum resolve, dread, pentatonic resolve to victory", "duration": 47.6, "bpm": 90, "seed": 8, "fade_out": 2.4, "lowpass_hz": 7800, "reverb": 1.15,
+  "sections": [
+    {"bar": 1, "name": "the landing (0-5.3s)", "chords": ["Dm", "Csus2"], "layers": {"pad": 0.5, "bass": 0.45, "pulse": 0.35, "mel": 0.5},
+     "bass_style": "sustain", "mel_inst": "pluck", "mel": [[0,"D4",1,0.45],[1,"F4",1,0.4],[2,"G4",2,0.45],[4,"A4",1.5,0.45],[5.5,"C5",0.5,0.35],[6,"A4",2,0.4]]},
+    {"bar": 3, "name": "burn the boats, smash the pots (5.3-8.0s)", "chords": ["Dm"], "layers": {"pad": 0.55, "bass": 0.65, "pulse": 0.9, "arp": 0.35},
+     "bass_style": "root", "arp": "pizz", "arp_inst": "pizz"},
+    {"bar": 4, "name": "commanders in horror (8.0-10.7s)", "chords": ["Gm"], "layers": {"pad": 0.45, "mel": 0.35},
+     "mel_inst": "vibe", "mel": [[0,"D5",1.5,0.35],[2,"C5",1,0.3],[3,"Bb4",1,0.3]]},
+    {"bar": 5, "name": "outnumbered, three days, no retreat (10.7-16.0s)", "chords": ["Dm", "Bb"], "layers": {"pad": 0.5, "bass": 0.55, "pulse": 0.55, "arp": 0.3},
+     "bass_style": "root", "arp": "pizz", "arp_inst": "pizz"},
+    {"bar": 7, "name": "the whisper (16.0-18.7s)", "chords": ["Gm"], "layers": {"pad": 0.35, "bass": 0.25},
+     "bass_style": "sustain"},
+    {"bar": 8, "name": "why soldiers run (18.7-26.7s)", "chords": ["Am", "F", "Am"], "layers": {"pad": 0.4, "bass": 0.35, "arp": 0.45},
+     "bass_style": "sustain", "arp": "up8", "arp_inst": "pluck"},
+    {"bar": 11, "name": "boats and kitchens gone (26.7-29.3s)", "chords": ["Dm"], "layers": {"pad": 0.45, "bass": 0.45, "pulse": 0.4},
+     "bass_style": "root"},
+    {"bar": 12, "name": "a simple choice (29.3-34.7s)", "chords": ["Bb", "C"], "layers": {"pad": 0.5, "bass": 0.5, "pulse": 0.5, "mel": 0.35},
+     "bass_style": "sustain", "mel_inst": "pluck", "mel": [[0,"F4",2,0.35],[2,"G4",2,0.35],[4,"A4",2,0.4],[6,"C5",2,0.4]]},
+    {"bar": 14, "name": "or starve (34.7-37.3s)", "chords": ["Dm"], "layers": {"pad": 0.4, "pulse": 0.3},
+     "bass_style": "sustain"},
+    {"bar": 15, "name": "the charge (37.3-42.7s)", "chords": ["Dm", "C", "Bb", "A"], "layers": {"pad": 0.6, "bass": 0.75, "pulse": 1.0, "arp": 0.45},
+     "bass_style": "groove", "arp": "up8", "arp_inst": "pluck"},
+    {"bar": 17, "name": "nine victories (42.7-47.6s)", "chords": ["Bb", "C", "F"], "layers": {"pad": 0.6, "bass": 0.55, "pulse": 0.5, "mel": 0.7, "arp": 0.25},
+     "bass_style": "sustain", "arp": "sparkle", "arp_inst": "pluck", "mel_inst": "pluck",
+     "mel": [[0,"D5",1,0.55],[1,"F5",1,0.55],[2,"G5",2,0.6],[4,"A5",1,0.55],[5,"G5",1,0.5],[6,"F5",2,0.55],[8,"F5",4,0.6]]}
+  ],
+  "risers": [ {"t0": 3.6, "t1": 5.3, "level": 0.35, "f0": 150, "f1": 900}, {"t0": 34.6, "t1": 37.3, "level": 0.5, "f0": 120, "f1": 1200} ]
+}

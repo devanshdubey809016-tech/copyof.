@@ -75,7 +75,11 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
       const cd = (shot.characters || []).find(x => x.id === id); return cd ? B2T([...cd.path[0].pos, 1.5]) : null; }
     return null; };
   const keyCh = ctx.env.key ? ctx.env.key.userData.maskChannel : -1;
-  const ground = shot.ground_height !== undefined ? () => shot.ground_height : () => 0;
+  // ground: constant ground_height, or ground_grid {x0, y0, dx, nx, ny, h: [row-major y then x], base} (Blender metres; terrain heightfield, video_008)
+  const GG = shot.ground_grid; const gridH = GG ? (bx, by) => { const fx = Math.min(GG.nx - 1.001, Math.max(0, (bx - GG.x0) / GG.dx)), fy = Math.min(GG.ny - 1.001, Math.max(0, (by - GG.y0) / GG.dx));
+    const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, H = GG.h, n = GG.nx; const h00 = H[j * n + i], h10 = H[j * n + i + 1], h01 = H[(j + 1) * n + i], h11 = H[(j + 1) * n + i + 1];
+    return (h00 * (1 - u) + h10 * u) * (1 - v) + (h01 * (1 - u) + h11 * u) * v; } : null;
+  const ground = gridH ? (x, z) => gridH(x, -z) : shot.ground_height !== undefined ? () => shot.ground_height : () => 0;
   for (const cd of shot.characters || []) {
     const design = ctx.designs[cd.design || cd.id]; if (!design) throw new Error('missing character design ' + (cd.design || cd.id));
     const shTint = design.shadowTint || [0.8, 0.82, 0.9]; const ex = (shot.grade && shot.grade.characterExposure) ?? 1;
@@ -118,6 +122,9 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
   if ((shot.lights_off || []).length) { for (const L of ctx.env.lights) if (shot.lights_off.includes(L.userData.name)) L.visible = false; ctx.env.updateSelectors(); }
   // ---------------- effects
   const fx = createEffects(shot.effects, { scene: ctx.scene, env: ctx.env, fps });
+  // ---------------- animated lights (video_008): light_anim [{name, keys: [[t, mult], ...], flicker: amp, rate}] scales a light's intensity (fire, torches)
+  const lAnim = (shot.light_anim || []).map(a => ({ a, L: ctx.env.lights.find(L => L.userData.name === a.name) })).filter(x => x.L).map(x => ({ ...x, base: x.L.intensity }));
+  const keyAt = (K, t) => { if (!K || !K.length) return 1; if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const u = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * u * u * (3 - 2 * u); } return K[K.length - 1][1]; };
   const grade = shot.grade || {}; ctx.stage.renderer.toneMappingExposure = grade.exposure ?? 1; ctx.stage.outMat.uniforms.uVig.value = grade.vignette ?? 0.25;
   const keyPos = ctx.env.key ? ctx.env.key.position.clone() : null;
   const stats = {};
@@ -127,6 +134,7 @@ export function createShot(shot, ctx) {   // ctx: { scene, env, kit, stage, desi
     const t = f / fps; setCamera(t);
     { const k = flashAt(t); ctx.stage.renderer.toneMappingExposure = (grade.exposure ?? 1) * (1 + k); for (const ch of Object.values(chars)) ch.canvas.tint.set(1 + 0.6 * k, 1 + 0.6 * k, 1 + 0.6 * k); }
     for (const r of Object.values(objs)) { r.o.matrix.copy(r.mats[Math.min(f, N - 1)]); r.o.updateMatrixWorld(true); }
+    for (const { a, L, base } of lAnim) { const r = a.rate ?? 1; const fl = a.flicker ? 1 + a.flicker * (0.55 * Math.sin(t * 11.3 * r + 1.1) + 0.3 * Math.sin(t * 23.7 * r + 0.4) + 0.15 * Math.sin(t * 41.9 * r)) : 1; L.intensity = base * keyAt(a.keys, t) * fl; }
     fx.update(t, camera);
     ctx.scene.updateMatrixWorld(true);
     // characters are separate transparent layers: draw far -> near so nearer characters overlap farther ones

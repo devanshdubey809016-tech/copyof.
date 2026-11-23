@@ -1,0 +1,999 @@
+{
+ "video": "final/final.mp4",
+ "problems": [],
+ "warnings": [
+  "32 temporal outlier frames (inspect): [219, 220, 221, 222, 223, 225, 227, 228, 230, 231]"
+ ],
+ "decode": {
+  "frames": 1428,
+  "expected": 1428,
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": "30/1",
+  "pix_fmt": "yuv420p",
+  "video_s": 47.6,
+  "audio_s": 47.6,
+  "container_s": 47.6
+ },
+ "loudness": {
+  "integrated_lufs": -16.7,
+  "true_peak": -0.8
+ },
+ "temporal": {
+  "flicker_mean": 2.546,
+  "flicker_p95": 6.625,
+  "outlier_frames": [
+   219,
+   220,
+   221,
+   222,
+   223,
+   225,
+   227,
+   228,
+   230,
+   231,
+   232,
+   244,
+   680,
+   681,
+   682,
+   707,
+   708,
+   722,
+   723,
+   724,
+   725,
+   726,
+   756,
+   757,
+   758,
+   759,
+   760,
+   761,
+   1217,
+   1218,
+   1219,
+   1220
+  ],
+  "black_frames": [],
+  "frozen_runs": []
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "frames": 100,
+   "render_avg_s": 5.3,
+   "render_median_s": 5.357,
+   "render_min_s": 3.974,
+   "render_max_s": 6.715,
+   "init_s": 10.87,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "soldier1": 0,
+    "soldier2": 0,
+    "soldier3": 0,
+    "soldier4": 0,
+    "cmdr_a": 0
+   },
+   "foot_slide_m": {
+    "general": 0.0,
+    "soldier1": 0.0,
+    "soldier2": 0.0,
+    "soldier3": 0.0,
+    "soldier4": 0.0,
+    "cmdr_a": 0.0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 22.100000000558794
+    },
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 10
+    },
+    "soldier2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 10.200000000186265
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 7.900000000372529
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.300000000745058
+    },
+    "cmdr_a": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 5.2000000001862645
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s02",
+   "frames": 62,
+   "render_avg_s": 3.701,
+   "render_median_s": 3.773,
+   "render_min_s": 2.51,
+   "render_max_s": 5.089,
+   "init_s": 8.91,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "soldier3": 0,
+    "soldier1": 0
+   },
+   "foot_slide_m": {
+    "general": 0.0,
+    "soldier3": 0.0,
+    "soldier1": 0.0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 40.90000000037253
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 13.5
+    },
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 13.200000000186265
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s03",
+   "frames": 45,
+   "render_avg_s": 7.345,
+   "render_median_s": 7.316,
+   "render_min_s": 6.406,
+   "render_max_s": 8.372,
+   "init_s": 16.0,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier1": 0,
+    "soldier4": 0,
+    "soldier3": 0
+   },
+   "foot_slide_m": {
+    "soldier1": 0.0,
+    "soldier4": 0.0,
+    "soldier3": 0.0
+   },
+   "contact_fix": {
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 10.5
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 3.399999998509884
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.5
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s04",
+   "frames": 50,
+   "render_avg_s": 5.823,
+   "render_median_s": 5.849,
+   "render_min_s": 4.803,
+   "render_max_s": 7.014,
+   "init_s": 13.81,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier2": 0,
+    "soldier1": 0
+   },
+   "foot_slide_m": {
+    "soldier2": 0.0,
+    "soldier1": 0.0
+   },
+   "contact_fix": {
+    "soldier2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 17.399999998509884
+    },
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.900000000372529
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s05",
+   "frames": 62,
+   "render_avg_s": 4.598,
+   "render_median_s": 4.765,
+   "render_min_s": 2.377,
+   "render_max_s": 5.604,
+   "init_s": 12.21,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "cmdr_a": 0,
+    "cmdr_b": 0
+   },
+   "foot_slide_m": {
+    "cmdr_a": 0.0,
+    "cmdr_b": 0.0
+   },
+   "contact_fix": {
+    "cmdr_a": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 32.30000000074506
+    },
+    "cmdr_b": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 9
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s06",
+   "frames": 81,
+   "render_avg_s": 5.841,
+   "render_median_s": 5.806,
+   "render_min_s": 4.908,
+   "render_max_s": 6.625,
+   "init_s": 11.97,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "cmdr_a": 0,
+    "cmdr_b": 0,
+    "soldier1": 0,
+    "soldier3": 0
+   },
+   "foot_slide_m": {
+    "general": 0,
+    "cmdr_a": 0,
+    "cmdr_b": 0,
+    "soldier1": 0,
+    "soldier3": 0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 25.299999999813735
+    },
+    "cmdr_a": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 12.099999999627471
+    },
+    "cmdr_b": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 10.099999999627471
+    },
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 16.800000000745058
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 13.700000000186265
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s07",
+   "frames": 53,
+   "render_avg_s": 3.257,
+   "render_median_s": 3.263,
+   "render_min_s": 2.538,
+   "render_max_s": 4.02,
+   "init_s": 10.88,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier4": 0
+   },
+   "foot_slide_m": {
+    "soldier4": 0.0
+   },
+   "contact_fix": {
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 19.600000000558794
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s08",
+   "frames": 40,
+   "render_avg_s": 8.389,
+   "render_median_s": 8.481,
+   "render_min_s": 7.331,
+   "render_max_s": 9.25,
+   "init_s": 16.57,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier1": 0,
+    "soldier3": 0,
+    "general": 0,
+    "soldier4": 0,
+    "soldier2": 0
+   },
+   "foot_slide_m": {
+    "soldier1": 0.0,
+    "soldier3": 0.0,
+    "general": 0.0,
+    "soldier4": 0.0,
+    "soldier2": 0.0
+   },
+   "contact_fix": {
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 16.700000000186265
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 7.2000000001862645
+    },
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 3.5
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 1
+    },
+    "soldier2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 1.7999999998137355
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s09",
+   "frames": 94,
+   "render_avg_s": 5.483,
+   "render_median_s": 5.469,
+   "render_min_s": 4.755,
+   "render_max_s": 6.718,
+   "init_s": 12.6,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "cmdr_a": 0,
+    "cmdr_b": 0
+   },
+   "foot_slide_m": {
+    "general": 0.0,
+    "cmdr_a": 0.0,
+    "cmdr_b": 0.0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 33
+    },
+    "cmdr_a": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 12
+    },
+    "cmdr_b": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.5
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s10",
+   "frames": 79,
+   "render_avg_s": 5.241,
+   "render_median_s": 5.309,
+   "render_min_s": 4.154,
+   "render_max_s": 6.21,
+   "init_s": 11.63,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier1": 0,
+    "soldier2": 0,
+    "soldier3": 0,
+    "soldier4": 0
+   },
+   "foot_slide_m": {
+    "soldier1": 0.0,
+    "soldier2": 0.0,
+    "soldier3": 0.0,
+    "soldier4": 0.0
+   },
+   "contact_fix": {
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 25.799999999813735
+    },
+    "soldier2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 11.399999999441206
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 10.400000000372529
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 8.099999999627471
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s11",
+   "frames": 104,
+   "render_avg_s": 5.883,
+   "render_median_s": 5.912,
+   "render_min_s": 3.246,
+   "render_max_s": 7.128,
+   "init_s": 10.93,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier1": 0,
+    "soldier2": 0
+   },
+   "foot_slide_m": {
+    "soldier1": 0.0,
+    "soldier2": 0.0
+   },
+   "contact_fix": {
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 32.90000000037253
+    },
+    "soldier2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 13.5
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s12",
+   "frames": 74,
+   "render_avg_s": 5.662,
+   "render_median_s": 5.681,
+   "render_min_s": 4.639,
+   "render_max_s": 6.596,
+   "init_s": 11.0,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier1": 0,
+    "soldier2": 0,
+    "soldier3": 0,
+    "soldier4": 0
+   },
+   "foot_slide_m": {
+    "soldier1": 0.0,
+    "soldier2": 0.0,
+    "soldier3": 0.0,
+    "soldier4": 0.0
+   },
+   "contact_fix": {
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 22.5
+    },
+    "soldier2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 16.800000000745058
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 16.59999999962747
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 13.400000000372529
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s13",
+   "frames": 64,
+   "render_avg_s": 5.592,
+   "render_median_s": 5.611,
+   "render_min_s": 4.466,
+   "render_max_s": 6.622,
+   "init_s": 11.11,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {},
+   "foot_slide_m": {},
+   "contact_fix": {},
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s14",
+   "frames": 52,
+   "render_avg_s": 5.553,
+   "render_median_s": 6.383,
+   "render_min_s": 3.436,
+   "render_max_s": 8.152,
+   "init_s": 13.69,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "soldier1": 0,
+    "soldier3": 0
+   },
+   "foot_slide_m": {
+    "general": 0.0,
+    "soldier1": 0.0,
+    "soldier3": 0.0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 36.20000000111759
+    },
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 3.400000000372529
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.599999999627471
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s15",
+   "frames": 74,
+   "render_avg_s": 6.406,
+   "render_median_s": 6.4,
+   "render_min_s": 5.183,
+   "render_max_s": 7.934,
+   "init_s": 13.88,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "enemy1": 0,
+    "enemy2": 0
+   },
+   "foot_slide_m": {
+    "enemy1": 0.0,
+    "enemy2": 0.0
+   },
+   "contact_fix": {
+    "enemy1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 33.700000000186265
+    },
+    "enemy2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 21.59999999962747
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s16",
+   "frames": 56,
+   "render_avg_s": 3.57,
+   "render_median_s": 3.587,
+   "render_min_s": 2.423,
+   "render_max_s": 4.511,
+   "init_s": 8.9,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {},
+   "foot_slide_m": {},
+   "contact_fix": {},
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s17",
+   "frames": 59,
+   "render_avg_s": 1.57,
+   "render_median_s": 1.531,
+   "render_min_s": 1.207,
+   "render_max_s": 2.498,
+   "init_s": 7.26,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "soldier1": 0,
+    "soldier3": 0,
+    "soldier4": 0
+   },
+   "foot_slide_m": {
+    "general": 0,
+    "soldier1": 0,
+    "soldier3": 0,
+    "soldier4": 0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 13.599999999627471
+    },
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.599999999627471
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 6.799999998882413
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 9.800000000745058
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s18",
+   "frames": 53,
+   "render_avg_s": 2.018,
+   "render_median_s": 2.01,
+   "render_min_s": 1.635,
+   "render_max_s": 2.929,
+   "init_s": 7.63,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0,
+    "r4": 0,
+    "r5": 0,
+    "r6": 0,
+    "r7": 0,
+    "r8": 0
+   },
+   "foot_slide_m": {
+    "r1": 0.0,
+    "r2": 0.0,
+    "r3": 0.0,
+    "r4": 0.0,
+    "r5": 0,
+    "r6": 0.0,
+    "r7": 0,
+    "r8": 0
+   },
+   "contact_fix": {
+    "r1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 23.09999999962747
+    },
+    "r2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 5.900000000372529
+    },
+    "r3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 4.599999999627471
+    },
+    "r4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 7.800000000745058
+    },
+    "r5": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 7.400000000372529
+    },
+    "r6": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 14.800000000745058
+    },
+    "r7": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 2.400000000372529
+    },
+    "r8": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 5.5
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s19",
+   "frames": 82,
+   "render_avg_s": 4.15,
+   "render_median_s": 4.175,
+   "render_min_s": 2.766,
+   "render_max_s": 4.792,
+   "init_s": 9.9,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "i1": 0,
+    "i2": 0,
+    "i3": 0,
+    "i4": 0,
+    "i5": 0,
+    "enemy1": 0,
+    "enemy2": 0
+   },
+   "foot_slide_m": {
+    "i1": 0.0,
+    "i2": 0.0,
+    "i3": 0.0,
+    "i4": 0.0,
+    "i5": 0.0,
+    "enemy1": 0.0,
+    "enemy2": 0.0
+   },
+   "contact_fix": {
+    "i1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 25
+    },
+    "i2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 18.59999999962747
+    },
+    "i3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 26.59999999962747
+    },
+    "i4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 9.299999998882413
+    },
+    "i5": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 23.90000000037253
+    },
+    "enemy1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 11.800000000745058
+    },
+    "enemy2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 11
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s20",
+   "frames": 37,
+   "render_avg_s": 5.349,
+   "render_median_s": 5.297,
+   "render_min_s": 4.208,
+   "render_max_s": 6.629,
+   "init_s": 10.42,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "soldier1": 0,
+    "soldier3": 0,
+    "soldier4": 0
+   },
+   "foot_slide_m": {
+    "soldier1": 0.0,
+    "soldier3": 0.0,
+    "soldier4": 0.0
+   },
+   "contact_fix": {
+    "soldier1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 15.900000000372529
+    },
+    "soldier3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 4.100000001490116
+    },
+    "soldier4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 4.100000001490116
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  },
+  {
+   "id": "s21",
+   "frames": 107,
+   "render_avg_s": 2.812,
+   "render_median_s": 2.77,
+   "render_min_s": 2.101,
+   "render_max_s": 3.784,
+   "init_s": 7.97,
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "software": true,
+   "penetrations": {
+    "general": 0,
+    "b1": 0,
+    "b2": 0,
+    "b3": 0,
+    "b4": 0,
+    "b5": 0,
+    "b6": 0,
+    "b7": 0,
+    "b8": 0,
+    "b9": 0
+   },
+   "foot_slide_m": {
+    "general": 0,
+    "b1": 0,
+    "b2": 0,
+    "b3": 0,
+    "b4": 0,
+    "b5": 0,
+    "b6": 0,
+    "b7": 0,
+    "b8": 0,
+    "b9": 0
+   },
+   "contact_fix": {
+    "general": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 30.5
+    },
+    "b1": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 17
+    },
+    "b2": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 21.5
+    },
+    "b3": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 14.799999999813735
+    },
+    "b4": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 17.59999999962747
+    },
+    "b5": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 5.099999999627471
+    },
+    "b6": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 2.800000000745058
+    },
+    "b7": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 3.6000000005587935
+    },
+    "b8": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 5.3999999994412065
+    },
+    "b9": {
+     "handFramesPushed": 0,
+     "maxPush": 0,
+     "prepMs": 4.3999999994412065
+    }
+   },
+   "prim_overflow": 0,
+   "console_errors": []
+  }
+ ],
+ "verdict": "REVIEW"
+}

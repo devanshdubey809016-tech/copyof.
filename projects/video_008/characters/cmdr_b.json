@@ -1,0 +1,105 @@
+{
+ "id": "cmdr_b",
+ "render": "3d",
+ "height": 1.76,
+ "build": {
+  "shoulders": 0.95,
+  "head": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.88,
+   0.71,
+   0.56
+  ],
+  "skinShade": [
+   0.66,
+   0.48,
+   0.38
+  ]
+ },
+ "hair": {
+  "style": "topknot",
+  "color": [
+   0.05,
+   0.045,
+   0.045
+  ]
+ },
+ "headwear": {
+  "type": "guan",
+  "color": [
+   0.1,
+   0.09,
+   0.09
+  ],
+  "shade": [
+   0.2,
+   0.18,
+   0.16
+  ]
+ },
+ "sleeves": "long",
+ "pants": [
+  0.16,
+  0.15,
+  0.17
+ ],
+ "boots": true,
+ "shadowTint": [
+  0.62,
+  0.6,
+  0.72
+ ],
+ "eyes": {
+  "iris": [
+   0.12,
+   0.08,
+   0.06
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "tunic",
+  "color": [
+   0.17,
+   0.21,
+   0.36
+  ],
+  "hem": 0.54,
+  "belt": true
+ },
+ "lamellar": {
+  "color": [
+   0.3,
+   0.3,
+   0.31
+  ],
+  "lace": [
+   0.68,
+   0.52,
+   0.16
+  ],
+  "lo": 0.12,
+  "hi": 0.92
+ },
+ "board": {
+  "label": "whisper",
+  "props": [],
+  "actions": [
+   {
+    "type": "gesture",
+    "kind": "whisper",
+    "t0": -1,
+    "t1": 5
+   },
+   {
+    "type": "lean",
+    "angle": 10,
+    "t0": -1,
+    "t1": 5
+   }
+  ],
+  "face": "worried"
+ }
+}

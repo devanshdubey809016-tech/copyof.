@@ -74,3 +74,20 @@
 - Lessons while building it: (1) facial/garment details must sit on the real garment surface, not at 2D "projection" offsets (use the `fz(y)` helper);
   (2) hair/hat caps must be larger than the head ellipsoid or the head shows through (looked bald); (3) characters in shadow need a fill (`characterAmbient3d`);
   (4) long smooth garments show shadow-map streaks: the lathe does not receive shadows; (5) mirrored bases (right x up != forward) are fine, three flips winding.
+
+## video_008 (burn the boats, first 3D-character video, 2026-11-23)
+- 9:16 framing is narrow (fov 40 → ±11.6° horizontally): two characters side by side at 3 m do not fit. Stack them in depth along the
+  camera axis, or compute lateral offsets before rendering (most first-probe failures were characters outside the frame).
+- Hand props must not use the hand roll when the arm hangs: the hand axis is parallel to the chest axis and the cross product degenerates
+  (spears pointed horizontally at random). Long poles now use world-referenced `tilt`/`side`.
+- Additive flame particles: big soft blobs at high strength read as white smoke/steam; narrow flame-tongue sprites (narrow top, wide base),
+  saturated orange colours and strength ~0.6–0.9 read as fire.
+- Textured materials on 3D characters need `emissiveMap = map`, else the ambient fill (emissive = colour × 0.22) washes the texture out.
+- Mud with low roughness looks like snow when backlit at grazing angles: keep ground roughness ≥ 0.75; stage shots so the sun is not
+  straight behind the subject over large ground areas.
+- World strength 1.0 with a low sun flattens outdoor scenes (AgX greys them): world 0.55 + sun 4.2–4.4 W/m² gave contrast.
+- Static story objects that must change between shots (boats intact / wrecked) are cheapest as separate sets in one environment, not
+  extra lighting states; DYNAMIC hero props (the smashed cauldron + 7 shards) carry their final transforms into later shots.
+- Banners "rising out of the ground" read as a trick: use characters raising banner props instead (sequenced gestures).
+- Static far crowds (joined low-poly figures, no_lightmap) and hundreds of tents cost almost nothing and sell "outnumbered".
+- Lamellar armour as a texture on a second lathe shell is cheap and reads well at all distances; per-plate meshes would cost draw calls.

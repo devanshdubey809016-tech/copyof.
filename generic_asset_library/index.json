@@ -37,6 +37,38 @@
    "added": "2026-11-20"
   },
   {
+   "id": "canvas_hemp_01",
+   "name": "canvas_hemp_01",
+   "category": "materials",
+   "path": "materials/canvas_hemp_01",
+   "description": "Coarse undyed hemp canvas (tents, sails, sacks), weave and grime",
+   "tags": [
+    "canvas",
+    "fabric",
+    "tent",
+    "sack",
+    "sail"
+   ],
+   "eras": [
+    "ancient",
+    "medieval",
+    "any"
+   ],
+   "tile_m": 1.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/canvas_hemp_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "",
+   "added": "2026-11-23"
+  },
+  {
    "id": "carpet_1990s_burgundy_01",
    "name": "carpet_1990s_burgundy_01",
    "category": "materials",
@@ -97,6 +129,66 @@
    },
    "source": "video_001",
    "added": "2026-11-21"
+  },
+  {
+   "id": "grass_dry_field_01",
+   "name": "grass_dry_field_01",
+   "category": "materials",
+   "path": "materials/grass_dry_field_01",
+   "description": "Dry trampled grass over bare earth patches (late summer field)",
+   "tags": [
+    "grass",
+    "dry",
+    "field",
+    "dirt",
+    "terrain"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 3.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/grass_dry_field_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "",
+   "added": "2026-11-23"
+  },
+  {
+   "id": "mud_riverbank_01",
+   "name": "mud_riverbank_01",
+   "category": "materials",
+   "path": "materials/mud_riverbank_01",
+   "description": "Damp riverbank mud and silt with scattered pebbles",
+   "tags": [
+    "mud",
+    "riverbank",
+    "sand",
+    "ground",
+    "terrain"
+   ],
+   "eras": [
+    "any"
+   ],
+   "tile_m": 2.0,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/mud_riverbank_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "",
+   "added": "2026-11-23"
   },
   {
    "id": "paint_enamel_grey_01",
@@ -317,6 +409,38 @@
    },
    "source": "video_001",
    "added": "2026-11-21"
+  },
+  {
+   "id": "wood_weathered_planks_01",
+   "name": "wood_weathered_planks_01",
+   "category": "materials",
+   "path": "materials/wood_weathered_planks_01",
+   "description": "Weathered, tarred timber planks (boats, docks, palisades): grey-brown grain, dark seams",
+   "tags": [
+    "wood",
+    "planks",
+    "weathered",
+    "boat",
+    "timber"
+   ],
+   "eras": [
+    "ancient",
+    "medieval",
+    "any"
+   ],
+   "tile_m": 1.5,
+   "files": [
+    "albedo.png",
+    "normal.png",
+    "roughness.png"
+   ],
+   "preview": "materials/wood_weathered_planks_01/preview.png",
+   "dependencies": [],
+   "compatibility": {
+    "usage": "envkit.mat_pbr(name, lib=ID, tile=metres)"
+   },
+   "source": "",
+   "added": "2026-11-23"
   }
  ]
 }

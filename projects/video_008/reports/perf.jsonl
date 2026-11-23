@@ -1,0 +1,1 @@
+{"stage": "upscale_encode", "exit": 0, "wall_s": 64.916, "cpu_seconds": 122.35, "avg_cpu_util_pct": 94.2, "peak_rss_mb": 396.3, "peak_pss_mb": 391.8, "peak_system_delta_mb": 362.1, "cores": 2}

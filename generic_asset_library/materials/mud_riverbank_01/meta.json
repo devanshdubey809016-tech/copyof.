@@ -1,0 +1,27 @@
+{
+ "metallic": 0.0,
+ "tile_m": 2.0,
+ "size": 1024,
+ "tags": [
+  "mud",
+  "riverbank",
+  "sand",
+  "ground",
+  "terrain",
+  "pebbles",
+  "outdoor"
+ ],
+ "description": "Damp riverbank mud and silt with scattered pebbles",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 15.04,
+  "normal.png": 14.91,
+  "roughness.png": 14.86
+ },
+ "total_s": 44.9
+}

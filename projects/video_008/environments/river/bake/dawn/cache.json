@@ -1,0 +1,11 @@
+{
+ "bake:indirect": "476629f90ac636ed90192681c90197dcfb88ac2a",
+ "bake:direct": "51f945a454d98f000deea5b984e5c2a80211ea1c",
+ "bake:sun_dawn__sh": "9725017cee58e07026098fd1e534e1d44ccd2b97",
+ "bake:sun_dawn__unsh": "f6226e58fbc495dc539e4f3393b06346db6d98a9",
+ "bake:ao": "65ceed5c3e414fff3f8adc77f3a967c0cf90b2ce",
+ "pano:probe_beach": "c2d257167f9fa1a3cbbe4da7f24a9306667cdf12",
+ "pano:probe_camp": "4617eef412adfc645f8ba709eabfc48d071ccfa9",
+ "pano:probe_wreck": "e63b4923a747923adacb5916b8b48715d380ed01",
+ "visvol": "58496abcbf32ec1c68835fea9f50b5d2113ae407"
+}

@@ -90,7 +90,7 @@ def main():
             chain.append(f'[{k}:a]apad[fx]'); labels.append('[fx]'); rep['sfx_count'] = len(sfx)
         else:
             rep['problems'].append('MANDATORY audio missing: no sound effects (shot "sfx" lists / plan.sfx) — every video needs SFX on its key actions')
-        chain.append(f'{"".join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.99:level=disabled[a]')
+        chain.append(f'{"".join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,aresample=192000,alimiter=limit=0.85:attack=1:release=60:level=disabled,aresample=48000[a]')
         aud_args = ' '.join(inputs) + f' -filter_complex "{";".join(chain)}" -map 0:v -map "[a]" -c:a aac -b:a 192k -t {dur_v:.3f}'
     vf = f'scale={OW}:{OH}:flags=lanczos+accurate_rnd+full_chroma_int'
     if not A.no_captions:      # captions are mandatory (user rule, 2026-11-21); --no-captions only for tests

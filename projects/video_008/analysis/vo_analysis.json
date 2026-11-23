@@ -1,0 +1,1125 @@
+{
+ "script": "script/script.txt",
+ "audio": "voiceover/e635749c-pot.wav",
+ "duration_s": 47.307,
+ "frames_at_fps": 1419,
+ "fps": 30,
+ "audio_stream": {
+  "codec_name": "pcm_s16le",
+  "sample_rate": "44100",
+  "channels": 1
+ },
+ "loudness": {
+  "integrated_lufs": -16.8,
+  "lra_lu": 2.9,
+  "true_peak_dbtp": 0.1
+ },
+ "asr": {
+  "model": "small.en",
+  "language": "en",
+  "seconds": 15.9,
+  "words": 168
+ },
+ "match_rate": 1.0,
+ "speech_start": 0.0,
+ "speech_end": 46.9,
+ "pauses": [
+  {
+   "start": 8.327,
+   "end": 8.555,
+   "dur": 0.228
+  },
+  {
+   "start": 16.197,
+   "end": 16.43,
+   "dur": 0.233
+  },
+  {
+   "start": 19.391,
+   "end": 19.582,
+   "dur": 0.191
+  },
+  {
+   "start": 22.025,
+   "end": 22.239,
+   "dur": 0.214
+  },
+  {
+   "start": 24.55,
+   "end": 24.745,
+   "dur": 0.195
+  },
+  {
+   "start": 25.495,
+   "end": 25.687,
+   "dur": 0.192
+  },
+  {
+   "start": 28.206,
+   "end": 28.407,
+   "dur": 0.201
+  },
+  {
+   "start": 46.983,
+   "end": 47.307,
+   "dur": 0.324
+  }
+ ],
+ "sentences": [
+  {
+   "i": 1,
+   "text": "After marching his army across a wide river into enemy territory, the general ordered his men to burn every single boat\u2014and smash all their iron cooking pots to pieces.",
+   "start": 0.0,
+   "end": 8.08,
+   "gap_after": 0.48
+  },
+  {
+   "i": 2,
+   "text": "His commanders stared at him in horror.",
+   "start": 8.56,
+   "end": 10.34,
+   "gap_after": 0.3
+  },
+  {
+   "i": 3,
+   "text": "They were outnumbered ten-to-one, deep behind enemy lines, with only three days of food left and zero way to retreat.",
+   "start": 10.64,
+   "end": 16.06,
+   "gap_after": 0.36
+  },
+  {
+   "i": 4,
+   "text": "One officer whispered that the general had gone completely insane.",
+   "start": 16.42,
+   "end": 19.22,
+   "gap_after": 0.34
+  },
+  {
+   "i": 5,
+   "text": "You see, when soldiers know there's a boat waiting behind them, half their brain is always looking over their shoulder for an escape route.",
+   "start": 19.56,
+   "end": 25.42,
+   "gap_after": 0.26
+  },
+  {
+   "i": 6,
+   "text": "The moment a battle gets bloody, they run for the river.",
+   "start": 25.68,
+   "end": 28.14,
+   "gap_after": 0.0
+  },
+  {
+   "i": 7,
+   "text": "By destroying their boats and their kitchens, he gave his men a simple choice: either conquer the enemy camp and eat their food, or starve to death in the dirt.",
+   "start": 28.14,
+   "end": 36.0,
+   "gap_after": 0.32
+  },
+  {
+   "i": 8,
+   "text": "With nowhere left to run, his outnumbered troops charged like cornered wolves.",
+   "start": 36.32,
+   "end": 39.78,
+   "gap_after": 0.3
+  },
+  {
+   "i": 9,
+   "text": "They tore through the enemy's front lines in hours, captured their supplies, and won nine straight battles without losing a single camp.",
+   "start": 40.08,
+   "end": 46.9
+  }
+ ],
+ "words": [
+  {
+   "w": "After",
+   "start": 0.0,
+   "end": 0.26,
+   "matched": true
+  },
+  {
+   "w": "marching",
+   "start": 0.26,
+   "end": 0.54,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 0.54,
+   "end": 0.76,
+   "matched": true
+  },
+  {
+   "w": "army",
+   "start": 0.76,
+   "end": 1.0,
+   "matched": true
+  },
+  {
+   "w": "across",
+   "start": 1.0,
+   "end": 1.28,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 1.28,
+   "end": 1.52,
+   "matched": true
+  },
+  {
+   "w": "wide",
+   "start": 1.52,
+   "end": 1.76,
+   "matched": true
+  },
+  {
+   "w": "river",
+   "start": 1.76,
+   "end": 2.04,
+   "matched": true
+  },
+  {
+   "w": "into",
+   "start": 2.04,
+   "end": 2.22,
+   "matched": true
+  },
+  {
+   "w": "enemy",
+   "start": 2.22,
+   "end": 2.46,
+   "matched": true
+  },
+  {
+   "w": "territory,",
+   "start": 2.46,
+   "end": 3.0,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 3.32,
+   "end": 3.36,
+   "matched": true
+  },
+  {
+   "w": "general",
+   "start": 3.36,
+   "end": 3.52,
+   "matched": true
+  },
+  {
+   "w": "ordered",
+   "start": 3.52,
+   "end": 3.88,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 3.88,
+   "end": 4.04,
+   "matched": true
+  },
+  {
+   "w": "men",
+   "start": 4.04,
+   "end": 4.26,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 4.26,
+   "end": 4.46,
+   "matched": true
+  },
+  {
+   "w": "burn",
+   "start": 4.46,
+   "end": 4.62,
+   "matched": true
+  },
+  {
+   "w": "every",
+   "start": 4.62,
+   "end": 5.04,
+   "matched": true
+  },
+  {
+   "w": "single",
+   "start": 5.04,
+   "end": 5.4,
+   "matched": true
+  },
+  {
+   "w": "boat\u2014and",
+   "start": 5.4,
+   "end": 5.88,
+   "matched": true
+  },
+  {
+   "w": "smash",
+   "start": 5.88,
+   "end": 6.16,
+   "matched": true
+  },
+  {
+   "w": "all",
+   "start": 6.16,
+   "end": 6.48,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 6.48,
+   "end": 6.68,
+   "matched": true
+  },
+  {
+   "w": "iron",
+   "start": 6.68,
+   "end": 6.96,
+   "matched": true
+  },
+  {
+   "w": "cooking",
+   "start": 6.96,
+   "end": 7.26,
+   "matched": true
+  },
+  {
+   "w": "pots",
+   "start": 7.26,
+   "end": 7.58,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 7.58,
+   "end": 7.84,
+   "matched": true
+  },
+  {
+   "w": "pieces.",
+   "start": 7.84,
+   "end": 8.08,
+   "matched": true
+  },
+  {
+   "w": "His",
+   "start": 8.56,
+   "end": 8.66,
+   "matched": true
+  },
+  {
+   "w": "commanders",
+   "start": 8.66,
+   "end": 8.96,
+   "matched": true
+  },
+  {
+   "w": "stared",
+   "start": 8.96,
+   "end": 9.46,
+   "matched": true
+  },
+  {
+   "w": "at",
+   "start": 9.46,
+   "end": 9.64,
+   "matched": true
+  },
+  {
+   "w": "him",
+   "start": 9.64,
+   "end": 9.82,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 9.82,
+   "end": 10.08,
+   "matched": true
+  },
+  {
+   "w": "horror.",
+   "start": 10.08,
+   "end": 10.34,
+   "matched": true
+  },
+  {
+   "w": "They",
+   "start": 10.64,
+   "end": 10.7,
+   "matched": true
+  },
+  {
+   "w": "were",
+   "start": 10.7,
+   "end": 10.84,
+   "matched": true
+  },
+  {
+   "w": "outnumbered",
+   "start": 10.84,
+   "end": 11.28,
+   "matched": true
+  },
+  {
+   "w": "ten-to-one,",
+   "start": 11.28,
+   "end": 12.02,
+   "matched": true
+  },
+  {
+   "w": "deep",
+   "start": 12.28,
+   "end": 12.4,
+   "matched": true
+  },
+  {
+   "w": "behind",
+   "start": 12.4,
+   "end": 12.7,
+   "matched": true
+  },
+  {
+   "w": "enemy",
+   "start": 12.7,
+   "end": 12.94,
+   "matched": true
+  },
+  {
+   "w": "lines,",
+   "start": 12.94,
+   "end": 13.34,
+   "matched": true
+  },
+  {
+   "w": "with",
+   "start": 13.34,
+   "end": 13.54,
+   "matched": true
+  },
+  {
+   "w": "only",
+   "start": 13.54,
+   "end": 13.82,
+   "matched": true
+  },
+  {
+   "w": "three",
+   "start": 13.82,
+   "end": 14.06,
+   "matched": true
+  },
+  {
+   "w": "days",
+   "start": 14.06,
+   "end": 14.3,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 14.3,
+   "end": 14.5,
+   "matched": true
+  },
+  {
+   "w": "food",
+   "start": 14.5,
+   "end": 14.66,
+   "matched": true
+  },
+  {
+   "w": "left",
+   "start": 14.66,
+   "end": 14.92,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 14.92,
+   "end": 15.16,
+   "matched": true
+  },
+  {
+   "w": "zero",
+   "start": 15.16,
+   "end": 15.38,
+   "matched": true
+  },
+  {
+   "w": "way",
+   "start": 15.38,
+   "end": 15.62,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 15.62,
+   "end": 15.72,
+   "matched": true
+  },
+  {
+   "w": "retreat.",
+   "start": 15.72,
+   "end": 16.06,
+   "matched": true
+  },
+  {
+   "w": "One",
+   "start": 16.42,
+   "end": 16.54,
+   "matched": true
+  },
+  {
+   "w": "officer",
+   "start": 16.54,
+   "end": 16.84,
+   "matched": true
+  },
+  {
+   "w": "whispered",
+   "start": 16.84,
+   "end": 17.14,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 17.14,
+   "end": 17.5,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 17.5,
+   "end": 17.66,
+   "matched": true
+  },
+  {
+   "w": "general",
+   "start": 17.66,
+   "end": 17.9,
+   "matched": true
+  },
+  {
+   "w": "had",
+   "start": 17.9,
+   "end": 18.08,
+   "matched": true
+  },
+  {
+   "w": "gone",
+   "start": 18.08,
+   "end": 18.28,
+   "matched": true
+  },
+  {
+   "w": "completely",
+   "start": 18.28,
+   "end": 18.66,
+   "matched": true
+  },
+  {
+   "w": "insane.",
+   "start": 18.66,
+   "end": 19.22,
+   "matched": true
+  },
+  {
+   "w": "You",
+   "start": 19.56,
+   "end": 19.66,
+   "matched": true
+  },
+  {
+   "w": "see,",
+   "start": 19.66,
+   "end": 19.82,
+   "matched": true
+  },
+  {
+   "w": "when",
+   "start": 19.84,
+   "end": 20.0,
+   "matched": true
+  },
+  {
+   "w": "soldiers",
+   "start": 20.0,
+   "end": 20.28,
+   "matched": true
+  },
+  {
+   "w": "know",
+   "start": 20.28,
+   "end": 20.7,
+   "matched": true
+  },
+  {
+   "w": "there's",
+   "start": 20.7,
+   "end": 20.98,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 20.98,
+   "end": 21.1,
+   "matched": true
+  },
+  {
+   "w": "boat",
+   "start": 21.1,
+   "end": 21.24,
+   "matched": true
+  },
+  {
+   "w": "waiting",
+   "start": 21.24,
+   "end": 21.5,
+   "matched": true
+  },
+  {
+   "w": "behind",
+   "start": 21.5,
+   "end": 21.78,
+   "matched": true
+  },
+  {
+   "w": "them,",
+   "start": 21.78,
+   "end": 22.04,
+   "matched": true
+  },
+  {
+   "w": "half",
+   "start": 22.28,
+   "end": 22.42,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 22.42,
+   "end": 22.64,
+   "matched": true
+  },
+  {
+   "w": "brain",
+   "start": 22.64,
+   "end": 22.98,
+   "matched": true
+  },
+  {
+   "w": "is",
+   "start": 22.98,
+   "end": 23.2,
+   "matched": true
+  },
+  {
+   "w": "always",
+   "start": 23.2,
+   "end": 23.46,
+   "matched": true
+  },
+  {
+   "w": "looking",
+   "start": 23.46,
+   "end": 23.72,
+   "matched": true
+  },
+  {
+   "w": "over",
+   "start": 23.72,
+   "end": 23.9,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 23.9,
+   "end": 24.08,
+   "matched": true
+  },
+  {
+   "w": "shoulder",
+   "start": 24.08,
+   "end": 24.36,
+   "matched": true
+  },
+  {
+   "w": "for",
+   "start": 24.36,
+   "end": 24.82,
+   "matched": true
+  },
+  {
+   "w": "an",
+   "start": 24.82,
+   "end": 24.92,
+   "matched": true
+  },
+  {
+   "w": "escape",
+   "start": 24.92,
+   "end": 25.16,
+   "matched": true
+  },
+  {
+   "w": "route.",
+   "start": 25.16,
+   "end": 25.42,
+   "matched": true
+  },
+  {
+   "w": "The",
+   "start": 25.68,
+   "end": 25.76,
+   "matched": true
+  },
+  {
+   "w": "moment",
+   "start": 25.76,
+   "end": 25.96,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 25.96,
+   "end": 26.12,
+   "matched": true
+  },
+  {
+   "w": "battle",
+   "start": 26.12,
+   "end": 26.28,
+   "matched": true
+  },
+  {
+   "w": "gets",
+   "start": 26.28,
+   "end": 26.48,
+   "matched": true
+  },
+  {
+   "w": "bloody,",
+   "start": 26.48,
+   "end": 26.84,
+   "matched": true
+  },
+  {
+   "w": "they",
+   "start": 26.86,
+   "end": 27.16,
+   "matched": true
+  },
+  {
+   "w": "run",
+   "start": 27.16,
+   "end": 27.38,
+   "matched": true
+  },
+  {
+   "w": "for",
+   "start": 27.38,
+   "end": 27.76,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 27.76,
+   "end": 27.88,
+   "matched": true
+  },
+  {
+   "w": "river.",
+   "start": 27.88,
+   "end": 28.14,
+   "matched": true
+  },
+  {
+   "w": "By",
+   "start": 28.14,
+   "end": 28.48,
+   "matched": true
+  },
+  {
+   "w": "destroying",
+   "start": 28.48,
+   "end": 28.84,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 28.84,
+   "end": 29.02,
+   "matched": true
+  },
+  {
+   "w": "boats",
+   "start": 29.02,
+   "end": 29.24,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 29.24,
+   "end": 29.46,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 29.46,
+   "end": 29.58,
+   "matched": true
+  },
+  {
+   "w": "kitchens,",
+   "start": 29.58,
+   "end": 29.9,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 30.26,
+   "end": 30.28,
+   "matched": true
+  },
+  {
+   "w": "gave",
+   "start": 30.28,
+   "end": 30.44,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 30.44,
+   "end": 30.58,
+   "matched": true
+  },
+  {
+   "w": "men",
+   "start": 30.58,
+   "end": 30.76,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 30.76,
+   "end": 31.0,
+   "matched": true
+  },
+  {
+   "w": "simple",
+   "start": 31.0,
+   "end": 31.26,
+   "matched": true
+  },
+  {
+   "w": "choice:",
+   "start": 31.26,
+   "end": 31.62,
+   "matched": true
+  },
+  {
+   "w": "either",
+   "start": 31.98,
+   "end": 32.16,
+   "matched": true
+  },
+  {
+   "w": "conquer",
+   "start": 32.16,
+   "end": 32.5,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 32.5,
+   "end": 32.7,
+   "matched": true
+  },
+  {
+   "w": "enemy",
+   "start": 32.7,
+   "end": 32.86,
+   "matched": true
+  },
+  {
+   "w": "camp",
+   "start": 32.86,
+   "end": 33.24,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 33.24,
+   "end": 33.56,
+   "matched": true
+  },
+  {
+   "w": "eat",
+   "start": 33.56,
+   "end": 33.7,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 33.7,
+   "end": 33.9,
+   "matched": true
+  },
+  {
+   "w": "food,",
+   "start": 33.9,
+   "end": 34.16,
+   "matched": true
+  },
+  {
+   "w": "or",
+   "start": 34.44,
+   "end": 34.5,
+   "matched": true
+  },
+  {
+   "w": "starve",
+   "start": 34.5,
+   "end": 34.84,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 34.84,
+   "end": 35.04,
+   "matched": true
+  },
+  {
+   "w": "death",
+   "start": 35.04,
+   "end": 35.26,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 35.26,
+   "end": 35.6,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 35.6,
+   "end": 35.76,
+   "matched": true
+  },
+  {
+   "w": "dirt.",
+   "start": 35.76,
+   "end": 36.0,
+   "matched": true
+  },
+  {
+   "w": "With",
+   "start": 36.32,
+   "end": 36.46,
+   "matched": true
+  },
+  {
+   "w": "nowhere",
+   "start": 36.46,
+   "end": 36.64,
+   "matched": true
+  },
+  {
+   "w": "left",
+   "start": 36.64,
+   "end": 36.86,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 36.86,
+   "end": 37.06,
+   "matched": true
+  },
+  {
+   "w": "run,",
+   "start": 37.06,
+   "end": 37.26,
+   "matched": true
+  },
+  {
+   "w": "his",
+   "start": 37.52,
+   "end": 37.62,
+   "matched": true
+  },
+  {
+   "w": "outnumbered",
+   "start": 37.62,
+   "end": 38.02,
+   "matched": true
+  },
+  {
+   "w": "troops",
+   "start": 38.02,
+   "end": 38.44,
+   "matched": true
+  },
+  {
+   "w": "charged",
+   "start": 38.44,
+   "end": 38.82,
+   "matched": true
+  },
+  {
+   "w": "like",
+   "start": 38.82,
+   "end": 39.1,
+   "matched": true
+  },
+  {
+   "w": "cornered",
+   "start": 39.1,
+   "end": 39.44,
+   "matched": true
+  },
+  {
+   "w": "wolves.",
+   "start": 39.44,
+   "end": 39.78,
+   "matched": true
+  },
+  {
+   "w": "They",
+   "start": 40.08,
+   "end": 40.22,
+   "matched": true
+  },
+  {
+   "w": "tore",
+   "start": 40.22,
+   "end": 40.42,
+   "matched": true
+  },
+  {
+   "w": "through",
+   "start": 40.42,
+   "end": 40.62,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 40.62,
+   "end": 40.76,
+   "matched": true
+  },
+  {
+   "w": "enemy's",
+   "start": 40.76,
+   "end": 41.14,
+   "matched": true
+  },
+  {
+   "w": "front",
+   "start": 41.14,
+   "end": 41.3,
+   "matched": true
+  },
+  {
+   "w": "lines",
+   "start": 41.3,
+   "end": 41.72,
+   "matched": true
+  },
+  {
+   "w": "in",
+   "start": 41.72,
+   "end": 41.96,
+   "matched": true
+  },
+  {
+   "w": "hours,",
+   "start": 41.96,
+   "end": 42.38,
+   "matched": true
+  },
+  {
+   "w": "captured",
+   "start": 42.8,
+   "end": 43.04,
+   "matched": true
+  },
+  {
+   "w": "their",
+   "start": 43.04,
+   "end": 43.22,
+   "matched": true
+  },
+  {
+   "w": "supplies,",
+   "start": 43.22,
+   "end": 43.68,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 44.04,
+   "end": 44.16,
+   "matched": true
+  },
+  {
+   "w": "won",
+   "start": 44.16,
+   "end": 44.36,
+   "matched": true
+  },
+  {
+   "w": "nine",
+   "start": 44.36,
+   "end": 44.7,
+   "matched": true
+  },
+  {
+   "w": "straight",
+   "start": 44.7,
+   "end": 45.08,
+   "matched": true
+  },
+  {
+   "w": "battles",
+   "start": 45.08,
+   "end": 45.46,
+   "matched": true
+  },
+  {
+   "w": "without",
+   "start": 45.46,
+   "end": 45.72,
+   "matched": true
+  },
+  {
+   "w": "losing",
+   "start": 45.72,
+   "end": 45.98,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 45.98,
+   "end": 46.22,
+   "matched": true
+  },
+  {
+   "w": "single",
+   "start": 46.22,
+   "end": 46.54,
+   "matched": true
+  },
+  {
+   "w": "camp.",
+   "start": 46.54,
+   "end": 46.9,
+   "matched": true
+  }
+ ],
+ "analysis_s": 16.7
+}

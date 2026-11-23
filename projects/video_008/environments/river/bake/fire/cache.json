@@ -1,0 +1,13 @@
+{
+ "bake:indirect": "0ac2d82501e269440e65df210b44328c62dc35f8",
+ "bake:direct": "4e67f7982337dccfab4e05c0ec1f5a243085aba4",
+ "bake:fire_boats__sh": "44553bcad84bb802f9097eb8cc8c5a5eb78a7b2b",
+ "bake:fire_boats__unsh": "b76a47e339539e8d981e9655077634165cd663f9",
+ "bake:fire_camp__sh": "0543b2f5d50637b921c270e5b8d77397f7512cd3",
+ "bake:fire_camp__unsh": "5b9b328a4589392c7ac13cc5c2f7d9b018698751",
+ "bake:ao": "2fd5d5405e84d52b3c38704e29d6dbc7b6b810c1",
+ "pano:probe_beach": "caaefc00ad1208a88501389456f4d094280f4c55",
+ "pano:probe_camp": "dc15b2cc52d2a6fe0c5fe22b48d0a6ec02d32c19",
+ "pano:probe_wreck": "3b5b3cfc0699ae38351ae4b51294d66365165ad9",
+ "visvol": "e57c416dddb47e6ddf9a8d77e26dccf46fc0b0ed"
+}

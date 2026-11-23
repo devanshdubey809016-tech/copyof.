@@ -1,0 +1,131 @@
+{
+ "id": "general",
+ "render": "3d",
+ "height": 1.84,
+ "build": {
+  "shoulders": 1.12,
+  "head": 0.98
+ },
+ "palette": {
+  "skin": [
+   0.84,
+   0.65,
+   0.5
+  ],
+  "skinShade": [
+   0.66,
+   0.48,
+   0.38
+  ]
+ },
+ "hair": {
+  "style": "topknot",
+  "color": [
+   0.05,
+   0.045,
+   0.045
+  ]
+ },
+ "headwear": {
+  "type": "warhelm",
+  "color": [
+   0.3,
+   0.24,
+   0.16
+  ],
+  "shade": [
+   0.5,
+   0.38,
+   0.2
+  ],
+  "plume": [
+   0.66,
+   0.1,
+   0.07
+  ]
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.11,
+  0.09
+ ],
+ "boots": true,
+ "shadowTint": [
+  0.62,
+  0.6,
+  0.72
+ ],
+ "eyes": {
+  "iris": [
+   0.12,
+   0.08,
+   0.06
+  ]
+ },
+ "garment": {
+  "type": "tunic",
+  "color": [
+   0.52,
+   0.1,
+   0.08
+  ],
+  "hem": 0.5,
+  "belt": true,
+  "beltColor": [
+   0.55,
+   0.42,
+   0.18
+  ]
+ },
+ "lamellar": {
+  "color": [
+   0.13,
+   0.12,
+   0.12
+  ],
+  "lace": [
+   0.62,
+   0.12,
+   0.08
+  ],
+  "edge": [
+   0.42,
+   0.34,
+   0.22
+  ],
+  "lo": 0.06,
+  "hi": 0.93
+ },
+ "pauldrons": {},
+ "cape": {
+  "color": [
+   0.58,
+   0.09,
+   0.07
+  ],
+  "length": 1.15
+ },
+ "board": {
+  "label": "sword up",
+  "props": [
+   {
+    "type": "sword",
+    "hand": "R",
+    "t0": -1,
+    "t1": 99,
+    "angle": -60
+   }
+  ],
+  "actions": [
+   {
+    "type": "gesture",
+    "kind": "sword_up",
+    "hand": "R",
+    "t0": -1,
+    "t1": 5
+   }
+  ],
+  "face": "angry"
+ }
+}

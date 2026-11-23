@@ -1,0 +1,41 @@
+{
+ "state": "day",
+ "lm_size": 1024,
+ "mask_size": 2048,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "sun_day"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "sun_day",
+   "type": "SUN",
+   "pos": [
+    0.0,
+    60.0,
+    -0.0
+   ],
+   "dir": [
+    0.8178887963294983,
+    -0.23368245363235474,
+    -0.525785505771637
+   ],
+   "power": 4.400000095367432,
+   "color": [
+    1.0,
+    0.7799999713897705,
+    0.550000011920929
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": [
+    "day"
+   ],
+   "energy_by_state": {},
+   "angle": 0.01745329238474369,
+   "energy": 4.400000095367432,
+   "mask_channel": 0
+  }
+ ]
+}

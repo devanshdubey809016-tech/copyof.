@@ -47,6 +47,12 @@ def new_scene(world_color=(0.02, 0.02, 0.025), world_strength=1.0):
     return sc
 
 
+def world_state(state, color, strength):
+    """Per-lighting-state sky colour/strength (baked GI, direct sky light and probe panoramas of that state). Without it every
+    state uses the new_scene() world (video_006: storm / night / morning on one deck)."""
+    bpy.context.scene['world_' + state] = [float(color[0]), float(color[1]), float(color[2]), float(strength)]
+
+
 def coll(name):
     return bpy.data.collections[name]
 

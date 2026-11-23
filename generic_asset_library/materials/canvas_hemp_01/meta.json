@@ -1,0 +1,27 @@
+{
+ "metallic": 0.0,
+ "tile_m": 1.0,
+ "size": 1024,
+ "tags": [
+  "canvas",
+  "fabric",
+  "tent",
+  "cloth",
+  "hemp",
+  "sail",
+  "ancient"
+ ],
+ "description": "Coarse undyed hemp canvas (tents, sails, sacks), weave and grime",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 7.39,
+  "normal.png": 7.02,
+  "roughness.png": 7.65
+ },
+ "total_s": 22.2
+}

@@ -1,0 +1,28 @@
+{
+ "metallic": 0.0,
+ "tile_m": 3.0,
+ "size": 1024,
+ "tags": [
+  "grass",
+  "dry",
+  "field",
+  "dirt",
+  "ground",
+  "terrain",
+  "outdoor",
+  "meadow"
+ ],
+ "description": "Dry trampled grass over bare earth patches (late summer field)",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 8.78,
+  "normal.png": 7.91,
+  "roughness.png": 8.91
+ },
+ "total_s": 25.7
+}

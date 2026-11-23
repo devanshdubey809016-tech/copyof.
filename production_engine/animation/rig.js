@@ -80,6 +80,12 @@ const G = {
   wave_big: (t) => ({ R: [0.32 + 0.12 * Math.sin(t * 9), 0.32, 0.10], pose: 'open' }),
   write: (t) => ({ L: [-0.06, -0.20, 0.27], R: [0.02 + 0.015 * Math.sin(t * 7), -0.15 + 0.008 * Math.sin(t * 13), 0.29], pose: 'fist' }),
   arms_out: (t) => ({ L: [-0.55, 0.0, 0.12], R: [0.55, 0.0, 0.12], pose: 'open' }),
+  sword_up: (t) => ({ R: [0.16, 0.52, 0.10], pose: 'fist', chestUp: 0.03, headPitch: 0.12 }),   // weapon raised overhead (video_008)
+  cheer: (t) => ({ L: [-0.22, 0.46 + 0.04 * Math.sin(t * 8), 0.08], R: [0.22, 0.48 + 0.04 * Math.sin(t * 8 + 1.5), 0.08], pose: 'fist', chestUp: 0.03, headPitch: 0.15 }),
+  whisper: (t) => ({ R: [0.10, 0.10, 0.17], pose: 'open', headRoll: 0.10 }),
+  two_fingers: (t) => ({ R: [0.30, 0.04, 0.44], pose: 'point', chestUp: 0.02 }),
+  spear_ready: (t) => ({ R: [0.16, -0.18, 0.34], L: [-0.02, -0.12, 0.40], pose: 'fist' }),
+  carry_high: (t) => ({ L: [-0.14, 0.30, 0.12], R: [0.14, 0.30, 0.12], pose: 'grip', chestUp: 0.02 }),
 };
 export const GESTURES = Object.keys(G);
 

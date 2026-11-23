@@ -24,6 +24,9 @@ shots.append(dict(id='pose_run', label='run', camera=dict(keys=[dict(t=0, pos=[0
 for g in ('explain', 'shrug', 'think', 'wave'):
     shots.append(dict(id=f'pose_{g}', label=g, camera=full, characters=[ch(yaw=-70, actions=[dict(type='gesture', kind=g, t0=-1, t1=5)], expr=[dict(t=-1, face='smile')])], frame=9))
 shots.append(dict(id='pose_point', label='point', camera=full, characters=[ch(yaw=-60, actions=[dict(type='point', hand='R', target=[1.5, -1.0, 1.6], t0=-1, t1=5)], expr=[dict(t=-1, face='determined')])], frame=9))
+_bd = json.load(open(os.path.join(P, 'characters', f'{cid}.json'))).get('board')   # optional kit tile: {"props": [...], "actions": [...], "label"}
+if _bd:
+    shots.append(dict(id='pose_kit', label=_bd.get('label', 'kit'), camera=full, characters=[ch(yaw=-60, actions=_bd.get('actions', []), props=_bd.get('props', []), expr=[dict(t=-1, face=_bd.get('face', 'determined'))])], frame=9))
 for s in shots:
     s.update(start=0, end={'pose_walk': 2.4, 'pose_run': 2.8}.get(s['id'], 1.0), env='studio', state='default', grade=dict(exposure=1.0, vignette=0.15))
 json.dump(dict(fps=30, width=720, height=1280, shots=shots), open(os.path.join(ST, 'storyboard', 'shots.json'), 'w'), indent=1)

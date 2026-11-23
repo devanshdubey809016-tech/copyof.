@@ -1,0 +1,11 @@
+{
+ "bake:indirect": "39a23be82f918dd170181c407829ba548f6c1e49",
+ "bake:direct": "0a0be5ba8ad55f9a5f2180fe4d71d788e7bab797",
+ "bake:sun_day__sh": "adebc0632dc3c43d3235911f7fbb592475d0aaff",
+ "bake:sun_day__unsh": "c1a8974422bf9345c396902d01ae5a52ffe1e457",
+ "bake:ao": "a0bb7cb15da036c725823ce6d5e18b079432b6da",
+ "pano:probe_ridge": "63e6694c324619cef312c720aae0c96d90cb2b8e",
+ "pano:probe_gate": "cde3f6d384ac977c20658938cb52a33ed1d95e4b",
+ "pano:probe_depot": "f933b943888deaabef914c95f1d4a09540ac6495",
+ "visvol": "0bdf0a763d8c8c690e6308abd0878251011444ac"
+}

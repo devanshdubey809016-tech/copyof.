@@ -1,0 +1,28 @@
+{
+ "metallic": 0.0,
+ "tile_m": 1.5,
+ "size": 1024,
+ "tags": [
+  "wood",
+  "planks",
+  "weathered",
+  "boat",
+  "hull",
+  "ancient",
+  "rough",
+  "timber"
+ ],
+ "description": "Weathered, tarred timber planks (boats, docks, palisades): grey-brown grain, dark seams",
+ "recipe": "recipe.py",
+ "files": [
+  "albedo.png",
+  "normal.png",
+  "roughness.png"
+ ],
+ "bake_s": {
+  "albedo.png": 11.21,
+  "normal.png": 12.82,
+  "roughness.png": 13.28
+ },
+ "total_s": 37.4
+}

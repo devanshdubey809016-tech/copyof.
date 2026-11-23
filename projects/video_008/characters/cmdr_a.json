@@ -1,0 +1,100 @@
+{
+ "id": "cmdr_a",
+ "render": "3d",
+ "height": 1.72,
+ "build": {
+  "shoulders": 1.04,
+  "head": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.82,
+   0.64,
+   0.5
+  ],
+  "skinShade": [
+   0.66,
+   0.48,
+   0.38
+  ]
+ },
+ "hair": {
+  "style": "topknot",
+  "color": [
+   0.3,
+   0.28,
+   0.27
+  ]
+ },
+ "headwear": {
+  "type": "guan",
+  "color": [
+   0.08,
+   0.07,
+   0.07
+  ],
+  "shade": [
+   0.15,
+   0.13,
+   0.12
+  ]
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.17,
+  0.13
+ ],
+ "boots": true,
+ "shadowTint": [
+  0.62,
+  0.6,
+  0.72
+ ],
+ "eyes": {
+  "iris": [
+   0.12,
+   0.08,
+   0.06
+  ]
+ },
+ "facial_hair": "mustache",
+ "garment": {
+  "type": "tunic",
+  "color": [
+   0.17,
+   0.3,
+   0.22
+  ],
+  "hem": 0.52,
+  "belt": true
+ },
+ "lamellar": {
+  "color": [
+   0.4,
+   0.27,
+   0.15
+  ],
+  "lace": [
+   0.18,
+   0.27,
+   0.48
+  ],
+  "lo": 0.1,
+  "hi": 0.92
+ },
+ "pauldrons": {},
+ "board": {
+  "label": "horror",
+  "props": [],
+  "actions": [
+   {
+    "type": "gesture",
+    "kind": "shrug",
+    "t0": -1,
+    "t1": 5
+   }
+  ],
+  "face": "afraid"
+ }
+}

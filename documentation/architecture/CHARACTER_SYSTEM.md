@@ -6,6 +6,11 @@
 any DYNAMIC object, and cast shadows. Extra optional design keys: `palette.skin` (natural tone, default [0.93,0.76,0.64]), `limbScale` (1.35), `nose` (default true),
 `eyes.iris`, `roughness`, `garmentRough`. Shot grade: `characterAmbient3d` (fill, default 0.22). Hair/helmet/hat parameters follow the 2D tables. Known limits (v1):
 rigid-segment limbs (no skinned cloth), garment is a single lathe (no folds), hands are simple (fist / open / point), speech uses the same mouth open/close values.
+Armour/period kit (video_008): `lamellar: {color, lace, edge, lo, hi, rows, around, metal, rough}` (plate shell over the garment, lo/hi = fraction of
+the torso covered from the hem), `cape: {color, length, width, angle}`, `pauldrons: {}`, `sash: [r,g,b]`, hair `topknot` (+ `tie` colour),
+headwear `warhelm` (`plume`), `headband`, `guan`. 3D props: spear (`tilt`, `side`, `length`, `ji`), torch (`tilt`, `glow`), sword (`angle`), banner
+(`flag`, `w`, `h`), mallet, sack (`lift`), bowl. Gestures: sword_up, cheer, whisper, two_fingers, spear_ready, carry_high. A design may carry
+`board: {label, props, actions, face}` to add a kit tile to its style board.
 
 ## Legacy 2D look (videos 001, 002)
 
