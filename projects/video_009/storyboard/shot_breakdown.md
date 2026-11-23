@@ -6,9 +6,9 @@
 | s02 | 4.22-6.62 | hangar/default | riddled with bullet holes in the wings and tail | high dolly over the starboard wing: holes on the wing top, stabiliser and fin beyond; chief points up from the wing tip | 0.8 |
 | s03 | 6.62-7.64 | hangar/default | and ordered heavy steel armor | low medium: the engineering officer points up at the holes and orders the armour; a mechanic carries a steel plate past | 0.82 |
 | s04 | 7.64-10.08 | hangar/default | welded straight over those exact spots. | low angle under the starboard wing: the welder on a stand runs a bead along the new plate; sparks shower, arc light flickers | 0.18 |
-| s05 | 10.08-13.12 | hangar/default | A quiet mathematician walked into the hangar, looked at the planes, | from beside the nose gear: the quiet mathematician (suit, notebook) walks in through the open doors, stops, looks up at the bomber | 0.8 |
+| s05 | 10.08-13.12 | hangar/default | A quiet mathematician walked into the hangar, looked at the planes, | from beside the nose gear: the quiet mathematician (suit, notebook) walks in through the open doors, stops, looks up at the bomber | 0.36 |
 | s06 | 13.12-15.12 | hangar/default | and told them to rip all the armor off the wings | medium under the starboard wing: he points at the freshly welded plates; the officer and the welder stare | 0.84 |
-| s07 | 15.12-16.74 | hangar/default | and weld it onto the engines instead | he turns and points to the starboard inboard engine; the camera pans with his arm to the clean cowling | 0.84 |
+| s07 | 15.12-16.74 | hangar/default | and weld it onto the engines instead | he turns and points to the starboard inboard engine; the camera pans with his arm to the clean cowling | 0.2 |
 | s08 | 16.74-18.72 | hangar/default | where there wasn't a single bullet hole. | slow push on the pristine starboard inboard cowling and prop: no holes anywhere | 0.82 |
 | s09 | 18.72-20.26 | hangar/default | The generals laughed him out of the room. | office, over the mathematicians shoulder: three generals roar with laughter; he turns and leaves | 0.18 |
 | s10 | 20.26-22.84 | hangar/default | "Are you blind, son? The engines aren't getting hit!" | close on the lead general mocking him, then jabbing a finger toward the hangar: the engines are fine | 0.2 |
@@ -18,5 +18,5 @@
 | s13 | 30.94-34.48 | hangar/default | The reason none of the returning planes had bullet holes in their engines was simple: | the chalkboard: hit dots everywhere except the engines; he circles the empty engines | 0.16 |
 | s14 | 34.48-36.52 | sky/default | every plane hit in the engine exploded | close on a wingman: flak bursts at the starboard inboard engine, then the engine explodes into a fireball and the wing drops | 0.82 |
 | s15 | 36.52-39.16 | sky/default | and crashed into the ocean before it could ever fly back. | seen from the formation: the burning wingman dives, rolling, and smashes into the sea in a tower of spray; smoke drifts | 0.82 |
-| s16 | 39.16-41.58 | hangar/default | Once they armored the empty spots with zero holes, | the wing plates are gone; the welder now armours the engine nacelles while the mathematician and the officer watch | 0.84 |
+| s16 | 39.16-41.58 | hangar/default | Once they armored the empty spots with zero holes, | the wing plates are gone; the welder now armours the engine nacelles while the mathematician and the officer watch | 0.24 |
 | s17 | 41.58-46.60 | airfield/sunset | hundreds of bombers that would have vanished over the sea limped safely back to base. | sunset, beside the runway: battered bombers come in low toward the camera, one trailing smoke, the first touches down; the crew wave; fade out | 0.2 |

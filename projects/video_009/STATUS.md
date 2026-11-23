@@ -8,9 +8,14 @@ Branch `video_009` (kept separate from the other video branches). Follow documen
 - [x] 4 style boards (3D): mathematician, chief, mechanic, welder, general_a/b/c (reports/style_board_*.jpg)
 - [x] 5 environments: hangar (medium bake), airfield (overcast + sunset, medium), sky (draft: nothing lightmapped is visible)
 - [x] 6 major assets: bomber (_shared/bomber.py: holes ray-cast, prop blades / discs), armour plates, chalkboard diagram + circles, props
-- [ ] 7 renders
-- [ ] 8 assembly + QA
-- [ ] 9 reports / docs
+- [x] 7 renders: 1398/1398 frames, SwiftShader (software, CPU, 2 cores), measured per-frame avg 1.9-17.5 s (qa report)
+- [x] 8 assembly + QA: final/final.mp4 1080x1920, 46.6 s, -15.8 LUFS, true peak -1.1 dBTP, music + 38 SFX, captions; qa_video: no problems
+- [x] 9 docs: LESSONS (video_009), decision 0007, SHOT_FORMAT additions
+
+## Known / accepted
+- qa warning s05: mathematician 'penetrates' wall_front — the collider is the box of a wall with a boolean door cut; he walks through the open door (visual check OK).
+- temporal outliers in s07 (fast pan to the engine) and effect-heavy sky shots: intended motion.
+- s09 laugh reads mostly through pose/clap (3D 'laugh' face is subtle at medium distance) — candidate for a stronger 3D laugh expression.
 
 ## Engine changes (this branch)
 Ported from video_006 (ocean/sky/splash, sfx kinds, world_state, --vv-cell, limiter). New: `trail` effect, `light_keys`, `ground_boxes`,

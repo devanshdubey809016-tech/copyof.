@@ -9726,12 +9726,18 @@
     {
      "f": 0,
      "kind": "wind",
-     "gain_db": -18
+     "gain_db": -18,
+     "params": {
+      "d": 4.27
+     }
     },
     {
      "f": 2,
      "kind": "drone",
-     "gain_db": -12
+     "gain_db": -12,
+     "params": {
+      "d": 4.4
+     }
     },
     {
      "f": 40,
@@ -10054,8 +10060,8 @@
        1.5
       ],
       "target": [
-       -12.3,
-       -0.3,
+       -12.75,
+       0.0,
        2.0
       ],
       "fov": 42
@@ -10068,8 +10074,8 @@
        1.55
       ],
       "target": [
-       -12.3,
-       -0.2,
+       -12.75,
+       0.1,
        2.1
       ],
       "fov": 40
@@ -10508,34 +10514,6 @@
      "keys": [
       {
        "t": 0,
-       "pos": [
-        -14.406208038330078,
-        2.4660696983337402,
-        3.1453614234924316
-       ],
-       "rot": [
-        0.0,
-        -0.0,
-        0.0
-       ],
-       "scale": 0.001
-      },
-      {
-       "t": -0.001,
-       "pos": [
-        -14.406208038330078,
-        2.4660696983337402,
-        3.1453614234924316
-       ],
-       "rot": [
-        0.0,
-        -0.0,
-        0.0
-       ],
-       "scale": 0.001
-      },
-      {
-       "t": 0.0,
        "pos": [
         -14.406208038330078,
         2.4660696983337402,
@@ -11250,7 +11228,10 @@
     {
      "f": 3,
      "kind": "weld",
-     "gain_db": -9
+     "gain_db": -9,
+     "params": {
+      "d": 2.39
+     }
     }
    ],
    "caption": {
@@ -11610,7 +11591,7 @@
     }
    ],
    "caption": {
-    "y": 0.8
+    "y": 0.36
    },
    "note": "from beside the nose gear: the quiet mathematician (suit, notebook) walks in through the open doors, stops, looks up at the bomber",
    "light_keys": [
@@ -12350,7 +12331,7 @@
     }
    ],
    "caption": {
-    "y": 0.84
+    "y": 0.2
    },
    "note": "he turns and points to the starboard inboard engine; the camera pans with his arm to the clean cowling",
    "light_keys": [
@@ -13013,7 +12994,10 @@
     {
      "f": 2,
      "kind": "laugh",
-     "gain_db": -12
+     "gain_db": -12,
+     "params": {
+      "d": 1.52
+     }
     },
     {
      "f": 30,
@@ -13957,7 +13941,10 @@
     {
      "f": 0,
      "kind": "wind",
-     "gain_db": -16
+     "gain_db": -16,
+     "params": {
+      "d": 3.11
+     }
     }
    ],
    "caption": {
@@ -40994,7 +40981,10 @@
     {
      "f": 0,
      "kind": "drone",
-     "gain_db": -8
+     "gain_db": -8,
+     "params": {
+      "d": 3.19
+     }
     },
     {
      "f": 4,
@@ -59435,7 +59425,10 @@
     {
      "f": 0,
      "kind": "drone",
-     "gain_db": -7
+     "gain_db": -7,
+     "params": {
+      "d": 2.35
+     }
     }
    ],
    "caption": {
@@ -59775,7 +59768,10 @@
     {
      "f": 66,
      "kind": "chalk",
-     "gain_db": -10
+     "gain_db": -10,
+     "params": {
+      "d": 1.39
+     }
     }
    ],
    "caption": {
@@ -78437,7 +78433,10 @@
     {
      "f": 0,
      "kind": "drone",
-     "gain_db": -9
+     "gain_db": -9,
+     "params": {
+      "d": 2.29
+     }
     },
     {
      "f": 21,
@@ -102672,34 +102671,6 @@
         -0.0,
         0.0
        ],
-       "scale": 0.001
-      },
-      {
-       "t": -0.001,
-       "pos": [
-        0.0,
-        2.0,
-        2.551088809967041
-       ],
-       "rot": [
-        0.0,
-        -0.0,
-        0.0
-       ],
-       "scale": 0.001
-      },
-      {
-       "t": 0.0,
-       "pos": [
-        0.0,
-        2.0,
-        2.551088809967041
-       ],
-       "rot": [
-        0.0,
-        -0.0,
-        0.0
-       ],
        "scale": 1.0
       }
      ]
@@ -102718,6 +102689,25 @@
         0.0,
         -0.0,
         0.0
+       ],
+       "scale": 1.0
+      }
+     ]
+    },
+    {
+     "name": "bomber_prop3",
+     "keys": [
+      {
+       "t": 0,
+       "pos": [
+        -8.300000190734863,
+        -1.23080575466156,
+        3.26190185546875
+       ],
+       "rot": [
+        60.0,
+        -9.0,
+        -90.0
        ],
        "scale": 1.0
       }
@@ -103308,11 +103298,14 @@
     {
      "f": 6,
      "kind": "weld",
-     "gain_db": -9
+     "gain_db": -9,
+     "params": {
+      "d": 2.27
+     }
     }
    ],
    "caption": {
-    "y": 0.84
+    "y": 0.24
    },
    "note": "the wing plates are gone; the welder now armours the engine nacelles while the mathematician and the officer watch",
    "light_keys": [
@@ -136005,7 +135998,10 @@
     {
      "f": 0,
      "kind": "drone",
-     "gain_db": -6
+     "gain_db": -6,
+     "params": {
+      "d": 5.27
+     }
     },
     {
      "f": 102,
@@ -136015,7 +136011,10 @@
     {
      "f": 40,
      "kind": "cheer",
-     "gain_db": -16
+     "gain_db": -16,
+     "params": {
+      "d": 3.74
+     }
     }
    ],
    "caption": {

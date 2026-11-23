@@ -75,6 +75,9 @@ def shot(id, start, end, env, words, camera, chars=(), objects=(), effects=(), g
     if lights_off: s['lights_off'] = lights_off
     if light_keys: s['light_keys'] = light_keys
     if ground_boxes: s['ground_boxes'] = ground_boxes
+    dur = end - start; LONG = ('weld', 'drone', 'wind', 'laugh', 'chalk', 'cheer')
+    for e in s['sfx']:      # long effects end with their shot (no spill into the next one)
+        if e['kind'] in LONG and 'params' not in e: e['params'] = dict(d=round(max(0.4, dur - e['f'] / FPS + (0.25 if e['kind'] == 'drone' else 0.05)), 2))
     SH.append(s); return s
 
 
@@ -96,7 +99,7 @@ SKY_FOG = dict(color=[0.66, 0.73, 0.80], density=0.00035)
 WELD_W = np.array(HM['weld_w']); WELD_WN = np.array(HM['weld_w_n']); STAND = HM['stand_w']; WELD_E = np.array(HM['weld_e'])
 PLATES_W = [p['name'] for p in HM['plates_w']]; PLATES_E = HM['plates_e']
 ENG_SI = np.array(HM['eng_front'][2])          # starboard inboard cowl front (world)
-def hangar_objs(wing_plates=True, eng_plates=0, circles=None, plate_w0_from=None, plate_e0_from=None):
+def hangar_objs(wing_plates=True, eng_plates=0, circles=None, plate_w0_from=None, plate_e0_from=None, prop_turn=None):
     """armour plates + board overlay: wing plates shown / hidden; eng_plates = how many engine plates; circles = time the chalk circles appear."""
     rest = REST('hangar'); out = []
     def k(n, t, s): r = rest[n]; return dict(t=t, pos=r['loc'], rot=r['rot_deg'], scale=s)
@@ -106,6 +109,10 @@ def hangar_objs(wing_plates=True, eng_plates=0, circles=None, plate_w0_from=None
     for i, n in enumerate(PLATES_E):
         if i == 0 and plate_e0_from is not None: out.append(dict(name=n, keys=[k(n, 0, 0.001), k(n, plate_e0_from - 0.001, 0.001), k(n, plate_e0_from, 1.0)]))
         else: out.append(dict(name=n, keys=[k(n, 0, 1.0 if i < eng_plates else 0.001)]))
+    if prop_turn:      # {prop index: extra degrees about its shaft} (keep a blade out of a face)
+        for i, deg in prop_turn.items():
+            r = rest[f'bomber_prop{i}']; e = r['rot_deg']; Rr = Rz(e[2]) @ Ry(e[1]) @ Rx(e[0]) @ Rx(deg)
+            out.append(dict(name=f'bomber_prop{i}', keys=[dict(t=0, pos=r['loc'], rot=[round(v, 3) for v in eul(Rr)], scale=1.0)]))
     n = 'board_circles'
     out.append(dict(name=n, keys=[k(n, 0, 0.001)] + ([k(n, circles - 0.001, 0.001), k(n, circles, 1.0)] if circles is not None else [])))
     return out
@@ -160,7 +167,7 @@ shot('s02', B0, B1, 'hangar', 'riddled with bullet holes in the wings and tail',
 # ------------------------------------------------------------------ s03 hangar: chief orders armour; mechanic carries a steel plate in
 C0 = B1; C1 = W_('welded') - 0.1
 shot('s03', C0, C1, 'hangar', 'and ordered heavy steel armor',
-     cam((0, (-15.6, -2.9, 1.5), (-12.3, -0.3, 2.0), 42), (C1 - C0, (-15.4, -2.6, 1.55), (-12.3, -0.2, 2.1), 40)),
+     cam((0, (-15.6, -2.9, 1.5), (-12.75, 0.0, 2.0), 42), (C1 - C0, (-15.4, -2.6, 1.55), (-12.75, 0.1, 2.1), 40)),
      chars=[ch('chief', [dict(t=0, pos=[-12.9, -0.4], yaw=125)], actions=[dict(type='point', hand='R', target=R3(WELD_W), t0=0.15, t1=99), dict(type='look', target='camera', t0=0, t1=0.5), dict(type='look', target=R3(WELD_W), t0=0.5, t1=99)],
                props=[dict(type='paper', hand='L', t0=-1, t1=99)], expr=[dict(t=0, face='determined')], talk=[[0.1, 1.2]]),
             ch('mechanic', [dict(t=-0.6, pos=[-11.2, 2.6]), dict(t=1.4, pos=[-13.2, 2.4], yaw=160)], preroll=True, props=[dict(type='box', hand='R', t0=-1, t1=99, w=0.9, h=0.5, color=[0.25, 0.26, 0.27])],
@@ -178,7 +185,7 @@ shot('s04', D0, D1, 'hangar', 'welded straight over those exact spots.',
                                                                         dict(type='reach', hand='L', target=R3(WELD_W + [0.0, -0.34, -0.03]), t0=-1, t1=99, pose='open'),
                                                                         dict(type='look', target=R3(TIP), t0=-1, t1=99)],
                props=[dict(type='torch', hand='R', t0=-1, t1=99, arc=[0.12, 99])], expr=[dict(t=0, face='focused')], blink=False)],
-     objects=hangar_objs(wing_plates=True, plate_w0_from=0.0), effects=weld_fx(TIP, 0.12, D1 - D0, WELD_WN, seed=5),
+     objects=hangar_objs(wing_plates=True), effects=weld_fx(TIP, 0.12, D1 - D0, WELD_WN, seed=5),
      light_keys=[flicker('weld_arc_w', 0.12, 99, k=0.08), dict(name='weld_arc_e', keys=[[0, 0]])], ground_boxes=[[SX - 0.72, SX + 0.72, SY - 0.52, SY + 0.52, DECK]],
      grade=dict(exposure=0.8), caption=0.18, sfx=[dict(f=3, kind='weld', gain_db=-9)],
      note='low angle under the starboard wing: the welder on a stand runs a bead along the new plate; sparks shower, arc light flickers')
@@ -190,7 +197,7 @@ shot('s05', E0, E1, 'hangar', 'A quiet mathematician walked into the hangar, loo
      chars=[ch('mathematician', [dict(t=-0.8, pos=[-0.2, -19.2]), dict(t=2.0, pos=[-1.5, -15.2], yaw=105, stop=True)], preroll=True,
                actions=[dict(type='look', target=[0.0, -9.5, 4.3], t0=1.6, t1=2.6, ease_in=0.4), dict(type='look', target=R3(ENG_SI), t0=2.5, t1=99, ease_in=0.4)],
                props=[dict(type='book', hand='L', t0=-1, t1=99, color=[0.12, 0.12, 0.14])], expr=[dict(t=0, face='neutral'), dict(t=1.9, face='thinking')])],
-     objects=hangar_objs(wing_plates=True), light_keys=ARC_OFF, caption=0.8, sfx=[dict(f=4, kind='footstep', gain_db=-16), dict(f=22, kind='footstep', gain_db=-17), dict(f=40, kind='footstep', gain_db=-18), dict(f=57, kind='footstep', gain_db=-19)],
+     objects=hangar_objs(wing_plates=True), light_keys=ARC_OFF, caption=0.36, sfx=[dict(f=4, kind='footstep', gain_db=-16), dict(f=22, kind='footstep', gain_db=-17), dict(f=40, kind='footstep', gain_db=-18), dict(f=57, kind='footstep', gain_db=-19)],
      note='from beside the nose gear: the quiet mathematician (suit, notebook) walks in through the open doors, stops, looks up at the bomber')
 
 # ------------------------------------------------------------------ s06 hangar: "rip all the armour off the wings" (he points at the wing plates)
@@ -215,7 +222,7 @@ shot('s07', G0, G1, 'hangar', 'and weld it onto the engines instead',
                                                                         dict(type='look', target=R3(ENG_SI), t0=0.1, t1=99)],
                expr=[dict(t=0, face='determined')], talk=[[0.0, 1.0]], props=[dict(type='book', hand='L', t0=-1, t1=99, color=[0.12, 0.12, 0.14])]),
             ch('chief', [dict(t=0, pos=[-9.6, 0.4], yaw=160)], actions=[dict(type='look', target=R3(ENG_SI), t0=0.4, t1=99)], expr=[dict(t=0, face='surprised')])],
-     objects=hangar_objs(wing_plates=True), light_keys=ARC_OFF, caption=0.84, sfx=[dict(f=8, kind='whoosh', gain_db=-22)],
+     objects=hangar_objs(wing_plates=True), light_keys=ARC_OFF, caption=0.2, sfx=[dict(f=8, kind='whoosh', gain_db=-22)],
      note='he turns and points to the starboard inboard engine; the camera pans with his arm to the clean cowling')
 
 # ------------------------------------------------------------------ s08 hangar: the clean engine - not a single hole (push in)
@@ -414,9 +421,9 @@ shot('s16', S0, S1, 'hangar', 'Once they armored the empty spots with zero holes
                expr=[dict(t=0, face='neutral'), dict(t=1.4, face='smile')], props=[dict(type='book', hand='L', t0=-1, t1=99, color=[0.12, 0.12, 0.14])]),
             ch('chief', [dict(t=0, pos=[-2.5, -0.95], yaw=180)], actions=[dict(type='look', target=R3(TIPE), t0=0, t1=99), dict(type='gesture', kind='hips', hand='both', t0=0, t1=99)],
                expr=[dict(t=0, face='thinking')])],
-     objects=hangar_objs(wing_plates=False, eng_plates=2, plate_e0_from=0.0), effects=weld_fx(TIPE, 0.2, S1 - S0, (1, 0, 0), seed=40),
+     objects=hangar_objs(wing_plates=False, eng_plates=2, prop_turn={3: 60}), effects=weld_fx(TIPE, 0.2, S1 - S0, (1, 0, 0), seed=40),
      light_keys=[dict(name='weld_arc_w', keys=[[0, 0]]), flicker('weld_arc_e', 0.2, 99, k=0.12)], ground_boxes=[[DX - 0.72, DX + 0.72, DY - 0.52, DY + 0.52, 0.775]],
-     grade=dict(exposure=0.82), caption=0.84, sfx=[dict(f=6, kind='weld', gain_db=-9)],
+     grade=dict(exposure=0.82), caption=0.24, sfx=[dict(f=6, kind='weld', gain_db=-9)],
      note='the wing plates are gone; the welder now armours the engine nacelles while the mathematician and the officer watch')
 
 # ------------------------------------------------------------------ s17 airfield (sunset): hundreds come home - bombers land, crew wave

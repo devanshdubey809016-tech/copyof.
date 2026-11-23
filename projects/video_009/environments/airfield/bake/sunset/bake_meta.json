@@ -1,6 +1,6 @@
 {
  "state": "sunset",
- "lm_size": 512,
+ "lm_size": 1024,
  "mask_size": 1024,
  "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
  "mask_channels": {

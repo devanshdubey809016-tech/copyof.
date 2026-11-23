@@ -1,0 +1,132 @@
+{
+ "shots": [
+  {
+   "id": "s01",
+   "frames": 127,
+   "tail": 0,
+   "start_frame": 0
+  },
+  {
+   "id": "s02",
+   "frames": 72,
+   "tail": 0,
+   "start_frame": 127
+  },
+  {
+   "id": "s03",
+   "frames": 31,
+   "tail": 0,
+   "start_frame": 199
+  },
+  {
+   "id": "s04",
+   "frames": 73,
+   "tail": 0,
+   "start_frame": 230
+  },
+  {
+   "id": "s05",
+   "frames": 91,
+   "tail": 0,
+   "start_frame": 303
+  },
+  {
+   "id": "s06",
+   "frames": 60,
+   "tail": 0,
+   "start_frame": 394
+  },
+  {
+   "id": "s07",
+   "frames": 49,
+   "tail": 0,
+   "start_frame": 454
+  },
+  {
+   "id": "s08",
+   "frames": 59,
+   "tail": 0,
+   "start_frame": 503
+  },
+  {
+   "id": "s09",
+   "frames": 46,
+   "tail": 0,
+   "start_frame": 562
+  },
+  {
+   "id": "s10",
+   "frames": 77,
+   "tail": 0,
+   "start_frame": 608
+  },
+  {
+   "id": "s11",
+   "frames": 92,
+   "tail": 0,
+   "start_frame": 685
+  },
+  {
+   "id": "s12",
+   "frames": 88,
+   "tail": 0,
+   "start_frame": 777
+  },
+  {
+   "id": "s12b",
+   "frames": 63,
+   "tail": 0,
+   "start_frame": 865
+  },
+  {
+   "id": "s13",
+   "frames": 106,
+   "tail": 0,
+   "start_frame": 928
+  },
+  {
+   "id": "s14",
+   "frames": 61,
+   "tail": 0,
+   "start_frame": 1034
+  },
+  {
+   "id": "s15",
+   "frames": 79,
+   "tail": 0,
+   "start_frame": 1095
+  },
+  {
+   "id": "s16",
+   "frames": 73,
+   "tail": 0,
+   "start_frame": 1174
+  },
+  {
+   "id": "s17",
+   "frames": 151,
+   "tail": 0,
+   "start_frame": 1247
+  }
+ ],
+ "problems": [],
+ "sequence_frames": 1398,
+ "sequence_s": 0.56,
+ "voiceover_s": 46.016984,
+ "video_s": 46.6,
+ "av_diff_frames": 17.49,
+ "sfx_count": 38,
+ "encode": {
+  "stage": "upscale_encode",
+  "exit": 0,
+  "wall_s": 65.9,
+  "cpu_seconds": 121.68,
+  "avg_cpu_util_pct": 92.3,
+  "peak_rss_mb": 401.1,
+  "peak_pss_mb": 396.6,
+  "peak_system_delta_mb": 340.9,
+  "cores": 2
+ },
+ "output": "final/final.mp4",
+ "output_mb": 64.58
+}

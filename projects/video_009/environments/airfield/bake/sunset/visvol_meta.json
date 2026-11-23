@@ -10,7 +10,7 @@
   -0.2
  ],
  "cell": 1.0,
- "rays": 6,
+ "rays": 8,
  "channels": {
   "0": "sun_sunset"
  },
