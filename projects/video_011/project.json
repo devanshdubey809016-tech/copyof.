@@ -1,0 +1,15 @@
+{
+ "id": "video_011",
+ "title": "Mozart Outside the Convenience Store",
+ "created": "2026-11-24",
+ "engine_commit": "1f26741",
+ "fps": 30,
+ "render": [
+  720,
+  1280
+ ],
+ "output": [
+  1080,
+  1920
+ ]
+}

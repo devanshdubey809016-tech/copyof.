@@ -1,0 +1,1067 @@
+{
+ "script": "script/script.txt",
+ "audio": "voiceover/classic_music_voiceover.wav",
+ "duration_s": 48.501,
+ "frames_at_fps": 1455,
+ "fps": 30,
+ "audio_stream": {
+  "codec_name": "pcm_s16le",
+  "sample_rate": "44100",
+  "channels": 1
+ },
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "lra_lu": 1.9,
+  "true_peak_dbtp": 3.7
+ },
+ "asr": {
+  "model": "sherpa-zipformer-en-2023-06-26(offline)",
+  "language": "en",
+  "seconds": 0.0,
+  "words": 164
+ },
+ "match_rate": 1.0,
+ "speech_start": 0.39,
+ "speech_end": 48.501,
+ "pauses": [
+  {
+   "start": 6.631,
+   "end": 6.824,
+   "dur": 0.192
+  },
+  {
+   "start": 15.828,
+   "end": 16.012,
+   "dur": 0.184
+  },
+  {
+   "start": 20.887,
+   "end": 21.086,
+   "dur": 0.199
+  },
+  {
+   "start": 24.416,
+   "end": 24.598,
+   "dur": 0.182
+  },
+  {
+   "start": 48.108,
+   "end": 48.501,
+   "dur": 0.394
+  }
+ ],
+ "sentences": [
+  {
+   "i": 1,
+   "text": "Every single night, dozens of teenagers loitered outside a convenience store, scaring away paying customers\u2014and instead of hiring security guards, the owner mounted speakers over the door and blasted Mozart at full volume.",
+   "start": 0.39,
+   "end": 10.4,
+   "gap_after": 0.075
+  },
+  {
+   "i": 2,
+   "text": "His night manager thought he'd finally snapped.",
+   "start": 10.475,
+   "end": 12.87,
+   "gap_after": 0.1
+  },
+  {
+   "i": 3,
+   "text": "\"Great, now the kids will stay and we'll drive away the three customers we have left!\"",
+   "start": 12.97,
+   "end": 15.815,
+   "gap_after": 0.195
+  },
+  {
+   "i": 4,
+   "text": "You see, the owner didn't want a fight, and calling the police every night only made the teens come back with spray paint.",
+   "start": 16.01,
+   "end": 20.88,
+   "gap_after": 0.21
+  },
+  {
+   "i": 5,
+   "text": "So he used a weird psychological trick discovered by transit stations.",
+   "start": 21.09,
+   "end": 24.415,
+   "gap_after": 0.18
+  },
+  {
+   "i": 6,
+   "text": "Brain scans show that complex classical music forces a restless teenage brain to actively process unfamiliar patterns\u2014triggering mild subconscious irritation and making them feel completely out of place, while older shoppers find it relaxing.",
+   "start": 24.595,
+   "end": 37.205,
+   "gap_after": 0.175
+  },
+  {
+   "i": 7,
+   "text": "Within twenty minutes of the first violin solo, the entire crowd outside looked uncomfortable and wandered down the street.",
+   "start": 37.38,
+   "end": 43.29,
+   "gap_after": 0.085
+  },
+  {
+   "i": 8,
+   "text": "By night two, the sidewalk was completely empty\u2014and sales jumped thirty percent without a single argument.",
+   "start": 43.375,
+   "end": 48.501
+  }
+ ],
+ "words": [
+  {
+   "w": "Every",
+   "start": 0.39,
+   "end": 0.48,
+   "matched": true
+  },
+  {
+   "w": "single",
+   "start": 0.48,
+   "end": 1.07,
+   "matched": true
+  },
+  {
+   "w": "night,",
+   "start": 1.07,
+   "end": 1.12,
+   "matched": true
+  },
+  {
+   "w": "dozens",
+   "start": 1.09,
+   "end": 1.54,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 1.54,
+   "end": 1.86,
+   "matched": true
+  },
+  {
+   "w": "teenagers",
+   "start": 1.86,
+   "end": 2.48,
+   "matched": true
+  },
+  {
+   "w": "loitered",
+   "start": 2.48,
+   "end": 2.74,
+   "matched": true
+  },
+  {
+   "w": "outside",
+   "start": 2.74,
+   "end": 2.79,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 2.74,
+   "end": 3.28,
+   "matched": true
+  },
+  {
+   "w": "convenience",
+   "start": 3.28,
+   "end": 3.65,
+   "matched": true
+  },
+  {
+   "w": "store,",
+   "start": 3.65,
+   "end": 3.7,
+   "matched": true
+  },
+  {
+   "w": "scaring",
+   "start": 3.65,
+   "end": 4.13,
+   "matched": true
+  },
+  {
+   "w": "away",
+   "start": 4.13,
+   "end": 4.47,
+   "matched": true
+  },
+  {
+   "w": "paying",
+   "start": 4.47,
+   "end": 4.71,
+   "matched": true
+  },
+  {
+   "w": "customers\u2014and",
+   "start": 4.71,
+   "end": 5.35,
+   "matched": true
+  },
+  {
+   "w": "instead",
+   "start": 5.35,
+   "end": 5.57,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 5.57,
+   "end": 5.99,
+   "matched": true
+  },
+  {
+   "w": "hiring",
+   "start": 5.99,
+   "end": 6.04,
+   "matched": true
+  },
+  {
+   "w": "security",
+   "start": 5.99,
+   "end": 6.71,
+   "matched": true
+  },
+  {
+   "w": "guards,",
+   "start": 6.71,
+   "end": 6.78,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 6.78,
+   "end": 7.15,
+   "matched": true
+  },
+  {
+   "w": "owner",
+   "start": 7.15,
+   "end": 7.56,
+   "matched": true
+  },
+  {
+   "w": "mounted",
+   "start": 7.56,
+   "end": 7.61,
+   "matched": true
+  },
+  {
+   "w": "speakers",
+   "start": 7.56,
+   "end": 8.29,
+   "matched": true
+  },
+  {
+   "w": "over",
+   "start": 8.29,
+   "end": 8.34,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 8.29,
+   "end": 8.67,
+   "matched": true
+  },
+  {
+   "w": "door",
+   "start": 8.67,
+   "end": 8.72,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 8.67,
+   "end": 8.91,
+   "matched": true
+  },
+  {
+   "w": "blasted",
+   "start": 8.91,
+   "end": 9.24,
+   "matched": true
+  },
+  {
+   "w": "Mozart",
+   "start": 9.24,
+   "end": 9.63,
+   "matched": true
+  },
+  {
+   "w": "at",
+   "start": 9.63,
+   "end": 9.93,
+   "matched": true
+  },
+  {
+   "w": "full",
+   "start": 9.93,
+   "end": 10.38,
+   "matched": true
+  },
+  {
+   "w": "volume.",
+   "start": 10.38,
+   "end": 10.4,
+   "matched": true
+  },
+  {
+   "w": "His",
+   "start": 10.475,
+   "end": 10.85,
+   "matched": true
+  },
+  {
+   "w": "night",
+   "start": 10.8,
+   "end": 11.25,
+   "matched": true
+  },
+  {
+   "w": "manager",
+   "start": 11.25,
+   "end": 11.72,
+   "matched": true
+  },
+  {
+   "w": "thought",
+   "start": 11.72,
+   "end": 11.77,
+   "matched": true
+  },
+  {
+   "w": "he'd",
+   "start": 11.72,
+   "end": 12.2,
+   "matched": true
+  },
+  {
+   "w": "finally",
+   "start": 12.2,
+   "end": 12.46,
+   "matched": true
+  },
+  {
+   "w": "snapped.",
+   "start": 12.46,
+   "end": 12.87,
+   "matched": true
+  },
+  {
+   "w": "\"Great,",
+   "start": 12.97,
+   "end": 12.98,
+   "matched": true
+  },
+  {
+   "w": "now",
+   "start": 12.93,
+   "end": 13.13,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 13.13,
+   "end": 13.51,
+   "matched": true
+  },
+  {
+   "w": "kids",
+   "start": 13.51,
+   "end": 13.675,
+   "matched": true
+  },
+  {
+   "w": "will",
+   "start": 13.675,
+   "end": 13.84,
+   "matched": true
+  },
+  {
+   "w": "stay",
+   "start": 13.84,
+   "end": 13.89,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 13.88,
+   "end": 14.11,
+   "matched": true
+  },
+  {
+   "w": "we'll",
+   "start": 14.11,
+   "end": 14.55,
+   "matched": true
+  },
+  {
+   "w": "drive",
+   "start": 14.55,
+   "end": 14.76,
+   "matched": true
+  },
+  {
+   "w": "away",
+   "start": 14.76,
+   "end": 14.81,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 14.77,
+   "end": 14.82,
+   "matched": true
+  },
+  {
+   "w": "three",
+   "start": 14.77,
+   "end": 14.98,
+   "matched": true
+  },
+  {
+   "w": "customers",
+   "start": 14.98,
+   "end": 15.44,
+   "matched": true
+  },
+  {
+   "w": "we",
+   "start": 15.44,
+   "end": 15.74,
+   "matched": true
+  },
+  {
+   "w": "have",
+   "start": 15.74,
+   "end": 15.97,
+   "matched": true
+  },
+  {
+   "w": "left!\"",
+   "start": 15.97,
+   "end": 15.815,
+   "matched": true
+  },
+  {
+   "w": "You",
+   "start": 16.01,
+   "end": 16.11,
+   "matched": true
+  },
+  {
+   "w": "see,",
+   "start": 16.11,
+   "end": 16.67,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 16.67,
+   "end": 16.77,
+   "matched": true
+  },
+  {
+   "w": "owner",
+   "start": 16.77,
+   "end": 17.12,
+   "matched": true
+  },
+  {
+   "w": "didn't",
+   "start": 17.12,
+   "end": 17.42,
+   "matched": true
+  },
+  {
+   "w": "want",
+   "start": 17.42,
+   "end": 17.47,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 17.44,
+   "end": 17.66,
+   "matched": true
+  },
+  {
+   "w": "fight,",
+   "start": 17.66,
+   "end": 17.72,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 17.72,
+   "end": 17.77,
+   "matched": true
+  },
+  {
+   "w": "calling",
+   "start": 17.72,
+   "end": 18.08,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 18.08,
+   "end": 18.36,
+   "matched": true
+  },
+  {
+   "w": "police",
+   "start": 18.36,
+   "end": 18.86,
+   "matched": true
+  },
+  {
+   "w": "every",
+   "start": 18.86,
+   "end": 18.91,
+   "matched": true
+  },
+  {
+   "w": "night",
+   "start": 18.86,
+   "end": 19.22,
+   "matched": true
+  },
+  {
+   "w": "only",
+   "start": 19.22,
+   "end": 19.36,
+   "matched": true
+  },
+  {
+   "w": "made",
+   "start": 19.36,
+   "end": 19.41,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 19.36,
+   "end": 19.76,
+   "matched": true
+  },
+  {
+   "w": "teens",
+   "start": 19.76,
+   "end": 20.17,
+   "matched": true
+  },
+  {
+   "w": "come",
+   "start": 20.17,
+   "end": 20.22,
+   "matched": true
+  },
+  {
+   "w": "back",
+   "start": 20.17,
+   "end": 20.4,
+   "matched": true
+  },
+  {
+   "w": "with",
+   "start": 20.4,
+   "end": 20.45,
+   "matched": true
+  },
+  {
+   "w": "spray",
+   "start": 20.4,
+   "end": 21.05,
+   "matched": true
+  },
+  {
+   "w": "paint.",
+   "start": 21.05,
+   "end": 20.88,
+   "matched": true
+  },
+  {
+   "w": "So",
+   "start": 21.09,
+   "end": 21.54,
+   "matched": true
+  },
+  {
+   "w": "he",
+   "start": 21.54,
+   "end": 21.59,
+   "matched": true
+  },
+  {
+   "w": "used",
+   "start": 21.54,
+   "end": 21.95,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 21.95,
+   "end": 22.17,
+   "matched": true
+  },
+  {
+   "w": "weird",
+   "start": 22.17,
+   "end": 22.22,
+   "matched": true
+  },
+  {
+   "w": "psychological",
+   "start": 22.17,
+   "end": 22.94,
+   "matched": true
+  },
+  {
+   "w": "trick",
+   "start": 22.94,
+   "end": 23.12,
+   "matched": true
+  },
+  {
+   "w": "discovered",
+   "start": 23.12,
+   "end": 23.5,
+   "matched": true
+  },
+  {
+   "w": "by",
+   "start": 23.5,
+   "end": 23.94,
+   "matched": true
+  },
+  {
+   "w": "transit",
+   "start": 23.94,
+   "end": 24.42,
+   "matched": true
+  },
+  {
+   "w": "stations.",
+   "start": 24.42,
+   "end": 24.415,
+   "matched": true
+  },
+  {
+   "w": "Brain",
+   "start": 24.595,
+   "end": 25.08,
+   "matched": true
+  },
+  {
+   "w": "scans",
+   "start": 25.08,
+   "end": 25.59,
+   "matched": true
+  },
+  {
+   "w": "show",
+   "start": 25.59,
+   "end": 25.64,
+   "matched": true
+  },
+  {
+   "w": "that",
+   "start": 25.59,
+   "end": 25.87,
+   "matched": true
+  },
+  {
+   "w": "complex",
+   "start": 25.87,
+   "end": 26.13,
+   "matched": true
+  },
+  {
+   "w": "classical",
+   "start": 26.13,
+   "end": 26.93,
+   "matched": true
+  },
+  {
+   "w": "music",
+   "start": 26.93,
+   "end": 27.2,
+   "matched": true
+  },
+  {
+   "w": "forces",
+   "start": 27.2,
+   "end": 27.82,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 27.82,
+   "end": 27.87,
+   "matched": true
+  },
+  {
+   "w": "restless",
+   "start": 27.84,
+   "end": 28.19,
+   "matched": true
+  },
+  {
+   "w": "teenage",
+   "start": 28.19,
+   "end": 28.69,
+   "matched": true
+  },
+  {
+   "w": "brain",
+   "start": 28.69,
+   "end": 28.74,
+   "matched": true
+  },
+  {
+   "w": "to",
+   "start": 28.69,
+   "end": 29.21,
+   "matched": true
+  },
+  {
+   "w": "actively",
+   "start": 29.21,
+   "end": 29.53,
+   "matched": true
+  },
+  {
+   "w": "process",
+   "start": 29.53,
+   "end": 30.01,
+   "matched": true
+  },
+  {
+   "w": "unfamiliar",
+   "start": 30.01,
+   "end": 30.93,
+   "matched": true
+  },
+  {
+   "w": "patterns\u2014triggering",
+   "start": 30.93,
+   "end": 31.86,
+   "matched": true
+  },
+  {
+   "w": "mild",
+   "start": 31.86,
+   "end": 32.04,
+   "matched": true
+  },
+  {
+   "w": "subconscious",
+   "start": 32.04,
+   "end": 32.7,
+   "matched": true
+  },
+  {
+   "w": "irritation",
+   "start": 32.7,
+   "end": 33.29,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 33.29,
+   "end": 33.57,
+   "matched": true
+  },
+  {
+   "w": "making",
+   "start": 33.57,
+   "end": 34.09,
+   "matched": true
+  },
+  {
+   "w": "them",
+   "start": 34.09,
+   "end": 34.14,
+   "matched": true
+  },
+  {
+   "w": "feel",
+   "start": 34.09,
+   "end": 34.26,
+   "matched": true
+  },
+  {
+   "w": "completely",
+   "start": 34.26,
+   "end": 34.79,
+   "matched": true
+  },
+  {
+   "w": "out",
+   "start": 34.79,
+   "end": 35.26,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 35.26,
+   "end": 35.31,
+   "matched": true
+  },
+  {
+   "w": "place,",
+   "start": 35.3,
+   "end": 35.35,
+   "matched": true
+  },
+  {
+   "w": "while",
+   "start": 35.3,
+   "end": 35.56,
+   "matched": true
+  },
+  {
+   "w": "older",
+   "start": 35.56,
+   "end": 36.14,
+   "matched": true
+  },
+  {
+   "w": "shoppers",
+   "start": 36.14,
+   "end": 36.5,
+   "matched": true
+  },
+  {
+   "w": "find",
+   "start": 36.5,
+   "end": 37.02,
+   "matched": true
+  },
+  {
+   "w": "it",
+   "start": 37.02,
+   "end": 37.22,
+   "matched": true
+  },
+  {
+   "w": "relaxing.",
+   "start": 37.22,
+   "end": 37.205,
+   "matched": true
+  },
+  {
+   "w": "Within",
+   "start": 37.38,
+   "end": 37.78,
+   "matched": true
+  },
+  {
+   "w": "twenty",
+   "start": 37.78,
+   "end": 38.21,
+   "matched": true
+  },
+  {
+   "w": "minutes",
+   "start": 38.21,
+   "end": 38.74,
+   "matched": true
+  },
+  {
+   "w": "of",
+   "start": 38.74,
+   "end": 38.79,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 38.74,
+   "end": 38.79,
+   "matched": true
+  },
+  {
+   "w": "first",
+   "start": 38.74,
+   "end": 39.07,
+   "matched": true
+  },
+  {
+   "w": "violin",
+   "start": 39.07,
+   "end": 39.58,
+   "matched": true
+  },
+  {
+   "w": "solo,",
+   "start": 39.58,
+   "end": 39.63,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 39.59,
+   "end": 40.17,
+   "matched": true
+  },
+  {
+   "w": "entire",
+   "start": 40.17,
+   "end": 40.26,
+   "matched": true
+  },
+  {
+   "w": "crowd",
+   "start": 40.26,
+   "end": 40.78,
+   "matched": true
+  },
+  {
+   "w": "outside",
+   "start": 40.78,
+   "end": 41.52,
+   "matched": true
+  },
+  {
+   "w": "looked",
+   "start": 41.52,
+   "end": 41.57,
+   "matched": true
+  },
+  {
+   "w": "uncomfortable",
+   "start": 41.52,
+   "end": 42.11,
+   "matched": true
+  },
+  {
+   "w": "and",
+   "start": 42.11,
+   "end": 42.63,
+   "matched": true
+  },
+  {
+   "w": "wandered",
+   "start": 42.63,
+   "end": 42.96,
+   "matched": true
+  },
+  {
+   "w": "down",
+   "start": 42.96,
+   "end": 43.3,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 43.3,
+   "end": 43.35,
+   "matched": true
+  },
+  {
+   "w": "street.",
+   "start": 43.34,
+   "end": 43.29,
+   "matched": true
+  },
+  {
+   "w": "By",
+   "start": 43.375,
+   "end": 43.74,
+   "matched": true
+  },
+  {
+   "w": "night",
+   "start": 43.69,
+   "end": 44.1,
+   "matched": true
+  },
+  {
+   "w": "two,",
+   "start": 44.1,
+   "end": 44.15,
+   "matched": true
+  },
+  {
+   "w": "the",
+   "start": 44.1,
+   "end": 44.65,
+   "matched": true
+  },
+  {
+   "w": "sidewalk",
+   "start": 44.65,
+   "end": 45.01,
+   "matched": true
+  },
+  {
+   "w": "was",
+   "start": 45.01,
+   "end": 45.06,
+   "matched": true
+  },
+  {
+   "w": "completely",
+   "start": 45.01,
+   "end": 45.85,
+   "matched": true
+  },
+  {
+   "w": "empty\u2014and",
+   "start": 45.85,
+   "end": 46.175,
+   "matched": true
+  },
+  {
+   "w": "sales",
+   "start": 46.175,
+   "end": 46.5,
+   "matched": true
+  },
+  {
+   "w": "jumped",
+   "start": 46.5,
+   "end": 46.77,
+   "matched": true
+  },
+  {
+   "w": "thirty",
+   "start": 46.77,
+   "end": 47.12,
+   "matched": true
+  },
+  {
+   "w": "percent",
+   "start": 47.12,
+   "end": 47.35,
+   "matched": true
+  },
+  {
+   "w": "without",
+   "start": 47.35,
+   "end": 47.4,
+   "matched": true
+  },
+  {
+   "w": "a",
+   "start": 47.35,
+   "end": 47.84,
+   "matched": true
+  },
+  {
+   "w": "single",
+   "start": 47.84,
+   "end": 48.18,
+   "matched": true
+  },
+  {
+   "w": "argument.",
+   "start": 48.18,
+   "end": 48.501,
+   "matched": true
+  }
+ ],
+ "analysis_s": 0.5
+}

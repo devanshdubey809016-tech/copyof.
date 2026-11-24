@@ -14,3 +14,11 @@
 | Render call times out | long shot | `--budget 560`, re-run until `missing: 0` |
 | Character colours look grey | `displayColours` off, or exposure mismatch | `ch.canvas.exposure` follows `grade.exposure` |
 | Feet split / pelvis drops while walking | path too fast | keep walking speeds ≤ 1.6 m/s (QA `overspeed`) |
+
+## video_011 session: sandbox setup problems and fixes (2026-11-24)
+| Problem | Root cause | Fix |
+|---|---|---|
+| `tools/setup_env.sh`: `No matching distribution found for bpy==5.3.*` (and the whole pip batch aborts, so faster-whisper / OpenEXR are not installed either) | bpy 5.3 wheels exist only for CPython 3.13; the sandbox python3 is 3.12 | `pip install uv; uv python install 3.13; uv venv --python 3.13 ~/work/venv313; uv pip install --python ~/work/venv313/bin/python "bpy==5.3.*" numpy scipy pillow opencv-python-headless OpenEXR psutil playwright`; run Blender-side scripts with that python |
+| `analyze_vo.py`: `LocalEntryNotFoundError ... Name or service not known` | Whisper weights come from huggingface.co, which the sandbox network blocks (only PyPI/npm/GitHub allowed) | Offline route: `production_engine/audio/analyze_vo_offline.py PROJECT --asr-json asr.json`. ASR = sherpa-onnx streaming zipformer from GitHub releases (`k2-fsa/sherpa-onnx` tag `asr-models`, `sherpa-onnx-streaming-zipformer-en-2023-06-26.tar.bz2`), token timestamps; boundaries snapped to energy minima, sentence boundaries snapped to real quiet gaps (hand-check). Token times jitter +-0.2 s, which is why the snap pass exists |
+| `python3 -m playwright install chromium` prints nothing / no browser in `~/.cache` | download host blocked; a Chromium is preinstalled elsewhere | use `/opt/pw-browsers/chromium-*/chrome-linux64/chrome` (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`) |
+| `tools/new_project.py` would create `video_003` on a branch that only has 001/002 | numbering is per-branch (max existing + 1) | create the project folder by hand with the standard layout (done for video_011); consider an `--id` option |
