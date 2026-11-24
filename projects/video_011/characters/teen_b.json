@@ -1,0 +1,49 @@
+{
+ "id": "teen_b",
+ "height": 1.76,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.93,
+   0.78,
+   0.66
+  ],
+  "skinShade": [
+   0.707,
+   0.593,
+   0.502
+  ]
+ },
+ "hair": {
+  "style": "curly",
+  "color": [
+   0.62,
+   0.4,
+   0.15
+  ]
+ },
+ "headwear": {
+  "type": "none"
+ },
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.7,
+   0.18,
+   0.14
+  ],
+  "pockets": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.22,
+  0.3
+ ],
+ "boots": true,
+ "render": "3d"
+}

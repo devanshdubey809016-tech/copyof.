@@ -1,0 +1,54 @@
+{
+ "id": "teen_a",
+ "height": 1.72,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.72,
+   0.52,
+   0.4
+  ],
+  "skinShade": [
+   0.547,
+   0.395,
+   0.304
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.06,
+   0.05,
+   0.04
+  ]
+ },
+ "headwear": {
+  "type": "beanie",
+  "color": [
+   0.1,
+   0.1,
+   0.12
+  ]
+ },
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.16,
+   0.18,
+   0.3
+  ],
+  "pockets": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.12,
+  0.12,
+  0.14
+ ],
+ "boots": true,
+ "render": "3d"
+}

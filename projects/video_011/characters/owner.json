@@ -1,0 +1,61 @@
+{
+ "id": "owner",
+ "height": 1.7,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.8,
+   0.6,
+   0.46
+  ],
+  "skinShade": [
+   0.608,
+   0.456,
+   0.35
+  ]
+ },
+ "hair": {
+  "style": "short",
+  "color": [
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "headwear": {
+  "type": "none"
+ },
+ "garment": {
+  "type": "sweater",
+  "color": [
+   0.42,
+   0.43,
+   0.46
+  ],
+  "pockets": true,
+  "collar": "shirt",
+  "buttons": 4
+ },
+ "sleeves": "long",
+ "pants": [
+  0.2,
+  0.22,
+  0.28
+ ],
+ "boots": true,
+ "render": "3d",
+ "accessories": [
+  {
+   "type": "glasses",
+   "color": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  }
+ ]
+}

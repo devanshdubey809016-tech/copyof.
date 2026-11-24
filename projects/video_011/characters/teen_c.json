@@ -1,0 +1,54 @@
+{
+ "id": "teen_c",
+ "height": 1.66,
+ "build": {
+  "shoulders": 1.0,
+  "head": 1.0,
+  "hips": 1.0
+ },
+ "palette": {
+  "skin": [
+   0.55,
+   0.38,
+   0.28
+  ],
+  "skinShade": [
+   0.418,
+   0.289,
+   0.213
+  ]
+ },
+ "hair": {
+  "style": "buzz",
+  "color": [
+   0.04,
+   0.03,
+   0.03
+  ]
+ },
+ "headwear": {
+  "type": "cap",
+  "color": [
+   0.92,
+   0.92,
+   0.92
+  ]
+ },
+ "garment": {
+  "type": "jacket",
+  "color": [
+   0.2,
+   0.45,
+   0.3
+  ],
+  "pockets": true
+ },
+ "sleeves": "long",
+ "pants": [
+  0.18,
+  0.18,
+  0.2
+ ],
+ "boots": true,
+ "render": "3d"
+}
