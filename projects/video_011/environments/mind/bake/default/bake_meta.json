@@ -1,0 +1,96 @@
+{
+ "state": "default",
+ "lm_size": 512,
+ "mask_size": 1024,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "mind_key",
+  "1": "mind_rim"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "mind_key",
+   "type": "SPOT",
+   "pos": [
+    1.5,
+    4.0,
+    3.0
+   ],
+   "dir": [
+    -0.3333333730697632,
+    -0.666666567325592,
+    -0.6666667461395264
+   ],
+   "power": 700.0,
+   "color": [
+    0.8500000238418579,
+    0.9200000166893005,
+    1.0
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "spot_angle": 1.2217304706573486,
+   "spot_blend": 0.6000000238418579,
+   "energy": 700.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "mind_rim",
+   "type": "SPOT",
+   "pos": [
+    -2.5,
+    3.5,
+    -3.0
+   ],
+   "dir": [
+    0.5516197085380554,
+    -0.5074900388717651,
+    0.661943793296814
+   ],
+   "power": 500.0,
+   "color": [
+    0.4000000059604645,
+    0.800000011920929,
+    1.0
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.30000001192092896,
+   "spot_angle": 1.2217304706573486,
+   "spot_blend": 0.6000000238418579,
+   "energy": 500.0,
+   "mask_channel": 1
+  },
+  {
+   "name": "mind_fill",
+   "type": "AREA",
+   "pos": [
+    0.0,
+    4.5,
+    2.0
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    8.742277657347586e-08
+   ],
+   "power": 300.0,
+   "color": [
+    0.30000001192092896,
+    0.44999998807907104,
+    0.8999999761581421
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 300.0
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "state": "default",
+ "lm_size": 512,
+ "mask_size": 1024,
+ "lm_units": "DIFFUSE bake without COLOR; three lightMapIntensity = pi",
+ "mask_channels": {
+  "0": "station_key"
+ },
+ "mask_alpha": "AO 0.6 m",
+ "lights": [
+  {
+   "name": "station_key",
+   "type": "SPOT",
+   "pos": [
+    0.0,
+    3.200000047683716,
+    -1.0
+   ],
+   "dir": [
+    0.0,
+    -0.905458927154541,
+    -0.4244338870048523
+   ],
+   "power": 600.0,
+   "color": [
+    0.8999999761581421,
+    1.0,
+    0.949999988079071
+   ],
+   "shadow": true,
+   "mode": "mask",
+   "states": null,
+   "energy_by_state": {},
+   "radius": 0.4000000059604645,
+   "spot_angle": 2.4434609413146973,
+   "spot_blend": 0.699999988079071,
+   "energy": 600.0,
+   "mask_channel": 0
+  },
+  {
+   "name": "st_fill0",
+   "type": "AREA",
+   "pos": [
+    -4.5,
+    3.200000047683716,
+    -1.5
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    8.742277657347586e-08
+   ],
+   "power": 520.0,
+   "color": [
+    0.8999999761581421,
+    1.0,
+    0.949999988079071
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 520.0
+  },
+  {
+   "name": "st_fill1",
+   "type": "AREA",
+   "pos": [
+    0.0,
+    3.200000047683716,
+    -1.5
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    8.742277657347586e-08
+   ],
+   "power": 520.0,
+   "color": [
+    0.8999999761581421,
+    1.0,
+    0.949999988079071
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 520.0
+  },
+  {
+   "name": "st_fill2",
+   "type": "AREA",
+   "pos": [
+    4.5,
+    3.200000047683716,
+    -1.5
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    8.742277657347586e-08
+   ],
+   "power": 520.0,
+   "color": [
+    0.8999999761581421,
+    1.0,
+    0.949999988079071
+   ],
+   "shadow": true,
+   "mode": "baked",
+   "states": null,
+   "energy_by_state": {},
+   "energy": 520.0
+  }
+ ]
+}

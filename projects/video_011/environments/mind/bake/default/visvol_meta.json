@@ -1,0 +1,19 @@
+{
+ "dims_xyz_blender": [
+  122,
+  122,
+  40
+ ],
+ "min_blender": [
+  -15.1,
+  -15.1,
+  -1.979999876022339
+ ],
+ "cell": 0.25,
+ "rays": 6,
+ "channels": {
+  "0": "mind_key",
+  "1": "mind_rim"
+ },
+ "layout": "uint8 [z][y][x][rgba], Blender axes"
+}

@@ -1,6 +1,6 @@
 {
- "bake:indirect": "bd669b0eb471d824e06894648a08947603d0b168",
- "bake:direct": "f6f00edb9f808e33ab23fa50e15a094a11ee83b6",
+ "bake:indirect": "709535ad7f7e03c1f05f8bf63c56da3e66d75b77",
+ "bake:direct": "1c60715751c47dd2af84665b6a626e3b7c25e7b6",
  "bake:lamp_l__sh": "3aa04ca57ecd9eec0179c82130c61bcf436f0698",
  "bake:lamp_l__unsh": "48e7357249259e6c94ff5f43328ddd081a30e07e",
  "bake:lamp_r__sh": "1247f62d37197fcc1d91b7448ea69507f59fa242",
@@ -9,5 +9,9 @@
  "bake:door_spill__unsh": "e0d9e62d482eda338abe99333a1064e3d91ace93",
  "bake:ao": "960085d2ff99ee88f6b94abb6c711ab804c6a87a",
  "pano:street": "664b58a23cb8647e45646902b7a3d544cf7f8c8a",
- "visvol": "828a6d5ed803125477d7109341a165afe4620645"
+ "visvol": "828a6d5ed803125477d7109341a165afe4620645",
+ "bake:lamp_L__sh": "6517c24d2d62baf3ab93a5b45e17e9414e1294b0",
+ "bake:lamp_L__unsh": "3f494bc893931fd340b8412728fd1e854182158d",
+ "bake:lamp_R__sh": "46522006ed58e9132950b6d98809d345ddcf1c69",
+ "bake:lamp_R__unsh": "1f3107f7ef08173f04e4c620e8014911945600da"
 }
