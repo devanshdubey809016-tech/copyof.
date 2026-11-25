@@ -1,0 +1,13 @@
+{
+ "bake:indirect": "c54f5c0251d8d8e5b10bdac905adc880c8ba4d64",
+ "bake:direct": "98690f09ba0d69a130521ed717dc051f516b1aef",
+ "bake:ceil_key__sh": "51be7da97237e04385bd20144e21dc99878243d1",
+ "bake:ceil_key__unsh": "2c762213b23e2d098f8ecea12e6147f232980023",
+ "bake:till_lamp__sh": "8905dd41f3582dfea017d28248571deee1b7daec",
+ "bake:till_lamp__unsh": "389868f26f1fb5572cb7c1458bb05651bd0e92ce",
+ "bake:street_lamp__sh": "9c83260d4c0ea489ab998f0ddd98562dde11a42e",
+ "bake:street_lamp__unsh": "93d095d12e95f51fd26a89fd42a77588f90d247f",
+ "bake:ao": "2d5fe89bcc18cd52d8f01eacd5c8191feabeb76b",
+ "pano:shop": "2e5d6ca59eb05d7f92ee8a2bb37d6be5ac48befb",
+ "visvol": "4142313d2a3ec7d606221ae6466e878236d2cb00"
+}

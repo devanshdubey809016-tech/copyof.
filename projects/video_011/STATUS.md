@@ -6,8 +6,8 @@ Project folder was created by hand (not `tools/new_project.py`): the tool number
 - [x] 1 intake: script/script.txt + voiceover/classic_music_voiceover.wav (48.50 s, 1455 frames @30). Timing: `production_engine/audio/analyze_vo_offline.py` (faster-whisper model download is blocked here) -> analysis/timing_sheet.md; sentence gaps hand-checked against the audio envelope.
 - [x] 2 story & visual plan: storyboard/visual_plan.md (4 new envs: storefront, shopfloor, station, mind)
 - [ ] 3 shot plan: storyboard/shots.json + shot_breakdown.md
-- [~] 4 character style boards (3D): designs in characters/make_characters.py (9 characters); owner board checked OK (reports/style_board_owner.jpg); the other 8 still to render/check
-- [ ] 5 environments built + baked (new, story-specific)
+- [x] 4 character style boards (3D): 9 designs in characters/make_characters.py; owner full board + `characters/mini_board.py` sheets (reports/mini_board_1/2.jpg) checked OK
+- [~] 5 environments: shopfloor built + draft-baked (done); storefront, station, mind still to build
 - [ ] 6 major assets
 - [ ] 7 shots rendered
 - [ ] 8 assembly + QA
@@ -25,3 +25,6 @@ Project folder was created by hand (not `tools/new_project.py`): the tool number
 1. Style boards for manager, teen_a..d, shopper_old, shopper_old2, commuter.
 2. storyboard/make_shots.py + shot_breakdown.md from the timing sheet.
 3. Build + bake envs (storefront first), probe frames, render, music + SFX, assemble, QA.
+
+## Note on files that appeared in the tree (mini_board.py, shopfloor/, tex/prod*, sales_*)
+User confirmed no other session was running; they were reviewed, found consistent with visual_plan.md and the main-branch engine, and KEPT. shopfloor bake had stopped mid-way and was resumed (`bake_env.py ... --quality draft`, ~3 min).

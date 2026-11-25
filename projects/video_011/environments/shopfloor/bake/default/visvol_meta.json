@@ -1,0 +1,20 @@
+{
+ "dims_xyz_blender": [
+  122,
+  62,
+  28
+ ],
+ "min_blender": [
+  -15.1,
+  -4.85,
+  -0.40000001192092893
+ ],
+ "cell": 0.25,
+ "rays": 6,
+ "channels": {
+  "0": "ceil_key",
+  "2": "till_lamp",
+  "1": "street_lamp"
+ },
+ "layout": "uint8 [z][y][x][rgba], Blender axes"
+}

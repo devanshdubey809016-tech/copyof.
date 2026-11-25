@@ -1,0 +1,12 @@
+{"stage": "bake", "state": "default", "pass_": "indirect", "size": 512, "spp": 32, "s": 39.16, "mean": 0.10461455583572388, "max": 3.3594231605529785}
+{"stage": "bake", "state": "default", "pass_": "direct", "size": 512, "s": 22.06, "mean": 0.20304036140441895, "max": 8.212677955627441}
+{"stage": "bake", "state": "default", "pass_": "lamp_l__sh", "size": 1024, "material_override": "white diffuse", "s": 46.12, "mean": 0.010473676025867462, "max": 18.375953674316406}
+{"stage": "bake", "state": "default", "pass_": "lamp_l__unsh", "size": 1024, "material_override": "white diffuse", "s": 36.58, "mean": 0.018047742545604706, "max": 18.873764038085938}
+{"stage": "bake", "state": "default", "pass_": "lamp_r__sh", "size": 1024, "material_override": "white diffuse", "s": 46.76, "mean": 0.010245800949633121, "max": 17.93770980834961}
+{"stage": "bake", "state": "default", "pass_": "lamp_r__unsh", "size": 1024, "material_override": "white diffuse", "s": 37.73, "mean": 0.01755514368414879, "max": 19.85611343383789}
+{"stage": "bake", "state": "default", "pass_": "door_spill__sh", "size": 1024, "material_override": "white diffuse", "s": 46.08, "mean": 0.0037562865763902664, "max": 8.212075233459473}
+{"stage": "bake", "state": "default", "pass_": "door_spill__unsh", "size": 1024, "material_override": "white diffuse", "s": 36.66, "mean": 0.006126609165221453, "max": 29.543880462646484}
+{"stage": "bake", "state": "default", "pass_": "ao", "size": 1024, "s": 44.78, "mean": 0.46369099617004395, "max": 1.0}
+{"stage": "export", "state": "default", "s": 18.27}
+{"stage": "pano", "state": "default", "probe": "street", "w": 512, "h": 256, "spp": 32, "s": 15.0}
+{"stage": "visvol", "state": "default", "dims": [186, 70, 28], "s": 7.13}
