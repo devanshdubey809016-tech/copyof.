@@ -148,20 +148,20 @@ shot('s13', 24.59, 27.82, 'mind', 'Brain scans show that complex classical music
      cam((0, (0.9, -2.4, 1.55), (0.0, 0.0, 1.28), 38), (3.23, (-0.9, -2.0, 1.4), (0.0, 0.0, 1.28), 30)),
      objects=[objk('mind', f'bar{k}', (0, None, None, 1.0)) for k in range(14)] + [objk('mind', 'brain_L', (0, None, None, 1.0), (1.0, None, None, 1.06), (2.0, None, None, 1.0), (3.2, None, None, 1.06)),
              objk('mind', 'brain_R', (0, None, None, 1.0), (1.0, None, None, 1.06), (2.0, None, None, 1.0), (3.2, None, None, 1.06))] + [hide(f'orb{k}') for k in range(8)],
-     effects=[dict(type='dust', box=[-1.5, 1.5, -2, 1, 0.3, 2.2], count=180, speed=0.15, size=0.02, color=[0.5, 0.8, 1.0], strength=3)], grade=dict(exposure=1.15, characterAmbient3d=0.5), caption=0.82,
+     effects=[dict(type='dust', box=[-1.5, 1.5, -2, 1, 0.3, 2.2], count=180, speed=0.15, size=0.008, color=[0.5, 0.8, 1.0], strength=3)], grade=dict(exposure=1.15, characterAmbient3d=0.5), caption=0.82,
      sfx=[dict(f=0, kind='beep', gain_db=-16), dict(f=45, kind='beep', gain_db=-20, pitch=1.5)], note='glowing brain on a plinth; complex cyan patterns rise around it')
 shot('s14', 27.82, 30.93, 'mind', 'restless teenage brain to actively process unfamiliar patterns—',
      cam((0, (0.0, -1.7, 1.55), (0.0, 0.0, 1.5), 34), (3.11, (0.8, -1.5, 1.5), (0.0, 0.0, 1.5), 30)),
      chars=[ch('teen', [dict(t=0, pos=[0.0, 0.2], yaw=-90)], design='teen_a', actions=[LOOK([1.0, -1.5, 1.6], 0, 1.2), LOOK([-1.0, -1.5, 1.2], 1.2, 2.2), LOOK([0.6, -1.5, 1.9], 2.2, 99)], expr=FACE(0, 'neutral', 1.0, 'worried'))],
      objects=[objk('mind', 'brain_L', (0, [0, 0, -800], None, 0.001)), objk('mind', 'brain_R', (0, [0, 0, -800], None, 0.001)), objk('mind', 'brain_cb', (0, [0, 0, -800], None, 0.001))] + [objk('mind', f'bar{k}', (0, [-0.9 + 0.14 * k, -0.9 - 0.3 * (k % 3), 0.5 + 0.9 * (k % 4) / 3], None, 1.0), (3.1, [-0.9 + 0.14 * k, -0.9 - 0.3 * (k % 3), 0.5 + 0.9 * ((k + 2) % 4) / 3], None, 1.0)) for k in range(14)] + [hide(f'orb{k}') for k in range(8)],
-     effects=[dict(type='dust', box=[-1.5, 1.5, -2, 1, 0.3, 2.2], count=180, speed=0.15, size=0.02, color=[0.5, 0.8, 1.0], strength=3)], grade=dict(exposure=1.2, characterAmbient3d=0.6), caption=0.82,
+     effects=[dict(type='dust', box=[-1.5, 1.5, -2, 1, 0.3, 2.2], count=180, speed=0.15, size=0.008, color=[0.5, 0.8, 1.0], strength=3)], grade=dict(exposure=1.2, characterAmbient3d=0.6), caption=0.82,
      note='a teenager stands among drifting unfamiliar patterns (cyan bars), eyes darting')
 shot('s15', 30.93, 35.26, 'mind', 'triggering mild subconscious irritation and making them feel completely out of place,',
      cam((0, (0.35, -1.25, 1.62), (0.0, 0.0, 1.6), 30), (4.33, (0.1, -0.95, 1.6), (0.0, 0.0, 1.6), 24)),
      chars=[ch('teen', [dict(t=0, pos=[0.0, 0.2], yaw=-90)], design='teen_a', actions=[LOOK('camera', 0.2, 1.4), LOOK([-1.0, -1.5, 1.5], 1.4, 2.6), dict(type='shake', t0=2.6, t1=3.6), LOOK('camera', 3.6, 99)],
                 expr=FACE(0, 'neutral', 0.9, 'impatient', 2.1, 'awkward', 3.2, 'angry'))],
      objects=[hide(n) for n in ('brain_L', 'brain_R', 'brain_cb')] + [objk('mind', f'bar{k}', (0, [-0.9 + 0.14 * k, -1.4, 0.4], None, 1.0)) for k in range(14)] + [hide(f'orb{k}') for k in range(8)],
-     effects=[dict(type='dust', box=[-1.5, 1.5, -2, 1, 0.3, 2.2], count=180, speed=0.15, size=0.02, color=[1.0, 0.4, 0.6], strength=3)], grade=dict(exposure=1.2, characterAmbient3d=0.6, flash=[[2.2, 0.5, 0.3]]), caption=0.84,
+     effects=[dict(type='dust', box=[-1.5, 1.5, -2, 1, 0.3, 2.2], count=180, speed=0.15, size=0.008, color=[1.0, 0.4, 0.6], strength=3)], grade=dict(exposure=1.2, characterAmbient3d=0.6, flash=[[2.2, 0.5, 0.3]]), caption=0.84,
      sfx=[dict(f=66, kind='buzz', gain_db=-22)], note='close-up: the teen grows visibly irritated and awkward, shifting his eyes, a little frown')
 # ================================================================= s16 older shoppers find it relaxing
 shot('s16', 35.26, 37.38, 'shopfloor', 'while older shoppers find it relaxing.',
