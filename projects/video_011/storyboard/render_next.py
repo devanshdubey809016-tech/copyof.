@@ -3,6 +3,8 @@ import json, glob, subprocess, sys, time, os
 T0 = time.time(); TOTAL = float(sys.argv[1]) if len(sys.argv) > 1 else 265
 P = 'projects/video_011'; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
 PY = os.path.expanduser('~/work/venv313/bin/python')
+# never run two renders at once (one core): wait while another render_shot.py is alive
+while subprocess.run(['pgrep', '-f', 'render_shot.py'], capture_output=True).returncode == 0 and time.time() - T0 < TOTAL - 60: time.sleep(5)
 for s in json.load(open(P + '/storyboard/shots.json'))['shots']:
     n = int(round((s['end'] - s['start']) * 30)); have = len(glob.glob(f"{P}/renders/{s['id']}/0*.png"))
     if have >= n: continue

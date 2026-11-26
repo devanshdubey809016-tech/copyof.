@@ -3,15 +3,8 @@ Branch `video_011` (created from `main`; kept separate from the other video bran
 Project folder was created by hand (not `tools/new_project.py`): the tool numbers from the highest project in the *current branch* (would give video_003 and collide with branch video_003). See documentation/troubleshooting/TROUBLESHOOTING.md (video_011 section).
 
 ## Stage checklist
-- [x] 1 intake: script/script.txt + voiceover/classic_music_voiceover.wav (48.50 s, 1455 frames @30). Timing: `production_engine/audio/analyze_vo_offline.py` (faster-whisper model download is blocked here) -> analysis/timing_sheet.md; sentence gaps hand-checked against the audio envelope.
-- [x] 2 story & visual plan: storyboard/visual_plan.md (4 new envs: storefront, shopfloor, station, mind)
-- [ ] 3 shot plan: storyboard/shots.json + shot_breakdown.md
-- [x] 4 character style boards (3D): 9 designs in characters/make_characters.py; owner full board + `characters/mini_board.py` sheets (reports/mini_board_1/2.jpg) checked OK
-- [~] 5 environments: shopfloor built + draft-baked (done); storefront, station, mind still to build
-- [ ] 6 major assets
-- [ ] 7 shots rendered
-- [ ] 8 assembly + QA
-- [ ] 9 reports / lessons
+- [x] 1 intake, 2 visual plan, 3 shot plan (21 shots), 4 characters, 5 environments (4, draft bakes), 6 assets (props inside envs), 7 all 1455 frames rendered, 8 assembled + QA (no problems), 9 reports/lessons.
+- Deliverable: final/final.mp4 (limited audio). See reports/FINAL_REPORT.md for QA, limitations, problems+solutions, and the follow-ups (t9 curb fix, look polish, brain stage, s07/s12 staging).
 
 ## Facts about the voiceover
 - 8 sentences; real quiet gaps (s): 10.40-10.47, 12.87-12.97, 15.81-16.01, 20.88-21.09, 24.41-24.59, 37.20-37.38, 43.29-43.38.

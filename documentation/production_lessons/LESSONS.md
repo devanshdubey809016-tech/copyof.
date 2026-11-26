@@ -74,3 +74,12 @@
 - Lessons while building it: (1) facial/garment details must sit on the real garment surface, not at 2D "projection" offsets (use the `fz(y)` helper);
   (2) hair/hat caps must be larger than the head ellipsoid or the head shows through (looked bald); (3) characters in shadow need a fill (`characterAmbient3d`);
   (4) long smooth garments show shadow-map streaks: the lathe does not receive shadows; (5) mirrored bases (right x up != forward) are fine, three flips winding.
+
+## video_011 (Mozart outside the convenience store) — lessons
+- Probe a mid-frame of EVERY shot (`storyboard/probe_all.sh`) before the full render: it caught an inside-a-wall camera (all-white frame), characters standing inside counters,
+  a bin blocking the view, a ladder visible in the wrong shot, giant dust hexagons, a day-looking "night" bake.
+- Read the env's real geometry (counter/staff side, which way decal screens face) before staging; decals are single-facing.
+- Night looks need LOW world/sky fill; set shot exposure ~0.4 for baked interiors/exteriors; keep emissive strength ~1 for coloured glow so colour (not white) survives.
+- Check the QA outlier frames by eye: they exposed a bar passing in front of a face. Keep animated props off the camera line to faces.
+- Supplied voiceovers may clip (peak 0 dBFS): leave narration alone, put a limiter on the final mix and verify true peak < -0.5 dBTP after AAC.
+- Sandbox: 1 core, 300 s per call. Budget ~6-8 s per 720x1280 software frame. Use resumable drivers; never start a second render while one runs.
