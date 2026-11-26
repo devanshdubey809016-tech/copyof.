@@ -16,7 +16,7 @@ def objk(env, name, *ks):
     """keys (t, pos|None, rot_deg|None, scale) -> absolute object keys; None = the rest value."""
     r = REST(env)[name]; return dict(name=name, keys=[dict(t=k[0], pos=R3(k[1] if k[1] is not None else r['loc']), rot=R3(k[2] if k[2] is not None else r['rot_deg']), scale=k[3]) for k in ks])
 BG = dict(storefront=[0.04, 0.05, 0.12], shopfloor=[0.02, 0.025, 0.05], station=[0.01, 0.012, 0.016], mind=[0.006, 0.008, 0.02])
-SH = []; EXPO = dict(storefront=0.42, shopfloor=0.42, station=1.0, mind=1.0)
+SH = []; EXPO = dict(storefront=0.42, shopfloor=0.42, station=0.5, mind=0.75)
 def shot(id, start, end, env, words, camera, chars=(), objects=(), effects=(), grade=None, transition=None, hide_=None, caption=0.78, sfx=(), note='', ground_height=None):
     names = {o['name'] for o in objects}
     objects = list(objects) + [hide(n) for n in {'storefront': ['ladder', 'police', 'graffiti', 'speaker_L', 'speaker_R'], 'shopfloor': ['sales_up', 'sales_down']}.get(env, []) if n not in names]
@@ -100,12 +100,12 @@ shot('s06', 10.47, 12.97, 'shopfloor', "His night manager thought he'd finally s
      sfx=[dict(f=0, kind='chime', gain_db=-14)], note='close on the manager at the till staring out at the speakers, shaking his head')
 # ================================================================= s07 the quote: three customers left
 shot('s07', 12.97, 16.01, 'shopfloor', '"Great, now the kids will stay and we\'ll drive away the three customers we have left!"',
-     cam((0, (5.2, 9.0, 2.2), (1.6, 4.8, 1.3), 52), (3.04, (4.6, 8.6, 2.1), (1.8, 4.6, 1.3), 48)),
+     cam((0, (2.0, 7.4, 1.75), (3.9, 2.2, 1.5), 44), (3.04, (2.6, 6.6, 1.7), (3.9, 2.0, 1.55), 40)),
      chars=[ch('manager', [dict(t=0, pos=[4.0, 1.0], yaw=90)], actions=[GEST('arms_out', 'both', 0.3, 99), LOOK('camera', 0, 0.6), LOOK([-1, 6, 1.6], 1.2, 99)], expr=FACE(0, 'angry', 1.5, 'impatient'),
                talk=[[0.1, 2.9]]),
-            ch('c1', [dict(t=0, pos=[-0.3, 4.6], yaw=90)], design='shopper_old', actions=[LOOK([-0.3, 5.8, 1.1])], expr=FACE(0, 'neutral')),
-            ch('c2', [dict(t=0, pos=[2.8, 7.2], yaw=-90)], design='shopper_old2', actions=[LOOK([2.8, 6.0, 1.1])], expr=FACE(0, 'neutral')),
-            ch('c3', [dict(t=0, pos=[3.5, 5.0], yaw=90)], design='commuter', actions=[LOOK([3.5, 6.2, 1.1])], expr=FACE(0, 'neutral'))],
+            ch('c1', [dict(t=0, pos=[3.2, 3.5], yaw=-90)], design='shopper_old', actions=[LOOK([3.2, 1.0, 1.4])], expr=FACE(0, 'neutral')),
+            ch('c2', [dict(t=0, pos=[2.9, 4.8], yaw=-90)], design='shopper_old2', actions=[LOOK([2.9, 1.0, 1.4])], expr=FACE(0, 'neutral')),
+            ch('c3', [dict(t=0, pos=[3.5, 6.0], yaw=-90)], design='commuter', actions=[LOOK([3.5, 1.0, 1.4])], expr=FACE(0, 'neutral'))],
      objects=[objk('shopfloor', 'sales_down', (0, None, None, 1.0)), objk('shopfloor', 'sales_up', (0, [0, 0, -800], None, 0.001))], caption=0.18,
      sfx=[dict(f=70, kind='chime', gain_db=-18)], note='manager vents with open arms; behind him exactly three shoppers browse the aisles')
 # ================================================================= s08 owner calm: no fight
@@ -136,7 +136,7 @@ shot('s11', 21.09, 23.12, 'shopfloor', 'So he used a weird psychological trick',
      note='owner thinks, then has the idea: finger up and a sly smile')
 # ================================================================= s12 transit station
 shot('s12', 23.12, 24.59, 'station', 'discovered by transit stations.',
-     cam((0, (-7.5, 1.8, 1.5), (2.0, 2.6, 1.5), 46), (1.47, (-6.6, 1.9, 1.5), (2.2, 2.6, 1.5), 44)),
+     cam((0, (-8.8, 1.6, 1.5), (2.0, 2.6, 1.5), 50), (1.47, (-8.0, 1.7, 1.5), (2.2, 2.6, 1.5), 48)),
      chars=[ch('com1', [dict(t=-0.5, pos=[-8.5, 2.0], yaw=0), dict(t=1.47, pos=[-3.2, 2.1], yaw=0)], design='commuter', preroll=True, expr=FACE(0, 'neutral', 0.8, 'smile')),
             ch('com2', [dict(t=0, pos=[1.0, 3.6], yaw=-150)], design='shopper_old2', actions=[GEST('think', 'R')], expr=FACE(0, 'neutral', 0.7, 'relieved')),
             ch('com3', [dict(t=0, pos=[4.5, 2.6], yaw=200)], design='teen_b', actions=[LOOK([2.0, 1.8, 2.5])], expr=FACE(0, 'worried'))],
