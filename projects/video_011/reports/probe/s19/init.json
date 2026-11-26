@@ -1,0 +1,711 @@
+{
+ "ready": true,
+ "error": null,
+ "frames": 56,
+ "W": 720,
+ "H": 1280,
+ "initMs": 12287.099999999977,
+ "initStages": {
+  "env": 365,
+  "envDetail": {
+   "fetch": 216,
+   "gltf": 87.79999999993015,
+   "total": 364.39999999990687
+  },
+  "shotSetup": 292.5,
+  "shotDetail": {
+   "characters": 263.0999999999767
+  },
+  "compile": 10911.400000000023
+ },
+ "envStats": {
+  "lm": 87,
+  "vv": 41,
+  "glass": 3,
+  "liquid": 0,
+  "emit": 31
+ },
+ "gl": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "halfFloatRT": true
+ },
+ "charFix": {
+  "t1": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 38.09999999997672
+  },
+  "t2": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 15.800000000046566
+  },
+  "t3": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 13.100000000093132
+  },
+  "t4": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 18.70000000006985
+  },
+  "t5": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 11
+  },
+  "t6": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 7.600000000093132
+  },
+  "t7": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 7.200000000069849
+  },
+  "t8": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 6.599999999976717
+  },
+  "t9": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 12.900000000023283
+  }
+ },
+ "audit": {
+  "t1": {
+   "penetrations": [
+    {
+     "frame": 55,
+     "part": "shinR",
+     "collider": "sidewalk",
+     "depth": 0.039
+    },
+    {
+     "frame": 55,
+     "part": "thighR",
+     "collider": "sidewalk",
+     "depth": 0.04
+    }
+   ],
+   "footSlide": 1.6653345369377348e-16,
+   "overspeed": 31
+  },
+  "t2": {
+   "penetrations": [],
+   "footSlide": 1.249000902703301e-16,
+   "overspeed": 29
+  },
+  "t3": {
+   "penetrations": [],
+   "footSlide": 6.245004513516506e-17,
+   "overspeed": 27
+  },
+  "t4": {
+   "penetrations": [],
+   "footSlide": 9.71445146547012e-17,
+   "overspeed": 25
+  },
+  "t5": {
+   "penetrations": [],
+   "footSlide": 1.6653345369377348e-16,
+   "overspeed": 22
+  },
+  "t6": {
+   "penetrations": [],
+   "footSlide": 1.249000902703301e-16,
+   "overspeed": 20
+  },
+  "t7": {
+   "penetrations": [],
+   "footSlide": 6.245004513516506e-17,
+   "overspeed": 17
+  },
+  "t8": {
+   "penetrations": [],
+   "footSlide": 9.71445146547012e-17,
+   "overspeed": 15
+  },
+  "t9": {
+   "penetrations": [
+    {
+     "frame": 0,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 0,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 1,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 1,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 2,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 2,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 3,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 3,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 4,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 4,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 5,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 5,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 6,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 6,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 7,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 7,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 8,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 8,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 9,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 9,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 10,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 10,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 11,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 11,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 12,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 12,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 13,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 13,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 14,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 14,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 15,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 15,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 16,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 16,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 17,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 17,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 18,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 18,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 19,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 19,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 20,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 20,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 21,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 21,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 22,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 22,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 23,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 23,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 24,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 24,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 25,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 25,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 26,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 26,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 27,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 27,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 28,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 28,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 29,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 29,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 30,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 30,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 31,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 31,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 32,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 32,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 33,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 33,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 34,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 34,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 35,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 35,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 36,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 36,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 37,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 37,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 38,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 38,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 39,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 39,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 40,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 40,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 41,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 41,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 42,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 42,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 43,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 43,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 44,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 45,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 46,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 47,
+     "part": "shinR",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 48,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    },
+    {
+     "frame": 50,
+     "part": "shinL",
+     "collider": "curb",
+     "depth": 0.033
+    }
+   ],
+   "footSlide": 1.6653345369377348e-16,
+   "overspeed": 11
+  }
+ },
+ "console": [
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "wall_init_s": 13.68,
+ "software_rendering": true
+}

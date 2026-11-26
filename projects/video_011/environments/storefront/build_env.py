@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(HERE, '../../../../production_engine/blender'))
 import envkit as K
 import bpy
 TEX = os.path.join(HERE, '../_shared/tex')
-K.new_scene(world_color=(0.012, 0.016, 0.045), world_strength=1.0)
+K.new_scene(world_color=(0.02, 0.03, 0.085), world_strength=0.7)
 P = K.mat_pbr
 conc = P('sf_conc', color=(0.34, 0.34, 0.35), rough=0.9); curb = P('sf_curb', color=(0.50, 0.50, 0.50), rough=0.9); asph = P('sf_asph', color=(0.09, 0.09, 0.10), rough=0.85)
 brick = P('sf_brick', color=(0.42, 0.20, 0.15), rough=0.9); wallc = P('sf_wall', color=(0.80, 0.78, 0.72), rough=0.85); frame = P('sf_frame', color=(0.07, 0.07, 0.08), rough=0.4, metal=0.5)
@@ -15,7 +15,7 @@ green = P('sf_green', color=(0.05, 0.38, 0.26), rough=0.8); metal = P('sf_metal'
 shelf = P('sf_shelf', color=(0.72, 0.74, 0.76), rough=0.45, metal=0.25); floor = P('sf_floor', color=(0.62, 0.62, 0.58), rough=0.35); ceil = P('sf_ceil', color=(0.85, 0.85, 0.84), rough=0.9)
 panelE = K.mat_emit('sf_panel', color=(0.92, 0.97, 1.0), strength=7.0); fridgeE = K.mat_emit('sf_fridge', color=(0.75, 0.92, 1.0), strength=4.0)
 lampE = K.mat_emit('sf_lamp', color=(1.0, 0.74, 0.40), strength=9.0); winE = K.mat_emit('sf_win', color=(1.0, 0.86, 0.55), strength=3.0)
-spkE = K.mat_emit('sf_spk', color=(1.0, 0.85, 0.6), strength=1.2)
+spkE = K.mat_emit('sf_spk', color=(1.0, 0.78, 0.45), strength=2.6); spkB = P('sf_spkbody', color=(0.20, 0.20, 0.23), rough=0.45, metal=0.3)
 def NL(o): o['no_lightmap'] = True; return o
 PRODC = [(0.86, 0.25, 0.2), (0.95, 0.75, 0.2), (0.25, 0.55, 0.85), (0.3, 0.7, 0.45), (0.8, 0.35, 0.65), (0.9, 0.9, 0.88), (0.95, 0.5, 0.15)]
 # ground
@@ -43,7 +43,7 @@ K.decal('sign', K.mat_image('sf_signm', os.path.join(TEX, 'sign.png'), emissive=
 K.decal('open_sign', K.mat_image('sf_open', os.path.join(TEX, 'open.png'), emissive=2.0), (0.8, 0.4), loc=(-1.9, -0.32, 1.3), rot=(90, 0, 0))
 # DYNAMIC speakers over the door (box + cone face + rim glow), pivot at their centre
 for nm, x in (('speaker_L', -1.7), ('speaker_R', 1.7)):
-    sp = K.box(nm, (0.46, 0.34, 0.62), loc=(x, -0.5, 2.72), mat=dark, bevel=0.03, collide=False)
+    sp = K.box(nm, (0.46, 0.34, 0.62), loc=(x, -0.5, 2.72), mat=spkB, bevel=0.03, collide=False)
     cone = K.cylinder(nm + '_cone', 0.17, 0.05, loc=(x, -0.7, 2.62), rot=(90, 0, 0), mat=spkE, verts=20, bevel=0, collide=False); cone.parent = sp; cone.matrix_parent_inverse = sp.matrix_world.inverted()
     tw = K.cylinder(nm + '_tweet', 0.07, 0.05, loc=(x, -0.7, 2.86), rot=(90, 0, 0), mat=metal, verts=14, bevel=0, collide=False); tw.parent = sp; tw.matrix_parent_inverse = sp.matrix_world.inverted()
     K.make_dynamic(sp)
@@ -64,7 +64,7 @@ for sx, x in ((-1, -9.5), (1, 9.5)):
     K.box(f'head{sx}', (0.8, 0.34, 0.12), loc=(x - sx * 1.3, -4.6, 6.05), mat=lampE, bevel=0.01, collide=False)
 K.box('bench_seat', (1.8, 0.5, 0.08), loc=(3.2, -3.3, 0.5), mat=wood, bevel=0.01, collide=False); K.box('bench_back', (1.8, 0.07, 0.5), loc=(3.2, -3.55, 0.78), mat=wood, bevel=0.01, collide=False)
 for sx in (-0.75, 0.75): K.box(f'bench_leg{sx}', (0.06, 0.45, 0.5), loc=(3.2 + sx, -3.3, 0.25), mat=metal, bevel=0, collide=False)
-K.cylinder('bin', 0.3, 0.9, loc=(-4.6, -3.8, 0.45), mat=P('sf_bin', color=(0.12, 0.25, 0.14), rough=0.5), verts=16, bevel=0.01, collide=False)
+K.cylinder('bin', 0.3, 0.9, loc=(5.8, -3.9, 0.45), mat=P('sf_bin', color=(0.12, 0.25, 0.14), rough=0.5), verts=16, bevel=0.01, collide=False)
 for k in range(4): K.box(f'rack{k}', (0.05, 0.05, 0.7), loc=(-5.6 + 0.3 * k, -0.7, 0.35), mat=metal, bevel=0, collide=False)
 K.box('rack_bar', (1.0, 0.05, 0.05), loc=(-5.15, -0.7, 0.7), mat=metal, bevel=0, collide=False)
 K.box('news_box', (0.5, 0.45, 0.9), loc=(5.4, -1.2, 0.45), mat=P('sf_news', color=(0.15, 0.3, 0.7), rough=0.4), bevel=0.02, collide=False)
@@ -101,12 +101,13 @@ for k in range(5):
     NL(K.box(f'far{k}', (16 + 3 * k, 10, 9 + 2 * (k % 3)), loc=(-48 + 26 * k, -40, 4.5), mat=P(f'sf_far{k}', color=(0.10, 0.09, 0.11), rough=0.9), bevel=0, collide=False))
     for w in range(5): NL(K.box(f'farwin{k}{w}', (1.4, 0.05, 1.0), loc=(-52 + 26 * k + 2.8 * w, -34.9, 3.0 + 2.2 * ((w + k) % 3)), mat=winE if (w + k) % 2 else dark, bevel=0, collide=False))
 # lights: 2 street lamps + door spill (masked), baked interior fills + cool night sky fill
-K.light('lamp_L', 'SPOT', loc=(-8.2, -4.6, 6.0), target=(-3.0, -2.5, 0.0), power=2000, color=(1.0, 0.72, 0.42), radius=0.2, spot_deg=100, blend=0.5, mode='mask')
-K.light('lamp_R', 'SPOT', loc=(8.2, -4.6, 6.0), target=(3.0, -2.5, 0.0), power=2000, color=(1.0, 0.72, 0.42), radius=0.2, spot_deg=100, blend=0.5, mode='mask')
-K.light('door_spill', 'SPOT', loc=(0, -0.9, 2.9), target=(0, -3.2, 0.0), power=520, color=(1.0, 0.92, 0.78), radius=0.2, spot_deg=120, blend=0.6, mode='mask')
+K.light('lamp_L', 'SPOT', loc=(-8.2, -4.6, 6.0), target=(-3.0, -2.5, 0.0), power=3800, color=(1.0, 0.72, 0.42), radius=0.2, spot_deg=100, blend=0.5, mode='mask')
+K.light('lamp_R', 'SPOT', loc=(8.2, -4.6, 6.0), target=(3.0, -2.5, 0.0), power=3800, color=(1.0, 0.72, 0.42), radius=0.2, spot_deg=100, blend=0.5, mode='mask')
+K.light('door_spill', 'SPOT', loc=(0, -0.9, 2.9), target=(0, -3.2, 0.0), power=900, color=(1.0, 0.92, 0.78), radius=0.2, spot_deg=120, blend=0.6, mode='mask')
 for k, y in enumerate((2.6, 5.0, 7.4)): K.light(f'ceil_fill{k}', 'AREA', loc=(0, y, 3.1), rot=(180, 0, 0), power=520, color=(0.92, 0.97, 1.0), size=5.5, mode='baked')
 K.light('fridge_fill', 'AREA', loc=(0, 9.0, 1.2), rot=(90, 0, 0), power=160, color=(0.75, 0.92, 1.0), size=6.0, mode='baked')
-K.light('sky_fill', 'AREA', loc=(0, -6.0, 12.0), rot=(180, 0, 0), power=260, color=(0.35, 0.45, 0.85), size=40.0, mode='baked')
+K.light('alley_fill', 'AREA', loc=(12.5, 4.5, 2.6), rot=(90, 0, -90), power=420, color=(1.0, 0.85, 0.65), size=5.0, mode='baked')
+K.light('sky_fill', 'AREA', loc=(0, -6.0, 12.0), rot=(180, 0, 0), power=160, color=(0.30, 0.40, 0.85), size=40.0, mode='baked')
 K.probe('street', (0, -5.0, 1.6), (-18, -16, -0.1), (18, 10.5, 7.0))
 json.dump([-30, 20, -20, 10.5, -0.3, 8.0], open(os.path.join(HERE, 'vv_box.json'), 'w'))
 K.save(__file__)

@@ -1,0 +1,3953 @@
+{
+ "ready": true,
+ "error": null,
+ "frames": 130,
+ "W": 720,
+ "H": 1280,
+ "initMs": 9506.400000000023,
+ "initStages": {
+  "env": 379.39999999990687,
+  "envDetail": {
+   "fetch": 249.5,
+   "gltf": 39.90000000002328,
+   "total": 378.69999999995343
+  },
+  "shotSetup": 115.20000000006985,
+  "shotDetail": {
+   "characters": 91.09999999997672
+  },
+  "compile": 8364.699999999953
+ },
+ "envStats": {
+  "lm": 5,
+  "vv": 0,
+  "glass": 0,
+  "liquid": 0,
+  "emit": 29
+ },
+ "gl": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "halfFloatRT": true
+ },
+ "charFix": {
+  "teen": {
+   "handFramesPushed": 260,
+   "maxPush": 0.25121655390344183,
+   "prepMs": 60
+  }
+ },
+ "audit": {
+  "teen": {
+   "penetrations": [
+    {
+     "frame": 0,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 0,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 0,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 0,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 0,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 1,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 1,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 1,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 1,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 1,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 2,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 2,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 2,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 2,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 2,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 3,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 3,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 3,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 3,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 3,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 4,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 4,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 4,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 4,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 4,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 5,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 5,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 5,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 5,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 5,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 6,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 6,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 6,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 6,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 6,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 7,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 7,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 7,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 7,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 7,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 8,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 8,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 8,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 8,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 8,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 9,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 9,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 9,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 9,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 9,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 10,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 10,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 10,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 10,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 10,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 11,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 11,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 11,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 11,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 11,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 12,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 12,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 12,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 12,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 12,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 13,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 13,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 13,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 13,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 13,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 14,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 14,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 14,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 14,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 14,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 15,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 15,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 15,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 15,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 15,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 16,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 16,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 16,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 16,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 16,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 17,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 17,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 17,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 17,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 17,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 18,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 18,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 18,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 18,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 18,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 19,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 19,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 19,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 19,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 19,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 20,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 20,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 20,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 20,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 20,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 21,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 21,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 21,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 21,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 21,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 22,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 22,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 22,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 22,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 22,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 23,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 23,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 23,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 23,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 23,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 24,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 24,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 24,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 24,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 24,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 25,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 25,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 25,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 25,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 25,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 26,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 26,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 26,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 26,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 26,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 27,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 27,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 27,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 27,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 27,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 28,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 28,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 28,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 28,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 28,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 29,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 29,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 29,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 29,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 29,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 30,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 30,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 30,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 30,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 30,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 31,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 31,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 31,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 31,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 31,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 32,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 32,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 32,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 32,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 32,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 33,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 33,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 33,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 33,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 33,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 34,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 34,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 34,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 34,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 34,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 35,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 35,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 35,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 35,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 35,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 36,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 36,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 36,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 36,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 36,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 37,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 37,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 37,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 37,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 37,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 38,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 38,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 38,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 38,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 38,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 39,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 39,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 39,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 39,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 39,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 40,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 40,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 40,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 40,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 40,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 41,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 41,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 41,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 41,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 41,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 42,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 42,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 42,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 42,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 42,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 43,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 43,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 43,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 43,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 43,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 44,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 44,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 44,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 44,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 44,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 45,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 45,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 45,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 45,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 45,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 46,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 46,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 46,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 46,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 46,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 47,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 47,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 47,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 47,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 47,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 48,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 48,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 48,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 48,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 48,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 49,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 49,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 49,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 49,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 49,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 50,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 50,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 50,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 50,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 50,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 51,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 51,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 51,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 51,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 51,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 52,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 52,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 52,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 52,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 52,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 53,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 53,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 53,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 53,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 53,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 54,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 54,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 54,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 54,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 54,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 55,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 55,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 55,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 55,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 55,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 56,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 56,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 56,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 56,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 56,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 57,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 57,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 57,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 57,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 57,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 58,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 58,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 58,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 58,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 58,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 59,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 59,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 59,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 59,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 59,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 60,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 60,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 60,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 60,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 60,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 61,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 61,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 61,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 61,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 61,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 62,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 62,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 62,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 62,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 62,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 63,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 63,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 63,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 63,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 63,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 64,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 64,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 64,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 64,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 64,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 65,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 65,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 65,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 65,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 65,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 66,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 66,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 66,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 66,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 66,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 67,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 67,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 67,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 67,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 67,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 68,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 68,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 68,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 68,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 68,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 69,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 69,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 69,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 69,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 69,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 70,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 70,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 70,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 70,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 70,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 71,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 71,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 71,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 71,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 71,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 72,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 72,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 72,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 72,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 72,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 73,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 73,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 73,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 73,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 73,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 74,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 74,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 74,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 74,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 74,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 75,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 75,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 75,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 75,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 75,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 76,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 76,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 76,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 76,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 76,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 77,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 77,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 77,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 77,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 77,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 78,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 78,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 78,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 78,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 78,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 79,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 79,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 79,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 79,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 79,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 80,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 80,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 80,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 80,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 80,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 81,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 81,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 81,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 81,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 81,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 82,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 82,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 82,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 82,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 82,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 83,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 83,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 83,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 83,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 83,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 84,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 84,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 84,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 84,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 84,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 85,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 85,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 85,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 85,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 85,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 86,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 86,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 86,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 86,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 86,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 87,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 87,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 87,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 87,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 87,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 88,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 88,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 88,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 88,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 88,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 89,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 89,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 89,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 89,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 89,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 90,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 90,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 90,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 90,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 90,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 91,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 91,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 91,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 91,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 91,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 92,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 92,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 92,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 92,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 92,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 93,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 93,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 93,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 93,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 93,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 94,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 94,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 94,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 94,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 94,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 95,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 95,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 95,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 95,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 95,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 96,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 96,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 96,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 96,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 96,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 97,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 97,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 97,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 97,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 97,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 98,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 98,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 98,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 98,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 98,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 99,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 99,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 99,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 99,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 99,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 100,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 100,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 100,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 100,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 100,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 101,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 101,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 101,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 101,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 101,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 102,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 102,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 102,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 102,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 102,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 103,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 103,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 103,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 103,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 103,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 104,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 104,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 104,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 104,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 104,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 105,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 105,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 105,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 105,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 105,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 106,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 106,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 106,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 106,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 106,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 107,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 107,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 107,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 107,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 107,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 108,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 108,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 108,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 108,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 108,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 109,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 109,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 109,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 109,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 109,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 110,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 110,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 110,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 110,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 110,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 111,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 111,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 111,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 111,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 111,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 112,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 112,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 112,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 112,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 112,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 113,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 113,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 113,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 113,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 113,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 114,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 114,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 114,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 114,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 114,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 115,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 115,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 115,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 115,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 115,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 116,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 116,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 116,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 116,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 116,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 117,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 117,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 117,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 117,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 117,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 118,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 118,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 118,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 118,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 118,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 119,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 119,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 119,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 119,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 119,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 120,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 120,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 120,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 120,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 120,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 121,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 121,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 121,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 121,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 121,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 122,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 122,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 122,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 122,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 122,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 123,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 123,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 123,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 123,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 123,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 124,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 124,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 124,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 124,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 124,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 125,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 125,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 125,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 125,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 125,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 126,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 126,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 126,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 126,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 126,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 127,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 127,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 127,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 127,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 127,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 128,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 128,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 128,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 128,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 128,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    },
+    {
+     "frame": 129,
+     "part": "shinL",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 129,
+     "part": "shinR",
+     "collider": "plinth",
+     "depth": 0.426
+    },
+    {
+     "frame": 129,
+     "part": "thighL",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 129,
+     "part": "thighR",
+     "collider": "plinth",
+     "depth": 0.032
+    },
+    {
+     "frame": 129,
+     "part": "torso",
+     "collider": "plinth",
+     "depth": 0.123
+    }
+   ],
+   "footSlide": 1.6653345369377348e-16
+  }
+ },
+ "console": [
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "wall_init_s": 11.06,
+ "software_rendering": true
+}

@@ -1,0 +1,227 @@
+{
+ "ready": true,
+ "error": null,
+ "frames": 44,
+ "W": 720,
+ "H": 1280,
+ "initMs": 6811.5,
+ "initStages": {
+  "env": 273.5,
+  "envDetail": {
+   "fetch": 162.80000000004657,
+   "gltf": 37.89999999990687,
+   "total": 272.89999999990687
+  },
+  "shotSetup": 136.80000000004657,
+  "shotDetail": {
+   "characters": 123.19999999995343
+  },
+  "compile": 5943.899999999907
+ },
+ "envStats": {
+  "lm": 24,
+  "vv": 1,
+  "glass": 0,
+  "liquid": 0,
+  "emit": 6
+ },
+ "gl": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "halfFloatRT": true
+ },
+ "charFix": {
+  "com1": {
+   "handFramesPushed": 9,
+   "maxPush": 0.26313111970516245,
+   "prepMs": 30.5
+  },
+  "com2": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 10.199999999953434
+  },
+  "com3": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 16.5
+  }
+ },
+ "audit": {
+  "com1": {
+   "penetrations": [
+    {
+     "frame": 9,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.066
+    },
+    {
+     "frame": 10,
+     "part": "shinL",
+     "collider": "pillar0",
+     "depth": 0.135
+    },
+    {
+     "frame": 10,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.048
+    },
+    {
+     "frame": 10,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.041
+    },
+    {
+     "frame": 10,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.109
+    },
+    {
+     "frame": 11,
+     "part": "shinL",
+     "collider": "pillar0",
+     "depth": 0.137
+    },
+    {
+     "frame": 11,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.048
+    },
+    {
+     "frame": 11,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.096
+    },
+    {
+     "frame": 11,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.096
+    },
+    {
+     "frame": 12,
+     "part": "shinL",
+     "collider": "pillar0",
+     "depth": 0.137
+    },
+    {
+     "frame": 12,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.092
+    },
+    {
+     "frame": 12,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.099
+    },
+    {
+     "frame": 12,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.083
+    },
+    {
+     "frame": 13,
+     "part": "shinL",
+     "collider": "pillar0",
+     "depth": 0.119
+    },
+    {
+     "frame": 13,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.107
+    },
+    {
+     "frame": 13,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.113
+    },
+    {
+     "frame": 13,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.086
+    },
+    {
+     "frame": 14,
+     "part": "shinL",
+     "collider": "pillar0",
+     "depth": 0.072
+    },
+    {
+     "frame": 14,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.11
+    },
+    {
+     "frame": 14,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.116
+    },
+    {
+     "frame": 14,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.083
+    },
+    {
+     "frame": 15,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.112
+    },
+    {
+     "frame": 15,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.118
+    },
+    {
+     "frame": 15,
+     "part": "head",
+     "collider": "pillar0",
+     "depth": 0.09
+    },
+    {
+     "frame": 16,
+     "part": "thighL",
+     "collider": "pillar0",
+     "depth": 0.032
+    },
+    {
+     "frame": 16,
+     "part": "torso",
+     "collider": "pillar0",
+     "depth": 0.123
+    }
+   ],
+   "footSlide": 9.020562075079397e-17
+  },
+  "com2": {
+   "penetrations": [],
+   "footSlide": 1.249000902703301e-16
+  },
+  "com3": {
+   "penetrations": [],
+   "footSlide": 1.249000902703301e-16
+  }
+ },
+ "console": [
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "wall_init_s": 8.03,
+ "software_rendering": true
+}

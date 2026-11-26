@@ -1,0 +1,79 @@
+{
+ "ready": true,
+ "error": null,
+ "frames": 91,
+ "W": 720,
+ "H": 1280,
+ "initMs": 9697.800000000047,
+ "initStages": {
+  "env": 305.5,
+  "envDetail": {
+   "fetch": 146.60000000009313,
+   "gltf": 68.5999999998603,
+   "total": 304.89999999990687
+  },
+  "shotSetup": 321.69999999995343,
+  "shotDetail": {
+   "characters": 319.39999999990687
+  },
+  "compile": 8459.899999999907
+ },
+ "envStats": {
+  "lm": 96,
+  "vv": 21,
+  "glass": 3,
+  "liquid": 0,
+  "emit": 24
+ },
+ "gl": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "halfFloatRT": true
+ },
+ "charFix": {
+  "manager": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 74.60000000009313
+  },
+  "c1": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 25.800000000046566
+  },
+  "c2": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 40.199999999953434
+  },
+  "c3": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 15.5
+  }
+ },
+ "audit": {
+  "manager": {
+   "penetrations": [],
+   "footSlide": 1.5959455978986625e-16
+  },
+  "c1": {
+   "penetrations": [],
+   "footSlide": 6.245004513516506e-17
+  },
+  "c2": {
+   "penetrations": [],
+   "footSlide": 1.249000902703301e-16
+  },
+  "c3": {
+   "penetrations": [],
+   "footSlide": 9.020562075079397e-17
+  }
+ },
+ "console": [
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "wall_init_s": 10.95,
+ "software_rendering": true
+}

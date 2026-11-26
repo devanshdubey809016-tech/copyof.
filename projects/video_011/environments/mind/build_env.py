@@ -9,7 +9,7 @@ from mathutils import Vector
 K.new_scene(world_color=(0.006, 0.008, 0.022), world_strength=1.0)
 P = K.mat_pbr
 floor = P('mi_floor', color=(0.03, 0.04, 0.07), rough=0.12, metal=0.4); plinth = P('mi_plinth', color=(0.10, 0.11, 0.14), rough=0.3, metal=0.6); dark = P('mi_dark', color=(0.02, 0.02, 0.03), rough=0.6)
-ringE = K.mat_emit('mi_ring', color=(0.15, 0.75, 1.0), strength=6.0); pinkE = K.mat_emit('mi_pink', color=(1.0, 0.35, 0.65), strength=3.2); cyanE = K.mat_emit('mi_cyan', color=(0.25, 0.85, 1.0), strength=3.2)
+ringE = K.mat_emit('mi_ring', color=(0.15, 0.75, 1.0), strength=2.6); pinkE = K.mat_emit('mi_pink', color=(1.0, 0.30, 0.60), strength=1.1); cyanE = K.mat_emit('mi_cyan', color=(0.20, 0.80, 1.0), strength=1.1)
 K.box('floor', (30, 30, 0.2), loc=(0, 0, -0.1), mat=floor, bevel=0); K.cylinder('plinth', 0.55, 0.9, loc=(0, 0, 0.45), mat=plinth, verts=40, bevel=0.01)
 K.cylinder('plinth_glow', 0.58, 0.03, loc=(0, 0, 0.9), mat=ringE, verts=40, bevel=0, collide=False)
 for k, (r, y) in enumerate(((2.6, 5.5), (3.6, 7.5), (4.8, 10.0))):

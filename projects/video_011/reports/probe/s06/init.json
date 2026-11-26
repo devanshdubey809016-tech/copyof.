@@ -1,0 +1,52 @@
+{
+ "ready": true,
+ "error": null,
+ "frames": 75,
+ "W": 720,
+ "H": 1280,
+ "initMs": 9006.099999999977,
+ "initStages": {
+  "env": 386.1000000000349,
+  "envDetail": {
+   "fetch": 178.09999999997672,
+   "gltf": 70.70000000001164,
+   "total": 385.3999999999651
+  },
+  "shotSetup": 120.19999999995343,
+  "shotDetail": {
+   "characters": 112.59999999997672
+  },
+  "compile": 7930.700000000012
+ },
+ "envStats": {
+  "lm": 96,
+  "vv": 21,
+  "glass": 3,
+  "liquid": 0,
+  "emit": 24
+ },
+ "gl": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "halfFloatRT": true
+ },
+ "charFix": {
+  "manager": {
+   "handFramesPushed": 0,
+   "maxPush": 0,
+   "prepMs": 59.90000000002328
+  }
+ },
+ "audit": {
+  "manager": {
+   "penetrations": [],
+   "footSlide": 1.5959455978986625e-16
+  }
+ },
+ "console": [
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "wall_init_s": 10.33,
+ "software_rendering": true
+}

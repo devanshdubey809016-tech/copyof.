@@ -8,8 +8,12 @@ def font(sz):
     return ImageFont.load_default()
 # lit sign band: CORNER STOP 24
 im = Image.new('RGB', (1600, 320), (14, 60, 38)); d = ImageDraw.Draw(im)
-d.rectangle((16, 16, 1584, 304), outline=(250, 230, 120), width=10); f = font(190)
-tw = d.textlength('CORNER STOP', font=f); d.text(((1180 - tw) / 2 + 30, 60), 'CORNER STOP', font=f, fill=(255, 245, 210))
+d.rectangle((16, 16, 1584, 304), outline=(250, 230, 120), width=10); sz = 190
+while True:
+    f = font(sz); tw = d.textlength('CORNER STOP', font=f)
+    if tw <= 1120 or sz < 60: break
+    sz -= 6
+d.text((40 + (1160 - tw) / 2, 160 - sz * 0.62), 'CORNER STOP', font=f, fill=(255, 245, 210))
 d.rounded_rectangle((1230, 60, 1560, 260), 30, fill=(230, 60, 50)); f2 = font(150); d.text((1260, 82), '24', font=f2, fill=(255, 255, 255)); im.save(os.path.join(T, 'sign.png'))
 # graffiti tags on transparent-ish dark brick colour (opaque png, used on a thin plane)
 rnd = random.Random(4); im = Image.new('RGBA', (1024, 512), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
