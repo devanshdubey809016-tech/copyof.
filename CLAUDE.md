@@ -33,9 +33,11 @@ Key rules (from the directive):
 - **Realism standard** (user rule 2026-11-28): physically motivated light (physical sky + real sun, window/practical light in interiors),
   readable shadows, depth (DOF, local atmosphere), PBR materials with real reflections, realistic lit volumes, no flat cartoon brightness.
   See "Realism standard" in `documentation/STANDALONE_BLENDER_REPOS.md`.
-- Every video has **background music AND sound effects** (user rule 2026-11-22). Music: write a cue sheet from the timing sheet (mood per
-  sentence) → `python3 tools/make_music.py` → mp3. SFX: a json list on the visible action times (`production_engine/audio/sfx_synth.py --list`).
-  `tools/make_standalone_audio.py` mixes VO (unaltered) + music + SFX into the repo's `audio.wav`. (Legacy: `plan.music` / `assemble.py`.)
+- Every video has **background music AND sound effects** (user rule 2026-11-22) and, since 2026-11-28, **the music, ambience and the picture
+  change with every scene's mood** (calm, cheerful, serious, tension, intense, fight, sad, mystery, epic, horror, wonder): one `data/moods.json`
+  drives the mood score + ambience (`tools/make_standalone_audio.py --score`) AND the per-scene grade/vignette/aberration/bloom/shake
+  (`K.mood_look` in scene.py). One flat track or one flat look for a whole video is a failure. See "Mood standard" in the STANDALONE doc.
+  SFX: a json list on the visible action times (`production_engine/audio/sfx_synth.py --list`). VO stays unaltered.
   For past videos the user asked for music-only MP3s (no SFX), delivered as audio files, not new videos.
 - **Delivery (user standard 2026-11-28): per-video standalone Blender+Cycles repo** (no Three.js): the user sends script + voiceover +
   repo name + access token; deliver `scene.py`, `vidkit.py`, `audio.wav`, `render.sh` (exact spec) on `main`. Read

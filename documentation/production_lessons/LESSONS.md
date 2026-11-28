@@ -82,3 +82,9 @@
 - Pose signs for up-pointing joints were inverted: `look_down` made characters look UP, walking leaned back. Fixed (+X = forward for hips/chest/head).
 - An automatic penetration/floating gate found 20+ construction defects in a set that "looked fine" at probe resolution; build assemblies under
   one root empty and place parts face to face, never overlapping. See "Integrity gate" in STANDALONE_BLENDER_REPOS.md.
+
+## Mood system (2026-11-28)
+- User: one background track and one look for a whole video felt flat. Now one `data/moods.json` drives both the score (score_synth: per-mood
+  tempo/key/instruments/drums/level + transitions) and the picture (mood_look: compositor grade + shake + shutter).
+- First grade pass crushed tension/fight to black on a night interior (contrast 28, vignette 0.65, exposure -0.25 stacked on a dark set):
+  halved contrast, vignette x0.7, exposure offsets smaller. Grades are relative to the set's own lighting; probe one frame per mood.

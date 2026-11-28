@@ -1942,3 +1942,126 @@ def integrity_report(characters=(), frames=None, tol=0.004, floor_tol=0.012, ign
     for p in seen[:log_max]:
         log('  ' + p)
     return seen
+
+
+# ============================================================ MOOD LOOKS (user rule 2026-11-28): every scene's look follows its mood
+# A fight must look tense, a happy scene clean and warm, a sad one muted — not one flat look for the whole video. mood_look() keys a
+# compositor grade (lift/gamma/gain tint, saturation, contrast, exposure, vignette, chromatic aberration, bloom), motion-blur shutter and a
+# camera shake rig per story segment, blended at the boundaries (hard switch on 'cut'/'impact'). Use the SAME segments as the score
+# (score.json for tools/make_score.py) so picture and music change together.
+MOOD_LOOKS = {
+    #            gain (highlights)    gamma (mids)        lift (shadows)       sat   contrast expo  vign  ca      bloom shake_m freq rot_deg shutter
+    'calm':     ((1.04, 1.00, 0.95), (1.01, 1.00, 0.99), (1.00, 1.00, 1.01), 1.00, 0,       0.00, 0.20, 0.0,    0.25, 0.002, 0.3, 0.05, 0.5),
+    'cheerful': ((1.07, 1.03, 0.94), (1.03, 1.02, 0.99), (1.00, 1.00, 1.00), 1.15, 4,       0.15, 0.10, 0.0,    0.30, 0.0,   0.0, 0.0,  0.5),
+    'serious':  ((0.98, 1.00, 1.03), (0.99, 1.00, 1.01), (0.99, 1.00, 1.02), 0.85, 7,      -0.08, 0.30, 0.0,    0.10, 0.001, 0.2, 0.03, 0.5),
+    'tension':  ((0.95, 1.02, 1.03), (0.97, 1.01, 1.00), (0.97, 1.01, 1.04), 0.72, 8,      -0.12, 0.40, 0.004,  0.05, 0.004, 1.1, 0.25, 0.6),
+    'intense':  ((1.08, 1.00, 0.91), (1.02, 1.00, 0.98), (0.95, 1.00, 1.07), 0.90, 12,      0.00, 0.40, 0.008,  0.15, 0.012, 3.0, 0.6,  0.8),
+    'fight':    ((1.10, 0.99, 0.88), (1.02, 0.99, 0.97), (0.94, 1.00, 1.08), 0.82, 15,     -0.05, 0.45, 0.012,  0.20, 0.02,  5.0, 1.0,  1.0),
+    'sad':      ((0.95, 0.98, 1.06), (0.98, 0.99, 1.02), (0.99, 1.00, 1.03), 0.55, -4,     -0.10, 0.30, 0.0,    0.15, 0.001, 0.2, 0.03, 0.5),
+    'mystery':  ((0.92, 1.00, 1.08), (0.97, 1.00, 1.03), (0.98, 1.00, 1.05), 0.80, 6,      -0.15, 0.45, 0.002,  0.10, 0.002, 0.4, 0.08, 0.5),
+    'epic':     ((1.10, 1.03, 0.90), (1.03, 1.01, 0.98), (0.98, 1.00, 1.03), 1.10, 10,      0.05, 0.25, 0.0,    0.40, 0.004, 1.5, 0.15, 0.6),
+    'horror':   ((0.92, 1.02, 0.95), (0.96, 1.01, 0.97), (0.96, 1.01, 0.98), 0.40, 14,     -0.25, 0.55, 0.006,  0.05, 0.003, 0.7, 0.2,  0.6),
+    'wonder':   ((1.02, 1.00, 1.06), (1.01, 1.00, 1.02), (1.00, 1.00, 1.02), 1.10, 0,       0.10, 0.15, 0.0,    0.50, 0.001, 0.3, 0.03, 0.5),
+    'dream':    ((1.08, 1.02, 0.92), (1.03, 1.01, 0.97), (1.02, 1.00, 0.98), 0.60, -6,      0.10, 0.40, 0.002,  0.60, 0.002, 0.3, 0.05, 0.5),
+}
+MOOD_ALIASES = dict(happy='cheerful', joy='cheerful', peaceful='calm', neutral='calm', suspense='tension', tense='tension', action='intense',
+                    chase='intense', battle='fight', war='fight', danger='tension', grief='sad', melancholy='sad', dark='horror', dread='horror',
+                    triumph='epic', heroic='epic', awe='wonder', curious='mystery', investigation='mystery', flashback='dream', memory='dream')
+
+
+def _inp(node, name, typ=None):
+    for i in node.inputs:
+        if i.name == name and (typ is None or i.type == typ):
+            return i
+    raise KeyError(name)
+
+
+def _comp_tree(sc):
+    if getattr(sc, 'compositing_node_group', None) is not None:
+        return sc.compositing_node_group
+    ng = bpy.data.node_groups.new('MoodGrade', 'CompositorNodeTree')
+    ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    sc.compositing_node_group = ng
+    sc.render.use_compositing = True
+    return ng
+
+
+def mood_look(cam, segments, blend=0.5):
+    """segments: [{'t0','t1','mood', 'in': 'crossfade'|'cut'|'impact'|..., 'strength': 0..1.5}] (same list as the score).
+    Builds the grade/vignette/aberration/bloom compositor once and keys every parameter per segment; adds a shake rig on the camera."""
+    sc = bpy.context.scene
+    W, H = sc.render.resolution_x * sc.render.resolution_percentage / 100, sc.render.resolution_y * sc.render.resolution_percentage / 100
+    ng = _comp_tree(sc); N = ng.nodes; L = ng.links
+    for n in list(N):
+        N.remove(n)
+    rl = N.new('CompositorNodeRLayers')
+    cb = N.new('CompositorNodeColorBalance')
+    ex = N.new('CompositorNodeExposure')
+    hs = N.new('CompositorNodeHueSat')
+    bc = N.new('CompositorNodeBrightContrast')
+    ld = N.new('CompositorNodeLensdist'); _inp(ld, 'Fit').default_value = True
+    gl = N.new('CompositorNodeGlare'); _inp(gl, 'Type').default_value = 'Bloom'; _inp(gl, 'Threshold').default_value = 0.9
+    el = N.new('CompositorNodeEllipseMask'); _inp(el, 'Size').default_value = (0.95, 0.95 * W / H if H > W else 0.95)
+    bl = N.new('CompositorNodeBlur'); _inp(bl, 'Size').default_value = (int(W * 0.22), int(H * 0.22))
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+    out = N.new('NodeGroupOutput')
+    L.new(rl.outputs['Image'], cb.inputs['Image']); L.new(cb.outputs[0], ex.inputs['Image']); L.new(ex.outputs[0], hs.inputs['Image'])
+    L.new(hs.outputs[0], bc.inputs['Image']); L.new(bc.outputs[0], ld.inputs['Image']); L.new(ld.outputs[0], gl.inputs['Image'])
+    L.new(el.outputs['Mask'], bl.inputs['Image'])
+    L.new(gl.outputs[0], _inp(mx, 'A', 'RGBA')); L.new(bl.outputs[0], _inp(mx, 'B', 'RGBA'))
+    for o in mx.outputs:                                          # the RGBA result socket
+        if o.type == 'RGBA' and o.enabled:
+            L.new(o, out.inputs[0]); break
+    sock = dict(gain=_inp(cb, 'Gain', 'RGBA'), gamma=_inp(cb, 'Gamma', 'RGBA'), lift=_inp(cb, 'Lift', 'RGBA'), sat=_inp(hs, 'Saturation'),
+                con=_inp(bc, 'Contrast'), expo=_inp(ex, 'Exposure'), vig=_inp(mx, 'Factor', 'VALUE'), ca=_inp(ld, 'Dispersion'), bloom=_inp(gl, 'Strength'))
+    # camera shake rig: camera and its target get parents whose per-frame offsets carry the shake (shots stay untouched)
+    rig_c = bpy.data.objects.get('CamShake') or empty('CamShake', (0, 0, 0))
+    rig_t = bpy.data.objects.get('TgtShake') or empty('TgtShake', (0, 0, 0))
+    cam.obj.parent = rig_c; cam.obj.matrix_parent_inverse = Matrix.Identity(4)
+    cam.target.parent = rig_t; cam.target.matrix_parent_inverse = Matrix.Identity(4)
+    rng = np.random.default_rng(21)
+    def key_look(t, look, s=1.0):
+        fr = f_of(t)
+        g, gm, lf, sat, con, expo, vig, ca, bloom = look[:9]
+        mixc = lambda c: tuple(1 + (x - 1) * s for x in c) + (1.0,)
+        vals = dict(gain=mixc(g), gamma=mixc(gm), lift=mixc(lf), sat=1 + (sat - 1) * s, con=con * s, expo=expo * s, vig=vig * s, ca=ca * s, bloom=bloom * s)
+        for k, sck in sock.items():
+            sck.default_value = vals[k]
+            sck.keyframe_insert('default_value', frame=fr)
+        sc.render.motion_blur_shutter = look[12]
+        sc.render.keyframe_insert('motion_blur_shutter', frame=fr)
+    segs = sorted(segments, key=lambda x: x['t0'])
+    dur = (sc.frame_end - sc.frame_start + 1) / FPS
+    for i, sg in enumerate(segs):
+        look = MOOD_LOOKS[MOOD_ALIASES.get(sg['mood'], sg['mood'])]
+        hard = sg.get('in') in ('cut', 'impact')
+        nxt_hard = i + 1 < len(segs) and segs[i + 1].get('in') in ('cut', 'impact')
+        a = sg['t0'] + (0.0 if hard or i == 0 else blend / 2)
+        b = sg['t1'] - (1 / FPS if nxt_hard else blend / 2)
+        st = sg.get('strength', 1.0)
+        key_look(a, look, st); key_look(max(a, b), look, st)
+        # shake: smooth noise, amplitude ramps in/out
+        amp, freq, rot = look[9] * st, look[10], look[11] * st
+        if amp > 0:
+            ph = rng.random((6,)) * 6.28
+            f0, f1 = f_of(sg['t0']), f_of(min(sg['t1'], dur))
+            for f in range(f0, f1 + 1, 1 if freq > 2 else 2):
+                t = (f - 1) / FPS; e = min(1.0, (t - sg['t0']) / 0.25, (sg['t1'] - t) / 0.25)
+                e = max(e, 0.0)
+                n3 = [math.sin(2 * math.pi * freq * t * (1 + 0.37 * k) + ph[k]) + 0.5 * math.sin(2 * math.pi * freq * 2.3 * t + ph[k + 3]) for k in range(3)]
+                rig_c.location = Vector(n3) * amp * e * 0.6; rig_c.keyframe_insert('location', frame=f)
+                rig_t.location = Vector((n3[1], n3[2], n3[0])) * amp * e * (1 + rot); rig_t.keyframe_insert('location', frame=f)
+        else:
+            for f in (f_of(sg['t0']), f_of(min(sg['t1'], dur))):
+                rig_c.location = (0, 0, 0); rig_c.keyframe_insert('location', frame=f)
+                rig_t.location = (0, 0, 0); rig_t.keyframe_insert('location', frame=f)
+    # hard switches stay hard
+    hard_frames = {f_of(sg['t0']) - 1 for sg in segs if sg.get('in') in ('cut', 'impact')}
+    if ng.animation_data and ng.animation_data.action:
+        set_interpolation(ng, 'BEZIER')
+        for fc in all_fcurves(ng):
+            for kp in fc.keyframe_points:
+                if int(round(kp.co.x)) in hard_frames:
+                    kp.interpolation = 'CONSTANT'
+    log('mood looks: ' + ', '.join(f"{s_['mood']}@{s_['t0']:.1f}s" for s_ in segs))
+    return ng

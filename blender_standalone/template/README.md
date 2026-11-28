@@ -17,7 +17,8 @@ Needs: Blender 5.2 LTS (`blender` on PATH, or `BLENDER=/path/to/blender bash ren
    The log prints the device: `GPU RENDERING: Cycles OPTIX on: NVIDIA GeForce RTX 5070 Ti` (falls back to CUDA, then CPU with a warning). Denoising is on.
 3. Checks that frames and `audio.wav` exist, then FFmpeg muxes them into `final_video.mp4`.
 
-`audio.wav` already contains the voiceover, background music and sound effects, timed to the video (its length sets the video length).
+`audio.wav` already contains the voiceover, the mood-changing score, scene ambience and sound effects, timed to the video (its length sets the
+video length). `data/moods.json` lists the story's mood segments; scene.py uses the same file to grade each scene (fight = tense look, etc.).
 
 ## Options
 | env | effect |

@@ -135,3 +135,24 @@ Defects the gate found in the first dense template and fixed at the source: desk
 curtain rod with no brackets, rings and curtains not touching the rod; sconce shade and lamp shade with no support; sill/frames/glass sunk into
 the wall and each other; chair pushed into the wall, then into the desk; chair back floating above the seat; thin bevelled boxes with degenerate
 faces; a decanter's glass shell grown through the desk (lathe normals); a presenting hand passing through the desk top at frame 86.
+
+## Mood standard (user rule 2026-11-28): music, sound and picture change with every scene
+Until 2026-11-28 every video had ONE background track for the whole video and one look. Not allowed any more. Each story beat gets a mood, and
+both the score and the image follow it:
+1. **Mood segments** (one per story beat, boundaries on sentence starts from the timing sheet; the VO is the timing authority) in the video repo's
+   `data/moods.json`: `[{"t0":0,"t1":6.2,"mood":"mystery","ambience":"amb_rain"}, {"t0":6.2,"t1":14,"mood":"tension"},
+   {"t0":14,"t1":22.5,"mood":"fight","in":"impact"}, ...]`. Moods: calm cheerful serious tension intense fight sad mystery epic horror wonder
+   (+ dream for the picture; aliases happy, suspense, action, battle, triumph, flashback...). Transitions `in`: crossfade (default), cut, impact
+   (hit into action), riser (build into a peak), swell (into calm/sad). Optional `intensity` (music), `strength` (picture), `ambience` + `ambience_db`.
+2. **Score**: `tools/make_standalone_audio.py REPO --vo VO --score REPO/data/moods.json --sfx sfx.json` builds a score whose tempo, key/mode,
+   harmony, instruments, drums and loudness change per segment (`production_engine/audio/score_synth.py`: e.g. calm = 72 bpm major pad + e-piano
+   + flute, -31 LUFS; tension = phrygian ostinato, drone, heartbeat, riser, -28; fight = 150 bpm taiko + drums + string ostinato + brass stabs,
+   impact on entry, -25), plus scene ambience beds (`amb_room rain wind city crowd fire birds war heartbeat drone`) and the action SFX.
+   Measured on the 11-mood demo: calm -30.5 dB RMS ... fight -23.2 dB, all well under the voice. Single-track `--music` is legacy only.
+3. **Picture**: `K.mood_look(cam, SEGMENTS)` in scene.py (same file) keys a compositor grade per segment — highlight/mid/shadow tint, saturation,
+   contrast, exposure, vignette, chromatic aberration, bloom — plus a camera-shake rig and motion-blur shutter (table `MOOD_LOOKS` in vidkit).
+   Fight/intense: teal shadows + warm highlights, contrast, vignette, aberration, strong shake, long shutter; tension: cold, desaturated, dark
+   edges, slight handheld; cheerful: warm, saturated, bright, steady; sad: muted blue; horror: near-mono, crushed; wonder/dream: bloom.
+   Blends over 0.5 s; `cut`/`impact` switch on the frame. Probe one frame per segment side by side (template: `template_moods_probe.jpg`).
+4. **Staging follows the mood too** (plan it in the shot list): fight/intense = faster cuts, closer and lower angles, handheld, motion; tension =
+   slow push-ins, longer holds, characters partly in shadow; calm/cheerful = steady wide/medium shots, open light; sad = static, distance, space.

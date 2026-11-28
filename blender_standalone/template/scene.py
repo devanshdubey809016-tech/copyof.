@@ -106,6 +106,10 @@ cam = K.Camera()
 cam.shot(0.0, DURATION, [(0.0, (-0.55, -1.8, 1.62), (0.4, 1.4, 1.05)), (DURATION, (-0.35, -1.25, 1.58), (0.4, 1.4, 1.1))], lens=28)
 cam.finalize()
 K.dof(cam.obj, focus_obj=ellis.head, fstop=2.8)
+# mood per story segment (the same list drives the score: data/moods.json -> tools/make_score.py). Picture and music change together.
+SEGMENTS = K.load_json('data/moods.json') or [dict(t0=0.0, t1=1.5, mood='calm'), dict(t0=1.5, t1=3.0, mood='tension'),
+                                              dict(t0=3.0, t1=4.5, mood='fight', **{'in': 'impact'}), dict(t0=4.5, t1=DURATION, mood='cheerful')]
+K.mood_look(cam, SEGMENTS)
 K.key_exposure(0.0, 0.8)                                          # night interior: exposed like a film camera, not brightened lights
 
 K.detail_report()

@@ -8,6 +8,8 @@ Timeline entries (storyboard/shots.json): in a shot  "sfx": [ {"f": 12, "kind": 
 (f = frame inside the shot) or master-level  "sfx": [ {"t": 12.4, "kind": ...} ] (seconds). Put each effect on the visible action frame.
 Kinds: click relay tick button thock whoosh thud impact door_slide ding beep alarm paper tape shutter footstep scratch knock pop buzz chime
        clack drawer typing
+Ambience beds (scene-long, params {"d": seconds}, gain -18..-26 dB): amb_room amb_rain amb_wind amb_city amb_crowd amb_fire amb_birds amb_war
+       amb_heartbeat amb_drone
 Gain: effects are generated at about -14 dBFS peak; gain_db is relative to that. Narration stays dominant: use -6..-14 in the plan."""
 import numpy as np
 from scipy import signal
@@ -147,9 +149,89 @@ def typing(p=1.0, count=8):
     n = int((0.12 * count + 0.1) * SR); return sum(_shift(_click(p * (0.8 + 0.4 * _rng.random()), 1100, 0.025), i * 0.12 + 0.02 * _rng.random(), n) for i in range(int(count)))
 
 
+# ---------------------------------------------------------------- ambience beds (long, looped texture under a whole scene; give params={"d": seconds})
+def _bed_env(n, fade=0.8):
+    t = np.arange(n) / SR; d = n / SR
+    return np.minimum(t / fade, 1) * np.clip((d - t) / fade, 0, 1)
+
+
+def amb_room(p=1.0, d=10.0):
+    n = int(d * SR); x = _lp(_noise(n), 220) * 0.6 + 0.08 * np.sin(2 * np.pi * 50 * p * np.arange(n) / SR)
+    return x * _bed_env(n)
+
+
+def amb_rain(p=1.0, d=10.0):
+    n = int(d * SR); x = _bp(_noise(n), 900, 9000) * 0.7 + _lp(_noise(n), 500) * 0.4
+    drops = np.zeros(n); idx = _rng.integers(0, n, int(d * 60)); drops[idx] = _rng.random(len(idx)) * 3
+    drops = signal.lfilter([1], [1, -0.97], drops); drops = _hp(drops, 2000)
+    return (x + drops * 0.5) * _bed_env(n)
+
+
+def amb_wind(p=1.0, d=10.0):
+    n = int(d * SR); t = np.arange(n) / SR; x = _noise(n); out = np.zeros(n); blk = 2048
+    gust = 0.5 + 0.5 * np.sin(2 * np.pi * 0.13 * t) * np.sin(2 * np.pi * 0.05 * t + 1)
+    for i in range(0, n, blk):
+        c = 300 + 900 * gust[i] * p
+        out[i:i + blk] = signal.sosfilt(signal.butter(2, [c * 0.6, c * 1.6], 'bp', fs=SR, output='sos'), x[i:i + blk])
+    return out * (0.4 + 0.6 * gust) * _bed_env(n)
+
+
+def amb_city(p=1.0, d=10.0):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = _lp(_noise(n), 400) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.07 * t)) + _bp(_noise(n), 600, 2500) * 0.15
+    for k in range(int(d / 6)):
+        x += _shift(whoosh(0.5, 2.5) * 0.4, _rng.random() * max(d - 2.5, 0.1), n)
+    return x * _bed_env(n)
+
+
+def amb_crowd(p=1.0, d=10.0):
+    n = int(d * SR); t = np.arange(n) / SR; out = np.zeros(n)
+    for k in range(10):                                       # babble: band-passed noise with syllable-rate amplitude modulation
+        f = 300 + 900 * _rng.random(); am = np.clip(np.sin(2 * np.pi * (3 + 3 * _rng.random()) * t + _rng.random() * 6), 0, 1) ** 2
+        out += _bp(_noise(n), f, f * 2.2) * am * (0.5 + 0.5 * np.sin(2 * np.pi * 0.2 * _rng.random() * t))
+    return out * _bed_env(n)
+
+
+def amb_fire(p=1.0, d=10.0):
+    n = int(d * SR); x = _lp(_noise(n), 700) * 0.6
+    cr = np.zeros(n); idx = _rng.integers(0, n, int(d * 25)); cr[idx] = _rng.random(len(idx)) ** 3 * 6
+    return (x + _hp(signal.lfilter([1], [1, -0.9], cr), 1500)) * _bed_env(n)
+
+
+def amb_birds(p=1.0, d=10.0):
+    n = int(d * SR); out = _lp(_noise(n), 300) * 0.1
+    for k in range(int(d * 1.5)):
+        dd = 0.08 + 0.15 * _rng.random(); tt = np.arange(int(dd * SR)) / SR; f0 = 2500 + 2500 * _rng.random()
+        ch = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.4 * np.sin(2 * np.pi * 14 * tt))) / SR) * np.sin(np.pi * tt / dd)
+        out += _shift(ch * 0.4, _rng.random() * (d - dd), n)
+    return out * _bed_env(n)
+
+
+def amb_war(p=1.0, d=10.0):
+    n = int(d * SR); out = _lp(_noise(n), 120) * 0.5
+    for k in range(int(d / 2.5)):
+        out += _shift(impact(0.6 + 0.4 * _rng.random()) * (0.3 + 0.5 * _rng.random()), _rng.random() * max(d - 1, 0.1), n)
+    return out * _bed_env(n)
+
+
+def amb_heartbeat(p=1.0, d=10.0, bpm=70):
+    n = int(d * SR); out = np.zeros(n)
+    for k in range(int(d * bpm / 60)):
+        out += _shift(thud(0.8, 0.3) + _shift(thud(0.7, 0.3) * 0.6, 0.2, int(0.6 * SR))[:int(0.3 * SR)], k * 60 / bpm, n)
+    return out * _bed_env(n)
+
+
+def amb_drone(p=1.0, d=10.0):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * p * t + k) for k, f in enumerate((55, 58.3, 82.4))) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.09 * t))
+    return (x + _lp(_noise(n), 200) * 0.3) * _bed_env(n, 1.5)
+
+
 KINDS = dict(click=click, relay=relay, tick=tick, button=button, thock=thock, whoosh=whoosh, thud=thud, impact=impact, door_slide=door_slide, ding=ding,
              beep=beep, alarm=alarm, paper=paper, tape=tape, shutter=shutter, footstep=footstep, scratch=scratch, knock=knock, pop=pop, buzz=buzz,
-             chime=chime, clack=clack, drawer=drawer, typing=typing)
+             chime=chime, clack=clack, drawer=drawer, typing=typing,
+             amb_room=amb_room, amb_rain=amb_rain, amb_wind=amb_wind, amb_city=amb_city, amb_crowd=amb_crowd, amb_fire=amb_fire,
+             amb_birds=amb_birds, amb_war=amb_war, amb_heartbeat=amb_heartbeat, amb_drone=amb_drone)
 
 
 def render(kind, pitch=1.0, **kw):

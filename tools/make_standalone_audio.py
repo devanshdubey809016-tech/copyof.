@@ -2,7 +2,11 @@
 """Build the audio + timing data for a standalone Blender video repo.
 
   python3 tools/make_standalone_audio.py OUT_REPO_DIR --vo voiceover.mp3 [--vo-analysis projects/video_NNN/analysis/vo_analysis.json]
-         [--music projects/video_NNN/audio/music.mp3] [--music-gain-db 0] [--sfx sfx.json] [--duration SEC] [--caption-y 0.84]
+         [--score OUT_REPO_DIR/data/moods.json | --music music.mp3] [--music-gain-db 0] [--sfx sfx.json] [--duration SEC]
+
+--score (preferred, user rule 2026-11-28): the story's mood segments [{t0,t1,mood,in?,intensity?,ambience?,ambience_db?}] — the SAME file scene.py
+reads for the mood looks — become a mood-changing score (production_engine/audio/score_synth.py) plus scene ambience beds
+(e.g. "ambience": "amb_rain"). One flat music track for a whole video is no longer allowed.
 
 Writes into OUT_REPO_DIR:
   audio.wav            48 kHz stereo 16-bit: voiceover (unaltered timing and gain) + music bed + synthesised SFX, limited to -1 dBFS peaks.
@@ -31,6 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out'); ap.add_argument('--vo'); ap.add_argument('--vo-analysis'); ap.add_argument('--music'); ap.add_argument('--music-gain-db', type=float, default=0.0)
     ap.add_argument('--sfx'); ap.add_argument('--duration', type=float); ap.add_argument('--caption-y', type=float, default=0.84)
+    ap.add_argument('--score')
     a = ap.parse_args()
     os.makedirs(os.path.join(a.out, 'data'), exist_ok=True)
     vo = load(a.vo) if a.vo else np.zeros((2, 0))
@@ -42,6 +47,17 @@ def main():
         m = load(a.music) * 10 ** (a.music_gain_db / 20)
         mix[:, :min(N, m.shape[1])] += m[:, :N]
     sfx = json.load(open(a.sfx)) if a.sfx else []
+    if a.score:
+        import score_synth
+        from scipy.signal import resample_poly
+        segs = json.load(open(a.score)); segs = segs['segments'] if isinstance(segs, dict) else segs
+        sm = score_synth.compose_score(dict(duration=dur, seed=7, segments=segs))
+        sm = resample_poly(sm, 160, 147, axis=1) * 10 ** (a.music_gain_db / 20)
+        mix[:, :min(N, sm.shape[1])] += sm[:, :N]
+        for sg in segs:                                         # scene ambience beds
+            if sg.get('ambience'):
+                for amb in (sg['ambience'] if isinstance(sg['ambience'], list) else [sg['ambience']]):
+                    sfx.append(dict(t=sg['t0'], kind=amb, params=dict(d=max(0.5, min(sg['t1'], dur) - sg['t0'] + 0.6)), gain_db=sg.get('ambience_db', -20)))
     if sfx:
         import sfx_synth
         fx = sfx_synth.mix(sfx, dur, FPS)                       # 44.1 kHz -> resample to 48 kHz
