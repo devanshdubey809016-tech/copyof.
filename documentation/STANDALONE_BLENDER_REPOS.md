@@ -108,7 +108,8 @@ measures 680 render meshes, ~75k triangles, 10 generated textures, 6 lights (DET
 `vidkit.Character` body v2 (template): sculpted garment torso (lathe profile chest/waist/hips, flattened front-back, subdivided), deltoid caps,
 tapered sleeves with cuffs and bare wrists, hands with a palm, four two-segment curled fingers and a thumb, tapered trousers with a break, shaped
 shoes (upper, rounded toe, sole, heel), belt with buckle, shirt placket + buttons on the real surface, folded collar points, collar band, pocket,
-tie with knot; head with skull, jaw, chin, cheeks, ears with inner shading, nose with nostrils, eyeballs with iris, pupil and upper lids (blink
+tie with knot; ONE smooth sculpted head mesh (`_head_mesh`: jaw taper, soft chin, cheeks, brow ridge and eye sockets as smooth
+deformations — separate spheres for cheeks/chin/nostrils looked like pimples and were removed 2026-11-28), smooth teardrop nose, ears, eyeballs with iris, pupil and upper lids (blink
 with the eye group), two-part brows, lips (open with the voice), hair cap with volume displacement; skin with subsurface + roughness variation.
 Before using a character in a video:
 1. Close-up probe (front at eye level, 50 mm, and a full-body three-quarter view) under a soft probe key; check face read, hands, costume.

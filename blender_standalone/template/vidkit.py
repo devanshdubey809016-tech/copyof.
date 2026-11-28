@@ -207,6 +207,46 @@ def capsule_between(name, a, b, r, mat=None, parent=None, seg=20):
     return o
 
 
+def _gauss(dx, dy, dz, sx, sy, sz):
+    return math.exp(-((dx / sx) ** 2 + (dy / sy) ** 2 + (dz / sz) ** 2))
+
+
+def _head_mesh(name, R, mat):
+    """Single smooth stylised head: egg-shaped skull, tapering jaw, soft chin, gentle cheeks, brow ridge and eye sockets, all as smooth
+    deformations of one sphere (+ subdivision), so the face reads as one surface. Faces -Y."""
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=R)
+    for v in bm.verts:
+        x, y, z = v.co
+        zn = z / R
+        if zn < 0:                                             # jaw: narrower toward the chin, slightly forward
+            k = (-zn) ** 1.6
+            x *= 1 - 0.28 * k; y *= 1 - 0.12 * k
+        y *= 0.97; z *= 1.08
+        if y < 0:                                              # front-only soft features
+            f = -y / R
+            y -= f * R * (0.06 * _gauss(x, 0, z + 0.78 * R, 0.28 * R, 1, 0.22 * R)           # chin
+                          + 0.035 * (_gauss(x - 0.42 * R, 0, z + 0.22 * R, 0.22 * R, 1, 0.2 * R) + _gauss(x + 0.42 * R, 0, z + 0.22 * R, 0.22 * R, 1, 0.2 * R))   # cheeks
+                          + 0.03 * _gauss(x, 0, z - 0.32 * R, 0.55 * R, 1, 0.08 * R)        # brow ridge
+                          - 0.03 * (_gauss(x - 0.33 * R, 0, z - 0.05 * R, 0.16 * R, 1, 0.13 * R) + _gauss(x + 0.33 * R, 0, z - 0.05 * R, 0.16 * R, 1, 0.13 * R)))  # sockets
+        v.co = Vector((x, y, z))
+    o = _bm_to(name, bm, mat)
+    o.modifiers.new('smooth', 'SUBSURF').levels = 1
+    return o
+
+
+def _nose_mesh(name, R, mat):
+    """Smooth stylised nose: one teardrop (narrow bridge, rounded tip), blended into the face."""
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co
+        t = (1 - z) / 2                                        # 0 at the top (bridge) .. 1 at the bottom (tip)
+        w = 0.045 + 0.05 * t ** 1.5; d = 0.05 + 0.07 * t ** 1.3
+        v.co = Vector((x * w * R, y * d * R - 0.02 * R * t, z * 0.17 * R))
+    o = _bm_to(name, bm, mat)
+    o.modifiers.new('smooth', 'SUBSURF').levels = 1
+    return o
+
+
 def tapered_between(name, a, b, r1, r2, mat=None, parent=None, seg=20):
     """Tapered rounded limb from a (radius r1) to b (radius r2), world rest coordinates; parented keeping the transform."""
     a, b = Vector(a), Vector(b)
@@ -454,7 +494,7 @@ class Character:
         self.s = s
         W = design.get('build', 1.0)
         HS = design.get('head', 1.0)
-        skin = mat_pbr(name + '_skin', tuple(design.get('skin', SKIN)), 0.45, bump=0.02, bump_scale=200, rough_var=0.15)
+        skin = mat_pbr(name + '_skin', tuple(design.get('skin', SKIN)), 0.5, bump=0.003, bump_scale=60, rough_var=0.08)   # smooth skin: no visible bump
         _set(skin.node_tree.nodes.get('Principled BSDF'), 'Subsurface Weight', 0.2); _set(skin.node_tree.nodes.get('Principled BSDF'), 'Subsurface Scale', 0.015)
         topc = design.get('top', {}).get('color', (0.25, 0.35, 0.55))
         top = mat_procedural(name + '_top', 'fabric', tuple(topc), tuple(c * 0.75 for c in topc), rough=0.8, scale=6, bump=0.05, sheen=0.3)
@@ -464,7 +504,7 @@ class Character:
         hairc = tuple(design.get('hair', {}).get('color', (0.12, 0.08, 0.05)))
         hair = mat_basic(name + '_hair', hairc, 0.55, sheen=0.4)
         white = mat_basic(name + '_eyew', (0.95, 0.95, 0.94), 0.15)
-        iris = mat_basic(name + '_iris', tuple(design.get('eyes', (0.08, 0.05, 0.04))), 0.1, coat=1.0)
+        iris = mat_basic(name + '_iris', tuple(design.get('eyes', (0.25, 0.14, 0.07))), 0.1, coat=1.0)
         mouthm = mat_basic(name + '_mouth', (0.35, 0.08, 0.08), 0.4)
         self.mats = dict(skin=skin, top=top, pants=pants, shoe=shoe_m, hair=hair)
         J = lambda x, y, z: Vector((x * s, y * s, z * s))
@@ -587,28 +627,22 @@ class Character:
         R = 0.13 * s * HS
         self.R = R
         hc = hp + Vector((0, 0, R * 0.95))
-        parent_keep(sphere(f'{name}_skull', R, hc, skin, (0.9, 0.98, 1.06), seg=48, rings=24), self.head)
-        parent_keep(sphere(f'{name}_jaw', R * 0.78, hc + Vector((0, -R * 0.2, -R * 0.42)), skin, (0.95, 0.95, 0.82), seg=40, rings=20), self.head)
-        parent_keep(sphere(f'{name}_chin', R * 0.26, hc + Vector((0, -R * 0.7, -R * 0.78)), skin, (1.15, 0.75, 0.75)), self.head)
+        # one smooth sculpted head mesh (no separate balls for cheeks/chin/jaw/nostrils: those read as bumps/pimples)
+        hd = _head_mesh(f'{name}_skull', R, skin); hd.location = hc; parent_keep(hd, self.head)
         for sx in (-1, 1):
-            parent_keep(sphere(f'{name}_cheek{sx}', R * 0.26, hc + Vector((sx * R * 0.42, -R * 0.58, -R * 0.3)), skin, (1, 0.75, 0.85)), self.head)
-            ear = sphere(f'{name}_ear{sx}', R * 0.24, hc + Vector((sx * R * 0.9, R * 0.05, -R * 0.1)), skin, (0.38, 0.75, 1.05))
-            ear.rotation_euler = (0, 0, sx * -0.35); parent_keep(ear, self.head)
-            parent_keep(sphere(f'{name}_earin{sx}', R * 0.12, hc + Vector((sx * R * 0.97, R * 0.03, -R * 0.1)), mat_basic(name + '_earin', tuple(c * 0.7 for c in design.get('skin', SKIN)), 0.6), (0.3, 0.6, 0.9)), self.head)
-        nb = hc + Vector((0, -R * 0.9, -R * 0.06)); nt = hc + Vector((0, -R * 1.03, -R * 0.3))
-        tapered_between(f'{name}_nose', nb, nt, R * 0.06, R * 0.085, skin, self.head)
-        for sx in (-1, 1):
-            parent_keep(sphere(f'{name}_nostril{sx}', R * 0.055, nt + Vector((sx * R * 0.06, R * 0.03, -R * 0.015)), skin), self.head)
+            ear = sphere(f'{name}_ear{sx}', R * 0.22, hc + Vector((sx * R * 0.86, R * 0.06, -R * 0.08)), skin, (0.32, 0.7, 1.0))
+            ear.rotation_euler = (0, 0, sx * -0.3); parent_keep(ear, self.head)
+        nose = _nose_mesh(f'{name}_nose', R, skin); nose.location = hc + Vector((0, -R * 0.93, -R * 0.12)); parent_keep(nose, self.head)
         pupil = mat_basic(name + '_pupil', (0.01, 0.01, 0.01), 0.05, coat=1.0)
         lid = mat_basic(name + '_lid', tuple(c * 0.92 for c in design.get('skin', SKIN)), 0.5, sss=0.1)
         self.eyes = []
         for sx in (-1, 1):
-            ec = hc + Vector((sx * R * 0.33, -R * 0.8, R * 0.05))
+            ec = hc + Vector((sx * R * 0.33, -R * 0.78, R * 0.05))
             eg = empty(f'{name}_eye{sx}', ec, self.head); eg.location = (self.head.matrix_world.inverted() @ ec)
             er = R * 0.2
             parent_keep(sphere(f'{name}_eyew{sx}', er, ec, white, (1, 0.85, 1), seg=24, rings=12), eg)
-            parent_keep(sphere(f'{name}_iris{sx}', er * 0.55, ec + Vector((0, -er * 0.62, 0)), iris, (1, 0.35, 1), seg=20, rings=10), eg)
-            parent_keep(sphere(f'{name}_pupil{sx}', er * 0.27, ec + Vector((0, -er * 0.8, 0)), pupil, (1, 0.25, 1), seg=12, rings=6), eg)
+            parent_keep(sphere(f'{name}_iris{sx}', er * 0.6, ec + Vector((0, -er * 0.7, 0)), iris, (1, 0.35, 1), seg=24, rings=12), eg)     # sits ON the eyeball (no z-fight ring)
+            parent_keep(sphere(f'{name}_pupil{sx}', er * 0.28, ec + Vector((0, -er * 0.86, 0)), pupil, (1, 0.25, 1), seg=16, rings=8), eg)
             ul = sphere(f'{name}_lid{sx}', er * 1.08, ec, lid, (1.03, 0.9, 1.0), seg=24, rings=12)     # upper lid: skin shell over the top third
             bm = bmesh.new(); bm.from_mesh(ul.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < er * 0.35], context='VERTS'); bm.to_mesh(ul.data); bm.free()
             ul.modifiers.new('t', 'SOLIDIFY').thickness = 0.002 * s
@@ -621,8 +655,8 @@ class Character:
         self.mouth = empty(f'{name}_mouthE', mc, self.head); self.mouth.location = self.head.matrix_world.inverted() @ mc
         parent_keep(sphere(f'{name}_mouth', R * 0.2, mc + Vector((0, R * 0.02, 0)), mouthm, (1.0, 0.4, 0.16)), self.mouth)
         lipm = mat_basic(name + '_lips', tuple(c * f for c, f in zip(design.get('skin', SKIN), (0.85, 0.62, 0.62))), 0.35, sss=0.2)
-        tapered_between(f'{name}_lipU', mc + Vector((-R * 0.19, -R * 0.03, R * 0.035)), mc + Vector((R * 0.19, -R * 0.03, R * 0.035)), R * 0.035, R * 0.035, lipm, self.mouth)
-        tapered_between(f'{name}_lipL', mc + Vector((-R * 0.16, -R * 0.03, -R * 0.04)), mc + Vector((R * 0.16, -R * 0.03, -R * 0.04)), R * 0.042, R * 0.042, lipm, self.mouth)
+        tapered_between(f'{name}_lipU', mc + Vector((-R * 0.17, -R * 0.0, R * 0.03)), mc + Vector((R * 0.17, -R * 0.0, R * 0.03)), R * 0.024, R * 0.024, lipm, self.mouth)
+        tapered_between(f'{name}_lipL', mc + Vector((-R * 0.14, -R * 0.0, -R * 0.035)), mc + Vector((R * 0.14, -R * 0.0, -R * 0.035)), R * 0.03, R * 0.03, lipm, self.mouth)
         # --- hair / headwear
         hstyle = design.get('hair', {}).get('style', 'short')
         if hstyle != 'bald':
