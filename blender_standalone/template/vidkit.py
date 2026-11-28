@@ -1,0 +1,851 @@
+"""vidkit — reusable Blender/Cycles building blocks for a standalone video repo (no Three.js).
+
+Imported by scene.py (same folder). Runs inside `blender -b -P scene.py` (Blender 5.2 LTS, also works on 4.2+).
+Contents: GPU setup (OPTIX -> CUDA -> CPU fallback), render settings, procedural materials, mesh helpers,
+room/environment helpers, stylised 3D characters (empty-hierarchy rig, walk cycle, poses, blink, lip flap),
+single-camera shot system with hard cuts, burnt-in word-timed captions, and the frame render loop (resumable).
+
+Axes: Z up, characters face -Y at yaw 0, metres. Times are seconds; frames are 1-based at FPS (default 30)."""
+import bpy, bmesh, math, os, json, wave, struct
+from mathutils import Vector, Matrix, Euler
+
+FPS = 30
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def log(*a):
+    print('[vidkit]', *a, flush=True)
+
+
+def f_of(t):
+    """seconds -> 1-based frame"""
+    return int(round(t * FPS)) + 1
+
+
+# ============================================================ scene / GPU / render settings
+def reset_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.fps = FPS
+    return sc
+
+
+def setup_gpu(scene):
+    """Prefer OPTIX, fall back to CUDA, then CPU. Prints which device is used. Returns the backend name."""
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    used = None
+    for backend in ('OPTIX', 'CUDA'):
+        try:
+            prefs.compute_device_type = backend
+        except (TypeError, ValueError):
+            log(f'{backend}: not supported by this Blender build')
+            continue
+        if hasattr(prefs, 'refresh_devices'):
+            prefs.refresh_devices()
+        else:
+            prefs.get_devices()
+        devs = [d for d in prefs.devices if d.type == backend]
+        if not devs:
+            log(f'{backend}: no device available on this host/driver')
+            continue
+        for d in prefs.devices:
+            d.use = (d.type == backend)
+        used = backend
+        names = ', '.join(d.name for d in devs)
+        print('=' * 72 + f'\n  GPU RENDERING: Cycles {backend} on: {names}\n' + '=' * 72, flush=True)
+        break
+    cy = scene.cycles
+    if used:
+        cy.device = 'GPU'
+    else:
+        prefs.compute_device_type = 'NONE'
+        cy.device = 'CPU'
+        print('=' * 72 + '\n  WARNING: no OPTIX/CUDA GPU found - rendering on CPU (slow)\n' + '=' * 72, flush=True)
+    cy.use_denoising = True
+    try:
+        cy.denoiser = 'OPTIX' if used == 'OPTIX' else 'OPENIMAGEDENOISE'
+    except TypeError:
+        cy.denoiser = 'OPENIMAGEDENOISE'
+    if hasattr(cy, 'denoising_use_gpu'):
+        cy.denoising_use_gpu = bool(used)
+    log('denoiser:', cy.denoiser)
+    return used or 'CPU'
+
+
+def setup_render(scene, duration, width=1920, height=1080, samples=None, out_dir=None):
+    """Cycles, 1920x1080, 30 fps, PNG frames to ./frames/frame_####.png. Env overrides: SAMPLES, TEST=1 (quarter res, 16 spp),
+    FRAMES=a-b (render only that range, for tests)."""
+    test = os.environ.get('TEST') == '1'
+    r = scene.render
+    r.engine = 'CYCLES'
+    r.resolution_x, r.resolution_y = width, height
+    r.resolution_percentage = 25 if test else 100
+    r.fps = FPS
+    scene.frame_start = 1
+    scene.frame_end = int(round(duration * FPS))
+    if os.environ.get('FRAMES'):
+        a, b = os.environ['FRAMES'].split('-')
+        scene.frame_start, scene.frame_end = int(a), int(b)
+    cy = scene.cycles
+    cy.samples = int(os.environ.get('SAMPLES', 16 if test else (samples or 128)))
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.02
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 8, 4, 4, 8
+    cy.transparent_max_bounces = 8
+    cy.caustics_reflective = cy.caustics_refractive = False
+    cy.blur_glossy = 1.0
+    cy.sample_clamp_indirect = 8.0
+    r.use_persistent_data = True          # keeps BVH/textures between frames: big speed-up for animations
+    r.film_transparent = False
+    try:
+        scene.view_settings.view_transform = 'AgX'
+        scene.view_settings.look = 'AgX - Medium High Contrast'
+    except TypeError:
+        scene.view_settings.view_transform = 'Filmic'
+    out_dir = out_dir or os.path.join(os.getcwd(), 'frames')
+    os.makedirs(out_dir, exist_ok=True)
+    r.filepath = os.path.join(out_dir, 'frame_####')
+    r.image_settings.file_format = 'PNG'
+    r.image_settings.color_mode = 'RGB'
+    r.image_settings.color_depth = '8'
+    r.image_settings.compression = 15
+    r.use_file_extension = True
+    r.use_overwrite = False                # resumable: an interrupted render continues where it stopped
+    r.use_placeholder = True
+    log(f'render {r.resolution_x * r.resolution_percentage // 100}x{r.resolution_y * r.resolution_percentage // 100} '
+        f'{FPS} fps frames {scene.frame_start}-{scene.frame_end} spp {cy.samples} -> {r.filepath}')
+
+
+def render_frames(scene):
+    import time
+    t0 = time.time()
+    bpy.ops.render.render(animation=True, write_still=False)
+    n = scene.frame_end - scene.frame_start + 1
+    log(f'rendered {n} frames in {time.time() - t0:.1f} s ({(time.time() - t0) / max(n, 1):.2f} s/frame incl. skipped)')
+
+
+# ============================================================ mesh helpers
+def _obj(name, me, mat=None, smooth=True, parent=None, coll=None):
+    if smooth:
+        for p in me.polygons:
+            p.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    (coll or bpy.context.scene.collection).objects.link(o)
+    if mat:
+        o.data.materials.append(mat)
+    if parent:
+        o.parent = parent
+    return o
+
+
+def _bm_to(name, bm, mat=None, smooth=True, **kw):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    return _obj(name, me, mat, smooth, **kw)
+
+
+def box(name, size, loc=(0, 0, 0), mat=None, rot=(0, 0, 0), bevel=0.0, parent=None):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
+    if bevel > 0:
+        bmesh.ops.bevel(bm, geom=bm.verts[:] + bm.edges[:], offset=bevel, segments=3, affect='EDGES', profile=0.5)
+    o = _bm_to(name, bm, mat, smooth=bevel > 0, parent=parent)
+    o.location, o.rotation_euler = loc, rot
+    if bevel > 0:
+        o.data.set_sharp_from_angle(angle=math.radians(40)) if hasattr(o.data, 'set_sharp_from_angle') else None
+    return o
+
+
+def sphere(name, r, loc=(0, 0, 0), mat=None, scale=(1, 1, 1), seg=32, rings=16, parent=None):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=r)
+    o = _bm_to(name, bm, mat, parent=parent)
+    o.location, o.scale = loc, scale
+    return o
+
+
+def cylinder(name, r1, r2, depth, loc=(0, 0, 0), mat=None, rot=(0, 0, 0), seg=32, cap=True, parent=None):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=cap, cap_tris=False, segments=seg, radius1=r1, radius2=r2, depth=depth)
+    o = _bm_to(name, bm, mat, parent=parent)
+    o.location, o.rotation_euler = loc, rot
+    return o
+
+
+def capsule_between(name, a, b, r, mat=None, parent=None, seg=20):
+    """Rounded limb from point a to point b (world rest coordinates)."""
+    a, b = Vector(a), Vector(b)
+    L = (b - a).length
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=12, radius=r)
+    for v in bm.verts:                     # stretch the sphere's equator into a capsule
+        if v.co.z > 1e-6:
+            v.co.z += L / 2
+        elif v.co.z < -1e-6:
+            v.co.z -= L / 2
+    o = _bm_to(name, bm, mat)
+    o.location = (a + b) / 2
+    o.rotation_euler = Vector((0, 0, 1)).rotation_difference((b - a).normalized()).to_euler()
+    if parent:
+        parent_keep(o, parent)
+    return o
+
+
+def parent_keep(child, parent):
+    bpy.context.view_layer.update()
+    mw = child.matrix_world.copy()
+    child.parent = parent
+    child.matrix_parent_inverse = parent.matrix_world.inverted()
+    child.matrix_world = mw
+
+
+def empty(name, loc=(0, 0, 0), parent=None, size=0.05):
+    e = bpy.data.objects.new(name, None)
+    e.empty_display_size = size
+    bpy.context.scene.collection.objects.link(e)
+    e.location = loc
+    if parent:
+        e.parent = parent
+    return e
+
+
+# ============================================================ materials (procedural, Principled BSDF)
+def _set(bsdf, name, val):
+    if name in bsdf.inputs:
+        bsdf.inputs[name].default_value = val
+
+
+def mat_basic(name, color, rough=0.5, metal=0.0, sss=0.0, sheen=0.0, emit=None, emit_strength=0.0, spec=0.5, coat=0.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes.get('Principled BSDF')
+    _set(b, 'Base Color', (*color, 1))
+    _set(b, 'Roughness', rough)
+    _set(b, 'Metallic', metal)
+    _set(b, 'Subsurface Weight', sss)
+    _set(b, 'Subsurface Radius', (0.9, 0.45, 0.3))
+    _set(b, 'Subsurface Scale', 0.02)
+    _set(b, 'Sheen Weight', sheen)
+    _set(b, 'Specular IOR Level', spec)
+    _set(b, 'Coat Weight', coat)
+    if emit:
+        _set(b, 'Emission Color', (*emit, 1))
+        _set(b, 'Emission Strength', emit_strength)
+    m.diffuse_color = (*color, 1)
+    return m
+
+
+def mat_procedural(name, kind, c1, c2=None, rough=0.55, scale=4.0, bump=0.15, metal=0.0, sheen=0.0):
+    """kind: wood | plaster | fabric | metal_brushed | tile | concrete | paper | leather."""
+    m = mat_basic(name, c1, rough, metal, sheen=sheen)
+    nt = m.node_tree
+    N, Lk = nt.nodes, nt.links
+    b = N.get('Principled BSDF')
+    tc = N.new('ShaderNodeTexCoord')
+    mp = N.new('ShaderNodeMapping')
+    Lk.new(tc.outputs['Object'], mp.inputs['Vector'])
+    mp.inputs['Scale'].default_value = (scale, scale, scale)
+    ramp = N.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (*c1, 1)
+    ramp.color_ramp.elements[1].color = (*(c2 or [c * 0.7 for c in c1]), 1)
+    bmp = N.new('ShaderNodeBump')
+    bmp.inputs['Strength'].default_value = bump
+    if kind == 'wood':
+        mp.inputs['Scale'].default_value = (scale * 0.25, scale * 4, scale * 0.25)
+        w = N.new('ShaderNodeTexWave'); w.wave_type = 'RINGS'
+        w.inputs['Scale'].default_value = 2.0; w.inputs['Distortion'].default_value = 6.0; w.inputs['Detail'].default_value = 3
+        Lk.new(mp.outputs['Vector'], w.inputs['Vector']); src = w.outputs['Fac']
+    elif kind in ('plaster', 'concrete', 'paper'):
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 6.0 if kind != 'paper' else 30.0
+        n.inputs['Detail'].default_value = 8; n.inputs['Roughness'].default_value = 0.6
+        Lk.new(mp.outputs['Vector'], n.inputs['Vector']); src = n.outputs['Fac']
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.35, 0.7
+    elif kind == 'fabric':
+        w1 = N.new('ShaderNodeTexWave'); w1.inputs['Scale'].default_value = 120; w1.wave_profile = 'SIN'
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 3
+        Lk.new(mp.outputs['Vector'], w1.inputs['Vector']); Lk.new(mp.outputs['Vector'], n.inputs['Vector'])
+        mix = N.new('ShaderNodeMath'); mix.operation = 'MULTIPLY_ADD'
+        Lk.new(n.outputs['Fac'], mix.inputs[0]); mix.inputs[1].default_value = 0.6; Lk.new(w1.outputs['Fac'], mix.inputs[2])
+        src = mix.outputs[0]
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.3, 1.2
+    elif kind == 'metal_brushed':
+        mp.inputs['Scale'].default_value = (scale * 60, scale * 0.5, scale * 0.5)
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 4; n.inputs['Detail'].default_value = 10
+        Lk.new(mp.outputs['Vector'], n.inputs['Vector']); src = n.outputs['Fac']
+    elif kind == 'tile':
+        br = N.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 1.0
+        br.inputs['Mortar Size'].default_value = 0.01; br.inputs['Brick Width'].default_value = 1.0; br.inputs['Row Height'].default_value = 1.0
+        br.inputs['Color1'].default_value = (*c1, 1); br.inputs['Color2'].default_value = (*[c * 0.92 for c in c1], 1)
+        br.inputs['Mortar'].default_value = (*(c2 or [0.3, 0.3, 0.3]), 1)
+        Lk.new(mp.outputs['Vector'], br.inputs['Vector'])
+        Lk.new(br.outputs['Color'], b.inputs['Base Color']); Lk.new(br.outputs['Fac'], bmp.inputs['Height'])
+        Lk.new(bmp.outputs['Normal'], b.inputs['Normal'])
+        return m
+    else:  # leather / default
+        n = N.new('ShaderNodeTexVoronoi'); n.inputs['Scale'].default_value = 40
+        Lk.new(mp.outputs['Vector'], n.inputs['Vector']); src = n.outputs['Distance']
+    Lk.new(src, ramp.inputs['Fac'])
+    Lk.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    Lk.new(src, bmp.inputs['Height'])
+    Lk.new(bmp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def mat_glass(name, tint=(0.9, 0.95, 1.0), rough=0.02):
+    m = mat_basic(name, tint, rough)
+    b = m.node_tree.nodes.get('Principled BSDF')
+    _set(b, 'Transmission Weight', 1.0)
+    _set(b, 'IOR', 1.45)
+    return m
+
+
+def mat_emit(name, color, strength):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    e = nt.nodes.new('ShaderNodeEmission')
+    e.inputs['Color'].default_value = (*color, 1)
+    e.inputs['Strength'].default_value = strength
+    o = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(e.outputs[0], o.inputs['Surface'])
+    return m
+
+
+# ============================================================ world / lights / environment helpers
+def world(color=(0.55, 0.65, 0.8), strength=0.6):
+    w = bpy.data.worlds.new('World')
+    bpy.context.scene.world = w
+    w.use_nodes = True
+    bg = w.node_tree.nodes.get('Background')
+    bg.inputs['Color'].default_value = (*color, 1)
+    bg.inputs['Strength'].default_value = strength
+    return w
+
+
+def light(name, kind, loc, energy, color=(1, 1, 1), rot=(0, 0, 0), size=0.5, spot=45, shadow_soft=None):
+    ld = bpy.data.lights.new(name, kind)
+    ld.energy = energy
+    ld.color = color
+    if kind == 'AREA':
+        ld.size = size
+    if kind == 'SPOT':
+        ld.spot_size = math.radians(spot); ld.spot_blend = 0.4
+    if kind in ('POINT', 'SPOT'):
+        ld.shadow_soft_size = size
+    if kind == 'SUN':
+        ld.angle = math.radians(shadow_soft or 2.0)
+    o = bpy.data.objects.new(name, ld)
+    bpy.context.scene.collection.objects.link(o)
+    o.location, o.rotation_euler = loc, rot
+    return o
+
+
+def aim(obj, target):
+    d = Vector(target) - obj.location
+    obj.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+
+
+def room(w, d, h, floor_mat, wall_mat, ceil_mat=None, window=None, skirting=None, open_side='-Y', thick=0.12):
+    """Box room centred on x=0, y=0, floor at z=0. open_side: which wall to omit for the camera ('-Y' or None).
+    window: dict(wall='+Y'|'+X'|'-X', x|y=centre, z=sill, w=, h=) cuts a real opening (boolean) with glass."""
+    parts = []
+    parts.append(box('floor', (w, d, thick), (0, 0, -thick / 2), floor_mat))
+    if ceil_mat:
+        parts.append(box('ceiling', (w, d, thick), (0, 0, h + thick / 2), ceil_mat))
+    walls = {'+Y': ((w + 2 * thick, thick, h), (0, d / 2 + thick / 2, h / 2)), '-Y': ((w + 2 * thick, thick, h), (0, -d / 2 - thick / 2, h / 2)),
+             '+X': ((thick, d, h), (w / 2 + thick / 2, 0, h / 2)), '-X': ((thick, d, h), (-w / 2 - thick / 2, 0, h / 2))}
+    for k, (sz, loc) in walls.items():
+        if k == open_side:
+            continue
+        o = box('wall' + k, sz, loc, wall_mat)
+        parts.append(o)
+        if window and window['wall'] == k:
+            cut = box('win_cut', (window['w'], thick * 3, window['h']) if k[1] == 'Y' else (thick * 3, window['w'], window['h']),
+                      (window.get('x', 0), loc[1], window['z'] + window['h'] / 2) if k[1] == 'Y' else (loc[0], window.get('y', 0), window['z'] + window['h'] / 2))
+            mod = o.modifiers.new('win', 'BOOLEAN'); mod.object = cut; mod.operation = 'DIFFERENCE'
+            cut.hide_render = cut.hide_viewport = True
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier='win')
+            bpy.data.objects.remove(cut)
+            g = box('win_glass', (window['w'], 0.01, window['h']) if k[1] == 'Y' else (0.01, window['w'], window['h']),
+                    cut_loc := ((window.get('x', 0), loc[1], window['z'] + window['h'] / 2) if k[1] == 'Y' else (loc[0], window.get('y', 0), window['z'] + window['h'] / 2)),
+                    mat_glass('glass'))
+            frame_m = mat_basic('win_frame', (0.9, 0.9, 0.88), 0.4)
+            fw = 0.05
+            if k[1] == 'Y':
+                for dz in (-1, 1):
+                    parts.append(box('win_fr_h', (window['w'] + fw, thick * 1.1, fw), (cut_loc[0], cut_loc[1], cut_loc[2] + dz * window['h'] / 2), frame_m))
+                for dx in (-1, 0, 1):
+                    parts.append(box('win_fr_v', (fw * (0.6 if dx == 0 else 1), thick * 1.1, window['h']), (cut_loc[0] + dx * window['w'] / 2, cut_loc[1], cut_loc[2]), frame_m))
+            parts.append(g)
+    if skirting:
+        for k in ('+Y', '+X', '-X'):
+            if k == open_side:
+                continue
+            sz, loc = walls[k]
+            parts.append(box('skirt' + k, (sz[0] if k[1] == 'Y' else 0.02, 0.02 if k[1] == 'Y' else sz[1], 0.1),
+                             (loc[0] - (0.06 if k == '+X' else -0.06 if k == '-X' else 0), loc[1] - (0.06 if k == '+Y' else 0), 0.05), skirting))
+    return parts
+
+
+# ============================================================ characters (stylised, fully 3D-shaded)
+SKIN = (0.93, 0.74, 0.62)
+
+
+class Character:
+    """Stylised 3D character built from smooth meshes on an empty hierarchy (rest pose: standing, arms down, facing -Y).
+
+    design keys: height (1.72), skin, hair {style: short|long|bun|bald|curly, color}, top {color, kind: shirt|coat|sweater|labcoat|uniform, length},
+    pants color, shoes color, eyes (iris colour), headwear {type: none|cap|hardhat|fedora|helmet, color}, accessories [glasses, tie(color), badge(color)],
+    head (1.0 = default size, stylised big head), build (1.0 = width)."""
+
+    def __init__(self, name, design, loc=(0, 0, 0), yaw=0.0):
+        self.name, self.d = name, design
+        s = design.get('height', 1.72) / 1.72
+        self.s = s
+        W = design.get('build', 1.0)
+        HS = design.get('head', 1.0)
+        skin = mat_basic(name + '_skin', tuple(design.get('skin', SKIN)), 0.5, sss=0.12)
+        topc = design.get('top', {}).get('color', (0.25, 0.35, 0.55))
+        top = mat_procedural(name + '_top', 'fabric', tuple(topc), tuple(c * 0.75 for c in topc), rough=0.8, scale=6, bump=0.05, sheen=0.3)
+        pants = mat_procedural(name + '_pants', 'fabric', tuple(design.get('pants', (0.18, 0.18, 0.22))), None, rough=0.85, scale=6, bump=0.05, sheen=0.2)
+        shoe = mat_basic(name + '_shoe', tuple(design.get('shoes', (0.08, 0.06, 0.05))), 0.35, coat=0.3)
+        hairc = tuple(design.get('hair', {}).get('color', (0.12, 0.08, 0.05)))
+        hair = mat_basic(name + '_hair', hairc, 0.55, sheen=0.4)
+        white = mat_basic(name + '_eyew', (0.95, 0.95, 0.94), 0.15)
+        iris = mat_basic(name + '_iris', tuple(design.get('eyes', (0.08, 0.05, 0.04))), 0.1, coat=1.0)
+        mouthm = mat_basic(name + '_mouth', (0.35, 0.08, 0.08), 0.4)
+        self.mats = dict(skin=skin, top=top, pants=pants, shoe=shoe, hair=hair)
+        J = lambda x, y, z: Vector((x * s, y * s, z * s))
+        # --- joint hierarchy (empties, world-aligned at rest)
+        self.root = empty(name + '_root', (0, 0, 0))
+        self.hips = empty(name + '_hips', J(0, 0, 0.95), self.root)
+        self.chest = empty(name + '_chest', J(0, 0, 1.08), self.hips); self.chest.location = J(0, 0, 0.13)
+        self.head = empty(name + '_head', J(0, 0, 0.4), self.chest)
+        jt = {}
+        for sd, sx in (('L', 1), ('R', -1)):
+            sh = empty(f'{name}_sh{sd}', J(sx * 0.2 * W, 0, 0.28), self.chest)
+            el = empty(f'{name}_el{sd}', J(0.01 * sx, 0, -0.27), sh)
+            wr = empty(f'{name}_wr{sd}', J(0, 0, -0.25), el)
+            hp = empty(f'{name}_hip{sd}', J(sx * 0.095 * W, 0, -0.03), self.hips)
+            kn = empty(f'{name}_kn{sd}', J(0, 0, -0.43), hp)
+            an = empty(f'{name}_an{sd}', J(0, 0, -0.42), kn)
+            jt[sd] = dict(sh=sh, el=el, wr=wr, hip=hp, kn=kn, an=an)
+        self.j = jt
+        bpy.context.view_layer.update()
+        P = lambda e: e.matrix_world.translation.copy()
+        # --- legs + feet
+        for sd in 'LR':
+            j = jt[sd]
+            capsule_between(f'{name}_thigh{sd}', P(j['hip']), P(j['kn']), 0.06 * s * W, pants, j['hip'])
+            capsule_between(f'{name}_shin{sd}', P(j['kn']), P(j['an']) + Vector((0, 0, 0.03 * s)), 0.05 * s * W, pants, j['kn'])
+            ft = box(f'{name}_foot{sd}', (0.1 * s, 0.24 * s, 0.08 * s), P(j['an']) + Vector((0, -0.05 * s, -0.025 * s)), shoe, bevel=0.03 * s)
+            parent_keep(ft, j['an'])
+        # --- torso: tapered garment body + shoulders
+        kind = design.get('top', {}).get('kind', 'shirt')
+        hem = {'coat': 0.48, 'labcoat': 0.45, 'shirt': 0.86, 'sweater': 0.86, 'uniform': 0.78}.get(kind, 0.86) * s
+        sh_z = P(self.chest).z + 0.28 * s
+        tor = cylinder(f'{name}_torso', 0.19 * s * W * (1.25 if hem < 0.6 * s else 1.0), 0.17 * s * W, sh_z - hem, (0, 0, (sh_z + hem) / 2), top, seg=40)
+        tor.scale.y = 0.62
+        parent_keep(tor, self.chest)
+        sp = sphere(f'{name}_shoulders', 0.2 * s * W, (0, 0, sh_z - 0.02 * s), top, (1.0, 0.62, 0.35))
+        parent_keep(sp, self.chest)
+        pel = sphere(f'{name}_pelvis', 0.16 * s * W, P(self.hips) + Vector((0, 0, 0.0)), pants, (1.0, 0.7, 0.6))
+        parent_keep(pel, self.hips)
+        if kind in ('shirt', 'labcoat', 'coat', 'uniform'):          # placket + buttons on the front
+            fy = -0.62 * 0.17 * s * W - 0.004
+            for i in range(4):
+                bt = sphere(f'{name}_btn{i}', 0.011 * s, (0, fy, sh_z - 0.12 * s - i * 0.1 * s), mat_basic(name + '_btn', (0.9, 0.88, 0.82) if kind == 'shirt' else (0.1, 0.1, 0.1), 0.3), (1, 0.5, 1))
+                parent_keep(bt, self.chest)
+            col = cylinder(f'{name}_collar', 0.075 * s, 0.085 * s, 0.05 * s, (0, 0, sh_z + 0.03 * s), top, seg=24)
+            parent_keep(col, self.chest)
+        acc = {a['type']: a for a in design.get('accessories', [])}
+        if 'tie' in acc:
+            ti = box(f'{name}_tie', (0.05 * s, 0.012 * s, 0.32 * s), (0, -0.62 * 0.17 * s * W - 0.01 * s, sh_z - 0.2 * s), mat_basic(name + '_tiem', tuple(acc['tie'].get('color', (0.6, 0.1, 0.1))), 0.5, sheen=0.4), bevel=0.004)
+            parent_keep(ti, self.chest)
+        if 'badge' in acc:
+            bd = cylinder(f'{name}_badge', 0.022 * s, 0.022 * s, 0.006 * s, (0.08 * s, -0.62 * 0.18 * s * W - 0.004, sh_z - 0.12 * s), mat_basic(name + '_bdg', tuple(acc['badge'].get('color', (0.85, 0.7, 0.2))), 0.3, metal=1.0), rot=(math.pi / 2, 0, 0))
+            parent_keep(bd, self.chest)
+        # --- arms + hands
+        for sd in 'LR':
+            j = jt[sd]
+            sleeve = design.get('top', {}).get('sleeves', 'long')
+            capsule_between(f'{name}_uarm{sd}', P(j['sh']), P(j['el']), 0.055 * s * W, top if sleeve != 'none' else skin, j['sh'])
+            capsule_between(f'{name}_farm{sd}', P(j['el']), P(j['wr']), 0.046 * s * W, top if sleeve == 'long' else skin, j['el'])
+            hd = sphere(f'{name}_hand{sd}', 0.05 * s, P(j['wr']) + Vector((0, 0, -0.04 * s)), skin, (0.8, 0.55, 1.1))
+            parent_keep(hd, j['wr'])
+            th = capsule_between(f'{name}_thumb{sd}', P(j['wr']) + Vector((0, -0.03 * s, -0.02 * s)), P(j['wr']) + Vector((0, -0.05 * s, -0.06 * s)), 0.014 * s, skin, j['wr'])
+        # --- neck + head (stylised, slightly big)
+        hp = P(self.head)
+        nk = capsule_between(f'{name}_neck', hp + Vector((0, 0, -0.14 * s)), hp + Vector((0, 0, -0.04 * s)), 0.045 * s, skin, self.head)
+        R = 0.135 * s * HS
+        self.R = R
+        hc = hp + Vector((0, 0, R * 0.9))
+        sphere(f'{name}_skull', R, hc, skin, (0.92, 0.95, 1.05)).parent = None
+        hd = bpy.data.objects[f'{name}_skull']; parent_keep(hd, self.head)
+        for sx in (-1, 1):
+            ear = sphere(f'{name}_ear', R * 0.22, hc + Vector((sx * R * 0.9, 0.02 * s, -0.01 * s)), skin, (0.45, 0.8, 1.0)); parent_keep(ear, self.head)
+        nose = sphere(f'{name}_nose', R * 0.14, hc + Vector((0, -R * 0.98, -R * 0.12)), skin, (0.9, 1.0, 1.1)); parent_keep(nose, self.head)
+        self.eyes = []
+        for sx in (-1, 1):
+            ec = hc + Vector((sx * R * 0.36, -R * 0.82, R * 0.08))
+            eg = empty(f'{name}_eye{sx}', ec, self.head)
+            eg.location = (self.head.matrix_world.inverted() @ ec)
+            ew = sphere(f'{name}_eyew{sx}', R * 0.2, ec, white, (1, 0.6, 1.15)); parent_keep(ew, eg)
+            ir = sphere(f'{name}_iris{sx}', R * 0.11, ec + Vector((0, -R * 0.11, 0)), iris, (1, 0.5, 1)); parent_keep(ir, eg)
+            self.eyes.append(eg)
+            br = capsule_between(f'{name}_brow{sx}', ec + Vector((sx * R * 0.08 - sx * R * 0.17, -R * 0.06, R * 0.3)), ec + Vector((sx * R * 0.08 + sx * R * 0.13, -R * 0.03, R * 0.33)), R * 0.04, hair, self.head)
+        mc = hc + Vector((0, -R * 0.92, -R * 0.45))
+        self.mouth = empty(f'{name}_mouthE', mc, self.head); self.mouth.location = self.head.matrix_world.inverted() @ mc
+        mo = sphere(f'{name}_mouth', R * 0.2, mc, mouthm, (1.0, 0.35, 0.18)); parent_keep(mo, self.mouth)
+        # --- hair / headwear
+        hstyle = design.get('hair', {}).get('style', 'short')
+        if hstyle != 'bald':
+            cap = sphere(f'{name}_hair', R * 1.06, hc + Vector((0, 0.01 * s, R * 0.08)), hair, (0.95, 1.0, 1.05))
+            bm = bmesh.new(); bm.from_mesh(cap.data)
+            cut = -0.15 if hstyle in ('long', 'bun') else 0.05
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < R * 1.06 * cut and v.co.y < R * 0.3 or v.co.z < -R * 0.6], context='VERTS')
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -R * 0.55 and v.co.z < R * 0.55], context='VERTS')
+            bm.to_mesh(cap.data); bm.free()
+            sol = cap.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.012 * s
+            parent_keep(cap, self.head)
+            if hstyle == 'bun':
+                parent_keep(sphere(f'{name}_bun', R * 0.35, hc + Vector((0, R * 0.7, R * 0.5)), hair), self.head)
+            if hstyle == 'long':
+                parent_keep(sphere(f'{name}_hairback', R * 0.95, hc + Vector((0, R * 0.45, -R * 0.75)), hair, (1.0, 0.55, 1.2)), self.head)
+            if hstyle == 'curly':
+                for i in range(14):
+                    a = i / 14 * math.tau
+                    parent_keep(sphere(f'{name}_curl{i}', R * 0.3, hc + Vector((math.cos(a) * R * 0.85, math.sin(a) * R * 0.75 + R * 0.1, R * 0.55 + 0.03 * (i % 2))), hair), self.head)
+        hw = design.get('headwear', {}).get('type', 'none')
+        if hw != 'none':
+            hwc = mat_basic(name + '_hw', tuple(design['headwear'].get('color', (0.85, 0.65, 0.1))), 0.35 if hw in ('hardhat', 'helmet') else 0.7, coat=0.6 if hw in ('hardhat', 'helmet') else 0)
+            dome = sphere(f'{name}_hwdome', R * 1.12, hc + Vector((0, 0, R * 0.25)), hwc, (1, 1.05, 0.85))
+            bm = bmesh.new(); bm.from_mesh(dome.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context='VERTS'); bm.to_mesh(dome.data); bm.free()
+            parent_keep(dome, self.head)
+            if hw in ('hardhat', 'helmet', 'fedora'):
+                parent_keep(cylinder(f'{name}_brim', R * 1.4, R * 1.4, 0.012 * s, hc + Vector((0, -R * 0.08, R * 0.25)), hwc, seg=40), self.head)
+            if hw == 'cap':
+                parent_keep(cylinder(f'{name}_visor', R * 0.7, R * 0.7, 0.01 * s, hc + Vector((0, -R * 0.95, R * 0.3)), hwc, seg=24), self.head)
+        if 'glasses' in acc:
+            gm = mat_basic(name + '_glasses', (0.05, 0.05, 0.05), 0.3)
+            for sx in (-1, 1):
+                ec = hc + Vector((sx * R * 0.36, -R * 1.0, R * 0.08))
+                bpy.ops.mesh.primitive_torus_add(major_radius=R * 0.22, minor_radius=R * 0.025, location=ec, rotation=(math.pi / 2, 0, 0))
+                t = bpy.context.active_object; t.name = f'{name}_glass{sx}'; t.data.materials.append(gm); parent_keep(t, self.head)
+        # --- place in the world
+        self.root.location = loc
+        self.root.rotation_euler = (0, 0, yaw)
+        self.rest = {o.name: (o.location.copy(), o.rotation_euler.copy()) for o in self.joints()}
+        self.held = []
+
+    def joints(self):
+        out = [self.hips, self.chest, self.head]
+        for sd in 'LR':
+            out += list(self.j[sd].values())
+        return out
+
+    # -------- keyframing helpers (all angles in degrees, positive X = lean back / swing backward; see module doc)
+    def key(self, obj, frame, rot=None, loc=None, interp=None):
+        if rot is not None:
+            obj.rotation_euler = Euler([math.radians(a) for a in rot])
+            obj.keyframe_insert('rotation_euler', frame=frame)
+        if loc is not None:
+            obj.location = loc
+            obj.keyframe_insert('location', frame=frame)
+        if interp and obj.animation_data and obj.animation_data.action:
+            _set_interp(obj, frame, interp)
+
+    def pose(self, t, p):
+        """Key a full-body pose at time t. p: dict of joint -> (x,y,z) degrees. Joints: hips chest head shL elL wrL shR elR wrR hipL knL anL hipR knR anR.
+        Missing joints are keyed at rest (relaxed arms: slight bend)."""
+        fr = f_of(t)
+        base = dict(shL=(0, -4, 0), shR=(0, 4, 0), elL=(-8, 0, 0), elR=(-8, 0, 0))
+        base.update(p)
+        for k in ['hips', 'chest', 'head']:
+            self.key(getattr(self, k), fr, rot=base.get(k, (0, 0, 0)))
+        for sd in 'LR':
+            for jn in ('sh', 'el', 'wr', 'hip', 'kn', 'an'):
+                self.key(self.j[sd][jn], fr, rot=base.get(jn + sd, (0, 0, 0)))
+
+    POSES = {
+        'idle': {},
+        'point_fwd_R': dict(shR=(-80, 8, 0), elR=(-10, 0, 0), chest=(0, 0, 5), head=(0, 0, 0)),
+        'wave_R': dict(shR=(-20, 150, 0), elR=(0, -30, 0)),
+        'think': dict(shR=(-55, 10, -20), elR=(-120, 0, 0), shL=(-30, -8, 20), elL=(-90, 0, 0), head=(8, 8, 0)),
+        'shrug': dict(shL=(-10, -35, 0), shR=(-10, 35, 0), elL=(-80, 0, 0), elR=(-80, 0, 0), head=(0, 8, 0), chest=(-3, 0, 0)),
+        'surprised': dict(shL=(-30, -40, 0), shR=(-30, 40, 0), elL=(-70, 0, 0), elR=(-70, 0, 0), chest=(5, 0, 0), head=(6, 0, 0)),
+        'arms_crossed': dict(shL=(-45, 12, 0), shR=(-45, -12, 0), elL=(-95, 0, -60), elR=(-95, 0, 60)),
+        'reach_fwd': dict(shL=(-70, -5, 0), shR=(-70, 5, 0), elL=(-15, 0, 0), elR=(-15, 0, 0), chest=(-12, 0, 0), hips=(-5, 0, 0)),
+        'sit': dict(hipL=(-90, 0, 0), hipR=(-90, 0, 0), knL=(90, 0, 0), knR=(90, 0, 0), elL=(-60, 0, 0), elR=(-60, 0, 0)),
+        'present_R': dict(shR=(-40, 45, 0), elR=(-40, 0, 0), chest=(0, 0, 8)),
+        'look_down': dict(head=(-25, 0, 0), chest=(-8, 0, 0)),
+    }
+
+    def act(self, t, name, extra=None, hold=None):
+        p = dict(self.POSES[name])
+        if extra:
+            p.update(extra)
+        self.pose(t, p)
+        if hold:
+            self.pose(t + hold, p)
+
+    def walk(self, path, t0, speed=1.25, step=0.62):
+        """Walk along path [(x,y), ...] starting at t0. Keys root location/heading + leg/arm cycle. Returns arrival time.
+        Pose keys before t0 and after arrival are left to act()/pose()."""
+        pts = [Vector((x, y, 0)) for x, y in path]
+        segs = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+        total = sum((b - a).length for a, b in segs)
+        T = total / speed
+        nsteps = max(2, int(round(total / step)))
+        half = T / nsteps
+        def at(dist):
+            for a, b in segs:
+                L = (b - a).length
+                if dist <= L + 1e-9:
+                    return a + (b - a) * (dist / max(L, 1e-9)), b - a
+                dist -= L
+            a, b = segs[-1]
+            return b, b - a
+        prev_yaw = None
+        for i in range(nsteps * 2 + 1):           # quarter-steps
+            t = t0 + i * half / 2
+            p, d = at(min(total, speed * (t - t0)))
+            yaw = math.atan2(d.x, -d.y)
+            if prev_yaw is not None:
+                while yaw - prev_yaw > math.pi: yaw -= math.tau
+                while yaw - prev_yaw < -math.pi: yaw += math.tau
+            prev_yaw = yaw
+            fr = f_of(t)
+            self.root.location = p
+            self.root.keyframe_insert('location', frame=fr)
+            self.root.rotation_euler = (0, 0, yaw)
+            self.root.keyframe_insert('rotation_euler', frame=fr)
+            ph = i % 4                            # 0 contact L fwd, 1 passing, 2 contact R fwd, 3 passing
+            sw = 24
+            if i == 0 or i == nsteps * 2:
+                self.pose(t, {})
+                continue
+            if ph == 0:
+                p_ = dict(hipL=(-sw, 0, 0), knL=(5, 0, 0), hipR=(sw * 0.8, 0, 0), knR=(15, 0, 0), anR=(-10, 0, 0), shL=(18, -4, 0), shR=(-18, 4, 0), elR=(-25, 0, 0), elL=(-12, 0, 0))
+            elif ph == 2:
+                p_ = dict(hipR=(-sw, 0, 0), knR=(5, 0, 0), hipL=(sw * 0.8, 0, 0), knL=(15, 0, 0), anL=(-10, 0, 0), shR=(18, 4, 0), shL=(-18, -4, 0), elL=(-25, 0, 0), elR=(-12, 0, 0))
+            else:
+                lift = 'L' if ph == 3 else 'R'
+                p_ = {f'hip{lift}': (-15, 0, 0), f'kn{lift}': (45, 0, 0), f'an{lift}': (-15, 0, 0), 'shL': (0, -4, 0), 'shR': (0, 4, 0), 'elL': (-15, 0, 0), 'elR': (-15, 0, 0)}
+            p_['chest'] = (-4, 0, (4 if ph == 0 else -4 if ph == 2 else 0))
+            self.pose(t, p_)
+            # pelvis bob
+            self.hips.location = self.rest[self.hips.name][0] + Vector((0, 0, (-0.025 if ph in (0, 2) else 0.012) * self.s))
+            self.hips.keyframe_insert('location', frame=fr)
+        self.hips.location = self.rest[self.hips.name][0]
+        self.hips.keyframe_insert('location', frame=f_of(t0 + T + 0.2))
+        return t0 + T
+
+    def place(self, t, pos, yaw_deg):
+        self.root.location = (pos[0], pos[1], 0)
+        self.root.rotation_euler = (0, 0, math.radians(yaw_deg))
+        self.root.keyframe_insert('location', frame=f_of(t))
+        self.root.keyframe_insert('rotation_euler', frame=f_of(t))
+
+    def turn(self, t0, t1, yaw_deg):
+        cur = self.root.rotation_euler.z
+        self.root.keyframe_insert('rotation_euler', frame=f_of(t0))
+        y = math.radians(yaw_deg)
+        while y - cur > math.pi: y -= math.tau
+        while y - cur < -math.pi: y += math.tau
+        self.root.rotation_euler = (0, 0, y)
+        self.root.keyframe_insert('rotation_euler', frame=f_of(t1))
+
+    def blink(self, times):
+        for t in times:
+            for e in self.eyes:
+                for dt, sz in ((0, 1.0), (0.05, 0.1), (0.1, 0.1), (0.17, 1.0)):
+                    e.scale = (1, 1, sz)
+                    e.keyframe_insert('scale', frame=f_of(t + dt))
+
+    def auto_blink(self, t0, t1, every=3.3):
+        t, ts = t0 + 0.8, []
+        while t < t1:
+            ts.append(t); t += every * (0.8 + 0.4 * ((len(ts) * 7919) % 10) / 10)
+        self.blink(ts)
+
+    def talk(self, levels, t0=0.0, t1=1e9):
+        """Lip flap from per-frame voice levels (0..1, frame index 0 = t 0). Keys every 2nd frame between t0 and t1."""
+        f0, f1 = f_of(t0), min(f_of(t1), len(levels))
+        for f in range(f0, f1 + 1, 2):
+            v = levels[f - 1] if f - 1 < len(levels) else 0
+            self.mouth.scale = (1.0 - 0.15 * v, 1, 0.35 + 2.4 * v)
+            self.mouth.keyframe_insert('scale', frame=f)
+        self.mouth.scale = (1, 1, 1)
+        self.mouth.keyframe_insert('scale', frame=f1 + 2)
+
+    def look(self, t, yaw=0, pitch=0, hold=None):
+        cur = self.head.rotation_euler.copy()
+        self.key(self.head, f_of(t), rot=(pitch, 0, yaw))
+        if hold:
+            self.key(self.head, f_of(t + hold), rot=(pitch, 0, yaw))
+
+    def hold_prop(self, obj, side='R', offset=(0, -0.03, -0.09)):
+        """Parent a prop to a hand (wrist empty); offset in metres in the rest frame."""
+        wr = self.j[side]['wr']
+        bpy.context.view_layer.update()
+        obj.parent = wr
+        obj.matrix_parent_inverse = Matrix.Identity(4)
+        obj.location = Vector(offset) * self.s
+        return obj
+
+
+def _set_interp(obj, frame, interp):
+    for fc in all_fcurves(obj):
+        for kp in fc.keyframe_points:
+            if int(round(kp.co.x)) == frame:
+                kp.interpolation = interp
+
+
+def all_fcurves(obj):
+    """fcurves of an object's action (Blender 4.4+ layered actions and older)."""
+    ad = obj.animation_data
+    if not ad or not ad.action:
+        return []
+    act = ad.action
+    if hasattr(act, 'fcurves') and len(act.fcurves):
+        return list(act.fcurves)
+    out = []
+    for layer in getattr(act, 'layers', []):
+        for strip in layer.strips:
+            for cb in getattr(strip, 'channelbags', []):
+                out += list(cb.fcurves)
+    return out
+
+
+def set_interpolation(obj, interp='CONSTANT', frames=None):
+    for fc in all_fcurves(obj):
+        for kp in fc.keyframe_points:
+            if frames is None or int(round(kp.co.x)) in frames:
+                kp.interpolation = interp
+
+
+# ============================================================ camera with shots (one camera object, hard cuts)
+class Camera:
+    def __init__(self, lens=35):
+        cd = bpy.data.cameras.new('Cam')
+        cd.lens = lens
+        cd.sensor_width = 36
+        cd.clip_start, cd.clip_end = 0.05, 200
+        self.obj = bpy.data.objects.new('Cam', cd)
+        bpy.context.scene.collection.objects.link(self.obj)
+        bpy.context.scene.camera = self.obj
+        self.target = empty('CamTarget', (0, 0, 1))
+        c = self.obj.constraints.new('TRACK_TO'); c.target = self.target; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+        self.cuts = []
+        self.shots = []
+
+    def shot(self, t0, t1, keys, lens=35, dof=None):
+        """keys: [(t, (cam x,y,z), (target x,y,z)), ...] inside [t0, t1]; the first key is placed at t0 and the last at t1.
+        Hard cut at t0 (constant step). dof: focus distance object/None, f-stop default 2.8 when given."""
+        keys = sorted(keys)
+        f0 = f_of(t0)
+        cd = self.obj.data
+        for i, (t, pos, tgt) in enumerate(keys):
+            fr = f0 if i == 0 else f_of(min(t, t1))
+            self.obj.location = pos; self.obj.keyframe_insert('location', frame=fr)
+            self.target.location = tgt; self.target.keyframe_insert('location', frame=fr)
+        if len(keys) == 1:
+            self.obj.keyframe_insert('location', frame=f_of(t1) - 1); self.target.keyframe_insert('location', frame=f_of(t1) - 1)
+        cd.lens = lens; cd.keyframe_insert('lens', frame=f0)
+        if dof:
+            cd.dof.use_dof = True
+            cd.dof.focus_object = dof.get('object')
+            cd.dof.aperture_fstop = dof.get('fstop', 2.8)
+        self.cuts.append(f0)
+        self.shots.append((t0, t1, lens))
+
+    def finalize(self):
+        """Ease inside shots, step at cuts (the frame before a cut holds, the cut frame jumps)."""
+        for o in (self.obj, self.target, self.obj.data):
+            for fc in all_fcurves(o):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = 'BEZIER'
+                    kp.easing = 'AUTO'
+                    if (int(round(kp.co.x)) + 1) in self.cuts and int(round(kp.co.x)) + 1 != 1:
+                        kp.interpolation = 'CONSTANT'
+        for fc in all_fcurves(self.obj.data):
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'CONSTANT'
+
+
+# ============================================================ captions (burnt in: camera-parented text, word-timed highlight)
+def captions(cam, phrases, y=0.78, size=0.048, color=(1, 1, 1), accent=(1.0, 0.79, 0.29), font=None):
+    """phrases: [{'t0','t1','words':[{'w','t0','t1'}...], 'y': optional 0..1 from top}] -> text objects parented to the camera.
+    One text object per spoken word state (current word coloured in accent), with a dark outline copy behind. Never lit, never casts shadow."""
+    sc = bpy.context.scene
+    W, H = sc.render.resolution_x, sc.render.resolution_y
+    lens = cam.obj.data.lens
+    dist = 1.0
+    vis_w = dist * 36 / lens                                 # visible width (m) at distance 1 m (sensor fit horizontal)
+    vis_h = vis_w * H / W
+    m_txt = mat_emit('cap_txt', color, 4.0)
+    m_acc = mat_emit('cap_acc', accent, 4.0)
+    m_out = mat_emit('cap_out', (0.0, 0.0, 0.0), 1.0)
+    fnt = bpy.data.fonts.load(font) if font and os.path.exists(font) else None
+    root = empty('CaptionRoot', (0, 0, 0))
+    root.parent = cam.obj
+    for (t0, t1, ln) in cam.shots:                       # keep caption size constant when the lens changes per shot
+        root.scale = (lens / ln, lens / ln, 1.0)      # xy only: uniform scale about the eye would not change the on-screen size
+        root.keyframe_insert('scale', frame=f_of(t0))
+    set_interpolation(root, 'CONSTANT')
+    n = 0
+    for ph in phrases:
+        text = ' '.join(w['w'] for w in ph['words'])
+        yy = ph.get('y', y)
+        for wi, w in enumerate(ph['words']):
+            a = ph['t0'] if wi == 0 else w['t0']
+            b = ph['words'][wi + 1]['t0'] if wi + 1 < len(ph['words']) else ph['t1']
+            start = len(' '.join(x['w'] for x in ph['words'][:wi])) + (1 if wi else 0)
+            for layer, mats in (('t', (m_txt, m_acc)), ('o', (m_out, m_out))):
+                cu = bpy.data.curves.new(f'cap{n}{layer}', 'FONT')
+                cu.body = text
+                if fnt:
+                    cu.font = fnt
+                cu.align_x, cu.align_y = 'CENTER', 'CENTER'
+                cu.size = size * vis_h * 1.9                 # Blender font size is the em box; ~1.9 gives a cap+x height of about `size` of the frame
+                cu.space_line = 0.9
+                cu.extrude = 0.0
+                if layer == 'o':
+                    cu.offset = size * vis_h * 0.09         # outline thickness
+                cu.materials.append(mats[0]); cu.materials.append(mats[1])
+                for k in range(start, start + len(w['w'])):
+                    cu.body_format[k].material_index = 1
+                o = bpy.data.objects.new(f'cap{n}{layer}', cu)
+                sc.collection.objects.link(o)
+                o.parent = root
+                o.location = (0, (0.5 - yy) * vis_h, -dist - (0.0005 if layer == 'o' else 0))
+                for attr in ('visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+                    if hasattr(o, attr):
+                        setattr(o, attr, False)
+                fa, fb = f_of(a), f_of(b) - 1
+                o.hide_render = True; o.keyframe_insert('hide_render', frame=1)
+                if fa > 1:
+                    o.keyframe_insert('hide_render', frame=fa - 1)
+                o.hide_render = False; o.keyframe_insert('hide_render', frame=fa)
+                o.keyframe_insert('hide_render', frame=max(fa, fb))
+                o.hide_render = True; o.keyframe_insert('hide_render', frame=max(fa, fb) + 1)
+                set_interpolation(o, 'CONSTANT')
+            n += 1
+    log(f'captions: {n} word states')
+    return root
+
+
+def load_json(rel, default=None):
+    p = os.path.join(HERE, rel)
+    return json.load(open(p)) if os.path.exists(p) else default
+
+
+def wav_duration(path):
+    with wave.open(path) as w:
+        return w.getnframes() / w.getframerate()

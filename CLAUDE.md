@@ -26,6 +26,9 @@ Key rules (from the directive):
   (mood per sentence), `python3 tools/make_music.py` → mp3, set `plan.music`. SFX: add `sfx` lists to shots on the visible action frames
   (`production_engine/audio/sfx_synth.py --list`). `assemble.py` mixes both under the narration and reports a MANDATORY problem if either is missing.
   For past videos the user asked for music-only MP3s (no SFX), delivered as audio files, not new videos.
+- **Delivery (user standard 2026-11-28): per-video standalone Blender+Cycles repo** (no Three.js): the user sends script + voiceover +
+  repo name + access token; deliver `scene.py`, `vidkit.py`, `audio.wav`, `render.sh` (exact spec) on `main`. Read
+  `documentation/STANDALONE_BLENDER_REPOS.md`. Template: `blender_standalone/template/`. Per-video code goes only to the user's repo; never store the token.
 - Keep user-facing messages short: deliver the MP4, no long reports unless asked.
 
 Layout: `production_engine/` (Layer A) · `generic_asset_library/` (Layer B) · `projects/` (Layer C, one folder per video) ·
