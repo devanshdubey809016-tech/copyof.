@@ -1,5 +1,5 @@
 """scene.py — builds the whole video in Blender (environment, lighting, materials, characters, animation, camera, captions)
-and renders 1920x1080 30 fps PNG frames to ./frames/frame_####.png with Cycles on the GPU (OPTIX, falling back to CUDA).
+and renders 1080x1920 (vertical Shorts) 30 fps PNG frames to ./frames/frame_####.png with Cycles on the GPU (OPTIX, falling back to CUDA).
 
 Run:  blender -b -P scene.py            (render.sh does this, then muxes ./audio.wav with FFmpeg)
 Env:  TEST=1 (quarter resolution, 16 spp) · SAMPLES=n · FRAMES=a-b · BUILD_ONLY=1 (save scene.blend, no render)
@@ -75,7 +75,7 @@ cam.finalize()
 # ------------------------------------------------------------------ captions (burnt in; data/captions.json from the voiceover)
 caps = K.load_json('data/captions.json') or [dict(t0=0.4, t1=2.5, words=[dict(w='Meet', t0=0.4), dict(w='Ava,', t0=0.75), dict(w='our', t0=1.2), dict(w='guide.', t0=1.5)]),
                                              dict(t0=2.7, t1=DURATION - 0.2, words=[dict(w='Rendered', t0=2.7), dict(w='in', t0=3.2), dict(w='Blender', t0=3.4), dict(w='Cycles.', t0=3.9)])]
-K.captions(cam, caps, y=0.84, font=os.path.join(ROOT, 'fonts', 'Montserrat-Bold.ttf'))
+K.captions(cam, caps, y=0.84, font=os.path.join(ROOT, 'fonts', 'Poppins-Bold.ttf'))
 
 # ------------------------------------------------------------------ render
 if os.environ.get('BUILD_ONLY') == '1':

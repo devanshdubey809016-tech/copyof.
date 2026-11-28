@@ -1,6 +1,7 @@
 """vidkit — reusable Blender/Cycles building blocks for a standalone video repo (no Three.js).
 
 Imported by scene.py (same folder). Runs inside `blender -b -P scene.py` (Blender 5.2 LTS, also works on 4.2+).
+Output format: vertical Shorts, 1080x1920 (9:16), 30 fps.
 Contents: GPU setup (OPTIX -> CUDA -> CPU fallback), render settings, procedural materials, mesh helpers,
 room/environment helpers, stylised 3D characters (empty-hierarchy rig, walk cycle, poses, blink, lip flap),
 single-camera shot system with hard cuts, burnt-in word-timed captions, and the frame render loop (resumable).
@@ -72,20 +73,21 @@ def setup_gpu(scene):
     return used or 'CPU'
 
 
-def setup_render(scene, duration, width=1920, height=1080, samples=None, out_dir=None):
-    """Cycles, 1920x1080, 30 fps, PNG frames to ./frames/frame_####.png. Env overrides: SAMPLES, TEST=1 (quarter res, 16 spp),
-    FRAMES=a-b (render only that range, for tests)."""
+def setup_render(scene, duration, width=1080, height=1920, samples=None, out_dir=None):
+    """Cycles, 1080x1920 (vertical Shorts), 30 fps, PNG frames to ./frames/frame_####.png. Env overrides: SAMPLES, TEST=1 (quarter res, 16 spp),
+    FRAMES=a-b (render only that range, for tests), RES_PCT=n (resolution %), STEP=n (every n-th frame)."""
     test = os.environ.get('TEST') == '1'
     r = scene.render
     r.engine = 'CYCLES'
     r.resolution_x, r.resolution_y = width, height
-    r.resolution_percentage = 25 if test else 100
+    r.resolution_percentage = int(os.environ.get('RES_PCT', 25 if test else 100))
     r.fps = FPS
     scene.frame_start = 1
     scene.frame_end = int(round(duration * FPS))
     if os.environ.get('FRAMES'):
         a, b = os.environ['FRAMES'].split('-')
         scene.frame_start, scene.frame_end = int(a), int(b)
+    scene.frame_step = int(os.environ.get('STEP', 1))          # STEP=3: every 3rd frame (animatic checks)
     cy = scene.cycles
     cy.samples = int(os.environ.get('SAMPLES', 16 if test else (samples or 128)))
     cy.use_adaptive_sampling = True
@@ -736,7 +738,8 @@ class Camera:
         cd = bpy.data.cameras.new('Cam')
         cd.lens = lens
         cd.sensor_width = 36
-        cd.clip_start, cd.clip_end = 0.05, 200
+        cd.sensor_fit = 'AUTO'                 # 36 mm spans the LONGER image side (the height in 9:16)
+        cd.clip_start, cd.clip_end = 0.03, 3000
         self.obj = bpy.data.objects.new('Cam', cd)
         bpy.context.scene.collection.objects.link(self.obj)
         bpy.context.scene.camera = self.obj
@@ -752,7 +755,7 @@ class Camera:
         f0 = f_of(t0)
         cd = self.obj.data
         for i, (t, pos, tgt) in enumerate(keys):
-            fr = f0 if i == 0 else f_of(min(t, t1))
+            fr = f0 if i == 0 else min(f_of(t), f_of(t1) - 1)      # the next shot owns the cut frame
             self.obj.location = pos; self.obj.keyframe_insert('location', frame=fr)
             self.target.location = tgt; self.target.keyframe_insert('location', frame=fr)
         if len(keys) == 1:
@@ -780,15 +783,16 @@ class Camera:
 
 
 # ============================================================ captions (burnt in: camera-parented text, word-timed highlight)
-def captions(cam, phrases, y=0.78, size=0.048, color=(1, 1, 1), accent=(1.0, 0.79, 0.29), font=None):
+def captions(cam, phrases, y=0.78, size=0.027, color=(1, 1, 1), accent=(1.0, 0.79, 0.29), font=None, wrap=0.84, dist=0.12):
     """phrases: [{'t0','t1','words':[{'w','t0','t1'}...], 'y': optional 0..1 from top}] -> text objects parented to the camera.
     One text object per spoken word state (current word coloured in accent), with a dark outline copy behind. Never lit, never casts shadow."""
     sc = bpy.context.scene
     W, H = sc.render.resolution_x, sc.render.resolution_y
     lens = cam.obj.data.lens
-    dist = 1.0
-    vis_w = dist * 36 / lens                                 # visible width (m) at distance 1 m (sensor fit horizontal)
-    vis_h = vis_w * H / W
+    if H >= W:                                               # sensor fit AUTO: 36 mm covers the longer side
+        vis_h = dist * 36 / lens; vis_w = vis_h * W / H
+    else:
+        vis_w = dist * 36 / lens; vis_h = vis_w * H / W
     m_txt = mat_emit('cap_txt', color, 4.0)
     m_acc = mat_emit('cap_acc', accent, 4.0)
     m_out = mat_emit('cap_out', (0.0, 0.0, 0.0), 1.0)
@@ -814,17 +818,22 @@ def captions(cam, phrases, y=0.78, size=0.048, color=(1, 1, 1), accent=(1.0, 0.7
                     cu.font = fnt
                 cu.align_x, cu.align_y = 'CENTER', 'CENTER'
                 cu.size = size * vis_h * 1.9                 # Blender font size is the em box; ~1.9 gives a cap+x height of about `size` of the frame
-                cu.space_line = 0.9
+                cu.space_line = 0.88
+                if wrap:                                     # wrap long phrases onto 2 lines inside the safe width of a vertical frame
+                    cu.text_boxes[0].width = wrap * vis_w
+                    cu.text_boxes[0].x = -wrap * vis_w / 2
                 cu.extrude = 0.0
                 if layer == 'o':
-                    cu.offset = size * vis_h * 0.09         # outline thickness
+                    cu.offset = size * vis_h * 0.13         # outline thickness
                 cu.materials.append(mats[0]); cu.materials.append(mats[1])
                 for k in range(start, start + len(w['w'])):
                     cu.body_format[k].material_index = 1
                 o = bpy.data.objects.new(f'cap{n}{layer}', cu)
                 sc.collection.objects.link(o)
                 o.parent = root
-                o.location = (0, (0.5 - yy) * vis_h, -dist - (0.0005 if layer == 'o' else 0))
+                k = 1.02 if layer == 'o' else 1.0                # outline sits 2 % deeper; scale it by the same 2 % so it projects exactly under the fill
+                o.location = (0, (0.5 - yy) * vis_h * k, -dist * k)
+                o.scale = (k, k, k)
                 for attr in ('visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
                     if hasattr(o, attr):
                         setattr(o, attr, False)
@@ -835,7 +844,7 @@ def captions(cam, phrases, y=0.78, size=0.048, color=(1, 1, 1), accent=(1.0, 0.7
                 o.hide_render = False; o.keyframe_insert('hide_render', frame=fa)
                 o.keyframe_insert('hide_render', frame=max(fa, fb))
                 o.hide_render = True; o.keyframe_insert('hide_render', frame=max(fa, fb) + 1)
-                set_interpolation(o, 'CONSTANT')
+                _step_visibility(o)
             n += 1
     log(f'captions: {n} word states')
     return root
@@ -849,3 +858,182 @@ def load_json(rel, default=None):
 def wav_duration(path):
     with wave.open(path) as w:
         return w.getnframes() / w.getframerate()
+
+
+# ============================================================ extra helpers (added for vertical Shorts productions)
+def _step_visibility(o):
+    """CONSTANT interpolation on the hide_render curve only (location/rotation/scale keys keep their easing)."""
+    for fc in all_fcurves(o):
+        if fc.data_path == 'hide_render':
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'CONSTANT'
+
+
+def hide_between(objs, t0, t1, total=None):
+    """Objects render only inside [t0, t1) (seconds); constant steps."""
+    show_ranges(objs, [(t0, t1)])
+
+
+def show_ranges(objs, ranges):
+    """Objects render only inside the listed (t0, t1) ranges."""
+    for o in objs:
+        o.hide_render = True; o.keyframe_insert('hide_render', frame=1)
+        for t0, t1 in ranges:
+            fa, fb = f_of(t0), f_of(t1)
+            if fa > 1:
+                o.hide_render = True; o.keyframe_insert('hide_render', frame=fa - 1)
+            o.hide_render = False; o.keyframe_insert('hide_render', frame=fa); o.keyframe_insert('hide_render', frame=max(fa, fb - 1))
+            o.hide_render = True; o.keyframe_insert('hide_render', frame=max(fa, fb - 1) + 1)
+        _step_visibility(o)
+
+
+def join(objs, name):
+    """Join mesh objects into one (keeps materials). Returns the joined object."""
+    bpy.context.view_layer.update()
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    o = bpy.context.view_layer.objects.active
+    o.name = name
+    return o
+
+
+def instance(src, loc, rot=(0, 0, 0), scale=1.0, name=None):
+    """Linked duplicate (shares mesh data, so Cycles instances it)."""
+    o = src.copy()
+    o.name = name or src.name + '_i'
+    bpy.context.scene.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
+    o.scale = (scale, scale, scale) if isinstance(scale, (int, float)) else scale
+    o.hide_render = o.hide_viewport = False                  # prototypes are hidden with keep_out(); instances must not inherit that
+    return o
+
+
+def keep_out(src):
+    """Hide a prototype used only for instancing."""
+    src.hide_render = True
+    src.hide_viewport = True
+    src.location = (0, 0, -500)
+
+
+def key_value(owner, path, keys, interp='LINEAR'):
+    """keys: [(t, value), ...] on any animatable property (e.g. a light's energy, a socket's default_value)."""
+    for t, v in keys:
+        setattr(owner, path, v)
+        owner.keyframe_insert(path, frame=f_of(t))
+    fcs = []
+    idd = owner.id_data
+    ad = idd.animation_data
+    if ad and ad.action:
+        for fc in all_fcurves(idd):
+            fcs.append(fc)
+    for fc in fcs:
+        for kp in fc.keyframe_points:
+            if interp:
+                kp.interpolation = interp
+
+
+def mat_volume(name, color=(0.5, 0.5, 0.5), density=1.0, noise_scale=2.0, contrast=2.0, emit=None, emit_strength=0.0, aniso=0.2, coords='Object'):
+    """Principled Volume whose density is broken up by noise (smoke, dust, clouds). Returns (material, density-multiplier node input)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    for n in list(N):
+        N.remove(n)
+    out = N.new('ShaderNodeOutputMaterial')
+    pv = N.new('ShaderNodeVolumePrincipled')
+    pv.inputs['Color'].default_value = (*color, 1)
+    pv.inputs['Anisotropy'].default_value = aniso
+    tc = N.new('ShaderNodeTexCoord')
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = noise_scale; nz.inputs['Detail'].default_value = 6; nz.inputs['Roughness'].default_value = 0.6
+    L.new(tc.outputs[coords], nz.inputs['Vector'])
+    # spherical falloff from the object centre so mesh edges never show
+    gr = N.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'
+    L.new(tc.outputs['Object'], gr.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.55
+    L.new(gr.outputs['Fac'], mr.inputs['Value'])
+    sub = N.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; sub.inputs[1].default_value = 0.42
+    L.new(nz.outputs['Fac'], sub.inputs[0])
+    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = contrast
+    L.new(sub.outputs[0], mul.inputs[0])
+    add = N.new('ShaderNodeMath'); add.operation = 'ADD'; add.use_clamp = True
+    L.new(mul.outputs[0], add.inputs[0]); L.new(mr.outputs['Result'], add.inputs[1]); add.inputs[1].default_value = 0
+    shape = N.new('ShaderNodeMath'); shape.operation = 'MULTIPLY'; shape.use_clamp = True
+    L.new(mr.outputs['Result'], shape.inputs[0]); L.new(add.outputs[0], shape.inputs[1])
+    dens = N.new('ShaderNodeMath'); dens.operation = 'MULTIPLY'; dens.inputs[1].default_value = density
+    L.new(shape.outputs[0], dens.inputs[0])
+    L.new(dens.outputs[0], pv.inputs['Density'])
+    if emit:
+        pv.inputs['Emission Color'].default_value = (*emit, 1)
+        pv.inputs['Emission Strength'].default_value = emit_strength
+    L.new(pv.outputs[0], out.inputs['Volume'])
+    m.diffuse_color = (*color, 1)
+    return m, dens.inputs[1]
+
+
+def world_gradient(horizon=(0.75, 0.82, 0.9), zenith=(0.25, 0.45, 0.8), ground=(0.3, 0.28, 0.25), strength=1.0):
+    """Sky from the view direction (version-safe, no Sky Texture). Returns dict of keyable RGB/strength sockets."""
+    w = bpy.data.worlds.new('World'); bpy.context.scene.world = w; w.use_nodes = True
+    nt = w.node_tree; N = nt.nodes; L = nt.links
+    for n in list(N):
+        N.remove(n)
+    out = N.new('ShaderNodeOutputWorld'); bg = N.new('ShaderNodeBackground')
+    tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Generated'], sep.inputs[0])
+    rgb = {}
+    for k, c in (('horizon', horizon), ('zenith', zenith), ('ground', ground)):
+        n = N.new('ShaderNodeRGB'); n.outputs[0].default_value = (*c, 1); rgb[k] = n.outputs[0]
+    up = N.new('ShaderNodeMapRange'); up.inputs['From Min'].default_value = 0.0; up.inputs['From Max'].default_value = 0.55
+    L.new(sep.outputs['Z'], up.inputs['Value'])
+    pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 0.7; L.new(up.outputs['Result'], pw.inputs[0])
+    m1 = N.new('ShaderNodeMix'); m1.data_type = 'RGBA'
+    L.new(pw.outputs[0], m1.inputs['Factor']); L.new(rgb['horizon'], m1.inputs[6]); L.new(rgb['zenith'], m1.inputs[7])
+    dn = N.new('ShaderNodeMapRange'); dn.inputs['From Min'].default_value = 0.0; dn.inputs['From Max'].default_value = -0.08
+    L.new(sep.outputs['Z'], dn.inputs['Value'])
+    m2 = N.new('ShaderNodeMix'); m2.data_type = 'RGBA'
+    L.new(dn.outputs['Result'], m2.inputs['Factor']); L.new(m1.outputs[2], m2.inputs[6]); L.new(rgb['ground'], m2.inputs[7])
+    L.new(m2.outputs[2], bg.inputs['Color']); bg.inputs['Strength'].default_value = strength
+    L.new(bg.outputs[0], out.inputs['Surface'])
+    rgb['strength'] = bg.inputs['Strength']
+    return rgb
+
+
+def key_socket(sock, keys, interp='CONSTANT'):
+    """keys: [(t, value)] on a node socket default_value (world / material colours, strengths)."""
+    for t, v in keys:
+        sock.default_value = v
+        sock.keyframe_insert('default_value', frame=f_of(t))
+    idd = sock.id_data
+    for fc in all_fcurves(idd):
+        if sock.path_from_id() in fc.data_path:
+            for kp in fc.keyframe_points:
+                kp.interpolation = interp
+
+
+def flash_card(cam, dist=0.15):
+    """Full-frame white card parented to the camera (in front of the scene, behind the captions) for white-outs / fades.
+    Returns the mix-factor socket: 0 = invisible, 1 = solid white."""
+    vis = dist * 36 / cam.obj.data.lens * 3
+    m = bpy.data.materials.new('flash_card'); m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    for n in list(N):
+        N.remove(n)
+    out = N.new('ShaderNodeOutputMaterial'); tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (1.0, 0.98, 0.95, 1); em.inputs['Strength'].default_value = 2.6
+    mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.0
+    L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
+    o = box('flash_card', (vis, vis, 0.0005), (0, 0, -dist), m)
+    o.parent = cam.obj
+    for attr in ('visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+        if hasattr(o, attr):
+            setattr(o, attr, False)
+    return mx.inputs[0]
+
+
+def char_objects(ch):
+    """Every renderable object of a Character (for hide/show)."""
+    return [o for o in bpy.data.objects if o.name.startswith(ch.name + '_') and o.type != 'EMPTY']

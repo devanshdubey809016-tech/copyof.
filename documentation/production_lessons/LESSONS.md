@@ -74,3 +74,6 @@
 - Lessons while building it: (1) facial/garment details must sit on the real garment surface, not at 2D "projection" offsets (use the `fz(y)` helper);
   (2) hair/hat caps must be larger than the head ellipsoid or the head shows through (looked bald); (3) characters in shadow need a fill (`characterAmbient3d`);
   (4) long smooth garments show shadow-map streaks: the lathe does not receive shadows; (5) mirrored bases (right x up != forward) are fine, three flips winding.
+
+- 2026-11-28 (Two Suns, standalone Blender repo): all videos are vertical 1080x1920 now (user rule). vidkit fixes (camera last key before the cut,
+  visibility-only stepping, un-hidden instances, portrait captions, real bold font) and the ±4096 m set-placement rule: see STANDALONE_BLENDER_REPOS.md.
