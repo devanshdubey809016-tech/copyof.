@@ -10,8 +10,8 @@ GitHub repo name + access token**. Deliverable = that repo's `main` branch, cont
 | `audio.wav` | voiceover + music + SFX, exactly the video length (`tools/make_standalone_audio.py`) |
 | `render.sh` | `mkdir -p frames` → `blender -b -P scene.py` → check frames + audio.wav → `ffmpeg -y -framerate 30 -i frames/frame_%04d.png -i audio.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest final_video.mp4` |
 
-All other user rules still apply: new story-specific environments and assets, fully 3D-shaded characters, burnt-in word-timed captions
-(rendered in Blender as camera-parented text, `vidkit.captions`), background music + SFX, VO is the timing authority, QA before delivery.
+All other user rules still apply: new story-specific environments and assets, fully 3D-shaded characters, a clean video with no captions
+(captions only on request, as a post step), background music + SFX, VO is the timing authority and is never edited, QA before delivery.
 The per-video code lives **only** in the user's video repo, not in this production repo. This repo keeps the reusable template and tools.
 
 ## Workflow
@@ -19,9 +19,9 @@ The per-video code lives **only** in the user's video repo, not in this producti
 2. `bash tools/new_standalone_repo.sh OWNER/REPO` → working dir `/home/claude/video_repos/REPO` (template copied).
 3. Music cue → `tools/make_music.py`; SFX list (json, seconds); then
    `python3 tools/make_standalone_audio.py DIR --vo VO --vo-analysis .../vo_analysis.json --music music.mp3 --sfx sfx.json`.
-4. Write the story's `scene.py` with `vidkit` (environment builders, `Character`, `Camera.shot`, `captions`). Set caption `y` per shot so text never covers faces/hands/story object.
+4. Write the story's `scene.py` with `vidkit` (environment builders, detail kit, `Character`, `Camera.shot`). Every set must pass the **Detail standard** below.
 5. QA here (CPU, no GPU in this workspace): `TEST=1 FRAMES=a-b python3 scene.py` probe frames at the busiest moments + a few full-res frames; check characters,
-   contacts, captions, lighting. Full-quality frames come from the user's GPU — ask for a few frames/MP4 if a check needs them.
+   contacts, lighting, detail density. Full-quality frames come from the user's GPU — ask for a few frames/MP4 if a check needs them.
 6. Commit and push to `main` using the token only in the push URL (`https://x-access-token:TOKEN@github.com/OWNER/REPO.git`); never write it to a file,
    git config, commit or log. Recommend the user uses a fine-grained token limited to that one repo and revokes it after.
 
@@ -79,3 +79,27 @@ The Two Suns look (flat, evenly bright, a blobby cloud, no reflections, no depth
    renders than Two Suns (3.54 h at 128 spp, no motion blur); quality comes first.
 7. **Look check (gate step 3) is done with this full lighting** at ≥ 50 % resolution, not with workbench or quarter-res probes, and compared
    side by side with the previous video: if it is not clearly more real, it does not ship.
+
+## Detail standard (user rule 2026-11-28): every set at least as dense as the pure-Cycles benchmark
+Reference: `reference/benchmarks/blender_pure/` (Victorian office, `blender_test_1080p.mp4`: 257 objects, ~21k triangles, 11 image textures).
+The template demo (`blender_standalone/template/scene.py`, a lawyer's office at blue hour) is built to that level with the vidkit detail kit and
+measures 680 render meshes, ~75k triangles, 10 generated textures, 6 lights (DETAIL line printed by `K.detail_report()`). Before pushing, each set needs:
+1. **Patterned / textured surfaces, not flat colour**: generated textures (`tex_planks`, `tex_wallpaper`, `tex_rug`, `tex_paper`, `tex_skyline` or new
+   story-specific generators) through `mat_tex` / `mat_pbr`, with bump and roughness variation. Pages, signs and screens carry text-like detail.
+2. **Layered set dressing**: architecture trim (dado/wainscot, skirting, crown, sills, frames), furniture with construction detail (drawers, knobs,
+   panels), and many small props in the foreground, mid-ground and background. `K.detail_report()` ≥ 250 render meshes for an interior hero set.
+3. **Practical lights you can see** (lamp bulbs, pendants, sconces, screens) plus the motivated window/sky light; lamps never visible as cards
+   (`light()` hides them from camera and transmission rays).
+4. **Glass, liquid and metal with real refraction/reflection** (`decanter_set`, `lathe(..., thick=...)`, `mat_glass`, `mat_liquid`).
+5. **Life in the air and outside**: something moving beyond windows (rain, traffic, clouds, a backdrop plate via `backdrop()`), dust in a light shaft
+   (`light_shaft()` with a `vol_box` limited to the room + `dust()`).
+6. **Compare a ≥ 50 % resolution probe side by side with the benchmark frame** (`/home/claude/bench/up_blender/0060.png` if present, else
+   `reference/benchmarks/blender_pure/frame_060.jpg`). If it is not at least as rich, it does not ship.
+
+### Lessons from building the detail kit (2026-11-28, CPU probes)
+- Window glass with transmission blocks lamps behind it (refractive caustics are off): window glass gets `visible_shadow = False` (done in `room()`).
+- A lamp seen *through* glass washed the whole window white: every lamp has `visible_camera = visible_transmission = False` (done in `light()`).
+- A window backdrop with a Principled base colour is lit by scene lamps and turns white: `backdrop()` is pure emission.
+- A haze box that reaches the window or a bright pendant fogs the frame: limit `light_shaft(..., vol_box=...)` to the beam path, density 0.01–0.02.
+- Box-projected images on objects centred at the origin straddle tile edges: rugs, pages and paintings use `mat_tex(..., scale=(1/w, 1/d, 1), center=True)`.
+- Probe cost here: 540x960, 64 spp, 680 meshes ≈ 145 s/frame on 2 CPU cores (no GPU). GPU time must be measured on the user's RTX 5070 Ti.

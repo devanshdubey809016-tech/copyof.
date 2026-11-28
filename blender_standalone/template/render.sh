@@ -18,8 +18,7 @@ EMPTY=$(find frames -name 'frame_*.png' -size 0 | wc -l)
 if [ "$EMPTY" -ne 0 ]; then echo "ERROR: $EMPTY empty placeholder frames (render interrupted?) - delete them and re-run" >&2; exit 1; fi
 echo "frames: $N  audio: $(du -h audio.wav | cut -f1)"
 
-ffmpeg -y -framerate 30 -i frames/frame_%04d.png -i audio.wav -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 192k -shortest final_video_clean.mp4
-# clean video only (user rule 2026-11-28): no captions are burnt in Blender or here
-cp final_video_clean.mp4 final_video.mp4
+# the user's exact FFmpeg command (spec 2026-11-28). Clean video only: no captions are burnt in Blender or here.
+ffmpeg -y -framerate 30 -i frames/frame_%04d.png -i audio.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest final_video.mp4
 
 echo "DONE: final_video.mp4"

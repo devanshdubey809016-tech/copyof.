@@ -12,7 +12,7 @@ Needs: Blender 5.2 LTS (`blender` on PATH, or `BLENDER=/path/to/blender bash ren
 
 ## What happens
 1. `mkdir -p frames`
-2. `blender -b -P scene.py` builds the whole scene (environment, lights, procedural materials, characters, animation, camera, captions)
+2. `blender -b -P scene.py` builds the whole scene (environment, lights, procedural materials, characters, animation, camera) — a clean video, no captions
    and renders 1080x1920 (vertical 9:16 Shorts), 30 fps PNG frames to `./frames/frame_####.png` with Cycles on the GPU.
    The log prints the device: `GPU RENDERING: Cycles OPTIX on: NVIDIA GeForce RTX 5070 Ti` (falls back to CUDA, then CPU with a warning). Denoising is on.
 3. Checks that frames and `audio.wav` exist, then FFmpeg muxes them into `final_video.mp4`.
@@ -32,5 +32,5 @@ The render is **resumable**: if it stops, run `bash render.sh` again and finishe
 
 ## Files
 - `scene.py` — this video's scene (story-specific)
-- `vidkit.py` — shared building blocks (GPU setup, materials, characters, camera, captions)
-- `audio.wav`, `data/mouth.json` (lip-sync levels), `data/captions.json` (word-timed captions), `fonts/`
+- `vidkit.py` — shared building blocks (GPU setup, render settings, generated textures, PBR materials, detail kit: furniture/props/rain/dust/light shafts, characters, camera)
+- `audio.wav`, `data/mouth.json` (lip-sync levels), `fonts/` (only used if captions are requested)

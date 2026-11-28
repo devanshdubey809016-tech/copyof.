@@ -67,6 +67,11 @@ def setup_gpu(scene):
         cy.denoiser = 'OPTIX' if used == 'OPTIX' else 'OPENIMAGEDENOISE'
     except TypeError:
         cy.denoiser = 'OPENIMAGEDENOISE'
+    for k, v in (('denoising_input_passes', 'RGB_ALBEDO_NORMAL'), ('denoising_prefilter', 'ACCURATE'), ('denoising_quality', 'HIGH')):
+        try:
+            setattr(cy, k, v)                                   # albedo + normal guides keep texture detail through the denoiser
+        except (AttributeError, TypeError):
+            pass
     if hasattr(cy, 'denoising_use_gpu'):
         cy.denoising_use_gpu = bool(used)
     log('denoiser:', cy.denoiser)
@@ -349,6 +354,9 @@ def light(name, kind, loc, energy, color=(1, 1, 1), rot=(0, 0, 0), size=0.5, spo
     o = bpy.data.objects.new(name, ld)
     bpy.context.scene.collection.objects.link(o)
     o.location, o.rotation_euler = loc, rot
+    if hasattr(o, 'visible_camera'):
+        o.visible_camera = False             # a lamp is never seen as a glowing card; practicals show their own emissive bulb mesh
+        o.visible_transmission = False       # ...not through window glass either (it washed the whole window white)
     return o
 
 
@@ -382,6 +390,7 @@ def room(w, d, h, floor_mat, wall_mat, ceil_mat=None, window=None, skirting=None
             g = box('win_glass', (window['w'], 0.01, window['h']) if k[1] == 'Y' else (0.01, window['w'], window['h']),
                     cut_loc := ((window.get('x', 0), loc[1], window['z'] + window['h'] / 2) if k[1] == 'Y' else (loc[0], window.get('y', 0), window['z'] + window['h'] / 2)),
                     mat_glass('glass'))
+            g.visible_shadow = False         # window glass must not block sun/sky/area light (refractive caustics are off in Cycles)
             frame_m = mat_basic('win_frame', (0.9, 0.9, 0.88), 0.4)
             fw = 0.05
             if k[1] == 'Y':
@@ -1142,3 +1151,433 @@ def mat_pbr(name, color, rough=0.5, metal=0.0, bump_scale=8.0, bump=0.15, rough_
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.002
     L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], b.inputs['Normal'])
     return m
+
+
+# ============================================================ DETAIL KIT (benchmark-level set dressing; see "Detail standard" in STANDALONE_BLENDER_REPOS.md)
+# Reference: reference/benchmarks/blender_pure (Victorian office, pure Cycles): 257 objects, 11 image textures, glass with liquid, practical
+# lamps, rain behind the glass, dust in a light beam, patterned wallpaper/rug, readable paper. Every set should reach that density.
+import numpy as np
+
+_RNG = np.random.default_rng(11)
+
+
+def _vnoise(h, w, cell, rng=None, octaves=4):
+    """Fractal value noise in 0..1 (numpy only: Blender's Python has no scipy/PIL)."""
+    rng = rng or _RNG
+    out = np.zeros((h, w), np.float32); amp, tot = 1.0, 0.0
+    for o in range(octaves):
+        c = max(2, int(cell / 2 ** o))
+        gh, gw = h // c + 2, w // c + 2
+        g = rng.random((gh, gw)).astype(np.float32)
+        y = np.arange(h) / c; x = np.arange(w) / c
+        y0 = y.astype(int); x0 = x.astype(int); fy = (y - y0)[:, None]; fx = (x - x0)[None, :]
+        fy = fy * fy * (3 - 2 * fy); fx = fx * fx * (3 - 2 * fx)
+        a = g[y0][:, x0]; b = g[y0][:, x0 + 1]; cc = g[y0 + 1][:, x0]; d = g[y0 + 1][:, x0 + 1]
+        out += amp * (a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + cc * (1 - fx) * fy + d * fx * fy); tot += amp; amp *= 0.5
+    return out / tot
+
+
+def image_from_array(name, arr, data=False):
+    """HxWx3/4 float array (0..1, row 0 = top) -> Blender image. data=True for roughness/height maps (Non-Color)."""
+    arr = np.clip(np.asarray(arr, np.float32), 0, 1)
+    if arr.ndim == 2:
+        arr = np.repeat(arr[..., None], 3, 2)
+    h, w = arr.shape[:2]
+    img = bpy.data.images.new(name, w, h, alpha=True)
+    rgba = np.ones((h, w, 4), np.float32); rgba[..., :arr.shape[2]] = arr
+    img.pixels.foreach_set(rgba[::-1].ravel())
+    if data:
+        img.colorspace_settings.name = 'Non-Color'
+    try:
+        img.pack()
+    except Exception:
+        pass
+    return img
+
+
+def _c(rgb):
+    return np.array(rgb, np.float32)[None, None, :]
+
+
+def tex_planks(name, base=(0.42, 0.25, 0.13), n=6, size=1024, seam=0.006, rng=None):
+    """Wood planks (texture spans one 'tile'; set scale in mat_tex so a plank is ~12-20 cm wide). Returns (color, height)."""
+    rng = rng or np.random.default_rng(3)
+    h = w = size; col = np.zeros((h, w, 3), np.float32); hgt = np.ones((h, w), np.float32)
+    pw = w // n
+    nz = _vnoise(h, w, 64, rng)
+    for i in range(n):
+        x0 = i * pw; off = rng.integers(0, h)
+        k = 0.8 + 0.4 * rng.random(); hue = np.array(base) * k * np.array([1, 0.95 + 0.1 * rng.random(), 0.9 + 0.2 * rng.random()])
+        xs = np.arange(pw)[None, :]; ys = (np.arange(h)[:, None] + off) % h
+        grain = 0.5 + 0.5 * np.sin((xs * 0.9 + 18 * nz[:, x0:x0 + pw] + ys * 0.02) * (0.35 + 0.2 * rng.random()))
+        rings = 0.85 + 0.15 * grain ** 3
+        col[:, x0:x0 + pw] = hue[None, None, :] * rings[..., None] * (0.9 + 0.2 * nz[:, x0:x0 + pw, None])
+        for cut in rng.integers(0, h, 2):                      # plank end joints
+            col[max(0, cut - 2):cut + 2, x0:x0 + pw] *= 0.45; hgt[max(0, cut - 2):cut + 2, x0:x0 + pw] = 0.2
+        s = max(1, int(seam * w)); col[:, x0:x0 + s] *= 0.4; hgt[:, x0:x0 + s] = 0.0
+    return image_from_array(name, col), image_from_array(name + '_h', hgt * (0.9 + 0.1 * nz), data=True)
+
+
+def tex_wallpaper(name, base=(0.12, 0.2, 0.16), ink=(0.45, 0.42, 0.24), size=1024, motifs=4):
+    """Damask-style wallpaper: diamond lattice, medallions, fine stripes, slight ageing."""
+    h = w = size; y, x = np.mgrid[0:h, 0:w].astype(np.float32) / size * motifs
+    fx, fy = x % 1 - 0.5, y % 1 - 0.5
+    lattice = np.clip(1 - np.abs(np.abs(fx) + np.abs(fy) - 0.48) * 40, 0, 1)
+    r = np.sqrt(fx ** 2 + (fy * 0.75) ** 2)
+    medal = np.clip(1 - np.abs(r - 0.16) * 60, 0, 1) + np.clip(1 - r * 14, 0, 1) * (0.5 + 0.5 * np.cos(np.arctan2(fy, fx) * 6) > 0.5)
+    stripe = 0.5 + 0.5 * np.cos(x * math.pi * 2 * 6)
+    m = np.clip(lattice * 0.8 + medal, 0, 1)
+    age = _vnoise(h, w, 128)
+    col = _c(base) * (0.92 + 0.08 * stripe[..., None]) * (1 - m[..., None]) + _c(ink) * m[..., None]
+    col *= (0.85 + 0.25 * age[..., None])
+    return image_from_array(name, col)
+
+
+def tex_rug(name, field=(0.45, 0.08, 0.07), border=(0.12, 0.1, 0.2), accent=(0.75, 0.6, 0.3), size=1024):
+    h = w = size; y, x = np.mgrid[0:h, 0:w].astype(np.float32) / size
+    d = np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y))
+    col = np.where((d < 0.1)[..., None], _c(border), _c(field))
+    col = np.where(((np.abs(d - 0.1) < 0.008) | (np.abs(d - 0.035) < 0.005))[..., None], _c(accent), col)
+    cx, cy = np.abs(x - 0.5), np.abs(y - 0.5)
+    med = (np.abs(cx + cy - 0.22) < 0.012) | (np.abs(cx + cy - 0.12) < 0.01)
+    rep = ((np.abs(((x * 8) % 1) - 0.5) + np.abs(((y * 8) % 1) - 0.5)) < 0.12) & (d > 0.13) & (cx + cy > 0.26)
+    col = np.where((med | rep)[..., None], _c(accent) * 0.9, col)
+    col = np.where(((cx + cy) < 0.1)[..., None], _c(border), col)
+    wear = _vnoise(h, w, 90); fib = _RNG.random((h, w)).astype(np.float32)
+    col *= (0.8 + 0.25 * wear[..., None]) * (0.92 + 0.08 * fib[..., None])
+    return image_from_array(name, col)
+
+
+def tex_paper(name, size=(768, 1024), lines=34, headline=True, tint=(0.93, 0.9, 0.8), ink=(0.12, 0.11, 0.1), cols=2, rng=None):
+    """Printed / typed page: paper grain + ink lines of word-like blocks (reads as text at normal viewing distance)."""
+    rng = rng or np.random.default_rng(5)
+    w, h = size; col = np.ones((h, w, 3), np.float32) * _c(tint)
+    col *= 0.93 + 0.07 * _vnoise(h, w, 40, rng)[..., None]
+    top = 0.08
+    if headline:
+        y0, y1 = int(h * 0.06), int(h * 0.13); x = int(w * 0.08)
+        while x < w * 0.9:
+            ww = int(w * (0.05 + 0.1 * rng.random())); col[y0:y1, x:x + ww] = _c(ink); x += ww + int(w * 0.025)
+        top = 0.18
+    lh = (0.92 - top) / lines
+    for c in range(cols):
+        xa, xb = w * (0.08 + c * 0.86 / cols), w * (0.08 + (c + 1) * 0.86 / cols - 0.03)
+        for i in range(lines):
+            y = int(h * (top + i * lh)); th = max(2, int(h * lh * 0.42)); x = xa
+            end = xb if rng.random() > 0.12 else xa + (xb - xa) * rng.random()
+            while x < end:
+                ww = (xb - xa) * (0.04 + 0.14 * rng.random())
+                col[y:y + th, int(x):int(min(x + ww, end))] = _c(ink) * (0.9 + 0.2 * rng.random()); x += ww + (xb - xa) * 0.02
+    return image_from_array(name, col)
+
+
+def tex_skyline(name, size=(1024, 1024), night=True, rng=None):
+    """Backdrop seen through windows: graded sky + layered building silhouettes with lit windows (night) or haze (day)."""
+    rng = rng or np.random.default_rng(9)
+    w, h = size; t = np.linspace(0, 1, h)[:, None, None]
+    sky = (_c((0.02, 0.04, 0.12)) * (1 - t) + _c((0.12, 0.16, 0.3)) * t) if night else (_c((0.35, 0.55, 0.85)) * (1 - t) + _c((0.85, 0.85, 0.82)) * t)
+    col = np.repeat(np.repeat(sky, h, 0)[:, :1], w, 1).copy() if False else np.broadcast_to(sky, (h, w, 3)).copy()
+    for layer, (dark, hmin, hmax) in enumerate(((0.07, 0.35, 0.6), (0.04, 0.5, 0.8))):
+        x = 0
+        while x < w:
+            bw = int(w * (0.05 + 0.1 * rng.random())); top = int(h * (hmin + (hmax - hmin) * rng.random()))
+            bc = _c((dark, dark * 1.1, dark * 1.5)) if night else _c((0.45 - layer * 0.1,) * 3) * _c((0.95, 0.97, 1.0))
+            col[top:, x:x + bw] = bc
+            if night:
+                for wy in range(top + 8, h - 6, 14):
+                    for wx in range(x + 5, x + bw - 6, 11):
+                        if rng.random() < 0.28:
+                            col[wy:wy + 6, wx:wx + 5] = _c((1.0, 0.78, 0.4)) * (0.6 + 0.4 * rng.random())
+            x += bw + int(w * 0.005)
+    return image_from_array(name, col)
+
+
+def mat_tex(name, img, rough=0.5, bump=0.1, scale=1.0, height=None, metal=0.0, coords='Object', rough_var=0.2, sheen=0.0, coat=0.0, emit=0.0, center=False):
+    """Image-textured PBR (box projection on object coords, so no UVs are needed). scale = texture repeats per metre.
+    scale may be a number or (sx, sy, sz). center=True maps one whole image centred on the object (rugs, pages, paintings: scale = 1/size).
+    height: optional Non-Color image for bump; otherwise the colour's luminance drives a light bump. emit>0 makes it self-lit (backdrops, screens)."""
+    m = mat_basic(name, (0.5, 0.5, 0.5), rough, metal, sheen=sheen, coat=coat)
+    nt = m.node_tree; N = nt.nodes; L = nt.links; b = N.get('Principled BSDF')
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = tuple(scale) if isinstance(scale, (tuple, list)) else (scale, scale, scale)
+    if center:
+        mp.inputs['Location'].default_value = (0.5, 0.5, 0.5)
+    L.new(tc.outputs[coords], mp.inputs['Vector'])
+    def it(image):
+        n = N.new('ShaderNodeTexImage'); n.image = image; n.projection = 'BOX'; n.projection_blend = 0.15; n.interpolation = 'Cubic'
+        L.new(mp.outputs['Vector'], n.inputs['Vector']); return n
+    ci = it(img); L.new(ci.outputs['Color'], b.inputs['Base Color'])
+    if emit > 0:
+        L.new(ci.outputs['Color'], b.inputs['Emission Color']); _set(b, 'Emission Strength', emit)
+    src = it(height).outputs['Color'] if height is not None else ci.outputs['Color']
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.003
+    L.new(src, bp.inputs['Height']); L.new(bp.outputs['Normal'], b.inputs['Normal'])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6; L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = max(0.02, rough - rough_var / 2); mr.inputs['To Max'].default_value = min(1, rough + rough_var / 2)
+    L.new(nz.outputs['Fac'], mr.inputs['Value']); L.new(mr.outputs['Result'], b.inputs['Roughness'])
+    return m
+
+
+def lathe(name, profile, mat=None, seg=48, loc=(0, 0, 0), thick=0.0, parent=None):
+    """Turned object from a (radius, z) profile (bottom -> top). thick > 0 adds a solidify shell (glass, cups, shades)."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((r, 0, z)) for r, z in profile]
+    es = [bm.edges.new((vs[i], vs[i + 1])) for i in range(len(vs) - 1)]
+    bmesh.ops.spin(bm, geom=vs + es, angle=math.tau, steps=seg, axis=(0, 0, 1), cent=(0, 0, 0))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    o = _bm_to(name, bm, mat, parent=parent)
+    o.location = loc
+    if thick:
+        s = o.modifiers.new('shell', 'SOLIDIFY'); s.thickness = thick; s.offset = -1
+    return o
+
+
+def mat_liquid(name, color=(0.75, 0.38, 0.08), density=1.0):
+    m = mat_basic(name, color, 0.03)
+    b = m.node_tree.nodes.get('Principled BSDF'); _set(b, 'Transmission Weight', 1.0); _set(b, 'IOR', 1.36)
+    return m
+
+
+# ----------------------------------------------------------- generic furniture / props (parametric; dress them per story with new materials)
+def desk(loc, w=1.6, d=0.8, h=0.76, wood=None, brass=None, yaw=0.0, name='desk'):
+    """Pedestal desk: bevelled top, two drawer pedestals with inset fronts and brass knobs, modesty panel. Returns the top object."""
+    wood = wood or mat_pbr(name + '_wood', (0.25, 0.13, 0.07), 0.35)
+    brass = brass or mat_pbr(name + '_brass', (0.8, 0.6, 0.3), 0.25, metal=1.0)
+    root = empty(name + '_root', loc); root.rotation_euler = (0, 0, yaw)
+    top = box(name + '_top', (w, d, 0.045), (0, 0, h - 0.0225), wood, bevel=0.008, parent=root)
+    pw = w * 0.3
+    for sx in (-1, 1):
+        px = sx * (w / 2 - pw / 2 - 0.02)
+        box(name + '_ped', (pw, d - 0.06, h - 0.1), (px, 0.0, (h - 0.1) / 2 + 0.04), wood, bevel=0.006, parent=root)
+        box(name + '_plinth', (pw + 0.02, d - 0.04, 0.05), (px, 0.0, 0.025), wood, bevel=0.004, parent=root)
+        nd = 3
+        for i in range(nd):
+            zh = (h - 0.16) / nd; z = 0.08 + zh * (i + 0.5)
+            box(name + '_drawer', (pw - 0.04, 0.02, zh - 0.025), (px, -(d - 0.06) / 2 - 0.008, z), wood, bevel=0.004, parent=root)
+            sphere(name + '_knob', 0.014, (px, -(d - 0.06) / 2 - 0.03, z), brass, (1, 0.8, 1), seg=16, rings=8, parent=root)
+    box(name + '_modesty', (w - 2 * pw - 0.04, 0.02, h * 0.55), (0, (d - 0.06) / 2 - 0.02, h * 0.62), wood, parent=root)
+    return top
+
+
+def bookshelf(loc, w=1.0, h=2.0, d=0.32, shelves=5, wood=None, yaw=0.0, fill=0.92, name='shelf', rng=None):
+    """Open bookcase filled with books of varied size/colour, some leaning, occasional horizontal stacks; gilt bands on spines."""
+    rng = rng or np.random.default_rng(len(name) * 7 + 1)
+    wood = wood or mat_pbr(name + '_wood', (0.22, 0.12, 0.06), 0.4)
+    root = empty(name + '_root', loc); root.rotation_euler = (0, 0, yaw)
+    t = 0.025
+    for sx in (-1, 1):
+        box(name + '_side', (t, d, h), (sx * (w / 2 - t / 2), 0, h / 2), wood, bevel=0.003, parent=root)
+    box(name + '_back', (w, 0.01, h), (0, d / 2 - 0.005, h / 2), wood, parent=root)
+    box(name + '_crown', (w + 0.06, d + 0.04, 0.05), (0, -0.01, h + 0.025), wood, bevel=0.006, parent=root)
+    pal = [(0.35, 0.06, 0.05), (0.08, 0.15, 0.3), (0.1, 0.25, 0.12), (0.45, 0.32, 0.12), (0.2, 0.12, 0.08), (0.5, 0.45, 0.35), (0.12, 0.1, 0.1), (0.3, 0.2, 0.35)]
+    mats = [mat_pbr(f'{name}_bk{i}', c, 0.55, bump=0.05) for i, c in enumerate(pal)]
+    gilt = mat_pbr(name + '_gilt', (0.75, 0.58, 0.25), 0.3, metal=1.0)
+    sh_h = (h - 0.08) / shelves; nbooks = 0
+    for s in range(shelves + 1):
+        z = 0.04 + s * sh_h
+        box(name + '_board', (w - 2 * t, d - 0.01, 0.02), (0, -0.005, z), wood, bevel=0.002, parent=root)
+        if s == shelves:
+            break
+        x = -w / 2 + t + 0.01
+        while x < w / 2 - t - 0.05:
+            if rng.random() > fill:
+                x += 0.05 + 0.08 * rng.random(); continue
+            if rng.random() < 0.08:                                 # small horizontal stack
+                for k in range(int(2 + 3 * rng.random())):
+                    bh = 0.03 + 0.02 * rng.random()
+                    box(name + '_stack', (0.16 + 0.04 * rng.random(), 0.2, bh), (x + 0.1, -0.02, z + 0.01 + k * 0.045 + bh / 2), mats[rng.integers(len(mats))], bevel=0.003, parent=root)
+                x += 0.24; nbooks += 1; continue
+            bw = 0.02 + 0.035 * rng.random(); bh = min(sh_h - 0.04, 0.17 + 0.12 * rng.random()); bd = d * (0.6 + 0.3 * rng.random())
+            m = mats[rng.integers(len(mats))]
+            lean = math.radians(8 + 10 * rng.random()) if rng.random() < 0.06 else 0.0
+            b = box(name + '_book', (bw, bd, bh), (x + bw / 2, -d / 2 + bd / 2 + 0.01, z + 0.01 + bh / 2), m, bevel=0.0025, parent=root)
+            b.rotation_euler = (0, lean, 0)
+            if rng.random() < 0.5:
+                for gz in (0.25, 0.8):
+                    box(name + '_band', (bw * 1.02, 0.003, 0.006), (x + bw / 2, -d / 2 + 0.0085, z + 0.01 + bh * gz), gilt, parent=root).rotation_euler = (0, lean, 0)
+            x += bw + 0.002 + (math.sin(lean) * bh if lean else 0); nbooks += 1
+    log(f'bookshelf {name}: {nbooks} books')
+    return root
+
+
+def banker_lamp(loc, shade=(0.05, 0.35, 0.15), brass=None, watts=18, color=(1.0, 0.78, 0.5), name='lamp'):
+    """Desk lamp with a translucent coloured shade (light glows through it), brass stem, bulb emitter + point light."""
+    brass = brass or mat_pbr(name + '_brass', (0.8, 0.6, 0.3), 0.25, metal=1.0)
+    root = empty(name + '_root', loc)
+    lathe(name + '_base', [(0.0, 0.0), (0.09, 0.0), (0.09, 0.012), (0.06, 0.03), (0.02, 0.04), (0.0, 0.04)], brass, parent=root)
+    cylinder(name + '_stem', 0.009, 0.009, 0.3, (0, 0.0, 0.19), brass, seg=12, parent=root)
+    sm = mat_basic(name + '_shade', shade, 0.15, coat=1.0)
+    b = sm.node_tree.nodes.get('Principled BSDF'); _set(b, 'Transmission Weight', 0.55); _set(b, 'Subsurface Weight', 0.3)
+    sh = lathe(name + '_shade', [(0.14, 0.0), (0.12, 0.03), (0.07, 0.09), (0.0, 0.1)], sm, loc=(0, 0, 0.3), thick=0.003, parent=root)
+    sh.scale = (1.0, 0.6, 1.0)
+    bulb = sphere(name + '_bulb', 0.022, (0, 0, 0.3), mat_emit(name + '_bulbm', color, 18), seg=16, rings=8, parent=root)
+    lt = light(name + '_light', 'POINT', (0, 0, 0), watts, color, size=0.02); lt.parent = root; lt.location = (0, 0, 0.29)
+    return root
+
+
+def decanter_set(loc, liquid=(0.7, 0.32, 0.06), name='decanter', glasses=2, rng=None):
+    """Cut-glass decanter with a liquid fill and stopper, plus tumblers (some with liquid). Real refraction (thick glass shells)."""
+    rng = rng or np.random.default_rng(4)
+    g = mat_glass(name + '_glass'); lq = mat_liquid(name + '_liq', liquid)
+    root = empty(name + '_root', loc)
+    lathe(name + '_body', [(0.0, 0.0), (0.075, 0.0), (0.085, 0.03), (0.085, 0.13), (0.05, 0.19), (0.022, 0.22), (0.022, 0.26), (0.03, 0.265)], g, thick=0.004, parent=root)
+    lathe(name + '_fill', [(0.0, 0.004), (0.072, 0.004), (0.08, 0.03), (0.08, 0.1), (0.0, 0.1)], lq, parent=root)
+    sphere(name + '_stopper', 0.032, (0, 0, 0.29), g, (1, 1, 1.1), parent=root)
+    for i in range(glasses):
+        a = 0.8 + i * 1.3; p = (0.16 * math.cos(a), 0.16 * math.sin(a) - 0.05, 0)
+        lathe(name + f'_tumbler{i}', [(0.0, 0.0), (0.035, 0.0), (0.038, 0.012), (0.04, 0.085)], g, loc=p, thick=0.003, parent=root)
+        if i == 0:
+            lathe(name + f'_dram{i}', [(0.0, 0.013), (0.034, 0.013), (0.035, 0.035), (0.0, 0.035)], lq, loc=p, parent=root)
+    return root
+
+
+def papers(loc, n=5, spread=(0.35, 0.25), yaw=0.0, name='papers', rng=None, headline_first=True):
+    """Loose sheets with printed text, slightly rotated and stacked."""
+    rng = rng or np.random.default_rng(8)
+    root = empty(name + '_root', loc); root.rotation_euler = (0, 0, yaw)
+    for i in range(n):
+        img = tex_paper(f'{name}_tex{i}', headline=(i == 0 and headline_first), rng=np.random.default_rng(int(rng.integers(1e6))), cols=1 + (i == 0))
+        m = mat_tex(f'{name}_m{i}', img, rough=0.85, bump=0.02, scale=(1 / 0.21, 1 / 0.297, 1), center=True)
+        s = box(f'{name}_sheet{i}', (0.21, 0.297, 0.0008), ((rng.random() - 0.5) * spread[0], (rng.random() - 0.5) * spread[1], 0.0006 + i * 0.0012), m, parent=root)
+        s.rotation_euler = (0, 0, (rng.random() - 0.5) * 0.6)
+    return root
+
+
+def picture(loc, w, h, img=None, frame_mat=None, yaw=0.0, name='picture', depth=0.04):
+    """Framed picture on a wall (+Y wall at yaw 0: picture faces -Y). img: Blender image (e.g. tex_skyline(day) as a painting)."""
+    frame_mat = frame_mat or mat_pbr(name + '_frame', (0.55, 0.4, 0.15), 0.3, metal=0.8)
+    root = empty(name + '_root', loc); root.rotation_euler = (0, 0, yaw)
+    fw = 0.05
+    for sx in (-1, 1):
+        box(name + '_fv', (fw, depth, h + 2 * fw), (sx * (w / 2 + fw / 2), 0, 0), frame_mat, bevel=0.008, parent=root)
+        box(name + '_fh', (w + 2 * fw, depth, fw), (0, 0, sx * (h / 2 + fw / 2)), frame_mat, bevel=0.008, parent=root)
+    canvas = mat_tex(name + '_canvas', img or tex_skyline(name + '_img', night=False), rough=0.6, bump=0.05, scale=(1 / w, 1, 1 / h), center=True)
+    box(name + '_canvas', (w, 0.01, h), (0, 0.01, 0), canvas, parent=root)
+    return root
+
+
+def rug(loc, w, d, img=None, yaw=0.0, name='rug'):
+    m = mat_tex(name + '_m', img or tex_rug(name + '_tex'), rough=0.95, bump=0.3, scale=(1 / w, 1 / d, 1), sheen=0.6, center=True)
+    r = box(name, (w, d, 0.012), (loc[0], loc[1], 0.006), m, bevel=0.003); r.rotation_euler = (0, 0, yaw)
+    return r
+
+
+def curtain(loc, w, h, color=(0.4, 0.08, 0.08), folds=7, depth=0.06, yaw=0.0, name='curtain'):
+    """Hanging fabric with real folds (displaced grid), velvet-like sheen. Hangs from loc (top centre), faces -Y at yaw 0."""
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=folds * 8, y_segments=24, size=0.5)
+    for v in bm.verts:
+        u, t = v.co.x + 0.5, v.co.y + 0.5                             # 0..1 across, 0..1 bottom->top
+        v.co = Vector(((u - 0.5) * w, depth * math.sin(u * folds * math.tau) * (0.6 + 0.4 * (1 - t)) + 0.01 * math.sin(u * 37), (t - 1) * h))
+    o = _bm_to(name, bm, mat_pbr(name + '_m', color, 0.7, bump=0.05, bump_scale=60))
+    b = o.data.materials[0].node_tree.nodes.get('Principled BSDF'); _set(b, 'Sheen Weight', 0.8)
+    o.location = loc; o.rotation_euler = (0, 0, yaw)
+    s = o.modifiers.new('thick', 'SOLIDIFY'); s.thickness = 0.006
+    return o
+
+
+def backdrop(loc, w, h, img, strength=1.0, yaw=0.0, name='backdrop'):
+    """Self-lit plate seen through a window (sky/city). Kept out of shadows so it never darkens the room."""
+    m = bpy.data.materials.new(name + '_m'); m.use_nodes = True                # pure emission: never lit by scene lamps (stays a night/day plate)
+    nt = m.node_tree; N = nt.nodes
+    for n in list(N):
+        N.remove(n)
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / w, 1, 1 / h)
+    mp.inputs['Location'].default_value = (0.5, 0, 0.5)
+    ti = N.new('ShaderNodeTexImage'); ti.image = img; ti.extension = 'EXTEND'
+    sep = N.new('ShaderNodeSeparateXYZ'); comb = N.new('ShaderNodeCombineXYZ')
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = strength; out = N.new('ShaderNodeOutputMaterial')
+    L = nt.links; L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], sep.inputs[0])
+    L.new(sep.outputs['X'], comb.inputs['X']); L.new(sep.outputs['Z'], comb.inputs['Y']); L.new(comb.outputs[0], ti.inputs['Vector'])
+    L.new(ti.outputs['Color'], em.inputs['Color']); L.new(em.outputs[0], out.inputs['Surface'])
+    o = box(name, (w, 0.01, h), loc, m); o.rotation_euler = (0, 0, yaw)
+    for attr in ('visible_shadow',):
+        setattr(o, attr, False)
+    return o
+
+
+def _cyclic(obj):
+    for fc in all_fcurves(obj):
+        if not any(m.type == 'CYCLES' for m in fc.modifiers):
+            fc.modifiers.new('CYCLES')
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'LINEAR'
+
+
+def rain(area_center, area_size, n=160, speed=7.0, length=0.12, name='rain', rng=None):
+    """Falling streaks in a box (put it outside a window, behind the glass). Looping keyframes -> any video length."""
+    rng = rng or np.random.default_rng(12)
+    m = mat_basic(name + '_m', (0.8, 0.85, 0.95), 0.05); b = m.node_tree.nodes.get('Principled BSDF')
+    _set(b, 'Transmission Weight', 0.6); _set(b, 'Emission Color', (0.6, 0.7, 0.9, 1)); _set(b, 'Emission Strength', 0.4)
+    src = cylinder(name + '_src', 0.0012, 0.0012, length, (0, 0, -100), m, seg=6)
+    cx, cy, cz = area_center; sx, sy, sz = area_size
+    period = sz / speed
+    for i in range(n):
+        o = bpy.data.objects.new(f'{name}{i}', src.data); bpy.context.scene.collection.objects.link(o)
+        x, y = cx + (rng.random() - 0.5) * sx, cy + (rng.random() - 0.5) * sy
+        ph = rng.random() * period
+        o.location = (x, y, cz + sz / 2 + ph * speed); o.keyframe_insert('location', index=2, frame=1)
+        o.location = (x, y, cz + sz / 2 + ph * speed - speed * period); o.keyframe_insert('location', index=2, frame=1 + period * FPS)
+        o.rotation_euler = (0.05, 0, 0)
+        _cyclic(o)
+        for attr in ('visible_shadow',):
+            setattr(o, attr, False)
+    src.hide_render = src.hide_viewport = True
+    return n
+
+
+def dust(center, size, n=140, drift=0.08, duration=10.0, name='dust', rng=None):
+    """Motes floating in a light beam (lit by the beam: give the beam a spot/area light + a local atmosphere volume)."""
+    rng = rng or np.random.default_rng(13)
+    m = mat_basic(name + '_m', (0.9, 0.85, 0.75), 0.6, sss=0.3)
+    src = sphere(name + '_src', 0.0018, (0, 0, -100), m, seg=6, rings=4)
+    for i in range(n):
+        o = bpy.data.objects.new(f'{name}{i}', src.data); bpy.context.scene.collection.objects.link(o)
+        p = Vector([center[k] + (rng.random() - 0.5) * size[k] for k in range(3)])
+        o.location = p; o.keyframe_insert('location', frame=1)
+        o.location = p + Vector(((rng.random() - 0.5) * drift * duration, (rng.random() - 0.5) * drift * duration, (rng.random() - 0.7) * drift * duration))
+        o.keyframe_insert('location', frame=f_of(duration))
+        for fc in all_fcurves(o):
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'LINEAR'
+        o.visible_shadow = False
+    src.hide_render = src.hide_viewport = True
+    return n
+
+
+def light_shaft(origin, target, energy=600, color=(0.75, 0.85, 1.0), spot=28, size=0.3, density=0.012, name='shaft', vol_box=None):
+    """A visible beam (moonlight/sun/streetlamp through a window): spot light + a local volume box enclosing the beam path only.
+    vol_box=(center, size) limits the haze to the room interior (keep it off the window glass and the camera's foreground)."""
+    lt = light(name, 'SPOT', origin, energy, color, size=size, spot=spot)
+    aim(lt, target)
+    o, t = Vector(origin), Vector(target)
+    c, sz = vol_box if vol_box else ((o + t) / 2, (abs(t.x - o.x) + 1.2, abs(t.y - o.y) + 1.2, abs(t.z - o.z) + 1.0))
+    vol = atmosphere(tuple(c), tuple(sz), density=density, color=(0.9, 0.92, 1.0), aniso=0.55)
+    vol.name = name + '_vol'
+    return lt, vol
+
+
+def wainscot(wall_y, x0, x1, height=1.0, panel_w=0.6, wood=None, face=-1, name='wainscot'):
+    """Panelled lower wall (dado) on a wall at y=wall_y facing `face` (-1: faces -Y): skirting, raised panels, chair rail."""
+    wood = wood or mat_pbr(name + '_wood', (0.2, 0.11, 0.06), 0.35)
+    fy = wall_y + face * 0.012
+    box(name + '_base', (x1 - x0, 0.02, height), ((x0 + x1) / 2, wall_y + face * 0.01, height / 2), wood)
+    box(name + '_skirt', (x1 - x0, 0.04, 0.14), ((x0 + x1) / 2, wall_y + face * 0.02, 0.07), wood, bevel=0.006)
+    box(name + '_rail', (x1 - x0, 0.05, 0.05), ((x0 + x1) / 2, wall_y + face * 0.025, height), wood, bevel=0.01)
+    n = max(1, int((x1 - x0) / panel_w))
+    pw = (x1 - x0) / n
+    for i in range(n):
+        cx = x0 + pw * (i + 0.5)
+        box(name + '_panel', (pw - 0.12, 0.016, height - 0.36), (cx, fy + face * 0.008, (height + 0.14) / 2), wood, bevel=0.012)
+    return n
+
+
+def detail_report():
+    """Counts for the detail gate (compare with the benchmark: 257 objects, 11 textures)."""
+    sc = bpy.context.scene
+    objs = [o for o in sc.objects if o.type == 'MESH' and not o.hide_render]
+    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs if o.data)
+    imgs = [i for i in bpy.data.images if i.users]
+    lights = [o for o in sc.objects if o.type == 'LIGHT']
+    log(f'DETAIL: {len(objs)} render meshes, ~{tris} tris (before modifiers), {len(imgs)} image textures, {len(bpy.data.materials)} materials, {len(lights)} lights')
+    return dict(meshes=len(objs), tris=tris, images=len(imgs), materials=len(bpy.data.materials), lights=len(lights))
