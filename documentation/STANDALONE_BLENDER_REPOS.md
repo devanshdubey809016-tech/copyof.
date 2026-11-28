@@ -103,3 +103,34 @@ measures 680 render meshes, ~75k triangles, 10 generated textures, 6 lights (DET
 - A haze box that reaches the window or a bright pendant fogs the frame: limit `light_shaft(..., vol_box=...)` to the beam path, density 0.01–0.02.
 - Box-projected images on objects centred at the origin straddle tile edges: rugs, pages and paintings use `mat_tex(..., scale=(1/w, 1/d, 1), center=True)`.
 - Probe cost here: 540x960, 64 spp, 680 meshes ≈ 145 s/frame on 2 CPU cores (no GPU). GPU time must be measured on the user's RTX 5070 Ti.
+
+## Character standard (user rule 2026-11-28): improved, believable 3D characters
+`vidkit.Character` body v2 (template): sculpted garment torso (lathe profile chest/waist/hips, flattened front-back, subdivided), deltoid caps,
+tapered sleeves with cuffs and bare wrists, hands with a palm, four two-segment curled fingers and a thumb, tapered trousers with a break, shaped
+shoes (upper, rounded toe, sole, heel), belt with buckle, shirt placket + buttons on the real surface, folded collar points, collar band, pocket,
+tie with knot; head with skull, jaw, chin, cheeks, ears with inner shading, nose with nostrils, eyeballs with iris, pupil and upper lids (blink
+with the eye group), two-part brows, lips (open with the voice), hair cap with volume displacement; skin with subsurface + roughness variation.
+Before using a character in a video:
+1. Close-up probe (front at eye level, 50 mm, and a full-body three-quarter view) under a soft probe key; check face read, hands, costume.
+2. Costume must fit the story (era, job, place): extend `Character` with new garments/accessories per story; never reuse another video's cast look.
+3. Pose sign convention (fixed 2026-11-28, was inverted for nods/leans): hips/chest/head **+X = lean/nod forward**; shoulders and leg hips
+   **−X = swing forward**; elbows −X bend; knees +X bend. `look_down` = head +25°.
+4. Arms hang clear of the torso (rest abduction 6°). Keep `present_R` / gestures above furniture height when the character stands at a desk.
+Known limits (v2): rigid parts per joint (no skinning or cloth simulation), so very long coats are pierced by walking legs — avoid walking in
+knee-length coats or keep those shots static; fingers have one fixed curl (no grip poses yet).
+
+## Integrity gate (user rule 2026-11-28): nothing inside anything, nothing floating, nothing broken
+Run `CHECK=1 BUILD_ONLY=1 python3 scene.py` (calls `K.integrity_report(characters, ...)`; with `CHECK=1` and no `BUILD_ONLY` the render refuses to
+start if anything fails). It must report **0 problems** before a repo is pushed. It measures real penetration depth (vertices inside a closed
+volume), so touching surfaces pass and sunk/pierced ones fail (tolerance 4 mm; 12 mm only for feet on floors/rugs and furniture on rugs):
+- static props, furniture and architecture inside each other (parts of one assembly — same top-level parent empty — are not tested together,
+  so build assemblies under one root, e.g. `desk()`, `bookshelf()`, `wainscot()`);
+- characters inside props, walls, floors or each other at sampled frames (default every 5th; use every 2nd for contact-heavy action), and a
+  character's forearms/hands/fingers inside its own torso, pelvis or thighs;
+- objects below the floor; props floating with no contact (rests-on rays + proximity); broken meshes (NaN, degenerate faces).
+Allowed-free objects must be listed explicitly (`float_ok=`: things hanging from cables, birds, sparks); plates go in `ignore=`.
+Negative test (2026-11-28): the character pushed 30 cm into the desk was caught at once (fingers 6–22 mm inside the desk top).
+Defects the gate found in the first dense template and fixed at the source: desk top hovering 15 mm above its pedestals; stacked books with gaps;
+curtain rod with no brackets, rings and curtains not touching the rod; sconce shade and lamp shade with no support; sill/frames/glass sunk into
+the wall and each other; chair pushed into the wall, then into the desk; chair back floating above the seat; thin bevelled boxes with degenerate
+faces; a decanter's glass shell grown through the desk (lathe normals); a presenting hand passing through the desk top at frame 86.

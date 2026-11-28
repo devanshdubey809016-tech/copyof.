@@ -163,7 +163,8 @@ def box(name, size, loc=(0, 0, 0), mat=None, rot=(0, 0, 0), bevel=0.0, parent=No
     bmesh.ops.create_cube(bm, size=1.0)
     bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
     if bevel > 0:
-        bmesh.ops.bevel(bm, geom=bm.verts[:] + bm.edges[:], offset=bevel, segments=3, affect='EDGES', profile=0.5)
+        bevel = min(bevel, 0.4 * min(size))                    # a bevel >= half the thickness collapses faces (degenerate geometry)
+        bmesh.ops.bevel(bm, geom=bm.verts[:] + bm.edges[:], offset=bevel, segments=3, affect='EDGES', profile=0.5, clamp_overlap=True)
     o = _bm_to(name, bm, mat, smooth=bevel > 0, parent=parent)
     o.location, o.rotation_euler = loc, rot
     if bevel > 0:
@@ -198,6 +199,25 @@ def capsule_between(name, a, b, r, mat=None, parent=None, seg=20):
             v.co.z += L / 2
         elif v.co.z < -1e-6:
             v.co.z -= L / 2
+    o = _bm_to(name, bm, mat)
+    o.location = (a + b) / 2
+    o.rotation_euler = Vector((0, 0, 1)).rotation_difference((b - a).normalized()).to_euler()
+    if parent:
+        parent_keep(o, parent)
+    return o
+
+
+def tapered_between(name, a, b, r1, r2, mat=None, parent=None, seg=20):
+    """Tapered rounded limb from a (radius r1) to b (radius r2), world rest coordinates; parented keeping the transform."""
+    a, b = Vector(a), Vector(b)
+    L = max((b - a).length, 1e-5)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=12, radius=1.0)
+    for v in bm.verts:
+        if v.co.z >= 0:
+            v.co = Vector((v.co.x * r2, v.co.y * r2, v.co.z * r2 + L / 2))
+        else:
+            v.co = Vector((v.co.x * r1, v.co.y * r1, v.co.z * r1 - L / 2))
     o = _bm_to(name, bm, mat)
     o.location = (a + b) / 2
     o.rotation_euler = Vector((0, 0, 1)).rotation_difference((b - a).normalized()).to_euler()
@@ -387,18 +407,26 @@ def room(w, d, h, floor_mat, wall_mat, ceil_mat=None, window=None, skirting=None
             bpy.context.view_layer.objects.active = o
             bpy.ops.object.modifier_apply(modifier='win')
             bpy.data.objects.remove(cut)
-            g = box('win_glass', (window['w'], 0.01, window['h']) if k[1] == 'Y' else (0.01, window['w'], window['h']),
-                    cut_loc := ((window.get('x', 0), loc[1], window['z'] + window['h'] / 2) if k[1] == 'Y' else (loc[0], window.get('y', 0), window['z'] + window['h'] / 2)),
-                    mat_glass('glass'))
-            g.visible_shadow = False         # window glass must not block sun/sky/area light (refractive caustics are off in Cycles)
             frame_m = mat_basic('win_frame', (0.9, 0.9, 0.88), 0.4)
-            fw = 0.05
-            if k[1] == 'Y':
-                for dz in (-1, 1):
-                    parts.append(box('win_fr_h', (window['w'] + fw, thick * 1.1, fw), (cut_loc[0], cut_loc[1], cut_loc[2] + dz * window['h'] / 2), frame_m))
-                for dx in (-1, 0, 1):
-                    parts.append(box('win_fr_v', (fw * (0.6 if dx == 0 else 1), thick * 1.1, window['h']), (cut_loc[0] + dx * window['w'] / 2, cut_loc[1], cut_loc[2]), frame_m))
-            parts.append(g)
+            fw, fd = 0.05, 0.06                                    # members inside the opening, flush with each other, panes between them
+            ww, wh = window['w'], window['h']
+            cx = window.get('x', 0) if k[1] == 'Y' else window.get('y', 0)
+            cz = window['z'] + wh / 2
+            def at(u, z):                                          # u along the wall, z up -> world
+                return (cx + u, loc[1], z) if k[1] == 'Y' else (loc[0], cx + u, z)
+            def sz(a_, b_, c_):
+                return (a_, b_, c_) if k[1] == 'Y' else (b_, a_, c_)
+            for dz in (-1, 1):
+                parts.append(box('win_fr_h', sz(ww, fd, fw), at(0, cz + dz * (wh / 2 - fw / 2)), frame_m))
+            for du in (-1, 1):
+                parts.append(box('win_fr_v', sz(fw, fd, wh - 2 * fw), at(du * (ww / 2 - fw / 2), cz), frame_m))
+            parts.append(box('win_fr_m', sz(fw * 0.6, fd, wh - 2 * fw), at(0, cz), frame_m))
+            pane_w = (ww - 2 * fw - fw * 0.6) / 2
+            gm = mat_glass('glass')
+            for du in (-1, 1):
+                g = box('win_glass', sz(pane_w, 0.008, wh - 2 * fw), at(du * (fw * 0.3 + pane_w / 2), cz), gm)
+                g.visible_shadow = False         # window glass must not block sun/sky/area light (refractive caustics are off in Cycles)
+                parts.append(g)
     if skirting:
         for k in ('+Y', '+X', '-X'):
             if k == open_side:
@@ -426,17 +454,19 @@ class Character:
         self.s = s
         W = design.get('build', 1.0)
         HS = design.get('head', 1.0)
-        skin = mat_basic(name + '_skin', tuple(design.get('skin', SKIN)), 0.5, sss=0.12)
+        skin = mat_pbr(name + '_skin', tuple(design.get('skin', SKIN)), 0.45, bump=0.02, bump_scale=200, rough_var=0.15)
+        _set(skin.node_tree.nodes.get('Principled BSDF'), 'Subsurface Weight', 0.2); _set(skin.node_tree.nodes.get('Principled BSDF'), 'Subsurface Scale', 0.015)
         topc = design.get('top', {}).get('color', (0.25, 0.35, 0.55))
         top = mat_procedural(name + '_top', 'fabric', tuple(topc), tuple(c * 0.75 for c in topc), rough=0.8, scale=6, bump=0.05, sheen=0.3)
         pants = mat_procedural(name + '_pants', 'fabric', tuple(design.get('pants', (0.18, 0.18, 0.22))), None, rough=0.85, scale=6, bump=0.05, sheen=0.2)
-        shoe = mat_basic(name + '_shoe', tuple(design.get('shoes', (0.08, 0.06, 0.05))), 0.35, coat=0.3)
+        shoe_m = mat_pbr(name + '_shoe', tuple(design.get('shoes', (0.08, 0.06, 0.05))), 0.3, bump=0.05)
+        _set(shoe_m.node_tree.nodes.get('Principled BSDF'), 'Coat Weight', 0.5)
         hairc = tuple(design.get('hair', {}).get('color', (0.12, 0.08, 0.05)))
         hair = mat_basic(name + '_hair', hairc, 0.55, sheen=0.4)
         white = mat_basic(name + '_eyew', (0.95, 0.95, 0.94), 0.15)
         iris = mat_basic(name + '_iris', tuple(design.get('eyes', (0.08, 0.05, 0.04))), 0.1, coat=1.0)
         mouthm = mat_basic(name + '_mouth', (0.35, 0.08, 0.08), 0.4)
-        self.mats = dict(skin=skin, top=top, pants=pants, shoe=shoe, hair=hair)
+        self.mats = dict(skin=skin, top=top, pants=pants, shoe=shoe_m, hair=hair)
         J = lambda x, y, z: Vector((x * s, y * s, z * s))
         # --- joint hierarchy (empties, world-aligned at rest)
         self.root = empty(name + '_root', (0, 0, 0))
@@ -445,7 +475,7 @@ class Character:
         self.head = empty(name + '_head', J(0, 0, 0.4), self.chest)
         jt = {}
         for sd, sx in (('L', 1), ('R', -1)):
-            sh = empty(f'{name}_sh{sd}', J(sx * 0.2 * W, 0, 0.28), self.chest)
+            sh = empty(f'{name}_sh{sd}', J(sx * 0.19 * W, 0, 0.27), self.chest)
             el = empty(f'{name}_el{sd}', J(0.01 * sx, 0, -0.27), sh)
             wr = empty(f'{name}_wr{sd}', J(0, 0, -0.25), el)
             hp = empty(f'{name}_hip{sd}', J(sx * 0.095 * W, 0, -0.03), self.hips)
@@ -455,105 +485,186 @@ class Character:
         self.j = jt
         bpy.context.view_layer.update()
         P = lambda e: e.matrix_world.translation.copy()
-        # --- legs + feet
-        for sd in 'LR':
-            j = jt[sd]
-            capsule_between(f'{name}_thigh{sd}', P(j['hip']), P(j['kn']), 0.06 * s * W, pants, j['hip'])
-            capsule_between(f'{name}_shin{sd}', P(j['kn']), P(j['an']) + Vector((0, 0, 0.03 * s)), 0.05 * s * W, pants, j['kn'])
-            ft = box(f'{name}_foot{sd}', (0.1 * s, 0.24 * s, 0.08 * s), P(j['an']) + Vector((0, -0.05 * s, -0.025 * s)), shoe, bevel=0.03 * s)
-            parent_keep(ft, j['an'])
-        # --- torso: tapered garment body + shoulders
+        # ================= body v2 (2026-11-28): sculpted garment torso, tapered limbs, real hands, shaped shoes, detailed face
+        # Rules: no part of one limb may sit inside another body part except at its own joint; arms hang clear of the torso
+        # (rest abduction 6 deg); everything here is checked by integrity_report() (self pairs: forearm/hand vs torso/pelvis/thighs).
         kind = design.get('top', {}).get('kind', 'shirt')
-        hem = {'coat': 0.48, 'labcoat': 0.45, 'shirt': 0.86, 'sweater': 0.86, 'uniform': 0.78}.get(kind, 0.86) * s
-        sh_z = P(self.chest).z + 0.28 * s
-        tor = cylinder(f'{name}_torso', 0.19 * s * W * (1.25 if hem < 0.6 * s else 1.0), 0.17 * s * W, sh_z - hem, (0, 0, (sh_z + hem) / 2), top, seg=40)
-        tor.scale.y = 0.62
-        parent_keep(tor, self.chest)
-        sp = sphere(f'{name}_shoulders', 0.2 * s * W, (0, 0, sh_z - 0.02 * s), top, (1.0, 0.62, 0.35))
-        parent_keep(sp, self.chest)
-        pel = sphere(f'{name}_pelvis', 0.16 * s * W, P(self.hips) + Vector((0, 0, 0.0)), pants, (1.0, 0.7, 0.6))
-        parent_keep(pel, self.hips)
-        if kind in ('shirt', 'labcoat', 'coat', 'uniform'):          # placket + buttons on the front
-            fy = -0.62 * 0.17 * s * W - 0.004
-            for i in range(4):
-                bt = sphere(f'{name}_btn{i}', 0.011 * s, (0, fy, sh_z - 0.12 * s - i * 0.1 * s), mat_basic(name + '_btn', (0.9, 0.88, 0.82) if kind == 'shirt' else (0.1, 0.1, 0.1), 0.3), (1, 0.5, 1))
-                parent_keep(bt, self.chest)
-            col = cylinder(f'{name}_collar', 0.075 * s, 0.085 * s, 0.05 * s, (0, 0, sh_z + 0.03 * s), top, seg=24)
-            parent_keep(col, self.chest)
+        sleeve = design.get('top', {}).get('sleeves', 'long')
         acc = {a['type']: a for a in design.get('accessories', [])}
+        YS = 0.66                                                     # front-back flattening of the torso
+        cz = P(self.chest).z
+        def tor_r(z):                                                 # garment half-width at height z (rest, metres)
+            prof = [(0.90, 0.138), (0.97, 0.13), (1.08, 0.142), (1.20, 0.156), (1.29, 0.168), (1.35, 0.162), (1.40, 0.12), (1.445, 0.062)]
+            if kind in ('coat', 'labcoat'):
+                prof = [(0.48, 0.205), (0.70, 0.178), (0.90, 0.152)] + prof[1:]
+            zz = z / s
+            for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
+                if z0 <= zz <= z1:
+                    return (r0 + (r1 - r0) * (zz - z0) / (z1 - z0)) * s * W
+            return prof[0][1] * s * W if zz < prof[0][0] else prof[-1][1] * s * W
+        hem = (0.48 if kind in ('coat', 'labcoat') else 0.90) * s
+        top_z = 1.445 * s
+        zs = [hem + (top_z - hem) * i / 24 for i in range(25)]
+        tor = lathe(f'{name}_torso', [(0.0, hem)] + [(tor_r(z), z) for z in zs] + [(0.0, top_z + 0.004 * s)], top, seg=40)
+        tor.scale.y = YS; tor.data.materials.clear(); tor.data.materials.append(top)
+        tor.modifiers.new('smooth', 'SUBSURF').levels = 1
+        parent_keep(tor, self.chest)
+        fy = lambda z, extra=0.0: -(tor_r(z) * YS) - extra             # front surface y of the garment at height z
+        # pelvis / seat of the trousers + belt
+        pel = sphere(f'{name}_pelvis', 0.15 * s * W, P(self.hips) + Vector((0, 0.005 * s, -0.035 * s)), pants, (1.0, 0.68, 0.72)); parent_keep(pel, self.hips)
+        if kind not in ('coat', 'labcoat'):
+            beltm = mat_pbr(name + '_belt', tuple(design.get('belt', (0.08, 0.05, 0.03))), 0.4, bump=0.1, bump_scale=60)
+            bz = 0.935 * s
+            belt = cylinder(f'{name}_belt', tor_r(bz) + 0.006 * s, tor_r(bz) + 0.006 * s, 0.035 * s, (0, 0, bz), beltm, seg=40); belt.scale.y = YS * 1.04
+            parent_keep(belt, self.hips)
+            buckle = box(f'{name}_buckle', (0.045 * s, 0.008 * s, 0.032 * s), (0, fy(bz, 0.008 * s), bz), mat_pbr(name + '_brassb', (0.75, 0.6, 0.3), 0.25, metal=1.0), bevel=0.003 * s)
+            parent_keep(buckle, self.hips)
+        # shirt details: placket, buttons on the real surface, folded collar, pocket
+        if kind in ('shirt', 'labcoat', 'coat', 'uniform'):
+            btnm = mat_basic(name + '_btn', (0.85, 0.83, 0.78) if kind == 'shirt' else (0.08, 0.08, 0.08), 0.3, coat=0.5)
+            for i in range(5):
+                z = 1.38 * s - i * 0.095 * s
+                if z < hem + 0.03 * s:
+                    break
+                parent_keep(sphere(f'{name}_btn{i}', 0.009 * s, (0, fy(z, 0.002 * s), z), btnm, (1, 0.45, 1), seg=12, rings=6), self.chest)
+            parent_keep(box(f'{name}_placket', (0.028 * s, 0.003 * s, (1.4 * s - max(hem, 0.95 * s))), (0, fy(1.15 * s, 0.0005 * s), (1.4 * s + max(hem, 0.95 * s)) / 2), top), self.chest)
+            for sx in (-1, 1):                                        # collar points
+                c = box(f'{name}_collar{sx}', (0.065 * s, 0.006 * s, 0.045 * s), (sx * 0.035 * s, fy(1.42 * s, 0.004 * s), 1.425 * s), top, bevel=0.002 * s)
+                c.rotation_euler = (math.radians(-25), 0, math.radians(sx * 28)); parent_keep(c, self.chest)
+            band = lathe(f'{name}_collarband', [(0.064 * s * W, 1.425 * s), (0.06 * s * W, 1.47 * s)], top, seg=32, thick=0.005 * s); band.scale.y = 0.85
+            parent_keep(band, self.chest)
+            if kind == 'shirt':
+                pk = box(f'{name}_pocket', (0.075 * s, 0.003 * s, 0.085 * s), (0.075 * s, fy(1.27 * s, 0.0015 * s) + 0.004 * s, 1.27 * s), top, bevel=0.002 * s)
+                pk.rotation_euler = (0, 0, 0.12); parent_keep(pk, self.chest)
         if 'tie' in acc:
-            ti = box(f'{name}_tie', (0.05 * s, 0.012 * s, 0.32 * s), (0, -0.62 * 0.17 * s * W - 0.01 * s, sh_z - 0.2 * s), mat_basic(name + '_tiem', tuple(acc['tie'].get('color', (0.6, 0.1, 0.1))), 0.5, sheen=0.4), bevel=0.004)
-            parent_keep(ti, self.chest)
+            tm = mat_pbr(name + '_tiem', tuple(acc['tie'].get('color', (0.6, 0.1, 0.1))), 0.45, bump=0.05, bump_scale=80)
+            parent_keep(sphere(f'{name}_tieknot', 0.02 * s, (0, fy(1.42 * s, 0.012 * s), 1.42 * s), tm, (1, 0.6, 1.1)), self.chest)
+            t = lathe(f'{name}_tie', [(0.0, -0.33 * s), (0.04 * s, -0.3 * s), (0.028 * s, 0.0), (0.0, 0.0)], tm, seg=4)
+            t.scale = (1, 0.12, 1); t.location = (0, fy(1.25 * s, 0.006 * s), 1.405 * s); t.rotation_euler = (math.radians(-8), 0, math.radians(45))
+            t.rotation_mode = 'YXZ'; t.rotation_euler = (math.radians(-6), math.radians(0), 0)
+            parent_keep(t, self.chest)
         if 'badge' in acc:
-            bd = cylinder(f'{name}_badge', 0.022 * s, 0.022 * s, 0.006 * s, (0.08 * s, -0.62 * 0.18 * s * W - 0.004, sh_z - 0.12 * s), mat_basic(name + '_bdg', tuple(acc['badge'].get('color', (0.85, 0.7, 0.2))), 0.3, metal=1.0), rot=(math.pi / 2, 0, 0))
+            bd = cylinder(f'{name}_badge', 0.02 * s, 0.02 * s, 0.005 * s, (-0.08 * s, fy(1.27 * s, 0.003 * s), 1.27 * s), mat_pbr(name + '_bdg', tuple(acc['badge'].get('color', (0.85, 0.7, 0.2))), 0.25, metal=1.0), rot=(math.pi / 2, 0, 0))
             parent_keep(bd, self.chest)
-        # --- arms + hands
-        for sd in 'LR':
+        # --- arms: deltoid cap, tapered sleeves, cuffs, wrists, hands with fingers
+        for sd, sx in (('L', 1), ('R', -1)):
             j = jt[sd]
-            sleeve = design.get('top', {}).get('sleeves', 'long')
-            capsule_between(f'{name}_uarm{sd}', P(j['sh']), P(j['el']), 0.055 * s * W, top if sleeve != 'none' else skin, j['sh'])
-            capsule_between(f'{name}_farm{sd}', P(j['el']), P(j['wr']), 0.046 * s * W, top if sleeve == 'long' else skin, j['el'])
-            hd = sphere(f'{name}_hand{sd}', 0.05 * s, P(j['wr']) + Vector((0, 0, -0.04 * s)), skin, (0.8, 0.55, 1.1))
-            parent_keep(hd, j['wr'])
-            th = capsule_between(f'{name}_thumb{sd}', P(j['wr']) + Vector((0, -0.03 * s, -0.02 * s)), P(j['wr']) + Vector((0, -0.05 * s, -0.06 * s)), 0.014 * s, skin, j['wr'])
-        # --- neck + head (stylised, slightly big)
+            sh, el, wr = P(j['sh']), P(j['el']), P(j['wr'])
+            ua_m = top if sleeve != 'none' else skin; fa_m = top if sleeve == 'long' else skin
+            parent_keep(sphere(f'{name}_deltoid{sd}', 0.056 * s * W, sh + Vector((sx * 0.0 * s, 0, -0.008 * s)), ua_m, (0.95, 0.9, 1.0)), j['sh'])
+            tapered_between(f'{name}_uarm{sd}', sh, el, 0.054 * s * W, 0.045 * s * W, ua_m, j['sh'])
+            cuff_z = wr + Vector((0, 0, 0.035 * s))
+            tapered_between(f'{name}_farm{sd}', el, cuff_z if sleeve == 'long' else wr, 0.044 * s * W, 0.035 * s * W, fa_m, j['el'])
+            if sleeve == 'long':
+                cf = cylinder(f'{name}_cuff{sd}', 0.039 * s * W, 0.039 * s * W, 0.04 * s, cuff_z, top, seg=24); parent_keep(cf, j['el'])
+                tapered_between(f'{name}_wrist{sd}', cuff_z, wr + Vector((0, 0, -0.01 * s)), 0.027 * s, 0.026 * s, skin, j['wr'])
+            # hand (rest: hanging, palm toward the body, fingers down, thumb forward)
+            hz = wr.z - 0.055 * s
+            palm = box(f'{name}_palm{sd}', (0.03 * s, 0.078 * s, 0.085 * s), (wr.x + sx * 0.002 * s, wr.y, hz), skin, bevel=0.013 * s); parent_keep(palm, j['wr'])
+            for k in range(4):                                         # fingers: two segments with a natural curl toward the palm
+                fy0 = wr.y + (-0.027 + k * 0.018) * s
+                ln = (0.042, 0.048, 0.046, 0.036)[k] * s
+                a0 = Vector((wr.x, fy0, hz - 0.04 * s)); a1 = a0 + Vector((-sx * 0.006 * s, 0, -ln * 0.6)); a2 = a1 + Vector((-sx * 0.012 * s, 0, -ln * 0.45))
+                tapered_between(f'{name}_fing{sd}{k}a', a0, a1, 0.0095 * s, 0.0088 * s, skin, j['wr'])
+                tapered_between(f'{name}_fing{sd}{k}b', a1, a2, 0.0088 * s, 0.0075 * s, skin, j['wr'])
+            t0 = Vector((wr.x - sx * 0.008 * s, wr.y - 0.035 * s, wr.z - 0.03 * s)); t1 = t0 + Vector((-sx * 0.006 * s, -0.022 * s, -0.035 * s))
+            tapered_between(f'{name}_thumb{sd}', t0, t1, 0.012 * s, 0.009 * s, skin, j['wr'])
+        # --- legs: tapered trousers with a break at the shoe, knees, shaped shoes with sole and heel
+        solem = mat_pbr(name + '_sole', (0.05, 0.04, 0.035), 0.6, bump=0.1)
+        for sd, sx in (('L', 1), ('R', -1)):
+            j = jt[sd]
+            hp_, kn, an = P(j['hip']), P(j['kn']), P(j['an'])
+            tapered_between(f'{name}_thigh{sd}', hp_ + Vector((0, 0, 0.02 * s)), kn, 0.072 * s * W, 0.056 * s * W, pants, j['hip'])
+            tapered_between(f'{name}_shin{sd}', kn, an + Vector((0, 0, 0.05 * s)), 0.054 * s * W, 0.046 * s * W, pants, j['kn'])
+            parent_keep(cylinder(f'{name}_hem{sd}', 0.05 * s * W, 0.054 * s * W, 0.05 * s, an + Vector((0, 0, 0.055 * s)), pants, seg=24), j['an'])
+            shoe = box(f'{name}_shoe{sd}', (0.092 * s, 0.25 * s, 0.07 * s), an + Vector((0, -0.055 * s, -0.025 * s)), shoe_m, bevel=0.03 * s); parent_keep(shoe, j['an'])
+            toe = sphere(f'{name}_toe{sd}', 0.047 * s, an + Vector((0, -0.16 * s, -0.04 * s)), shoe_m, (0.98, 1.1, 0.68)); parent_keep(toe, j['an'])
+            sole = box(f'{name}_sole{sd}', (0.098 * s, 0.27 * s, 0.014 * s), an + Vector((0, -0.06 * s, -0.063 * s)), solem, bevel=0.006 * s); parent_keep(sole, j['an'])
+            heel = box(f'{name}_heel{sd}', (0.08 * s, 0.07 * s, 0.022 * s), an + Vector((0, 0.035 * s, -0.06 * s)), solem, bevel=0.004 * s); parent_keep(heel, j['an'])
+        # --- neck + head: skull, jaw, cheeks, nose, ears, eyes with lids and catch-lights, brows, lips
         hp = P(self.head)
-        nk = capsule_between(f'{name}_neck', hp + Vector((0, 0, -0.14 * s)), hp + Vector((0, 0, -0.04 * s)), 0.045 * s, skin, self.head)
-        R = 0.135 * s * HS
+        tapered_between(f'{name}_neck', hp + Vector((0, 0.008 * s, -0.12 * s)), hp + Vector((0, 0.004 * s, 0.02 * s)), 0.05 * s, 0.047 * s, skin, self.head)
+        R = 0.13 * s * HS
         self.R = R
-        hc = hp + Vector((0, 0, R * 0.9))
-        sphere(f'{name}_skull', R, hc, skin, (0.92, 0.95, 1.05)).parent = None
-        hd = bpy.data.objects[f'{name}_skull']; parent_keep(hd, self.head)
+        hc = hp + Vector((0, 0, R * 0.95))
+        parent_keep(sphere(f'{name}_skull', R, hc, skin, (0.9, 0.98, 1.06), seg=48, rings=24), self.head)
+        parent_keep(sphere(f'{name}_jaw', R * 0.78, hc + Vector((0, -R * 0.2, -R * 0.42)), skin, (0.95, 0.95, 0.82), seg=40, rings=20), self.head)
+        parent_keep(sphere(f'{name}_chin', R * 0.26, hc + Vector((0, -R * 0.7, -R * 0.78)), skin, (1.15, 0.75, 0.75)), self.head)
         for sx in (-1, 1):
-            ear = sphere(f'{name}_ear', R * 0.22, hc + Vector((sx * R * 0.9, 0.02 * s, -0.01 * s)), skin, (0.45, 0.8, 1.0)); parent_keep(ear, self.head)
-        nose = sphere(f'{name}_nose', R * 0.14, hc + Vector((0, -R * 0.98, -R * 0.12)), skin, (0.9, 1.0, 1.1)); parent_keep(nose, self.head)
+            parent_keep(sphere(f'{name}_cheek{sx}', R * 0.26, hc + Vector((sx * R * 0.42, -R * 0.58, -R * 0.3)), skin, (1, 0.75, 0.85)), self.head)
+            ear = sphere(f'{name}_ear{sx}', R * 0.24, hc + Vector((sx * R * 0.9, R * 0.05, -R * 0.1)), skin, (0.38, 0.75, 1.05))
+            ear.rotation_euler = (0, 0, sx * -0.35); parent_keep(ear, self.head)
+            parent_keep(sphere(f'{name}_earin{sx}', R * 0.12, hc + Vector((sx * R * 0.97, R * 0.03, -R * 0.1)), mat_basic(name + '_earin', tuple(c * 0.7 for c in design.get('skin', SKIN)), 0.6), (0.3, 0.6, 0.9)), self.head)
+        nb = hc + Vector((0, -R * 0.9, -R * 0.06)); nt = hc + Vector((0, -R * 1.03, -R * 0.3))
+        tapered_between(f'{name}_nose', nb, nt, R * 0.06, R * 0.085, skin, self.head)
+        for sx in (-1, 1):
+            parent_keep(sphere(f'{name}_nostril{sx}', R * 0.055, nt + Vector((sx * R * 0.06, R * 0.03, -R * 0.015)), skin), self.head)
+        pupil = mat_basic(name + '_pupil', (0.01, 0.01, 0.01), 0.05, coat=1.0)
+        lid = mat_basic(name + '_lid', tuple(c * 0.92 for c in design.get('skin', SKIN)), 0.5, sss=0.1)
         self.eyes = []
         for sx in (-1, 1):
-            ec = hc + Vector((sx * R * 0.36, -R * 0.82, R * 0.08))
-            eg = empty(f'{name}_eye{sx}', ec, self.head)
-            eg.location = (self.head.matrix_world.inverted() @ ec)
-            ew = sphere(f'{name}_eyew{sx}', R * 0.2, ec, white, (1, 0.6, 1.15)); parent_keep(ew, eg)
-            ir = sphere(f'{name}_iris{sx}', R * 0.11, ec + Vector((0, -R * 0.11, 0)), iris, (1, 0.5, 1)); parent_keep(ir, eg)
+            ec = hc + Vector((sx * R * 0.33, -R * 0.8, R * 0.05))
+            eg = empty(f'{name}_eye{sx}', ec, self.head); eg.location = (self.head.matrix_world.inverted() @ ec)
+            er = R * 0.2
+            parent_keep(sphere(f'{name}_eyew{sx}', er, ec, white, (1, 0.85, 1), seg=24, rings=12), eg)
+            parent_keep(sphere(f'{name}_iris{sx}', er * 0.55, ec + Vector((0, -er * 0.62, 0)), iris, (1, 0.35, 1), seg=20, rings=10), eg)
+            parent_keep(sphere(f'{name}_pupil{sx}', er * 0.27, ec + Vector((0, -er * 0.8, 0)), pupil, (1, 0.25, 1), seg=12, rings=6), eg)
+            ul = sphere(f'{name}_lid{sx}', er * 1.08, ec, lid, (1.03, 0.9, 1.0), seg=24, rings=12)     # upper lid: skin shell over the top third
+            bm = bmesh.new(); bm.from_mesh(ul.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < er * 0.35], context='VERTS'); bm.to_mesh(ul.data); bm.free()
+            ul.modifiers.new('t', 'SOLIDIFY').thickness = 0.002 * s
+            parent_keep(ul, eg)
             self.eyes.append(eg)
-            br = capsule_between(f'{name}_brow{sx}', ec + Vector((sx * R * 0.08 - sx * R * 0.17, -R * 0.06, R * 0.3)), ec + Vector((sx * R * 0.08 + sx * R * 0.13, -R * 0.03, R * 0.33)), R * 0.04, hair, self.head)
-        mc = hc + Vector((0, -R * 0.92, -R * 0.45))
+            b0 = ec + Vector((sx * R * 0.02 - sx * R * 0.14, -R * 0.12, R * 0.27)); b1 = ec + Vector((sx * R * 0.1, -R * 0.13, R * 0.31)); b2 = ec + Vector((sx * R * 0.24, -R * 0.06, R * 0.24))
+            tapered_between(f'{name}_brow{sx}a', b0, b1, R * 0.04, R * 0.035, hair, self.head)
+            tapered_between(f'{name}_brow{sx}b', b1, b2, R * 0.035, R * 0.022, hair, self.head)
+        mc = hc + Vector((0, -R * 0.86, -R * 0.5))
         self.mouth = empty(f'{name}_mouthE', mc, self.head); self.mouth.location = self.head.matrix_world.inverted() @ mc
-        mo = sphere(f'{name}_mouth', R * 0.2, mc, mouthm, (1.0, 0.35, 0.18)); parent_keep(mo, self.mouth)
+        parent_keep(sphere(f'{name}_mouth', R * 0.2, mc + Vector((0, R * 0.02, 0)), mouthm, (1.0, 0.4, 0.16)), self.mouth)
+        lipm = mat_basic(name + '_lips', tuple(c * f for c, f in zip(design.get('skin', SKIN), (0.85, 0.62, 0.62))), 0.35, sss=0.2)
+        tapered_between(f'{name}_lipU', mc + Vector((-R * 0.19, -R * 0.03, R * 0.035)), mc + Vector((R * 0.19, -R * 0.03, R * 0.035)), R * 0.035, R * 0.035, lipm, self.mouth)
+        tapered_between(f'{name}_lipL', mc + Vector((-R * 0.16, -R * 0.03, -R * 0.04)), mc + Vector((R * 0.16, -R * 0.03, -R * 0.04)), R * 0.042, R * 0.042, lipm, self.mouth)
         # --- hair / headwear
         hstyle = design.get('hair', {}).get('style', 'short')
         if hstyle != 'bald':
-            cap = sphere(f'{name}_hair', R * 1.06, hc + Vector((0, 0.01 * s, R * 0.08)), hair, (0.95, 1.0, 1.05))
+            cap = sphere(f'{name}_hair', R * 1.07, hc + Vector((0, R * 0.04, R * 0.07)), hair, (0.93, 1.0, 1.06), seg=48, rings=24)
             bm = bmesh.new(); bm.from_mesh(cap.data)
-            cut = -0.15 if hstyle in ('long', 'bun') else 0.05
-            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < R * 1.06 * cut and v.co.y < R * 0.3 or v.co.z < -R * 0.6], context='VERTS')
-            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -R * 0.55 and v.co.z < R * 0.55], context='VERTS')
+            cut = -0.4 if hstyle in ('long', 'bun') else -0.15
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.z < R * 1.07 * cut and v.co.y < R * 0.35) or v.co.z < -R * 0.62], context='VERTS')
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -R * 0.5 and v.co.z < R * 0.5], context='VERTS')     # hairline
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if abs(v.co.x) > R * 0.8 and v.co.z < R * 0.25 and v.co.y < R * 0.25], context='VERTS')  # clear the ears
             bm.to_mesh(cap.data); bm.free()
-            sol = cap.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.012 * s
+            tx = bpy.data.textures.new(name + '_hairnoise', 'CLOUDS'); tx.noise_scale = 0.03
+            dsp = cap.modifiers.new('volume', 'DISPLACE'); dsp.texture = tx; dsp.strength = 0.012 * s; dsp.mid_level = 0.3
+            cap.modifiers.new('thick', 'SOLIDIFY').thickness = 0.014 * s
+            cap.modifiers.new('smooth', 'SUBSURF').levels = 1
             parent_keep(cap, self.head)
             if hstyle == 'bun':
-                parent_keep(sphere(f'{name}_bun', R * 0.35, hc + Vector((0, R * 0.7, R * 0.5)), hair), self.head)
+                parent_keep(sphere(f'{name}_bun', R * 0.36, hc + Vector((0, R * 0.72, R * 0.48)), hair), self.head)
             if hstyle == 'long':
-                parent_keep(sphere(f'{name}_hairback', R * 0.95, hc + Vector((0, R * 0.45, -R * 0.75)), hair, (1.0, 0.55, 1.2)), self.head)
+                parent_keep(sphere(f'{name}_hairback', R * 0.95, hc + Vector((0, R * 0.5, -R * 0.75)), hair, (1.0, 0.5, 1.25)), self.head)
             if hstyle == 'curly':
-                for i in range(14):
-                    a = i / 14 * math.tau
-                    parent_keep(sphere(f'{name}_curl{i}', R * 0.3, hc + Vector((math.cos(a) * R * 0.85, math.sin(a) * R * 0.75 + R * 0.1, R * 0.55 + 0.03 * (i % 2))), hair), self.head)
+                for i in range(16):
+                    a = i / 16 * math.tau
+                    parent_keep(sphere(f'{name}_curl{i}', R * 0.3, hc + Vector((math.cos(a) * R * 0.8, math.sin(a) * R * 0.72 + R * 0.12, R * 0.58 + 0.02 * s * (i % 2))), hair), self.head)
         hw = design.get('headwear', {}).get('type', 'none')
         if hw != 'none':
-            hwc = mat_basic(name + '_hw', tuple(design['headwear'].get('color', (0.85, 0.65, 0.1))), 0.35 if hw in ('hardhat', 'helmet') else 0.7, coat=0.6 if hw in ('hardhat', 'helmet') else 0)
-            dome = sphere(f'{name}_hwdome', R * 1.12, hc + Vector((0, 0, R * 0.25)), hwc, (1, 1.05, 0.85))
+            hwc = mat_pbr(name + '_hw', tuple(design['headwear'].get('color', (0.85, 0.65, 0.1))), 0.3 if hw in ('hardhat', 'helmet') else 0.7, bump=0.05)
+            dome = sphere(f'{name}_hwdome', R * 1.14, hc + Vector((0, R * 0.03, R * 0.22)), hwc, (0.96, 1.05, 0.88))
             bm = bmesh.new(); bm.from_mesh(dome.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context='VERTS'); bm.to_mesh(dome.data); bm.free()
+            dome.modifiers.new('t', 'SOLIDIFY').thickness = 0.006 * s
             parent_keep(dome, self.head)
             if hw in ('hardhat', 'helmet', 'fedora'):
-                parent_keep(cylinder(f'{name}_brim', R * 1.4, R * 1.4, 0.012 * s, hc + Vector((0, -R * 0.08, R * 0.25)), hwc, seg=40), self.head)
+                parent_keep(cylinder(f'{name}_brim', R * 1.42, R * 1.42, 0.012 * s, hc + Vector((0, -R * 0.05, R * 0.22)), hwc, seg=48), self.head)
             if hw == 'cap':
-                parent_keep(cylinder(f'{name}_visor', R * 0.7, R * 0.7, 0.01 * s, hc + Vector((0, -R * 0.95, R * 0.3)), hwc, seg=24), self.head)
+                parent_keep(cylinder(f'{name}_visor', R * 0.7, R * 0.7, 0.01 * s, hc + Vector((0, -R * 0.95, R * 0.28)), hwc, seg=24), self.head)
         if 'glasses' in acc:
-            gm = mat_basic(name + '_glasses', (0.05, 0.05, 0.05), 0.3)
+            gm = mat_pbr(name + '_glasses', (0.05, 0.05, 0.05), 0.25, metal=0.5)
             for sx in (-1, 1):
-                ec = hc + Vector((sx * R * 0.36, -R * 1.0, R * 0.08))
-                bpy.ops.mesh.primitive_torus_add(major_radius=R * 0.22, minor_radius=R * 0.025, location=ec, rotation=(math.pi / 2, 0, 0))
+                ec = hc + Vector((sx * R * 0.34, -R * 1.02, R * 0.06))
+                bpy.ops.mesh.primitive_torus_add(major_radius=R * 0.21, minor_radius=R * 0.022, location=ec, rotation=(math.pi / 2, 0, 0))
                 t = bpy.context.active_object; t.name = f'{name}_glass{sx}'; t.data.materials.append(gm); parent_keep(t, self.head)
+                tapered_between(f'{name}_temple{sx}', ec + Vector((sx * R * 0.21, 0, 0)), hc + Vector((sx * R * 0.9, -R * 0.1, R * 0.02)), R * 0.018, R * 0.018, gm, self.head)
+            tapered_between(f'{name}_bridge', hc + Vector((-R * 0.13, -R * 1.04, R * 0.08)), hc + Vector((R * 0.13, -R * 1.04, R * 0.08)), R * 0.02, R * 0.02, gm, self.head)
         # --- place in the world
         self.root.location = loc
         self.root.rotation_euler = (0, 0, yaw)
@@ -578,10 +689,11 @@ class Character:
             _set_interp(obj, frame, interp)
 
     def pose(self, t, p):
-        """Key a full-body pose at time t. p: dict of joint -> (x,y,z) degrees. Joints: hips chest head shL elL wrL shR elR wrR hipL knL anL hipR knR anR.
+        """Key a full-body pose at time t. p: dict of joint -> (x,y,z) degrees. Signs: hips/chest/head +X = lean/nod FORWARD;
+        shoulders/hips(leg) -X = swing forward; elbows -X = bend; knees +X = bend. Joints: hips chest head shL elL wrL shR elR wrR hipL knL anL hipR knR anR.
         Missing joints are keyed at rest (relaxed arms: slight bend)."""
         fr = f_of(t)
-        base = dict(shL=(0, -4, 0), shR=(0, 4, 0), elL=(-8, 0, 0), elR=(-8, 0, 0))
+        base = dict(shL=(0, -6, 0), shR=(0, 6, 0), elL=(-8, 0, 0), elR=(-8, 0, 0))
         base.update(p)
         for k in ['hips', 'chest', 'head']:
             self.key(getattr(self, k), fr, rot=base.get(k, (0, 0, 0)))
@@ -595,12 +707,12 @@ class Character:
         'wave_R': dict(shR=(-20, 150, 0), elR=(0, -30, 0)),
         'think': dict(shR=(-55, 10, -20), elR=(-120, 0, 0), shL=(-30, -8, 20), elL=(-90, 0, 0), head=(8, 8, 0)),
         'shrug': dict(shL=(-10, -35, 0), shR=(-10, 35, 0), elL=(-80, 0, 0), elR=(-80, 0, 0), head=(0, 8, 0), chest=(-3, 0, 0)),
-        'surprised': dict(shL=(-30, -40, 0), shR=(-30, 40, 0), elL=(-70, 0, 0), elR=(-70, 0, 0), chest=(5, 0, 0), head=(6, 0, 0)),
+        'surprised': dict(shL=(-30, -40, 0), shR=(-30, 40, 0), elL=(-70, 0, 0), elR=(-70, 0, 0), chest=(-5, 0, 0), head=(-6, 0, 0)),
         'arms_crossed': dict(shL=(-45, 12, 0), shR=(-45, -12, 0), elL=(-95, 0, -60), elR=(-95, 0, 60)),
-        'reach_fwd': dict(shL=(-70, -5, 0), shR=(-70, 5, 0), elL=(-15, 0, 0), elR=(-15, 0, 0), chest=(-12, 0, 0), hips=(-5, 0, 0)),
+        'reach_fwd': dict(shL=(-70, -5, 0), shR=(-70, 5, 0), elL=(-15, 0, 0), elR=(-15, 0, 0), chest=(12, 0, 0), hips=(5, 0, 0)),
         'sit': dict(hipL=(-90, 0, 0), hipR=(-90, 0, 0), knL=(90, 0, 0), knR=(90, 0, 0), elL=(-60, 0, 0), elR=(-60, 0, 0)),
-        'present_R': dict(shR=(-40, 45, 0), elR=(-40, 0, 0), chest=(0, 0, 8)),
-        'look_down': dict(head=(-25, 0, 0), chest=(-8, 0, 0)),
+        'present_R': dict(shR=(-50, 40, 0), elR=(-55, 0, 0), chest=(0, 0, 8)),     # forearm up: the hand stays above desk height
+        'look_down': dict(head=(25, 0, 0), chest=(8, 0, 0)),
     }
 
     def act(self, t, name, extra=None, hold=None):
@@ -654,7 +766,7 @@ class Character:
             else:
                 lift = 'L' if ph == 3 else 'R'
                 p_ = {f'hip{lift}': (-15, 0, 0), f'kn{lift}': (45, 0, 0), f'an{lift}': (-15, 0, 0), 'shL': (0, -4, 0), 'shR': (0, 4, 0), 'elL': (-15, 0, 0), 'elR': (-15, 0, 0)}
-            p_['chest'] = (-4, 0, (4 if ph == 0 else -4 if ph == 2 else 0))
+            p_['chest'] = (4, 0, (4 if ph == 0 else -4 if ph == 2 else 0))       # slight forward lean while walking
             self.pose(t, p_)
             # pelvis bob
             self.hips.location = self.rest[self.hips.name][0] + Vector((0, 0, (-0.025 if ph in (0, 2) else 0.012) * self.s))
@@ -1325,6 +1437,10 @@ def lathe(name, profile, mat=None, seg=48, loc=(0, 0, 0), thick=0.0, parent=None
     es = [bm.edges.new((vs[i], vs[i + 1])) for i in range(len(vs) - 1)]
     bmesh.ops.spin(bm, geom=vs + es, angle=math.tau, steps=seg, axis=(0, 0, 1), cent=(0, 0, 0))
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    out = sum(f.normal.dot(Vector((f.calc_center_median().x, f.calc_center_median().y, 0))) * f.calc_area() for f in bm.faces)
+    if out < 0:                                                # outward normals, so solidify shells grow inward and never
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)            # through the surface the object stands on
     o = _bm_to(name, bm, mat, parent=parent)
     o.location = loc
     if thick:
@@ -1348,14 +1464,15 @@ def desk(loc, w=1.6, d=0.8, h=0.76, wood=None, brass=None, yaw=0.0, name='desk')
     pw = w * 0.3
     for sx in (-1, 1):
         px = sx * (w / 2 - pw / 2 - 0.02)
-        box(name + '_ped', (pw, d - 0.06, h - 0.1), (px, 0.0, (h - 0.1) / 2 + 0.04), wood, bevel=0.006, parent=root)
+        ph = h - 0.045 - 0.05                                       # pedestal from plinth top (0.05) to the underside of the top
+        box(name + '_ped', (pw, d - 0.06, ph), (px, 0.0, 0.05 + ph / 2), wood, bevel=0.006, parent=root)
         box(name + '_plinth', (pw + 0.02, d - 0.04, 0.05), (px, 0.0, 0.025), wood, bevel=0.004, parent=root)
         nd = 3
         for i in range(nd):
-            zh = (h - 0.16) / nd; z = 0.08 + zh * (i + 0.5)
-            box(name + '_drawer', (pw - 0.04, 0.02, zh - 0.025), (px, -(d - 0.06) / 2 - 0.008, z), wood, bevel=0.004, parent=root)
-            sphere(name + '_knob', 0.014, (px, -(d - 0.06) / 2 - 0.03, z), brass, (1, 0.8, 1), seg=16, rings=8, parent=root)
-    box(name + '_modesty', (w - 2 * pw - 0.04, 0.02, h * 0.55), (0, (d - 0.06) / 2 - 0.02, h * 0.62), wood, parent=root)
+            zh = (h - 0.16) / nd; z = 0.08 + zh * (i + 0.5); fy = -(d - 0.06) / 2           # drawer front sits ON the pedestal face
+            box(name + '_drawer', (pw - 0.04, 0.02, zh - 0.025), (px, fy - 0.01, z), wood, bevel=0.004, parent=root)
+            sphere(name + '_knob', 0.014, (px, fy - 0.02 - 0.0105, z), brass, (1, 0.8, 1), seg=16, rings=8, parent=root)
+    mh = h * 0.55; box(name + '_modesty', (w - 2 * pw - 0.04 + 0.002, 0.02, mh), (0, (d - 0.06) / 2 - 0.02, h - 0.045 - mh / 2), wood, parent=root)
     return top
 
 
@@ -1383,18 +1500,24 @@ def bookshelf(loc, w=1.0, h=2.0, d=0.32, shelves=5, wood=None, yaw=0.0, fill=0.9
             if rng.random() > fill:
                 x += 0.05 + 0.08 * rng.random(); continue
             if rng.random() < 0.08:                                 # small horizontal stack
+                zz = z + 0.01
                 for k in range(int(2 + 3 * rng.random())):
                     bh = 0.03 + 0.02 * rng.random()
-                    box(name + '_stack', (0.16 + 0.04 * rng.random(), 0.2, bh), (x + 0.1, -0.02, z + 0.01 + k * 0.045 + bh / 2), mats[rng.integers(len(mats))], bevel=0.003, parent=root)
+                    if zz + bh > z + sh_h - 0.02:
+                        break
+                    box(name + '_stack', (0.16 + 0.04 * rng.random(), 0.2, bh), (x + 0.1, -0.02, zz + bh / 2), mats[rng.integers(len(mats))], bevel=0.003, parent=root)
+                    zz += bh
                 x += 0.24; nbooks += 1; continue
             bw = 0.02 + 0.035 * rng.random(); bh = min(sh_h - 0.04, 0.17 + 0.12 * rng.random()); bd = d * (0.6 + 0.3 * rng.random())
             m = mats[rng.integers(len(mats))]
             lean = math.radians(8 + 10 * rng.random()) if rng.random() < 0.06 else 0.0
-            b = box(name + '_book', (bw, bd, bh), (x + bw / 2, -d / 2 + bd / 2 + 0.01, z + 0.01 + bh / 2), m, bevel=0.0025, parent=root)
+            cx = x + bw / 2 + (math.sin(lean) * bh / 2 if lean else 0); cz = z + 0.01 + (bh / 2 * math.cos(lean) + bw / 2 * math.sin(lean) if lean else bh / 2)
+            b = box(name + '_book', (bw, bd, bh), (cx, -d / 2 + bd / 2 + 0.01, cz), m, bevel=0.0025, parent=root)
             b.rotation_euler = (0, lean, 0)
             if rng.random() < 0.5:
                 for gz in (0.25, 0.8):
-                    box(name + '_band', (bw * 1.02, 0.003, 0.006), (x + bw / 2, -d / 2 + 0.0085, z + 0.01 + bh * gz), gilt, parent=root).rotation_euler = (0, lean, 0)
+                    if not lean:
+                        box(name + '_band', (bw * 0.98, 0.002, 0.006), (x + bw / 2, -d / 2 + 0.01 - 0.001, z + 0.01 + bh * gz), gilt, parent=root)
             x += bw + 0.002 + (math.sin(lean) * bh if lean else 0); nbooks += 1
     log(f'bookshelf {name}: {nbooks} books')
     return root
@@ -1405,7 +1528,8 @@ def banker_lamp(loc, shade=(0.05, 0.35, 0.15), brass=None, watts=18, color=(1.0,
     brass = brass or mat_pbr(name + '_brass', (0.8, 0.6, 0.3), 0.25, metal=1.0)
     root = empty(name + '_root', loc)
     lathe(name + '_base', [(0.0, 0.0), (0.09, 0.0), (0.09, 0.012), (0.06, 0.03), (0.02, 0.04), (0.0, 0.04)], brass, parent=root)
-    cylinder(name + '_stem', 0.009, 0.009, 0.3, (0, 0.0, 0.19), brass, seg=12, parent=root)
+    cylinder(name + '_stem', 0.009, 0.009, 0.37, (0, 0.0, 0.04 + 0.185), brass, seg=12, parent=root)            # base top -> shade apex
+    sphere(name + '_finial', 0.016, (0, 0, 0.405), brass, seg=12, rings=8, parent=root)
     sm = mat_basic(name + '_shade', shade, 0.15, coat=1.0)
     b = sm.node_tree.nodes.get('Principled BSDF'); _set(b, 'Transmission Weight', 0.55); _set(b, 'Subsurface Weight', 0.3)
     sh = lathe(name + '_shade', [(0.14, 0.0), (0.12, 0.03), (0.07, 0.09), (0.0, 0.1)], sm, loc=(0, 0, 0.3), thick=0.003, parent=root)
@@ -1560,15 +1684,16 @@ def light_shaft(origin, target, energy=600, color=(0.75, 0.85, 1.0), spot=28, si
 def wainscot(wall_y, x0, x1, height=1.0, panel_w=0.6, wood=None, face=-1, name='wainscot'):
     """Panelled lower wall (dado) on a wall at y=wall_y facing `face` (-1: faces -Y): skirting, raised panels, chair rail."""
     wood = wood or mat_pbr(name + '_wood', (0.2, 0.11, 0.06), 0.35)
-    fy = wall_y + face * 0.012
-    box(name + '_base', (x1 - x0, 0.02, height), ((x0 + x1) / 2, wall_y + face * 0.01, height / 2), wood)
-    box(name + '_skirt', (x1 - x0, 0.04, 0.14), ((x0 + x1) / 2, wall_y + face * 0.02, 0.07), wood, bevel=0.006)
-    box(name + '_rail', (x1 - x0, 0.05, 0.05), ((x0 + x1) / 2, wall_y + face * 0.025, height), wood, bevel=0.01)
-    n = max(1, int((x1 - x0) / panel_w))
-    pw = (x1 - x0) / n
+    root = empty(name + '_root', ((x0 + x1) / 2, wall_y, 0))         # one assembly: parts touch face to face, never embedded
+    L = x1 - x0; f = face
+    box(name + '_base', (L, 0.02, height), (0, f * 0.01, height / 2), wood, parent=root)                       # y: 0 .. 0.02
+    box(name + '_skirt', (L, 0.02, 0.14), (0, f * 0.03, 0.07), wood, bevel=0.005, parent=root)                 # 0.02 .. 0.04
+    box(name + '_rail', (L, 0.03, 0.05), (0, f * 0.035, height - 0.025), wood, bevel=0.008, parent=root)       # 0.02 .. 0.05
+    n = max(1, int(L / panel_w))
+    pw = L / n
     for i in range(n):
-        cx = x0 + pw * (i + 0.5)
-        box(name + '_panel', (pw - 0.12, 0.016, height - 0.36), (cx, fy + face * 0.008, (height + 0.14) / 2), wood, bevel=0.012)
+        cx = -L / 2 + pw * (i + 0.5)
+        box(name + '_panel', (pw - 0.12, 0.012, height - 0.36), (cx, f * 0.026, (height + 0.09) / 2), wood, bevel=0.004, parent=root)
     return n
 
 
@@ -1581,3 +1706,205 @@ def detail_report():
     lights = [o for o in sc.objects if o.type == 'LIGHT']
     log(f'DETAIL: {len(objs)} render meshes, ~{tris} tris (before modifiers), {len(imgs)} image textures, {len(bpy.data.materials)} materials, {len(lights)} lights')
     return dict(meshes=len(objs), tris=tris, images=len(imgs), materials=len(bpy.data.materials), lights=len(lights))
+
+
+# ============================================================ INTEGRITY GATE (user rule 2026-11-28): nothing inside anything, nothing broken
+# Checks: (1) static props/furniture/architecture interpenetrating each other, (2) characters inside props, walls, floor or each other at
+# sampled frames, plus a character's forearms/hands inside its own torso/pelvis/thighs, (3) objects below the floor, (4) props floating with no
+# contact, (5) broken meshes (NaN or degenerate faces, inverted closed meshes). Penetration is measured as a depth (vertices of A inside the
+# closed volume of B), so surfaces that merely touch (a book on a desk, a foot on the floor) are not reported.
+def _world_mesh(o, dg):
+    ev = o.evaluated_get(dg); me = ev.to_mesh()
+    mw = o.matrix_world
+    vs = [mw @ v.co for v in me.vertices]; ps = [tuple(p.vertices) for p in me.polygons]
+    bad = sum(1 for p in me.polygons if p.area < 1e-12) + sum(1 for v in me.vertices if any(c != c for c in v.co))
+    ev.to_mesh_clear()
+    return vs, ps, bad
+
+
+def _aabb(vs, pad=0.0):
+    xs = [v.x for v in vs]; ys = [v.y for v in vs]; zs = [v.z for v in vs]
+    return (min(xs) - pad, min(ys) - pad, min(zs) - pad, max(xs) + pad, max(ys) + pad, max(zs) + pad)
+
+
+def _ab_hit(a, b):
+    return a[0] <= b[3] and b[0] <= a[3] and a[1] <= b[4] and b[1] <= a[4] and a[2] <= b[5] and b[2] <= a[5]
+
+
+def _inside(bvh, p, aabb):
+    """Ray-parity point-in-volume test (+X ray, counts crossings)."""
+    if not (aabb[0] < p.x < aabb[3] and aabb[1] < p.y < aabb[4] and aabb[2] < p.z < aabb[5]):
+        return False
+    d = Vector((1.0, 0.0013, 0.0007)).normalized(); o = p.copy(); n = 0
+    for _ in range(64):
+        hit = bvh.ray_cast(o, d)
+        if hit[0] is None:
+            break
+        n += 1; o = hit[0] + d * 1e-5
+    return n % 2 == 1
+
+
+def _depth(A, B, max_pts=600):
+    """Max distance (m) that vertices of A sit inside the closed volume of B."""
+    vs = A['vs']; step = max(1, len(vs) // max_pts); d = 0.0
+    for v in vs[::step]:
+        if _inside(B['bvh'], v, B['bb']):
+            hit = B['bvh'].find_nearest(v)
+            if hit[0] is not None:
+                d = max(d, (hit[0] - v).length)
+    return d
+
+
+def _near(A, B, tol, max_pts=300):
+    step = max(1, len(A['vs']) // max_pts)
+    for v in A['vs'][::step]:
+        h = B['bvh'].find_nearest(v)
+        if h[0] is not None and (h[0] - v).length < tol:
+            return True
+    return False
+
+
+def _rests_on(A, B, tol, n=7):
+    """Points on A's underside (grid) cast down: any hits B within tol -> A rests on B."""
+    x0, y0, z0, x1, y1, z1 = A['bb']
+    for i in range(n):
+        for j in range(n):
+            p = Vector((x0 + (x1 - x0) * (i + 0.5) / n, y0 + (y1 - y0) * (j + 0.5) / n, z0 + 0.02))
+            ha = A['bvh'].ray_cast(p, Vector((0, 0, -1)), 0.03)
+            if ha[0] is None:
+                continue
+            hb = B['bvh'].ray_cast(ha[0] + Vector((0, 0, 0.002)), Vector((0, 0, -1)), tol + 0.002)
+            if hb[0] is not None:
+                return True
+    return False
+
+
+def _closed(o):
+    me = o.data
+    if any(m.type in ('SOLIDIFY', 'SUBSURF', 'DISPLACE', 'BOOLEAN') for m in o.modifiers):
+        return True
+    from collections import Counter
+    c = Counter()
+    for p in me.polygons:
+        for k in p.edge_keys:
+            c[k] += 1
+    return len(c) > 0 and all(v == 2 for v in c.values())
+
+
+def _group(o):
+    r = o
+    while r.parent is not None:
+        r = r.parent
+    return r.name
+
+
+def integrity_report(characters=(), frames=None, tol=0.004, floor_tol=0.012, ignore=(), float_ok=(), log_max=40):
+    """Run before pushing (and after any staging change). Returns a list of problems (empty = pass) and prints them.
+    characters: vidkit.Character objects. frames: frames to test characters at (default every 5th frame of the scene range).
+    ignore: name prefixes excluded entirely (e.g. backdrop plates). float_ok: name prefixes allowed to hang free (pendants on a cable, birds...).
+    Same-assembly parts (sharing a top-level parent, e.g. a desk's drawers and pedestal) are not tested against each other."""
+    from mathutils.bvhtree import BVHTree
+    sc = bpy.context.scene
+    frames = list(frames) if frames is not None else list(range(sc.frame_start, sc.frame_end + 1, 5))
+    cnames = {c.name for c in characters}
+    def is_char(o):
+        return any(o.name.startswith(n + '_') for n in cnames)
+    def skip(o):
+        if o.type != 'MESH' or o.hide_render or not o.data.polygons:
+            return True
+        if o.data.users > 8:                                                  # particle-like instances (rain, dust)
+            return True
+        if any(o.name.startswith(p) for p in ignore):
+            return True
+        for m in o.data.materials:                                            # volumes (haze boxes) are not solids
+            if m and m.use_nodes and any(n.type == 'OUTPUT_MATERIAL' and n.inputs['Volume'].is_linked for n in m.node_tree.nodes):
+                return True
+        return False
+    probs = []
+    def build(objs, dg):
+        out = {}
+        for o in objs:
+            vs, ps, bad = _world_mesh(o, dg)
+            if not ps:
+                continue
+            out[o.name] = dict(o=o, vs=vs, bb=_aabb(vs), bvh=BVHTree.FromPolygons(vs, ps), bad=bad, closed=_closed(o), group=_group(o))
+        return out
+    sc.frame_set(frames[0] if frames else sc.frame_start)
+    dg = bpy.context.evaluated_depsgraph_get()
+    statics = build([o for o in sc.objects if not skip(o) and not is_char(o)], dg)
+    S = list(statics.values())
+    floor_z = 0.0
+    # (5) broken meshes
+    for A in S:
+        if A['bad']:
+            probs.append(f"BROKEN {A['o'].name}: {A['bad']} degenerate/NaN faces")
+    # (1) static interpenetration
+    for i, A in enumerate(S):
+        for B in S[i + 1:]:
+            if A['group'] == B['group'] or not _ab_hit(A['bb'], B['bb']) or not A['bvh'].overlap(B['bvh']):
+                continue
+            d = max(_depth(A, B) if B['closed'] else 0.0, _depth(B, A) if A['closed'] else 0.0)
+            soft = any(x['o'].name.startswith(p) for x in (A, B) for p in ('rug', 'carpet', 'cushion', 'mattress', 'bed_', 'grass'))
+            if d > (floor_tol if soft else tol):
+                probs.append(f"INSIDE {A['o'].name} <-> {B['o'].name}: {d * 1000:.0f} mm")
+    # (3) below floor, (4) floating
+    for A in S:
+        n = A['o'].name
+        if A['bb'][2] < floor_z - tol and not n.startswith(('floor', 'wall', 'backdrop')):
+            probs.append(f"BELOW FLOOR {n}: bottom at {A['bb'][2] * 1000:.0f} mm")
+    for A in S:
+        n = A['o'].name
+        if n.startswith(('floor', 'wall', 'ceiling', 'backdrop')) or any(n.startswith(p) for p in float_ok):
+            continue
+        if A['bb'][2] <= floor_z + tol:
+            continue
+        touching = False
+        Abb = _aabb(A['vs'], tol)
+        for B in S:
+            if B is A or not _ab_hit(Abb, B['bb']):
+                continue
+            if A['bvh'].overlap(B['bvh']) or _near(A, B, tol) or _near(B, A, tol) or _rests_on(A, B, tol):
+                touching = True; break
+        if not touching:
+            probs.append(f"FLOATING {n}: no contact with anything (bottom {A['bb'][2]:.3f} m)")
+    # (2) characters across frames
+    for f in frames:
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        stat = build([d['o'] for d in S], dg) if any(o.animation_data for o in (d['o'] for d in S)) else statics
+        for c in characters:
+            parts = build([o for o in sc.objects if o.name.startswith(c.name + '_') and not skip(o)], dg)
+            for pn, A in parts.items():
+                for B in stat.values():
+                    if not _ab_hit(A['bb'], B['bb']) or not A['bvh'].overlap(B['bvh']):
+                        continue
+                    d = _depth(A, B) if B['closed'] else 0.0
+                    lim = floor_tol if B['o'].name.startswith('floor') or B['o'].name.startswith('rug') else tol
+                    if d > lim:
+                        probs.append(f"f{f} INSIDE {pn} -> {B['o'].name}: {d * 1000:.0f} mm")
+            torso = [parts[k] for k in parts if any(k.startswith(f'{c.name}_{t}') for t in ('torso', 'pelvis', 'thigh'))]
+            for pn, A in parts.items():
+                if not any(pn.startswith(f'{c.name}_{t}') for t in ('farm', 'palm', 'fing', 'thumb', 'wrist', 'cuff')):
+                    continue
+                for B in torso:
+                    if _ab_hit(A['bb'], B['bb']) and A['bvh'].overlap(B['bvh']):
+                        d = _depth(A, B)
+                        if d > tol:
+                            probs.append(f"f{f} SELF {pn} -> {B['o'].name}: {d * 1000:.0f} mm")
+            for c2 in characters:
+                if c2.name <= c.name:
+                    continue
+                other = build([o for o in sc.objects if o.name.startswith(c2.name + '_') and not skip(o)], dg)
+                for pn, A in parts.items():
+                    for qn, B in other.items():
+                        if _ab_hit(A['bb'], B['bb']) and A['bvh'].overlap(B['bvh']) and max(_depth(A, B), _depth(B, A)) > tol:
+                            probs.append(f"f{f} CHARS {pn} <-> {qn}")
+    sc.frame_set(sc.frame_start)
+    seen = []
+    for p in probs:                                                          # collapse repeats across frames
+        k = p.split(' ', 1)[1] if p.startswith('f') else p
+        if k not in [s.split(' ', 1)[1] if s.startswith('f') else s for s in seen]:
+            seen.append(p)
+    log(f'INTEGRITY: {len(probs)} problems ({len(seen)} distinct) over {len(frames)} character frames')
+    for p in seen[:log_max]:
+        log('  ' + p)
+    return seen

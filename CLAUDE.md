@@ -13,8 +13,9 @@ Key rules (from the directive):
 - Quality first; save tokens by not rediscovering things, never by lowering visual quality, story clarity or QA.
 - Every video gets **completely new major environments and story-specific major assets**. Only small generic objects from
   `generic_asset_library/` may be reused, and only when they fit (scale, era, style, materials). Never edit a master asset.
-- Characters: **fully 3D-shaded** (user decision 2026-11-22; replaces the old 2D/stickman rule): stylised, expressive, consistent, natural skin
-  tones, lit by the scene — `vidkit.Character` in the Blender template; probe a close-up of face/hands/costume before use. Costumes fit the story.
+- Characters: **fully 3D-shaded and detailed** (user decisions 2026-11-22 / 2026-11-28): stylised, expressive, consistent, natural skin tones,
+  lit by the scene — `vidkit.Character` body v2 (sculpted torso, real hands and fingers, shoes, lids, lips, garment details); probe close-ups of
+  face/hands/costume before use; costumes fit the story. See "Character standard" in `documentation/STANDALONE_BLENDER_REPOS.md`.
   (Legacy Three.js pipeline: `character3d.js`, `"character_style"` in shots.json; `"2d"` only for videos 001/002.)
 - The voiceover is the timing authority; **never alter it** (user rule, reaffirmed 2026-11-28: no pause cuts, EQ or effects on the voice; only add
   background music + SFX).
@@ -25,6 +26,8 @@ Key rules (from the directive):
 - **Detail standard** (user rule 2026-11-28): every set at least as dense and detailed as the pure-Cycles benchmark
   (`reference/benchmarks/blender_pure/`): textured surfaces, layered dressing, visible practicals, glass/liquid/metal, life outside windows and in
   the air. Built with the vidkit detail kit; see "Detail standard" in `documentation/STANDALONE_BLENDER_REPOS.md`.
+- **Integrity gate** (user rule 2026-11-28): nothing inside anything (characters, props, walls, floors, each other), nothing floating, no broken
+  meshes. `CHECK=1 BUILD_ONLY=1 python3 scene.py` must report 0 problems before any push. See "Integrity gate" in the STANDALONE doc.
 - **No captions in the video** (user rule 2026-11-28, replaces the old burnt-in caption rule): Blender renders and render.sh deliver a clean video.
   Captions only on request, as a separate post step (`tools/burn_captions.py`).
 - **Realism standard** (user rule 2026-11-28): physically motivated light (physical sky + real sun, window/practical light in interiors),

@@ -77,3 +77,8 @@
 
 - 2026-11-28 (Two Suns, standalone Blender repo): all videos are vertical 1080x1920 now (user rule). vidkit fixes (camera last key before the cut,
   visibility-only stepping, un-hidden instances, portrait captions, real bold font) and the ±4096 m set-placement rule: see STANDALONE_BLENDER_REPOS.md.
+
+## Blender template: detail kit, character v2, integrity gate (2026-11-28)
+- Pose signs for up-pointing joints were inverted: `look_down` made characters look UP, walking leaned back. Fixed (+X = forward for hips/chest/head).
+- An automatic penetration/floating gate found 20+ construction defects in a set that "looked fine" at probe resolution; build assemblies under
+  one root empty and place parts face to face, never overlapping. See "Integrity gate" in STANDALONE_BLENDER_REPOS.md.
