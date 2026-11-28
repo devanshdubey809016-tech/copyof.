@@ -1037,3 +1037,25 @@ def flash_card(cam, dist=0.15):
 def char_objects(ch):
     """Every renderable object of a Character (for hide/show)."""
     return [o for o in bpy.data.objects if o.name.startswith(ch.name + '_') and o.type != 'EMPTY']
+
+
+def overlap_report(char_objs, scene_objs, frames):
+    """Pre-render gate: which character parts intersect which props at the given frames (BVH overlap of world-space meshes).
+    Returns [(frame, char_part, prop)]. Typical use: every seated/contact keyframe vs the furniture and floor of that set.
+    A pelvis or foot touching its seat/floor is expected; torso, thighs, shins or arms inside furniture are defects."""
+    from mathutils.bvhtree import BVHTree
+    sc = bpy.context.scene; hits = []
+    def bvh(o, dg):
+        ev = o.evaluated_get(dg); me = ev.to_mesh()
+        vs = [o.matrix_world @ v.co for v in me.vertices]; ps = [tuple(p.vertices) for p in me.polygons]
+        ev.to_mesh_clear()
+        return BVHTree.FromPolygons(vs, ps) if ps else None
+    for f in frames:
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        cs = [(o, bvh(o, dg)) for o in char_objs if o.type == 'MESH' and not o.hide_render]
+        ps = [(o, bvh(o, dg)) for o in scene_objs if o.type == 'MESH' and not o.hide_render]
+        for co, cb in cs:
+            for po, pb in ps:
+                if cb and pb and cb.overlap(pb):
+                    hits.append((f, co.name, po.name))
+    return hits

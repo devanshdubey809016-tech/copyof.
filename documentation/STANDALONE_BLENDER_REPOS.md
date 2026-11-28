@@ -34,9 +34,7 @@ Characters: rigid smooth-mesh parts on an empty hierarchy (no skinning/cloth fol
 lip flap from VO level (no phonemes). Captions: one text object per spoken-word state (fine for < ~300 words).
 
 ## Lessons from the first portrait repo (Two Suns, devanshdubey809016-tech/cloud, 2026-11-28)
-- **Voiceover rework on request**: when the user asks for a tighter/cinematic VO, cut pauses per gap (targets 0.12–0.30 s, longer only for a deliberate
-  beat), then EQ + de-ess + compression + light saturation + short plate reverb, loudnorm -16 LUFS. Re-run `analyze_vo.py` on the NEW file for timings.
-  We cannot re-voice: say so plainly; the processing keeps the same voice.
+- ~~Voiceover rework on request~~ **Superseded 2026-11-28: the user wants the voiceover never edited.** Use it as delivered; only music + SFX.
 - **Keep every set within ±4096 m of the origin.** Sets at 10–15 km made 0.5 mm caption layers z-fight (float32 ulp ≈ 1–2 mm there).
 - `Camera.shot`: the last key of a shot must sit on the frame BEFORE the next cut (fixed in vidkit); otherwise the camera drifts toward the next set.
 - `show_ranges`/visibility keys must step only the `hide_render` curve (fixed); stepping all curves froze moving objects.
@@ -46,3 +44,20 @@ lip flap from VO level (no phonemes). Captions: one text object per spoken-word 
   and scaled 2 % so it projects exactly under the fill.
 - White flash card (camera-parented emission, behind the captions) at strength 2.6: partial values reveal the scene; 6 was solid white at 0.4.
 - CPU checks: `PROBE=frames` stills (TEST=1, 8 spp) and `PREVIEW=workbench STEP=2` animatics; volumes are ~60 s/frame on CPU, so keep them out of animatics.
+
+## Pre-render gate (must pass before pushing a video repo) — from the Two Suns render review
+Full list with causes: `production_lessons/REVIEW_TWO_SUNS.md`.
+1. **Voiceover untouched** (user rule 2026-11-28): `audio.wav` = the user's VO exactly + music + SFX. No pause cuts, EQ, reverb or loudness changes to the voice.
+2. **Overlap test**: `K.overlap_report(char_objects, set_objects, keyed_frames)` on every seated/contact/landing pose. Only pelvis-on-seat and
+   feet-on-floor contacts may report; torso, thighs, shins, arms or hands inside furniture = fix before render.
+3. **Look check**: 1 frame per shot at 50 % with volumes and final lighting (not workbench). Check the first, middle and last frame of every shot:
+   the subject is fully readable, there are no wires or poles through heads, no blank or white frames.
+4. **Action animatic** at STEP=1 for every action the narration names (throws, dives, falls): the action has key poses with in-betweens, and it fills
+   ≥ 25 % of the frame height.
+5. **Flash/whiteout budget**: full white ≤ 0.4 s per beat, ≤ 0.8 s washed in a row; a flash is followed by HARD light with shadows (no world boost).
+6. **Volumes**: none contains the camera at any frame; no scene-wide haze; a mushroom cloud's cap is lit, not self-emissive.
+7. **Accessories** (bandages, glasses, props in hands) checked in a front + profile close-up: they sit on the surface, are off the eyes and are
+   visible only in their story range.
+8. **Captions are a post step**: render clean frames (template default), ship `captions.ass`, made by `tools/burn_captions.py --ass-only` with the
+   house style. render.sh burns it in seconds. Caption centre 0.58–0.70 of the height (Shorts UI covers the bottom ~20 %). A caption change never
+   needs a re-render; a clean MP4 from the user can be captioned with `tools/burn_captions.py VIDEO --script script.txt` (~1 min per minute of video).

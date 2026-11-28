@@ -16,7 +16,8 @@ Key rules (from the directive):
 - Characters: **fully 3D-shaded** (user decision 2026-11-22; replaces the old 2D/stickman rule): set `"character_style": "3d"` in shots.json;
   stylised, expressive, consistent, natural skin tones, lit by the scene (`production_engine/characters/character3d.js`); probe a close-up of
   face/hands/costume before use. Costumes fit the story. (`"2d"` = legacy engine for videos 001/002 only.)
-- The voiceover is the timing authority; never alter it.
+- The voiceover is the timing authority; **never alter it** (user rule, reaffirmed 2026-11-28: no pause cuts, EQ or effects on the voice; only add
+  background music + SFX).
 - Never overwrite `reference/benchmarks/` or another project. Engine changes: test on `projects/_engine_test`, record them in
   `documentation/` (decision / lesson / known issue), then commit.
 - Report measured numbers only; state whether rendering was software (SwiftShader) or GPU.
@@ -30,6 +31,9 @@ Key rules (from the directive):
 - **Delivery (user standard 2026-11-28): per-video standalone Blender+Cycles repo** (no Three.js): the user sends script + voiceover +
   repo name + access token; deliver `scene.py`, `vidkit.py`, `audio.wav`, `render.sh` (exact spec) on `main`. Read
   `documentation/STANDALONE_BLENDER_REPOS.md`. Template: `blender_standalone/template/`. Per-video code goes only to the user's repo; never store the token.
+- Before pushing a video repo, pass the **Pre-render gate** in `documentation/STANDALONE_BLENDER_REPOS.md` (overlap test, look check, action
+  animatic, flash budget, volumes, accessories, captions as a post step in the Shorts safe zone 0.58–0.70). Defects seen in the Two Suns render:
+  `documentation/production_lessons/REVIEW_TWO_SUNS.md`.
 - Keep user-facing messages short: deliver the MP4, no long reports unless asked.
 
 Layout: `production_engine/` (Layer A) · `generic_asset_library/` (Layer B) · `projects/` (Layer C, one folder per video) ·

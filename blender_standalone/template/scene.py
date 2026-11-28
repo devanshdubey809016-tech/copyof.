@@ -72,10 +72,11 @@ cam.shot(0.0, 2.6, [(0.0, (0.2, -3.6, 1.55), (-1.0, 0.0, 1.0)), (2.6, (0.5, -3.3
 cam.shot(2.6, DURATION, [(2.6, (0.9, -1.4, 1.5), (0.4, 0.4, 1.45)), (DURATION, (0.8, -1.2, 1.5), (0.4, 0.4, 1.45))], lens=45)
 cam.finalize()
 
-# ------------------------------------------------------------------ captions (burnt in; data/captions.json from the voiceover)
+# ------------------------------------------------------------------ captions (post step by default: captions.ass + render.sh; BLENDER_CAPTIONS=1 burns them in Blender)
 caps = K.load_json('data/captions.json') or [dict(t0=0.4, t1=2.5, words=[dict(w='Meet', t0=0.4), dict(w='Ava,', t0=0.75), dict(w='our', t0=1.2), dict(w='guide.', t0=1.5)]),
                                              dict(t0=2.7, t1=DURATION - 0.2, words=[dict(w='Rendered', t0=2.7), dict(w='in', t0=3.2), dict(w='Blender', t0=3.4), dict(w='Cycles.', t0=3.9)])]
-K.captions(cam, caps, y=0.84, font=os.path.join(ROOT, 'fonts', 'Poppins-Bold.ttf'))
+if os.environ.get('BLENDER_CAPTIONS') == '1':           # default: clean frames; captions are burnt in post from captions.ass (render.sh)
+    K.captions(cam, caps, y=0.64, font=os.path.join(ROOT, 'fonts', 'Poppins-Bold.ttf'))
 
 # ------------------------------------------------------------------ render
 if os.environ.get('BUILD_ONLY') == '1':
