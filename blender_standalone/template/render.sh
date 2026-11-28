@@ -19,11 +19,7 @@ if [ "$EMPTY" -ne 0 ]; then echo "ERROR: $EMPTY empty placeholder frames (render
 echo "frames: $N  audio: $(du -h audio.wav | cut -f1)"
 
 ffmpeg -y -framerate 30 -i frames/frame_%04d.png -i audio.wav -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 192k -shortest final_video_clean.mp4
-# captions are a post step (house style, word-timed): burnt from captions.ass in seconds; restyling never needs a Blender re-render
-if [ -f captions.ass ]; then
-  ffmpeg -y -i final_video_clean.mp4 -vf "ass=captions.ass:fontsdir=fonts" -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a copy -movflags +faststart final_video.mp4
-else
-  cp final_video_clean.mp4 final_video.mp4
-fi
+# clean video only (user rule 2026-11-28): no captions are burnt in Blender or here
+cp final_video_clean.mp4 final_video.mp4
 
 echo "DONE: final_video.mp4"

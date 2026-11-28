@@ -58,6 +58,24 @@ Full list with causes: `production_lessons/REVIEW_TWO_SUNS.md`.
 6. **Volumes**: none contains the camera at any frame; no scene-wide haze; a mushroom cloud's cap is lit, not self-emissive.
 7. **Accessories** (bandages, glasses, props in hands) checked in a front + profile close-up: they sit on the surface, are off the eyes and are
    visible only in their story range.
-8. **Captions are a post step**: render clean frames (template default), ship `captions.ass`, made by `tools/burn_captions.py --ass-only` with the
-   house style. render.sh burns it in seconds. Caption centre 0.58–0.70 of the height (Shorts UI covers the bottom ~20 %). A caption change never
+8. **No captions in the video (user rule 2026-11-28): deliver a CLEAN video.** Nothing is burnt in Blender or by render.sh. Only if the user asks:
+   ship `captions.ass` separately, made by `tools/burn_captions.py --ass-only`. Caption centre 0.58–0.70 of the height (Shorts UI covers the bottom ~20 %). A caption change never
    needs a re-render; a clean MP4 from the user can be captioned with `tools/burn_captions.py VIDEO --script script.txt` (~1 min per minute of video).
+
+## Realism standard (user rule 2026-11-28): real simulated light, never flat cartoon brightness
+The Two Suns look (flat, evenly bright, a blobby cloud, no reflections, no depth) is rejected. Every video must pass this:
+1. **Light is physically motivated.** Daylight = `K.physical_sky()` (Multiple-Scattering sky + a sun lamp on the sky's own sun, 0.53° disc, sun clearly
+   dominating the sky fill). Interiors are lit by their windows and practical lamps (area lights in the window openings, bulbs as emitters + lights),
+   not by a big fill. No light without a source in the story world. The custom gradient world (`world_gradient`) is for stylised tests only.
+2. **Contrast and direction**: low or side sun (elevation 8–35°) and backlight/rim on characters; never a frontal flat key. Shadows must be readable in
+   every frame (cast shadows, contact shadows, occlusion). Keep exposure with `K.key_exposure()`; never raise world strength to "see better".
+3. **Depth**: `K.dof()` on every shot (f/1.8–2.8 close-ups, f/4–8 wides); local `K.atmosphere()` aerial perspective / god rays per set (never
+   scene-wide); foreground, mid-ground and background layers in each composition.
+4. **Materials**: `K.mat_pbr()` or better (roughness variation + micro-bump on every visible surface); reflections where real (glass, varnish,
+   metal, wet ground, polished floors). No uniform plastic. Albedo ≤ 0.8 (white shirts ~0.7) so highlights are not clipped.
+5. **Volumes look like the real thing**: clouds and smoke are dense, detailed (noise detail ≥ 8, high contrast) and lit by the sun with
+   self-shadowing; only fire and the fireball core emit. Compare with a reference photo before rendering.
+6. **Camera**: motion blur on (180° shutter, `MBLUR=1` default); 256 spp adaptive 0.01, 12 bounces (template defaults). Expect longer GPU
+   renders than Two Suns (3.54 h at 128 spp, no motion blur); quality comes first.
+7. **Look check (gate step 3) is done with this full lighting** at ≥ 50 % resolution, not with workbench or quarter-res probes, and compared
+   side by side with the previous video: if it is not clearly more real, it does not ship.

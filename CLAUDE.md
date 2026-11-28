@@ -22,8 +22,11 @@ Key rules (from the directive):
   `documentation/` (decision / lesson / known issue), then commit.
 - Report measured numbers only; state whether rendering was software (SwiftShader) or GPU.
 - A finished render is not a finished video: run `qa_video.py` and do the visual review.
-- Every video has burnt-in captions (user rule): word-timed phrases from `assemble.py` (on by default). Set each shot's
-  `caption.y` in make_shots so the text never covers faces, hands or the story object; check them in the visual review.
+- **No captions in the video** (user rule 2026-11-28, replaces the old burnt-in caption rule): Blender renders and render.sh deliver a clean video.
+  Captions only on request, as a separate post step (`tools/burn_captions.py`).
+- **Realism standard** (user rule 2026-11-28): physically motivated light (physical sky + real sun, window/practical light in interiors),
+  readable shadows, depth (DOF, local atmosphere), PBR materials with real reflections, realistic lit volumes, no flat cartoon brightness.
+  See "Realism standard" in `documentation/STANDALONE_BLENDER_REPOS.md`.
 - Every video has **background music AND sound effects** (user rule 2026-11-22). Music: write `audio/music_cue.json` from the timing sheet
   (mood per sentence), `python3 tools/make_music.py` → mp3, set `plan.music`. SFX: add `sfx` lists to shots on the visible action frames
   (`production_engine/audio/sfx_synth.py --list`). `assemble.py` mixes both under the narration and reports a MANDATORY problem if either is missing.
@@ -32,7 +35,7 @@ Key rules (from the directive):
   repo name + access token; deliver `scene.py`, `vidkit.py`, `audio.wav`, `render.sh` (exact spec) on `main`. Read
   `documentation/STANDALONE_BLENDER_REPOS.md`. Template: `blender_standalone/template/`. Per-video code goes only to the user's repo; never store the token.
 - Before pushing a video repo, pass the **Pre-render gate** in `documentation/STANDALONE_BLENDER_REPOS.md` (overlap test, look check, action
-  animatic, flash budget, volumes, accessories, captions as a post step in the Shorts safe zone 0.58–0.70). Defects seen in the Two Suns render:
+  animatic, flash budget, volumes, accessories, clean video with no captions, realism standard). Defects seen in the Two Suns render:
   `documentation/production_lessons/REVIEW_TWO_SUNS.md`.
 - Keep user-facing messages short: deliver the MP4, no long reports unless asked.
 

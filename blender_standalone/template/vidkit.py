@@ -89,19 +89,25 @@ def setup_render(scene, duration, width=1080, height=1920, samples=None, out_dir
         scene.frame_start, scene.frame_end = int(a), int(b)
     scene.frame_step = int(os.environ.get('STEP', 1))          # STEP=3: every 3rd frame (animatic checks)
     cy = scene.cycles
-    cy.samples = int(os.environ.get('SAMPLES', 16 if test else (samples or 128)))
+    cy.samples = int(os.environ.get('SAMPLES', 16 if test else (samples or 256)))
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.02
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 8, 4, 4, 8
-    cy.transparent_max_bounces = 8
+    cy.adaptive_threshold = 0.01                                # realism standard: clean shadows, glossy and volumes
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 12, 6, 6, 12
+    cy.volume_bounces = 2
+    cy.transparent_max_bounces = 16
     cy.caustics_reflective = cy.caustics_refractive = False
-    cy.blur_glossy = 1.0
-    cy.sample_clamp_indirect = 8.0
+    cy.blur_glossy = 0.5
+    cy.sample_clamp_indirect = 10.0
+    if hasattr(cy, 'use_light_tree'):
+        cy.use_light_tree = True                                # many practical lights stay noise-free
+    r.use_motion_blur = os.environ.get('MBLUR', '1') == '1'      # real shutter (180°); off for probes with MBLUR=0
+    r.motion_blur_shutter = 0.5
     r.use_persistent_data = True          # keeps BVH/textures between frames: big speed-up for animations
     r.film_transparent = False
     try:
         scene.view_settings.view_transform = 'AgX'
         scene.view_settings.look = 'AgX - Medium High Contrast'
+        scene.view_settings.exposure = 0.0                      # key per shot with key_exposure() — never brighten the world to 'see' things
     except TypeError:
         scene.view_settings.view_transform = 'Filmic'
     out_dir = out_dir or os.path.join(os.getcwd(), 'frames')
@@ -1059,3 +1065,80 @@ def overlap_report(char_objs, scene_objs, frames):
                 if cb and pb and cb.overlap(pb):
                     hits.append((f, co.name, po.name))
     return hits
+
+
+
+# ============================================================ realism standard (2026-11-28): physically lit, deep, reflective
+def physical_sky(sun_elev=35.0, sun_rot=60.0, strength=0.12, altitude=0.0, air=1.0, aerosol=1.0, ozone=1.0, sun_angle=0.53, sun_strength=None):
+    """Physically based daylight: Multiple-Scattering sky (disc off) + a SUN lamp exactly on the sky's sun direction, real angular size
+    (0.53 deg = crisp shadows). Elevation/rotation in degrees (rotation 0 = sun in +Y, 90 = +X). Low sun = long warm shadows. Returns (world sky node, sun object) for keying."""
+    w = bpy.data.worlds.new('PhysicalSky'); bpy.context.scene.world = w; w.use_nodes = True
+    nt = w.node_tree; N = nt.nodes; L = nt.links
+    for n in list(N):
+        N.remove(n)
+    out = N.new('ShaderNodeOutputWorld'); bg = N.new('ShaderNodeBackground'); sky = N.new('ShaderNodeTexSky')
+    for t in ('MULTIPLE_SCATTERING', 'NISHITA', 'HOSEK_WILKIE'):
+        try:
+            sky.sky_type = t; break
+        except TypeError:
+            continue
+    sky.sun_disc = False
+    sky.sun_elevation = math.radians(sun_elev); sky.sun_rotation = math.radians(sun_rot)
+    for k, v in (('altitude', altitude), ('air_density', air), ('aerosol_density', aerosol), ('dust_density', aerosol), ('ozone_density', ozone)):
+        if hasattr(sky, k):
+            setattr(sky, k, v)
+    L.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = strength
+    L.new(bg.outputs[0], out.inputs['Surface'])
+    sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN')); bpy.context.scene.collection.objects.link(sun)
+    sun.data.angle = math.radians(sun_angle)
+    # sun lamp exactly on the sky's sun: lamp +Z points at the sun, light travels along -Z
+    e, rr = math.radians(sun_elev), math.radians(sun_rot)
+    to_sun = Vector((math.sin(rr) * math.cos(e), math.cos(rr) * math.cos(e), math.sin(e)))   # measured: rotation 0 = sun toward +Y, 90 = +X
+    sun.rotation_euler = to_sun.to_track_quat('Z', 'Y').to_euler()
+    sun.data.energy = sun_strength if sun_strength is not None else 9.0   # direct sun clearly dominates the sky fill: real contrast, readable shadows
+    warm = max(0.0, 1 - sun_elev / 25.0)                      # low sun -> warmer light
+    sun.data.color = (1.0, 0.95 - 0.25 * warm, 0.88 - 0.45 * warm)
+    return sky, sun
+
+
+def key_exposure(t, ev):
+    """Exposure in stops at time t (e.g. drop to -2 for a nuclear flash so the flash itself is the only white)."""
+    sc = bpy.context.scene
+    sc.view_settings.exposure = ev; sc.view_settings.keyframe_insert('exposure', frame=f_of(t))
+
+
+def dof(cam_obj, focus_obj=None, fstop=2.8, distance=None):
+    """Real depth of field: focus on the subject (object or distance in m). f/1.8-2.8 close-ups, f/4-8 wides."""
+    d = cam_obj.data.dof; d.use_dof = True; d.aperture_fstop = fstop
+    if focus_obj is not None:
+        d.focus_object = focus_obj
+    elif distance is not None:
+        d.focus_distance = distance
+
+
+def atmosphere(center, size, density=0.004, color=(0.85, 0.88, 0.95), aniso=0.6):
+    """Local aerial perspective / light shafts: a box volume around the camera's view of one set only (never scene-wide, never the whole world).
+    Density 0.002-0.01 per metre; anisotropy 0.5-0.7 gives god rays toward the sun. Use with physical_sky + a sun."""
+    m = bpy.data.materials.new('atmos'); m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes
+    for n in list(N):
+        N.remove(n)
+    out = N.new('ShaderNodeOutputMaterial'); v = N.new('ShaderNodeVolumePrincipled')
+    v.inputs['Color'].default_value = (*color, 1); v.inputs['Density'].default_value = density; v.inputs['Anisotropy'].default_value = aniso
+    nt.links.new(v.outputs[0], out.inputs['Volume'])
+    return box('atmosphere', size, center, m)
+
+
+def mat_pbr(name, color, rough=0.5, metal=0.0, bump_scale=8.0, bump=0.15, rough_var=0.25, spec=0.5):
+    """Realistic surface: roughness that varies across the surface (no plastic-uniform shine), micro-bump, energy-conserving.
+    Every visible material needs roughness variation + bump; floors/wet/varnish/metal/glass need real reflections."""
+    m = mat_basic(name, color, rough, metal, spec=spec)
+    nt = m.node_tree; N = nt.nodes; L = nt.links; b = N.get('Principled BSDF')
+    tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = bump_scale; nz.inputs['Detail'].default_value = 8
+    L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = max(0.02, rough - rough_var / 2); mr.inputs['To Max'].default_value = min(1.0, rough + rough_var / 2)
+    L.new(nz.outputs['Fac'], mr.inputs['Value']); L.new(mr.outputs['Result'], b.inputs['Roughness'])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.002
+    L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
