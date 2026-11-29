@@ -30,8 +30,15 @@ Key rules (from the directive):
   meshes. `CHECK=1 BUILD_ONLY=1 python3 scene.py` must report 0 problems before any push. See "Integrity gate" in the STANDALONE doc.
 - **No camera shake** (user rule 2026-11-29): no shake rigs, handheld wobble or jitter in any video; intensity comes from grade, cutting
   and staging. Rendered videos with shake: stabilise per shot without re-render (see "Post-production" in the STANDALONE doc).
-- **Characters/objects on hold** (user 2026-11-29, after the Musashi render): the procedural `vidkit.Character` style and its objects are rejected
-  ("a lot of issues with objects"). Agree a new approach with the user before the next video. Review: "Musashi render review" in the STANDALONE doc.
+- **Assets come from the connected 3D library** (user rule 2026-11-29, replaces "characters/objects on hold"): characters, props, plants,
+  materials, HDRIs and animations are taken from the `3d` connector (search_assets -> get_asset -> download the bundle with curl). Do NOT model
+  characters or major objects procedurally any more (the vidkit.Character / procedural-prop videos had broken, floating, blocky objects).
+  Prefer CC0 (Poly Haven, ambientCG, Quaternius, Kenney, grab3d); report licences. Animations: Quaternius Universal Animation Library 1+2
+  (CC0, 86 clips, UE-mannequin skeleton) retargeted onto the library characters. See `documentation/ASSET_LIBRARY_WORKFLOW.md`.
+- **Claude renders and delivers the MP4** (user rule 2026-11-29): render here at 720x1280 and upscale to 1080x1920 (Lanczos, as in the
+  benchmarks); total render time must stay <= 15 h. Improved hybrid workflow: Cycles bakes the static lighting (GI, AO, soft shadows),
+  Three.js renders frames with real-time sun shadows for moving characters/objects. Sets must feel full and deep (foreground, midground,
+  background layers), characters move (no standing still) and act with body language; costumes fit the role.
 - **No captions in the video** (user rule 2026-11-28, replaces the old burnt-in caption rule): Blender renders and render.sh deliver a clean video.
   Captions only on request, as a separate post step (`tools/burn_captions.py`).
 - **Realism standard** (user rule 2026-11-28): physically motivated light (physical sky + real sun, window/practical light in interiors),
