@@ -1,0 +1,47 @@
+# glTF hybrid engine (v2, 2026-11-29) — library assets, Blender authoring, Three.js frames
+
+Used from video_003 (Musashi vs Kojiro re-make). Render here on CPU (Chrome + llvmpipe, no GPU) at 720x1280, Lanczos upscale to 1080x1920.
+
+## Pipeline
+1. **Set** (`projects/<v>/set/build_set.py`): height-field terrain + library assets (Poly Haven / BlenderKit / grab3d, see ASSETS.md),
+   linked duplicates under one empty per source -> `EXT_mesh_gpu_instancing`. Cycles bakes the static lighting of the ground
+   (R = sun visibility, G = AO, 4096^2, ~15 min CPU) into `terrain_mask.png`; raw bakes are saved as .npy first (a crash in the
+   post-processing once lost a 12-min bake). Heightmap PNG (written with PIL, never `save_render`: that applies the view transform).
+2. **Characters** (`characters/prep_chars.py`): `rig_tools.clean_rig` (deform-only skeleton, same names/rest), props split off and
+   bone-parented with an explicit basis (`inv(bone_tail_world) @ world`, the pose is not evaluated yet at prep time).
+3. **Performance** (`characters/animate.py`): Quaternius UAL clips retargeted on ONE global timeline (frame = seconds*30), movers
+   (empties) carry position/heading, hand props are oriented from a reference pose (`regrip`), choreography is fitted numerically
+   (blade path vs brow, oar path vs helmet: search over offset + heading), visibility via scale keys. Tracks -> `tracks.json`
+   for camera staging. Export `actors.glb` (one action per object).
+4. **Shots** (`storyboard/make_shots.py` -> `shots.json`): smooth Catmull-Rom cameras (zero velocity at ends), per-shot mood look,
+   DOF, shadow frustum, hide lists. No shake.
+5. **Frames** (`production_engine/threejs/render_gltf.html` + `gltf_main.js`, driven by `rendering/render_shot.py --page render_gltf.html`):
+   HDRI sky (sun clamped out of the IBL copy, sun = directional light with the HDRI's measured irradiance and direction),
+   real-time sun shadows for everything that moves (baked visibility for the ground), analytic water (heightmap depth, shoreline
+   foam, wave normals), aerial haze, MSAA x4, DOF, bloom (threshold 2.6 linear), display-referred mood grade.
+6. `render_all.sh`: per-shot PNG -> MP4 (crf 14) -> concat -> Lanczos 1080x1920 -> mux audio (VO unaltered + score + SFX).
+
+## Flicker gate (user rule 2026-11-29: "very high unacceptable screen flickering")
+Before any long render: render 20-40 frames of the hardest shots and run `tools/flicker_check.py` (motion-compensated: neighbours are
+warped with optical flow, a pixel 'pops' when brighter/darker than BOTH). Target pop < 0.15 % on static/slow shots, < 0.5 % in
+fast action. Causes found and fixed in this engine:
+| cause | fix |
+|---|---|
+| shadow frustum re-centred on the camera target every frame (shadow crawl) | one fixed, texel-snapped shadow centre per shot |
+| per-frame film grain | grain off (`plan.grain`, default 0) |
+| coplanar cloth (indigo band on the white maku) z-fighting | band offset 12 mm on both faces, following the host folds |
+| specular twinkle on lacquered armour / fine normal maps | roughness floor 0.38 (actors), 0.45/0.6 (set, foliage), normalScale x0.5-0.6 |
+| sparkling alpha-tested foliage | alpha-to-coverage with the MSAA target |
+| jerky library clips (sparse linear keys) read as shaking hands | Gaussian de-jitter of baked tracks (sigma 1.6 frames), movers sigma 2, never across teleports |
+| temporal aliasing of fine detail in motion | 2 sub-frames per frame over a 180-degree shutter (`plan.motion_blur = 2`) |
+Measured (pop %): sea shot 0.00, dialogue 0.07, pacing wide 0.47 -> 0.22, aerial over pines 0.59 -> 0.11, sword fight 0.98 -> 0.50.
+The previous Musashi video measured 0.38 % average with 4.18 % worst frames.
+
+## Lessons
+- A bone-parented prop must be computed from `bone.matrix_local` (rest) when the pose is not evaluated; `matrix_world =` after
+  parenting silently used an identity pose (props 1 m off).
+- `bmesh.ops.delete(context='FACES')` removes loose verts and shifts indices: a second mask built on the old indices selected
+  random shards. Use `FACES_ONLY` when several masks share one index space.
+- Hidden objects (`hide_viewport`) are not evaluated by the depsgraph: un-hide anything whose `matrix_world` you read per frame.
+- Chrome + llvmpipe peaks ~1.6 GB: never run other heavy jobs during a render (OOM kills the page). Use a 2k HDRI.
+- llvmpipe speed: ~5-8 s/frame single-sample, ~10-15 s/frame with 2 motion-blur sub-frames (720x1280, 2 cores).

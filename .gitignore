@@ -16,3 +16,4 @@ projects/*/analysis/_vo16k.wav
 
 # music scratch wavs (the mp3 + cue sheet are kept)
 **/audio/*.wav
+projects/video_003/build

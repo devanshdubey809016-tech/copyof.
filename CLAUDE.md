@@ -39,6 +39,10 @@ Key rules (from the directive):
   benchmarks); total render time must stay <= 15 h. Improved hybrid workflow: Cycles bakes the static lighting (GI, AO, soft shadows),
   Three.js renders frames with real-time sun shadows for moving characters/objects. Sets must feel full and deep (foreground, midground,
   background layers), characters move (no standing still) and act with body language; costumes fit the role.
+- **Flicker gate** (user rule 2026-11-29): before any long render, render 20-40 frames of the hardest shots and run
+  `tools/flicker_check.py` (motion-compensated pop %); show the user stills + test clips and get the go-ahead. Engine causes and fixes:
+  `documentation/GLTF_HYBRID_ENGINE.md` (fixed shadow frustum, no per-frame grain, no z-fighting, specular floor, de-jittered clips,
+  2-sub-frame motion blur).
 - **No captions in the video** (user rule 2026-11-28, replaces the old burnt-in caption rule): Blender renders and render.sh deliver a clean video.
   Captions only on request, as a separate post step (`tools/burn_captions.py`).
 - **Realism standard** (user rule 2026-11-28): physically motivated light (physical sky + real sun, window/practical light in interiors),

@@ -1,0 +1,199 @@
+[
+ {
+  "t": 0.3,
+  "kind": "oar_row",
+  "gain_db": -14,
+  "pan": -0.1
+ },
+ {
+  "t": 1.9,
+  "kind": "oar_row",
+  "gain_db": -14,
+  "pan": -0.1
+ },
+ {
+  "t": 5.0,
+  "kind": "chime",
+  "gain_db": -22
+ },
+ {
+  "t": 11.2,
+  "kind": "sword_ring",
+  "gain_db": -16
+ },
+ {
+  "t": 16.4,
+  "kind": "oar_row",
+  "gain_db": -15
+ },
+ {
+  "t": 18.0,
+  "kind": "oar_row",
+  "gain_db": -15
+ },
+ {
+  "t": 19.9,
+  "kind": "wood_whittle",
+  "gain_db": -13,
+  "pitch": 0.9500000000000001
+ },
+ {
+  "t": 20.45,
+  "kind": "wood_whittle",
+  "gain_db": -13,
+  "pitch": 0.925
+ },
+ {
+  "t": 21.0,
+  "kind": "wood_whittle",
+  "gain_db": -13,
+  "pitch": 0.9
+ },
+ {
+  "t": 21.6,
+  "kind": "wood_whittle",
+  "gain_db": -13,
+  "pitch": 0.9
+ },
+ {
+  "t": 22.15,
+  "kind": "wood_whittle",
+  "gain_db": -13,
+  "pitch": 1.025
+ },
+ {
+  "t": 23.5,
+  "kind": "boat_scrape",
+  "gain_db": -11
+ },
+ {
+  "t": 27.3,
+  "kind": "sword_draw",
+  "gain_db": -9
+ },
+ {
+  "t": 28.4,
+  "kind": "whoosh",
+  "gain_db": -13
+ },
+ {
+  "t": 29.95,
+  "kind": "splash",
+  "gain_db": -10,
+  "pan": -0.3
+ },
+ {
+  "t": 30.6,
+  "kind": "water_step",
+  "gain_db": -12
+ },
+ {
+  "t": 31.25,
+  "kind": "water_step",
+  "gain_db": -12
+ },
+ {
+  "t": 31.9,
+  "kind": "water_step",
+  "gain_db": -12
+ },
+ {
+  "t": 38.2,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": -0.1
+ },
+ {
+  "t": 38.4,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": 0.1
+ },
+ {
+  "t": 38.6,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": -0.1
+ },
+ {
+  "t": 38.8,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": 0.1
+ },
+ {
+  "t": 39.0,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": -0.1
+ },
+ {
+  "t": 39.2,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": 0.1
+ },
+ {
+  "t": 39.4,
+  "kind": "sand_step",
+  "gain_db": -10,
+  "pan": -0.1
+ },
+ {
+  "t": 40.85,
+  "kind": "whoosh",
+  "gain_db": -9,
+  "pitch": 1.5
+ },
+ {
+  "t": 41.15,
+  "kind": "sword_ring",
+  "gain_db": -15
+ },
+ {
+  "t": 41.2,
+  "kind": "cloth_rip",
+  "gain_db": -10
+ },
+ {
+  "t": 50.2,
+  "kind": "whoosh",
+  "gain_db": -9,
+  "pitch": 0.8
+ },
+ {
+  "t": 50.5,
+  "kind": "wood_crack",
+  "gain_db": -7
+ },
+ {
+  "t": 50.52,
+  "kind": "impact",
+  "gain_db": -10
+ },
+ {
+  "t": 52.5,
+  "kind": "body_fall",
+  "gain_db": -8
+ },
+ {
+  "t": 55.7,
+  "kind": "knock",
+  "gain_db": -13
+ },
+ {
+  "t": 56.6,
+  "kind": "oar_row",
+  "gain_db": -15
+ },
+ {
+  "t": 58.2,
+  "kind": "oar_row",
+  "gain_db": -17
+ },
+ {
+  "t": 60.5,
+  "kind": "impact",
+  "gain_db": -16
+ }
+]

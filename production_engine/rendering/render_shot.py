@@ -39,7 +39,7 @@ def chrome_args(gpu):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project'); ap.add_argument('shot'); ap.add_argument('--frames', default=''); ap.add_argument('--tail', type=int, default=0)
-    ap.add_argument('--budget', type=float, default=0); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--out', default='')
+    ap.add_argument('--budget', type=float, default=0); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--out', default=''); ap.add_argument('--page', default='render.html', help='render.html (legacy engine) or render_gltf.html (glTF hybrid v2)')
     A = ap.parse_args(); T0 = time.time()
     proj = os.path.relpath(os.path.abspath(A.project), REPO)
     out = A.out or os.path.join(REPO, proj, 'renders', A.shot); os.makedirs(out, exist_ok=True)
@@ -52,12 +52,12 @@ def main():
         errs = []
         pg.on('console', lambda m: errs.append(m.type + ': ' + m.text) if m.type in ('error', 'warning') else None)
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
-        pg.goto(f'http://127.0.0.1:{port}/production_engine/threejs/render.html?project={proj}&shot={A.shot}&tail={A.tail}')
+        pg.goto(f'http://127.0.0.1:{port}/production_engine/threejs/{A.page}?project={proj}&shot={A.shot}&tail={A.tail}')
         try:
-            pg.wait_for_function('window.PROD && (window.PROD.ready || window.PROD.error)', timeout=420000)
+            pg.wait_for_function('window.PROD && (window.PROD.ready || window.PROD.error)', timeout=900000)
         except Exception:
             print('INIT TIMEOUT (module load or asset fetch failed?)', errs[:10]); sys.exit(2)
-        st = pg.evaluate('({ready: PROD.ready, error: PROD.error, frames: PROD.frames, W: PROD.W, H: PROD.H, initMs: PROD.initMs, initStages: PROD.initStages, envStats: PROD.envStats, gl: PROD.gl, charFix: PROD.charFix, audit: PROD.audit})')
+        st = pg.evaluate('({ready: PROD.ready, error: PROD.error, frames: PROD.frames, W: PROD.W, H: PROD.H, initMs: PROD.initMs, initStages: PROD.initStages, envStats: PROD.envStats, gl: PROD.gl, charFix: PROD.charFix, audit: PROD.audit, sun: PROD.sun})')
         if not st['ready']:
             print('INIT ERROR', st['error'], errs[:10]); sys.exit(2)
         pg.set_viewport_size({'width': st['W'], 'height': st['H']})
