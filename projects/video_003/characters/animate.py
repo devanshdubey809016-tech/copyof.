@@ -399,6 +399,8 @@ def mus_extra(f):
 
 
 def build(ch, segs, step=1, extra=None):
+    _ex = extra
+    extra = (lambda f: (_ex(f) or {})) if _ex else None
     tl = R.Timeline(CLIPS)
     for s in segs:
         clip, t0, t1 = s[:3]; kw = s[3] if len(s) > 3 else {}
@@ -416,7 +418,7 @@ def koj_segs(t_hit=50.62):
     return [('Walk_Loop', 0, 2.8, dict(loop=True, speed=1.0)), ('Idle_Loop', 2.8, 3.6, dict(loop=True, blend=8)), ('Walk_Loop', 3.6, 6.5, dict(loop=True, blend=8)),
           ('Idle_Loop', 6.5, 7.4, dict(loop=True, blend=8)), ('Idle_FoldArms_Loop', 7.4, 23.6, dict(loop=True, blend=14)),
           ('Idle_No_Loop', 23.6, 25.0, dict(loop=True, speed=1.5, blend=8)), ('Walk_Loop', 25.0, 26.8, dict(loop=True, speed=1.25, blend=6)),
-          ('Interact', 26.8, 27.5, dict(start=8, speed=1.6, blend=5)), ('Sword_Idle', 27.5, 28.45, dict(loop=True, blend=6)),
+          ('Idle_Loop', 26.8, 27.6, dict(loop=True, blend=6)), ('Sword_Idle', 27.6, 28.45, dict(loop=True, blend=8)),
           ('OverhandThrow_L', 28.45, 29.6, dict(speed=1.0, blend=4)), ('Sword_Idle', 29.6, 38.2, dict(loop=True, blend=8)),
           ('Sword_Dash', 38.2, 39.5, dict(speed=1.0, blend=4)), ('Sword_Idle', 39.5, 40.7, dict(loop=True, blend=5)),
           ('Sword_Regular_A', 40.7, 41.6, dict(speed=0.55, blend=3)), ('Sword_Idle', 41.6, t_hit - 0.05, dict(loop=True, speed=0.7, blend=14)),
@@ -565,6 +567,71 @@ if best2:
         build(K, koj_segs(T_HIT))
 json.dump(dict(T_CUT=T_CUT, T_HIT=T_HIT, slash=best, strike=best2), open(os.path.join(OUT, 'beats.json'), 'w'))
 
+# ------------------------------------------------------------------ the draw (S11): right hand to the hilt at the left hip, then up
+# The library has no draw clip. Solve (Nelder-Mead) additive rotations of RightArm/RightForeArm that put the right hand on the hilt
+# at the grab frame, then ramp them in/out on top of the baked clip (re-bake Kojiro with these offsets). Deterministic, no IK solver.
+from scipy.optimize import minimize
+T_GRAB0, T_GRAB1, T_UP = 27.12, 27.36, 27.8
+
+
+def solve_grab():
+    rig = K['rig']; f = F(T_DRAW); hilt_hip.hide_viewport = False; sc.frame_set(f); bpy.context.view_layer.update()
+    arm, fore = rig.pose.bones['RightArm'], rig.pose.bones['RightForeArm']
+    q_arm0, q_fore0 = arm.rotation_quaternion.copy(), fore.rotation_quaternion.copy()
+    target = unscaled(hilt_hip.matrix_world).translation.copy()
+    act = rig.animation_data.action; slot = getattr(rig.animation_data, 'action_slot', None)
+    rig.animation_data.action = None                                       # freeze the pose so we can edit it
+    def hand_at(x):
+        arm.rotation_quaternion = q_arm0 @ Euler((x[0], x[1], x[2]), 'XYZ').to_quaternion()
+        fore.rotation_quaternion = q_fore0 @ Euler((x[3], 0, 0), 'XYZ').to_quaternion()
+        bpy.context.view_layer.update()
+        return rig.matrix_world @ rig.pose.bones['RightHand'].head
+    obj = lambda x: (hand_at(x) - target).length + 0.02 * float(np.sum(np.square(x)))
+    best = None
+    for x0 in ([0, 0, 0, 0], [0.6, 0, -0.6, -0.6], [-0.6, 0, 0.6, -0.6], [0.3, 0.5, -0.3, -1.0]):
+        r = minimize(obj, np.array(x0, float), method='Nelder-Mead', options=dict(maxiter=400, xatol=1e-3, fatol=1e-4))
+        if best is None or r.fun < best.fun: best = r
+    d = (hand_at(best.x) - target).length
+    rig.animation_data.action = act
+    if slot is not None: rig.animation_data.action_slot = slot
+    print('DRAW SOLVE', [round(v, 3) for v in best.x], 'hand-hilt', round(d, 3))
+    return best.x
+
+
+xg = solve_grab()
+
+
+def koj_extra(f):
+    t = f / FPS
+    w = ss(26.9, T_GRAB0, t) * (1 - ss(T_GRAB1, T_UP, t))
+    if w <= 0: return None
+    return {'RightArm': Euler((xg[0] * w, xg[1] * w, xg[2] * w), 'XYZ').to_quaternion(), 'RightForeArm': Euler((xg[3] * w, 0, 0), 'XYZ').to_quaternion()}
+
+
+build(K, koj_segs(T_HIT), extra=koj_extra)
+
+# drawn blade: starts along the scabbard axis at the grab, swings up into the fighting grip while the hand rises
+kat_draw = kat_hand.copy(); kat_draw.name = 'KOJ_KATANA_DRAW'; sc.collection.objects.link(kat_draw)
+kat_draw.parent = None; kat_draw.animation_data_clear(); kat_draw.rotation_mode = 'QUATERNION'
+saya_hip.hide_viewport = False; hilt_hip.hide_viewport = False
+T_SWAP = T_UP + 0.1
+for f in range(F(T_DRAW) - 1, F(T_SWAP) + 2):
+    t = f / FPS; sc.frame_set(f)
+    Mh = unscaled(kat_hand.matrix_world); grip = Mh @ Vector((0, 0, 0.20))
+    rig = K['rig']; hb = rig.pose.bones['Hips']
+    Rh = rig.matrix_world.to_3x3() @ hb.matrix.to_3x3() @ rig.data.bones['Hips'].matrix_local.to_3x3().inverted()
+    D_rest = Vector((0.304 - 0.079, 0.304 + 0.312, 0.61 - 1.124)).normalized()      # sword axis hilt -> tip in the rest pose
+    ax = (Rh @ -D_rest).normalized()                                  # blade leaving the scabbard mouth: forward-up along the axis
+    q0 = Vector((0, 0, 1)).rotation_difference(ax)
+    q1 = Mh.to_quaternion()
+    if q0.dot(q1) < 0: q0 = -q0
+    q = q0.slerp(q1, ss(T_DRAW, T_SWAP, t))
+    slide = (1 - ss(T_DRAW, T_DRAW + 0.22, t)) * 0.80                 # first 0.22 s: the blade slides out of the scabbard mouth
+    kat_draw.rotation_quaternion = q; kat_draw.location = grip - q @ Vector((0, 0, 0.20)) - ax * slide; kat_draw.scale = (1, 1, 1)
+    kat_draw.keyframe_insert('location', frame=f); kat_draw.keyframe_insert('rotation_quaternion', frame=f)
+vis_keys(kat_draw, [(T_DRAW, T_SWAP)])
+kat_hand.animation_data_clear(); vis_keys(kat_hand, [(T_SWAP, 99)])
+
 # ------------------------------------------------------------------ world-space prop flights (need the evaluated poses)
 def world_of(o, f):
     sc.frame_set(f); return o.matrix_world.copy()
@@ -610,10 +677,11 @@ if PREVIEW:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'actors.blend'))
     print('PREVIEW blend saved')
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'actors.blend'))
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'actors.glb'), export_format='GLB', export_animations=True, export_animation_mode='ACTIONS',
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'actors_tmp.glb'), export_format='GLB', export_animations=True, export_animation_mode='ACTIONS',
                           export_force_sampling=True, export_frame_range=False, export_image_format='JPEG', export_jpeg_quality=88,
                           export_lights=False, export_cameras=False, export_skins=True, export_def_bones=False, export_optimize_animation_size=True,
                           export_anim_slide_to_zero=False, export_bake_animation=False)
+os.replace(os.path.join(OUT, 'actors_tmp.glb'), os.path.join(OUT, 'actors.glb'))     # atomic: a running render may be reading it
 print('EXPORT', os.path.getsize(os.path.join(OUT, 'actors.glb')) // 1024, 'KB')
 
 # ------------------------------------------------------------------ tracks for camera staging (shots.py)

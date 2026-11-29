@@ -34,8 +34,12 @@ shots = []
 shots.append(S('S01', 0.0, 2.93, 'mystery', [K(0, (3.4, -3.6, 0.85), (-0.2, 1.4, 1.35), 42), K(2.93, (2.9, -2.8, 0.9), (-0.1, 1.3, 1.35), 40)],
                dof=dict(fstop=4.0), fade_in=0.5))
 # S02 Musashi in the rowboat far out at sea: tracking beside the boat
-p0, g0 = boat_rel(2.93, 6.5, -0.5, 2.3, 0.35, -0.5); p1, g1 = boat_rel(4.83, 5.6, -0.9, 2.1, 0.35, -0.5)
-shots.append(S('S02', 2.93, 4.83, 'mystery', [K(0, p0, g0, 34), K(1.9, p1, g1, 32)], hide=CHAR_FAR + ['KOJIRO'], dof=dict(fstop=2.8)))
+ks = []
+for i in range(20):
+    tt = 2.93 + i * (4.83 - 2.93) / 19; w = i / 19
+    pp, gg = boat_rel(tt, 6.5 - 0.9 * w, -0.5 - 0.4 * w, 2.3 - 0.2 * w, 0.35, -0.5)
+    ks.append(K(tt - 2.93, pp, gg, 34 - 2 * w))
+shots.append(S('S02', 2.93, 4.83, 'mystery', ks, hide=CHAR_FAR + ['KOJIRO'], dof=dict(fstop=2.8)))
 # S03 aerial: the islet in the strait
 shots.append(S('S03', 4.83, 8.17, 'serious', [K(0, (34, -78, 46), (0, 14, 0), 44), K(3.34, (24, -60, 36), (-2, 16, 0), 42)], dof=False, shadow=dict(c=(0, 0, 0), r=40)))
 # S04 Kojiro waits in the blazing sun: low hero angle, slow push
@@ -51,8 +55,13 @@ bx, by = at('boat', 18.0)[:2]
 shots.append(S('S07', 16.13, 19.7, 'calm', [K(0, (0.25, 2.5, 2.0), (bx, by, 0.8), 16), K(3.57, (0.1, 2.4, 1.95), (bx, by, 0.8), 14)],
                dof=dict(focus=(bx, by, 0.8), fstop=2.8)))
 # S08 close on Musashi whittling the spare oar in the moving boat
-p0, g0 = boat_rel(19.7, 2.4, -1.4, 1.35, 0.55, 0.0); p1, g1 = boat_rel(22.55, 2.0, -1.2, 1.25, 0.5, 0.0)
-shots.append(S('S08', 19.7, 22.63, 'calm', [K(0, p0, g0, 34), K(2.93, p1, g1, 32)], hide=CHAR_FAR + ['KOJIRO'], dof=dict(fstop=2.0)))
+# dense keys: a 2-key eased camera lags the moving boat mid-shot and Musashi slid out of frame (seen in the first render)
+ks = []
+for i in range(30):
+    tt = 19.7 + i * (22.55 - 19.7) / 29; w = i / 29
+    pp, gg = boat_rel(tt, 2.4 - 0.4 * w, -1.4 + 0.2 * w, 1.35 - 0.1 * w, 0.55 - 0.05 * w, 0.0)
+    ks.append(K(tt - 19.7, pp, gg, 34 - 2 * w))
+shots.append(S('S08', 19.7, 22.63, 'calm', ks, hide=CHAR_FAR + ['KOJIRO'], dof=dict(fstop=2.0)))
 # S09 the boat scrapes the shore: waterline-level from the beach
 shots.append(S('S09', 22.63, 24.9, 'tension', [K(0, (5.2, -6.8, 0.32), (3.0, -14.0, 0.55), 36), K(2.27, (4.8, -7.3, 0.3), (2.7, -11.6, 0.5), 34)], dof=dict(fstop=2.8)))
 # S10 Kojiro shaking with rage, striding to the water: backing camera
