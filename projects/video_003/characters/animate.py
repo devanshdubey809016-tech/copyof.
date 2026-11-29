@@ -592,10 +592,10 @@ saya_fly.animation_data_clear(); fly(saya_fly, mh, T_THROW_REL, T_THROW_REL + 0.
 vis_keys(saya_fly, [(T_THROW_REL, 99)])
 for h, side in zip(halves, (1, -1)):
     m0 = world_of(band, F(T_CUT))
-    hb = h.matrix_world.copy()                       # half defined in rest space of the head: move it with the head at the cut
-    rest_head = M_['rig'].matrix_world @ M_['rig'].data.bones['head.x'].matrix_local
+    hb = Matrix.Translation(h.matrix_basis.translation)   # unparented, so basis = rest placement (matrix_world is stale while hidden)
+    rest_head = M_['rig'].data.bones['head.x'].matrix_local          # rest in rig space (the halves were built with the rig at identity)
     sc.frame_set(F(T_CUT)); pb = M_['rig'].pose.bones['head.x']; head_now = M_['rig'].matrix_world @ pb.matrix
-    m_now = head_now @ rest_head.inverted() @ hb
+    m_now = unscaled(head_now @ rest_head.inverted() @ hb)
     gx, gy = m_now.translation.x + side * 0.42, m_now.translation.y + 0.5
     h.animation_data_clear(); fly(h, m_now, T_CUT, T_CUT + 2.6, (gx, gy, max(ground(gx, gy), -0.0) + 0.004), None, land_z=max(ground(gx, gy), 0.0) + 0.004)
     vis_keys(h, [(T_CUT, 99)])

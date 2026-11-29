@@ -359,7 +359,7 @@ function waterMaterial(U, nTex) {
       diffuseColor.a = mix(0.10, 0.94, smoothstep(0.0, 2.6, wDepth));
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.86), clamp(wFoam, 0.0, 1.0) * 0.85);
       diffuseColor.a = max(diffuseColor.a, clamp(wFoam, 0.0, 1.0) * 0.92);`)
-      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = mix(mix(0.05, 0.22, smoothstep(15.0, 350.0, length(vWP - cameraPosition))), 0.55, clamp(wFoam, 0.0, 1.0));`)
+      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = mix(mix(0.09, 0.28, smoothstep(10.0, 250.0, length(vWP - cameraPosition))), 0.55, clamp(wFoam, 0.0, 1.0));`)
       .replace('#include <normal_fragment_maps>', `{
         float dist = length(vWP - cameraPosition);
         vec3 n1 = texture2D(tWN, bxy / 6.5 + vec2(uTime * 0.021, uTime * 0.011)).xyz * 2.0 - 1.0;
