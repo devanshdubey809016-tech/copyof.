@@ -262,7 +262,9 @@ async function init() {
     if (MB === 1) { setFrame(f); composer.render(); return; }
     renderer.setRenderTarget(accRT); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.setRenderTarget(null);
     for (let k = 0; k < MB; k++) {
-      setFrame(f + ((k + 0.5) / MB - 0.5) * SHUTTER);
+      // clamp sub-frames to the shot: shot boundaries are cuts where positions jump (teleports), a sub-frame before the cut
+      // would ghost the previous position into the first frame
+      setFrame(Math.min(Math.max(f + ((k + 0.5) / MB - 0.5) * SHUTTER, 0), frames - 1));
       composer.render();
       addMat.uniforms.t.value = composer.readBuffer.texture; addMat.uniforms.w.value = 1 / MB;
       const tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping;

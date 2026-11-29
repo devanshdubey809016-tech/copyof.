@@ -57,3 +57,14 @@ Run before every export: `characters/mesh_audit.py CHAR.blend [--fix OUT]` and `
   in three.js produced the 'hole' in the right shin guard).
 - debris_check: evaluates every skinned mesh every 15 frames over the whole performance and flags vertices farther than 0.38 m
   (armour 0.42 m) from every bone segment. Result after the fixes: 0 debris vertices for all 7 characters.
+
+## Lessons from the first full render (video_003, 2026-11-29/30)
+- Layered library clothing pokes through itself. `characters/cloth_fix.py`: remove inner-layer faces covered by an outer layer
+  (all corners covered, eroded 2 rings), tuck the margin 1.2 cm under, transfer the inner garment's weights to the outer one,
+  keep thick-shell garments single-sided. Never delete 'self-covered' faces of pleated garments (opens slits).
+- Motion-blur sub-frames must be clamped to the shot, and every cut where something teleports must start exactly on the frame grid
+  (`make_shots.py` snaps S09/S13/S24); otherwise frame 0 interpolates across the jump and shows a ghost.
+- Never run Blender jobs next to the renderer on this 7 GB box: Chrome was OOM-killed and once came back with a lost GL context,
+  writing black frames. `render_shot.py` now aborts on a black frame (except first/last fade frames) so the resume loop retries.
+- Library clips with root at rest need explicit staging fits (blade vs brow, oar vs helmet) and a solved hand placement for
+  actions the library lacks (the sword draw: Nelder-Mead on arm offsets + a world-animated blade sliding out of the scabbard).

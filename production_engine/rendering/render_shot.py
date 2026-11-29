@@ -77,8 +77,21 @@ def main():
             t0 = time.time()
             r = pg.evaluate(f'PROD.renderFrame({f})'); cap = pg.evaluate('PROD.capture()'); t1 = time.time()
             tmp = path + '.tmp'
+            raw = base64.b64decode(cap['data'].split(',', 1)[1])
+            # guard: a lost GL context (e.g. after an out-of-memory restart) renders pure black; never save that as a frame
+            # (fades are allowed at the first/last frames only)
+            try:
+                import io
+                from PIL import Image as _I
+                ex = _I.open(io.BytesIO(raw)).convert('L').getextrema()
+                if ex[1] < 3 and 2 < f < st['frames'] - 3:
+                    print(f'BLACK FRAME {f}: GL context lost - aborting so the caller restarts and resumes', flush=True); b.close(); sys.exit(3)
+            except SystemExit:
+                raise
+            except Exception:
+                pass
             with open(tmp, 'wb') as fh:
-                fh.write(base64.b64decode(cap['data'].split(',', 1)[1]))
+                fh.write(raw)
             os.replace(tmp, path)
             rec = dict(frame=f, update=r['update'] / 1000, render=r['render'] / 1000, stages=r['stages'], chars=r['chars'], readback=cap['ms'] / 1000, total=time.time() - t0)
             log.write(json.dumps(rec) + '\n'); log.flush(); done += 1

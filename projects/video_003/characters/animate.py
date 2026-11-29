@@ -428,8 +428,8 @@ def koj_segs(t_hit=50.62):
 build(K, koj_segs())
 build(M_, [('Fixing_Kneeling', 0, 25.0, dict(start=14, speed=0.9, pingpong=(14, 84))), ('Fixing_Kneeling', 25.0, 26.5, dict(start=92, speed=1.0, blend=6)),
            ('Idle_Loop', 26.5, T_OUT, dict(loop=True, blend=10)), ('Walk_Loop', T_OUT, 32.35, dict(loop=True, speed=0.75, blend=4)),
-           ('Idle_Talking_Loop', 32.35, 37.2, dict(loop=True, blend=10)), ('Sword_Idle', 37.2, 44.6, dict(loop=True, speed=0.5, blend=20)),
-           ('Sword_Regular_C', 44.6, 50.1, dict(start=10, speed=0.012, blend=30)), ('Sword_Regular_C', 50.1, 51.2, dict(start=10.4, speed=0.85, blend=3)),
+           ('Idle_Talking_Loop', 32.35, 37.2, dict(loop=True, blend=10)), ('Sword_Idle', 37.2, 45.97, dict(loop=True, speed=0.5, blend=20)),
+           ('Sword_Regular_C', 45.97, 50.1, dict(start=10, speed=0.016, blend=24)), ('Sword_Regular_C', 50.1, 51.2, dict(start=10.4, speed=0.85, blend=3)),
            ('Idle_Loop', 51.2, 54.0, dict(loop=True, blend=24)), ('Yes', 54.0, 55.4, dict(speed=1.0, blend=8)), ('Idle_Loop', 55.4, 55.9, dict(loop=True, blend=6)),
            ('Walk_Loop', 55.9, T_BACK_IN_BOAT, dict(loop=True, speed=0.8, blend=6)), ('Fixing_Kneeling', T_BACK_IN_BOAT, 61.4, dict(start=20, speed=0.5, pingpong=(14, 40), blend=1))],
       extra=mus_extra)

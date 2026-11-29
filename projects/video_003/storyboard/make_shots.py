@@ -83,7 +83,7 @@ shots.append(S('S16', 40.37, 42.2, 'fight', [K(0, (5.4, -6.4, 1.55), (1.0, -7.3,
 # S17 the headband halves fall into the shallows
 shots.append(S('S17', 42.2, 44.5, 'tension', [K(0, (2.5, -8.0, 0.85), (1.15, -7.5, 0.05), 38), K(2.3, (2.4, -8.05, 0.75), (1.15, -7.5, 0.0), 36)], dof=dict(fstop=2.0)))
 # S18 Musashi doesn't flinch: close-up
-shots.append(S('S18', 44.5, 45.97, 'tension', [K(0, (2.05, -6.85, 1.45), (1.15, -7.95, 1.3), 30), K(1.47, (1.95, -6.95, 1.43), (1.15, -7.95, 1.3), 28)], dof=dict(fstop=2.0)))
+shots.append(S('S18', 44.5, 45.97, 'tension', [K(0, (0.25, -6.95, 1.42), (1.12, -7.98, 1.3), 30), K(1.47, (0.32, -7.05, 1.4), (1.12, -7.98, 1.3), 28)], dof=dict(fstop=2.0)))
 # S19 the carved oar vs the blade: slow lateral move, both weapons in frame
 shots.append(S('S19', 45.97, 49.47, 'tension', [K(0, (5.6, -6.2, 1.45), (0.95, -7.45, 1.45), 44), K(3.5, (5.3, -8.0, 1.4), (0.95, -7.5, 1.5), 44)], dof=dict(fstop=4.0)))
 # S20 the strike: low angle
@@ -99,6 +99,13 @@ shots.append(S('S23', 55.4, 57.53, 'sad', [K(0, (0.0, -4.6, 1.55), (1.9, -10.0, 
 shots.append(S('S24', 57.53, 61.21, 'epic', [K(0, (-2.2, -1.2, 1.6), (4.0, -16.0, 0.6), 44), K(3.68, (-4.5, 1.5, 7.5), (6.0, -24.0, 0.0), 46)],
                dof=dict(fstop=5.6), fade_out=0.6, shadow=dict(c=(1.5, -9.0, 0), r=22)))
 
+# cuts where positions teleport (boat jump 22.63, Musashi out of / back into the boat 30.33 / 57.53) must sit exactly on the
+# frame grid: a start between two animation keys interpolates across the jump and ghosts the old position into frame 0
+import math as _m
+for a, b in zip(shots[:-1], shots[1:]):
+    if b['id'] in ('S09', 'S13', 'S24'):
+        g = _m.ceil(b['start'] * FPS - 1e-6) / FPS
+        a['end'] = b['start'] = round(g, 6)
 plan_path = os.path.join(HERE, 'shots.json')
 plan = json.load(open(plan_path))
 plan['shots'] = shots
