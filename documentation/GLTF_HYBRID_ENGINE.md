@@ -45,3 +45,15 @@ The previous Musashi video measured 0.38 % average with 4.18 % worst frames.
 - Hidden objects (`hide_viewport`) are not evaluated by the depsgraph: un-hide anything whose `matrix_world` you read per frame.
 - Chrome + llvmpipe peaks ~1.6 GB: never run other heavy jobs during a render (OOM kills the page). Use a 2k HDRI.
 - llvmpipe speed: ~5-8 s/frame single-sample, ~10-15 s/frame with 2 motion-blur sub-frames (720x1280, 2 cores).
+
+## Character integrity gate (user report 2026-11-29: scraps floating behind the red samurai, hole in the shin guard)
+Run before every export: `characters/mesh_audit.py CHAR.blend [--fix OUT]` and `characters/debris_check.py actors.blend 15`.
+- Root cause of the scraps: the sheathed sword was cut out of the samurai mesh with a capsule that stopped short of the scabbard tip;
+  148 tip vertices stayed in the skinned body at the hip, so after the throw a dark scrap hung behind him. Fix: capsule +7 cm at the
+  tip and whole islands grown in when >60 % inside. (Earlier: a second mask on shifted indices selected random shards; FACES_ONLY.)
+- mesh_audit --fix: deletes islands < 4 mm and face-less vertices (8 524 verts on Kojiro), dissolves degenerate faces, limits every
+  vertex to 4 bone influences and normalises (the ronin had up to 18 unnormalised influences, which glTF truncates differently),
+  re-orients normals on closed shells, and marks materials double-sided (the samurai is 963 open armour shells; back-face culling
+  in three.js produced the 'hole' in the right shin guard).
+- debris_check: evaluates every skinned mesh every 15 frames over the whole performance and flags vertices farther than 0.38 m
+  (armour 0.42 m) from every bone segment. Result after the fixes: 0 debris vertices for all 7 characters.

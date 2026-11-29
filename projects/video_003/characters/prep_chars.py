@@ -107,7 +107,20 @@ def prep_kojiro():
         tt = (P - c) @ ax; a = c + ax * tt.min(); b = c + ax * tt.max()
     D = (b - a) / np.linalg.norm(b - a); L = float(np.linalg.norm(b - a))
     t = (co - a) @ D; perp = np.linalg.norm((co - a) - t[:, None] * D, axis=1)
-    inside = (perp < 0.042) & (t > -0.02) & (t < L + 0.02)
+    inside = (perp < 0.042) & (t > -0.02) & (t < L + 0.07)
+    # grow to whole islands that are mostly inside (end caps / kojiri tip welded as separate shells)
+    bmI = bmesh.new(); bmI.from_mesh(body.data); bmI.verts.ensure_lookup_table(); seen = np.zeros(len(co), bool)
+    for v in bmI.verts:
+        if seen[v.index]: continue
+        st = [v]; comp = []
+        while st:
+            x = st.pop()
+            if seen[x.index]: continue
+            seen[x.index] = True; comp.append(x.index); st.extend(e.other_vert(x) for e in x.link_edges)
+        comp = np.array(comp)
+        near = (perp[comp] < 0.07) & (t[comp] > -0.05) & (t[comp] < L + 0.1)
+        if near.mean() > 0.6 and np.ptp(co[comp], axis=0).max() < 0.5: inside[comp] = True
+    bmI.free()
     tsuba_t = 0.27                                                     # handle (tsuka + tsuba) | scabbard (saya)
     hilt = inside & (t < tsuba_t); saya = inside & (t >= tsuba_t)
     print('sword axis', a.round(3), b.round(3), 'len', round(L, 3), 'verts hilt', int(hilt.sum()), 'saya', int(saya.sum()))
