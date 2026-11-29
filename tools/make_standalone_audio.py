@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out'); ap.add_argument('--vo'); ap.add_argument('--vo-analysis'); ap.add_argument('--music'); ap.add_argument('--music-gain-db', type=float, default=0.0)
     ap.add_argument('--sfx'); ap.add_argument('--duration', type=float); ap.add_argument('--caption-y', type=float, default=0.84)
-    ap.add_argument('--score')
+    ap.add_argument('--score'); ap.add_argument('--bed-out', help='also write the music+ambience+SFX bed alone (for level checks)')
     a = ap.parse_args()
     os.makedirs(os.path.join(a.out, 'data'), exist_ok=True)
     vo = load(a.vo) if a.vo else np.zeros((2, 0))
@@ -64,9 +64,20 @@ def main():
         from scipy.signal import resample_poly
         fx = resample_poly(fx, 160, 147, axis=1)
         mix[:, :min(N, fx.shape[1])] += fx[:, :N]
-    pk = np.abs(mix).max()
-    if pk > 0.89:                                               # soft limit only the rare overs; VO gain otherwise unchanged
-        mix = np.where(np.abs(mix) > 0.8, np.sign(mix) * (0.8 + 0.09 * np.tanh((np.abs(mix) - 0.8) / 0.09)), mix)
+    # never touch the voice: where VO + bed would clip, only the bed (music/ambience/SFX) is turned down locally
+    vo_full = np.zeros((2, N)); vo_full[:, :min(N, vo.shape[1])] = vo[:, :N]
+    bed = mix - vo_full
+    head = np.clip(0.985 - np.abs(vo_full), 0, None)
+    need = np.abs(bed) > head
+    if need.any():
+        g = np.where(need, head / np.maximum(np.abs(bed), 1e-9), 1.0).min(0)
+        from scipy.ndimage import minimum_filter1d, uniform_filter1d
+        g = uniform_filter1d(minimum_filter1d(g, size=int(0.02 * SR)), size=int(0.02 * SR))
+        bed *= np.minimum(g, 1.0)[None, :]
+    mix = vo_full + bed
+    if a.bed_out:
+        from scipy.io import wavfile as _w
+        _w.write(a.bed_out, SR, (np.clip(bed, -1, 1).T * 32767).astype(np.int16))
     wavfile.write(os.path.join(a.out, 'audio.wav'), SR, (np.clip(mix, -1, 1).T * 32767).astype(np.int16))
     # lip-flap levels from the voice only
     mono = vo.mean(0) if vo.size else np.zeros(N)

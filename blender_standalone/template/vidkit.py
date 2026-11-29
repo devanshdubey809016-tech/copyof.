@@ -1946,23 +1946,23 @@ def integrity_report(characters=(), frames=None, tol=0.004, floor_tol=0.012, ign
 
 # ============================================================ MOOD LOOKS (user rule 2026-11-28): every scene's look follows its mood
 # A fight must look tense, a happy scene clean and warm, a sad one muted — not one flat look for the whole video. mood_look() keys a
-# compositor grade (lift/gamma/gain tint, saturation, contrast, exposure, vignette, chromatic aberration, bloom), motion-blur shutter and a
-# camera shake rig per story segment, blended at the boundaries (hard switch on 'cut'/'impact'). Use the SAME segments as the score
+# compositor grade (lift/gamma/gain tint, saturation, contrast, exposure, vignette, chromatic aberration, bloom) and motion-blur shutter
+# per story segment (camera shake removed 2026-11-29 by user rule), blended at the boundaries (hard switch on 'cut'/'impact'). Use the SAME segments as the score
 # (score.json for tools/make_score.py) so picture and music change together.
 MOOD_LOOKS = {
     #            gain (highlights)    gamma (mids)        lift (shadows)       sat   contrast expo  vign  ca      bloom shake_m freq rot_deg shutter
-    'calm':     ((1.04, 1.00, 0.95), (1.01, 1.00, 0.99), (1.00, 1.00, 1.01), 1.00, 0,       0.00, 0.20, 0.0,    0.25, 0.002, 0.3, 0.05, 0.5),
-    'cheerful': ((1.07, 1.03, 0.94), (1.03, 1.02, 0.99), (1.00, 1.00, 1.00), 1.15, 4,       0.15, 0.10, 0.0,    0.30, 0.0,   0.0, 0.0,  0.5),
-    'serious':  ((0.98, 1.00, 1.03), (0.99, 1.00, 1.01), (0.99, 1.00, 1.02), 0.85, 7,      -0.08, 0.30, 0.0,    0.10, 0.001, 0.2, 0.03, 0.5),
-    'tension':  ((0.95, 1.02, 1.03), (0.97, 1.01, 1.00), (0.97, 1.01, 1.04), 0.72, 8,      -0.12, 0.40, 0.004,  0.05, 0.004, 1.1, 0.25, 0.6),
-    'intense':  ((1.08, 1.00, 0.91), (1.02, 1.00, 0.98), (0.95, 1.00, 1.07), 0.90, 12,      0.00, 0.40, 0.008,  0.15, 0.012, 3.0, 0.6,  0.8),
-    'fight':    ((1.10, 0.99, 0.88), (1.02, 0.99, 0.97), (0.94, 1.00, 1.08), 0.82, 15,     -0.05, 0.45, 0.012,  0.20, 0.02,  5.0, 1.0,  1.0),
-    'sad':      ((0.95, 0.98, 1.06), (0.98, 0.99, 1.02), (0.99, 1.00, 1.03), 0.55, -4,     -0.10, 0.30, 0.0,    0.15, 0.001, 0.2, 0.03, 0.5),
-    'mystery':  ((0.92, 1.00, 1.08), (0.97, 1.00, 1.03), (0.98, 1.00, 1.05), 0.80, 6,      -0.15, 0.45, 0.002,  0.10, 0.002, 0.4, 0.08, 0.5),
-    'epic':     ((1.10, 1.03, 0.90), (1.03, 1.01, 0.98), (0.98, 1.00, 1.03), 1.10, 10,      0.05, 0.25, 0.0,    0.40, 0.004, 1.5, 0.15, 0.6),
-    'horror':   ((0.92, 1.02, 0.95), (0.96, 1.01, 0.97), (0.96, 1.01, 0.98), 0.40, 14,     -0.25, 0.55, 0.006,  0.05, 0.003, 0.7, 0.2,  0.6),
-    'wonder':   ((1.02, 1.00, 1.06), (1.01, 1.00, 1.02), (1.00, 1.00, 1.02), 1.10, 0,       0.10, 0.15, 0.0,    0.50, 0.001, 0.3, 0.03, 0.5),
-    'dream':    ((1.08, 1.02, 0.92), (1.03, 1.01, 0.97), (1.02, 1.00, 0.98), 0.60, -6,      0.10, 0.40, 0.002,  0.60, 0.002, 0.3, 0.05, 0.5),
+    'calm':     ((1.04, 1.00, 0.95), (1.01, 1.00, 0.99), (1.00, 1.00, 1.01), 1.00, 0,       0.00, 0.20, 0.0,    0.25, 0.0, 0.0, 0.0, 0.5),
+    'cheerful': ((1.07, 1.03, 0.94), (1.03, 1.02, 0.99), (1.00, 1.00, 1.00), 1.15, 4,       0.15, 0.10, 0.0,    0.30, 0.0, 0.0, 0.0,  0.5),
+    'serious':  ((0.98, 1.00, 1.03), (0.99, 1.00, 1.01), (0.99, 1.00, 1.02), 0.85, 7,      -0.08, 0.30, 0.0,    0.10, 0.0, 0.0, 0.0, 0.5),
+    'tension':  ((0.95, 1.02, 1.03), (0.97, 1.01, 1.00), (0.97, 1.01, 1.04), 0.72, 8,      -0.12, 0.40, 0.004,  0.05, 0.0, 0.0, 0.0, 0.6),
+    'intense':  ((1.08, 1.00, 0.91), (1.02, 1.00, 0.98), (0.95, 1.00, 1.07), 0.90, 12,      0.00, 0.40, 0.008,  0.15, 0.0, 0.0, 0.0,  0.8),
+    'fight':    ((1.10, 0.99, 0.88), (1.02, 0.99, 0.97), (0.94, 1.00, 1.08), 0.82, 15,     -0.05, 0.45, 0.012,  0.20, 0.0, 0.0, 0.0,  1.0),
+    'sad':      ((0.95, 0.98, 1.06), (0.98, 0.99, 1.02), (0.99, 1.00, 1.03), 0.55, -4,     -0.10, 0.30, 0.0,    0.15, 0.0, 0.0, 0.0, 0.5),
+    'mystery':  ((0.92, 1.00, 1.08), (0.97, 1.00, 1.03), (0.98, 1.00, 1.05), 0.80, 6,      -0.15, 0.45, 0.002,  0.10, 0.0, 0.0, 0.0, 0.5),
+    'epic':     ((1.10, 1.03, 0.90), (1.03, 1.01, 0.98), (0.98, 1.00, 1.03), 1.10, 10,      0.05, 0.25, 0.0,    0.40, 0.0, 0.0, 0.0, 0.6),
+    'horror':   ((0.92, 1.02, 0.95), (0.96, 1.01, 0.97), (0.96, 1.01, 0.98), 0.40, 14,     -0.25, 0.55, 0.006,  0.05, 0.0, 0.0, 0.0,  0.6),
+    'wonder':   ((1.02, 1.00, 1.06), (1.01, 1.00, 1.02), (1.00, 1.00, 1.02), 1.10, 0,       0.10, 0.15, 0.0,    0.50, 0.0, 0.0, 0.0, 0.5),
+    'dream':    ((1.08, 1.02, 0.92), (1.03, 1.01, 0.97), (1.02, 1.00, 0.98), 0.60, -6,      0.10, 0.40, 0.002,  0.60, 0.0, 0.0, 0.0, 0.5),
 }
 MOOD_ALIASES = dict(happy='cheerful', joy='cheerful', peaceful='calm', neutral='calm', suspense='tension', tense='tension', action='intense',
                     chase='intense', battle='fight', war='fight', danger='tension', grief='sad', melancholy='sad', dark='horror', dread='horror',
@@ -2041,7 +2041,7 @@ def mood_look(cam, segments, blend=0.5):
         st = sg.get('strength', 1.0)
         key_look(a, look, st); key_look(max(a, b), look, st)
         # shake: smooth noise, amplitude ramps in/out
-        amp, freq, rot = look[9] * st, look[10], look[11] * st
+        amp, freq, rot = 0.0, 0.0, 0.0       # NO camera shake, ever (user rule 2026-11-29); intensity comes from grade, cutting and staging
         if amp > 0:
             ph = rng.random((6,)) * 6.28
             f0, f1 = f_of(sg['t0']), f_of(min(sg['t1'], dur))

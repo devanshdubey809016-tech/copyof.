@@ -28,6 +28,10 @@ Key rules (from the directive):
   the air. Built with the vidkit detail kit; see "Detail standard" in `documentation/STANDALONE_BLENDER_REPOS.md`.
 - **Integrity gate** (user rule 2026-11-28): nothing inside anything (characters, props, walls, floors, each other), nothing floating, no broken
   meshes. `CHECK=1 BUILD_ONLY=1 python3 scene.py` must report 0 problems before any push. See "Integrity gate" in the STANDALONE doc.
+- **No camera shake** (user rule 2026-11-29): no shake rigs, handheld wobble or jitter in any video; intensity comes from grade, cutting
+  and staging. Rendered videos with shake: stabilise per shot without re-render (see "Post-production" in the STANDALONE doc).
+- **Characters/objects on hold** (user 2026-11-29, after the Musashi render): the procedural `vidkit.Character` style and its objects are rejected
+  ("a lot of issues with objects"). Agree a new approach with the user before the next video. Review: "Musashi render review" in the STANDALONE doc.
 - **No captions in the video** (user rule 2026-11-28, replaces the old burnt-in caption rule): Blender renders and render.sh deliver a clean video.
   Captions only on request, as a separate post step (`tools/burn_captions.py`).
 - **Realism standard** (user rule 2026-11-28): physically motivated light (physical sky + real sun, window/practical light in interiors),

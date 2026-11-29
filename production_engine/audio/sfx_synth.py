@@ -227,11 +227,86 @@ def amb_drone(p=1.0, d=10.0):
     return (x + _lp(_noise(n), 200) * 0.3) * _bed_env(n, 1.5)
 
 
+# ---------------------------------------------------------------- period / outdoor action effects (added 2026-11-29, Musashi video)
+def sword_draw(p=1.0, d=0.7):
+    """Steel leaving a scabbard: rising scrape + bright metallic ring."""
+    t = _t(d); u = t / d; out = np.zeros(len(t))
+    scr = _bp(_noise(len(t)), 3000 * p, 9000) * np.sin(np.pi * np.clip(u / 0.45, 0, 1)) * (u < 0.45)
+    ring = sum(np.sin(2 * np.pi * f * p * t) * np.exp(-np.clip(t - 0.3 * d, 0, None) / dec) * (t > 0.3 * d) * a
+               for f, a, dec in ((2350, 0.5, 0.5), (3980, 0.35, 0.35), (5610, 0.25, 0.25), (7300, 0.15, 0.15)))
+    return scr * 0.8 + ring
+
+
+def sword_ring(p=1.0, d=1.2):
+    t = _t(d); return sum(np.sin(2 * np.pi * f * p * t) * np.exp(-t / dec) * a for f, a, dec in ((1870, .6, .7), (3120, .4, .45), (4930, .25, .3), (6640, .12, .2)))
+
+
+def splash(p=1.0, d=0.9):
+    t = _t(d); x = _lp(_noise(len(t)), 5000 * p) * np.exp(-t / 0.18) + _bp(_noise(len(t)), 300, 1500) * np.exp(-t / 0.08)
+    drops = np.zeros(len(t)); idx = _rng.integers(int(0.05 * SR), len(t), 30); drops[idx] = _rng.random(len(idx))
+    return x + _hp(signal.lfilter([1], [1, -0.95], drops), 1500) * 0.6
+
+
+def water_step(p=1.0):
+    t = _t(0.5); return (_lp(_noise(len(t)), 2500 * p) * np.exp(-t / 0.09) + np.sin(2 * np.pi * 120 * t) * np.exp(-t / 0.05) * 0.4) * np.minimum(t / 0.01, 1)
+
+
+def wood_whittle(p=1.0, d=0.35):
+    t = _t(d); u = t / d; return _bp(_noise(len(t)), 1800 * p, 6000) * np.sin(np.pi * u) ** 0.7 * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 70 * t)))
+
+
+def boat_scrape(p=1.0, d=1.6):
+    t = _t(d); u = t / d; env = np.minimum(u / 0.08, 1) * np.clip((1 - u) / 0.4, 0, 1)
+    grit = _bp(_noise(len(t)), 400 * p, 3500) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 23 * t)))
+    return (grit + _lp(_noise(len(t)), 180) * 1.2) * env
+
+
+def oar_row(p=1.0, d=1.0):
+    t = _t(d); u = t / d
+    stroke = _lp(_noise(len(t)), 1200 * p) * np.sin(np.pi * np.clip(u / 0.6, 0, 1)) * (u < 0.6)
+    creak = np.sin(2 * np.pi * np.cumsum(180 * p + 40 * np.sin(2 * np.pi * 3 * t)) / SR) * np.exp(-t / 0.12) * 0.25
+    return stroke + creak + _shift(splash(1.3, 0.3) * 0.3, 0.55 * d, len(t))
+
+
+def cloth_rip(p=1.0, d=0.35):
+    t = _t(d); u = t / d; return _bp(_noise(len(t)), 1500 * p, 8000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 140 * t))) * np.sin(np.pi * u) ** 0.5
+
+
+def wood_crack(p=1.0):
+    t = _t(0.7); x = (np.sin(2 * np.pi * 210 * p * t) + 0.6 * np.sin(2 * np.pi * 530 * p * t)) * np.exp(-t / 0.06)
+    return x + _hp(_noise(len(t)), 1500) * np.exp(-t / 0.015) * 1.2 + thud(0.7, 0.7) * 0.8
+
+
+def body_fall(p=1.0):
+    n = int(1.0 * SR); return (_shift(thud(0.6 * p, 0.6), 0, n) + _shift(_lp(_noise(int(0.5 * SR)), 1800) * np.exp(-_t(0.5) / 0.12) * 0.6, 0.02, n) + _shift(splash(0.8, 0.5) * 0.35, 0.05, n))
+
+
+def sand_step(p=1.0):
+    t = _t(0.18); return _bp(_noise(len(t)), 600 * p, 4000) * np.exp(-t / 0.035) + np.sin(2 * np.pi * 80 * t) * np.exp(-t / 0.03) * 0.5
+
+
+def amb_sea(p=1.0, d=10.0):
+    n = int(d * SR); t = np.arange(n) / SR; swell = 0.55 + 0.45 * np.sin(2 * np.pi * t / (6.5 / p)) ** 2
+    x = _lp(_noise(n), 1800) * swell + _bp(_noise(n), 2500, 8000) * swell ** 3 * 0.5
+    return x * _bed_env(n)
+
+
+def amb_gulls(p=1.0, d=10.0):
+    n = int(d * SR); out = np.zeros(n)
+    for k in range(max(1, int(d / 3))):
+        dd = 0.5; tt = np.arange(int(dd * SR)) / SR; f = (1500 + 400 * _rng.random()) * (1 + 0.35 * np.exp(-tt / 0.08)) * (1 - 0.15 * tt)
+        call = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * tt / dd) ** 0.6
+        out += _shift(call * 0.5, _rng.random() * (d - dd), n)
+    return out * _bed_env(n)
+
+
 KINDS = dict(click=click, relay=relay, tick=tick, button=button, thock=thock, whoosh=whoosh, thud=thud, impact=impact, door_slide=door_slide, ding=ding,
              beep=beep, alarm=alarm, paper=paper, tape=tape, shutter=shutter, footstep=footstep, scratch=scratch, knock=knock, pop=pop, buzz=buzz,
              chime=chime, clack=clack, drawer=drawer, typing=typing,
              amb_room=amb_room, amb_rain=amb_rain, amb_wind=amb_wind, amb_city=amb_city, amb_crowd=amb_crowd, amb_fire=amb_fire,
-             amb_birds=amb_birds, amb_war=amb_war, amb_heartbeat=amb_heartbeat, amb_drone=amb_drone)
+             amb_birds=amb_birds, amb_war=amb_war, amb_heartbeat=amb_heartbeat, amb_drone=amb_drone,
+             sword_draw=sword_draw, sword_ring=sword_ring, splash=splash, water_step=water_step, wood_whittle=wood_whittle, boat_scrape=boat_scrape,
+             oar_row=oar_row, cloth_rip=cloth_rip, wood_crack=wood_crack, body_fall=body_fall, sand_step=sand_step, amb_sea=amb_sea, amb_gulls=amb_gulls)
 
 
 def render(kind, pitch=1.0, **kw):

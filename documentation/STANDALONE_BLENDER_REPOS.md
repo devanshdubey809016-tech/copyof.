@@ -150,9 +150,31 @@ both the score and the image follow it:
    impact on entry, -25), plus scene ambience beds (`amb_room rain wind city crowd fire birds war heartbeat drone`) and the action SFX.
    Measured on the 11-mood demo: calm -30.5 dB RMS ... fight -23.2 dB, all well under the voice. Single-track `--music` is legacy only.
 3. **Picture**: `K.mood_look(cam, SEGMENTS)` in scene.py (same file) keys a compositor grade per segment — highlight/mid/shadow tint, saturation,
-   contrast, exposure, vignette, chromatic aberration, bloom — plus a camera-shake rig and motion-blur shutter (table `MOOD_LOOKS` in vidkit).
-   Fight/intense: teal shadows + warm highlights, contrast, vignette, aberration, strong shake, long shutter; tension: cold, desaturated, dark
-   edges, slight handheld; cheerful: warm, saturated, bright, steady; sad: muted blue; horror: near-mono, crushed; wonder/dream: bloom.
+   contrast, exposure, vignette, chromatic aberration, bloom — plus the motion-blur shutter (table `MOOD_LOOKS` in vidkit). **No camera shake,
+   no handheld wobble, ever** (user rule 2026-11-29). Fight/intense: teal shadows + warm highlights, contrast, vignette, aberration, long shutter;
+   tension: cold, desaturated, dark edges; cheerful: warm, saturated, bright, steady; sad: muted blue; horror: near-mono, crushed; wonder/dream: bloom.
    Blends over 0.5 s; `cut`/`impact` switch on the frame. Probe one frame per segment side by side (template: `template_moods_probe.jpg`).
-4. **Staging follows the mood too** (plan it in the shot list): fight/intense = faster cuts, closer and lower angles, handheld, motion; tension =
+4. **Staging follows the mood too** (plan it in the shot list): fight/intense = faster cuts, closer and lower angles, motion (smooth camera, no shake); tension =
    slow push-ins, longer holds, characters partly in shadow; calm/cheerful = steady wide/medium shots, open light; sad = static, distance, space.
+
+## Post-production of a video the user rendered (2026-11-29, Musashi duel) — no re-render
+When the user sends back a rendered MP4 that has only the voiceover:
+1. **Shake reduction**: split at the detected cuts (`ffmpeg select='gt(scene,0.25)'`), run `vidstabdetect`/`vidstabtransform`
+   (smoothing=20, optzoom=1, maxshift=48, maxangle=0.03) per shot, measure jitter before/after per shot (phase correlation), and keep the
+   original pixels for shots the stabiliser did not improve (intended camera moves). Musashi: mean jitter 9.5 → 5.0 px, worst shot 46 → 7 px;
+   shots where the CHARACTER shakes (rage close-up) cannot be fixed without re-rendering.
+2. **Audio**: VO extracted from the MP4 and kept bit-identical; `make_standalone_audio.py --score moods.json --sfx sfx.json --music-gain-db N`
+   sets the bed ~8–11 dB under the voice per scene (6–7 dB in fights). The tool now turns down only the bed where VO + bed would clip
+   (never the voice) and `--bed-out` writes the bed alone for per-scene level checks.
+3. **Captions on request**: `tools/burn_captions.py VIDEO --script --ass-only --ys ...` then one final encode (stabilised video + captions +
+   mixed audio). Move captions to 0.72 on close-ups so they never sit on a mouth/chin; a `--ys` switch time must be BEFORE the phrase start.
+New SFX kinds for period/outdoor stories: sword_draw sword_ring splash water_step wood_whittle boat_scrape oar_row cloth_rip wood_crack
+body_fall sand_step; ambience amb_sea amb_gulls.
+
+## Musashi render review (2026-11-29): defects in a GPU render made with vidkit characters
+User verdict: no more of these procedurally built characters and objects ("a lot of issues with objects"). Seen in the render:
+blocky tube limbs and huge flat shoulder slabs; a mannequin with suspender straps from behind; folded/merged legs in the "charge"; Kojiro
+tumbling in mid-air and lying above the water after the strike; floating ring/scabbard pieces; the dead body as giant pillow-like blobs
+filling the foreground; camera inside or touching characters (arm filling the frame); extreme face close-up with flat eyes; framing that cuts
+both fighters off at the edges during the key strike; a white-out frame (44.5 s); double-exposure dissolve (28.6 s); camera shake.
+Until a new character/object approach is chosen with the user, do not ship another video with `vidkit.Character`.
