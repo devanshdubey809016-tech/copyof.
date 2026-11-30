@@ -80,8 +80,15 @@ def main():
                     # allowed contact near the oarlock (measured in the support's parent = boat space)
                     par = supports[sn].parent; Mi = np.array((par.matrix_world if par else supports[sn].matrix_world).inverted())
                     Xl = PX @ Mi[:3, :3].T + Mi[:3, 3]
-                    near = np.linalg.norm(Xl - np.array(al)[None], axis=1) < C['supports'][sn].get('lock_radius', 0.09)
-                    pairs = [(i, j) for i, j in pairs if not near[list(PP[i])].any()]
+                    rad = C['supports'][sn].get('lock_radius', 0.09)
+                    if C['supports'][sn].get('lock_by_support_face'):
+                        # judge the contact by WHERE on the support it is: the oar shaft's faces are long, the hull's are small
+                        SX = SU[sn][1] @ Mi[:3, :3].T + Mi[:3, 3]; SP = SU[sn][2]
+                        nearS = np.linalg.norm(SX - np.array(al)[None], axis=1) < max(rad, 0.12)
+                        pairs = [(i, j) for i, j in pairs if not nearS[list(SP[j])].any()]
+                    else:
+                        near = np.linalg.norm(Xl - np.array(al)[None], axis=1) < rad
+                        pairs = [(i, j) for i, j in pairs if not near[list(PP[i])].any()]
                 if pairs: add((pn, sn), f, len(pairs))
             if hfn is not None and pn in C.get('terrain_props', []):
                 d = float((np.asarray(hfn(PX[:, 0], PX[:, 1])) - PX[:, 2]).max())
@@ -112,13 +119,18 @@ def main():
                 if n and not in_event(x, y, t): add((x, y), f, n)
         if hfn is not None:
             for rn, lst in B.items():
-                X = np.concatenate([b[2] for b in lst if b[1] is not None]) if any(b[1] is not None for b in lst) else None
-                if X is None: continue
-                g = np.asarray(hfn(X[:, 0], X[:, 1])); low = float((X[:, 2] - g).min())
+                drape = C.get('terrain_drape', {})
+                parts = [(on, X_) for on, b_, X_ in lst if b_ is not None]
+                if not parts: continue
+                lows = []
+                for on, X_ in parts:                     # garments that drape onto the sand (a seated hakama hem) may dip by their tolerance
+                    g = np.asarray(hfn(X_[:, 0], X_[:, 1])); tol = max([v for k, v in drape.items() if k in on] + [0.0])
+                    lows.append((float((X_[:, 2] - g).min()) + tol, tol == 0))
+                low = min(l for l, _ in lows); solid = [l for l, s_ in lows if s_]; low_solid = min(solid) if solid else low
                 if low < -0.04: add((rn, 'TERRAIN sinks'), f, 1, -low)
-                if rn in C.get('ground_contact', {}) and low > 0.04:
+                if rn in C.get('ground_contact', {}) and low_solid > 0.04:
                     spans = C['ground_contact'][rn]
-                    if any(s0 <= t < s1 for s0, s1 in spans): add((rn, 'TERRAIN floats'), f, 1, low)
+                    if any(s0 <= t < s1 for s0, s1 in spans): add((rn, 'TERRAIN floats'), f, 1, low_solid)
 
     def ranges(fr):
         out = []; s = p = None; m = 0

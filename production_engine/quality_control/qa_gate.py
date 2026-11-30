@@ -78,6 +78,8 @@ def camera_pass(P, plan, actors_blend, height, props=()):
         hb = (BVHTree.FromPolygons([v.co.copy() for v in hull.data.vertices], [tuple(p.vertices) for p in hull.data.polygons]), hull)
     probs, warns, shake = [], [], []
     PO = [bpy.data.objects[n] for n in props if n in bpy.data.objects]
+    for o in bpy.data.objects: o.hide_viewport = False
+    skin = {r.name: [o for o in bpy.data.objects if o.type == 'MESH' and any(m.type == 'ARMATURE' and m.object == r for m in o.modifiers)] for r in rigs}
     dg = bpy.context.evaluated_depsgraph_get()
     for s in [s for s in plan['shots'] if s['id'].startswith('S')]:
         hide = set(s.get('hide', [])); ts = np.arange(s['start'], s['end'], 0.1); path = []
@@ -89,10 +91,14 @@ def camera_pass(P, plan, actors_blend, height, props=()):
             for r in rigs:
                 if r.name in hide or r.matrix_world.to_scale().length < 0.01: continue
                 M = r.matrix_world
-                for pb in r.pose.bones:
-                    h, tl = np.array(M @ pb.head), np.array(M @ pb.tail); d = tl - h
-                    u = np.clip(np.dot(pos - h, d) / max(np.dot(d, d), 1e-9), 0, 1); dist = np.linalg.norm(pos - (h + u * d))
-                    if dist < 0.25: probs.append(f"{s['id']} t={t:.1f}: camera {dist:.2f} m from {r.name}:{pb.name} (inside the body)"); break
+                if np.linalg.norm(np.array(M.translation) - pos) < 2.5:           # near a character: test against its posed SKIN
+                    for o in skin.get(r.name, []):
+                        ev = o.evaluated_get(dg); me = ev.to_mesh(); Mw = ev.matrix_world
+                        bt = BVHTree.FromPolygons([Mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); ev.to_mesh_clear()
+                        hit = bt.find_nearest(Vector(pos))
+                        inside = hit[0] is not None and (Vector(pos) - hit[0]).dot(hit[1]) < 0 and hit[3] < 0.3
+                        if hit[0] is not None and (hit[3] < 0.08 or inside):
+                            probs.append(f"{s['id']} t={t:.1f}: camera {hit[3]:.2f} m from the surface of {o.name}" + (' (inside)' if inside else ' (near clip)')); break
                 hd = [pb for pb in r.pose.bones if pb.name in ('head.x', 'Head')]
                 if hd:
                     hp = np.array(M @ hd[0].head); dt = np.linalg.norm(hp - tgt)
@@ -100,7 +106,7 @@ def camera_pass(P, plan, actors_blend, height, props=()):
             for o in PO:                                                  # a swinging oar / sword must not pass through the lens
                 M = o.matrix_world
                 if M.to_scale().length < 0.01: continue
-                X = np.array([list(M @ v.co) for v in o.data.vertices[::4]])
+                X = np.array([list(M @ v.co) for v in list(o.data.vertices)[::4]])
                 d = float(np.linalg.norm(X - pos, axis=1).min())
                 if d < 0.15: probs.append(f"{s['id']} t={t:.1f}: camera {d:.2f} m from {o.name}")
             if hb:
@@ -181,7 +187,7 @@ def main():
         s = next(x for x in shots if x['id'] == sid); f0 = round(s['start'] * fps); n = min(30, round((s['end'] - s['start']) * fps))
         mid = f0 + max(0, (round((s['end'] - s['start']) * fps) - n) // 2)
         out = os.path.join(P, 'renders', 'flicker_test', sid)
-        subprocess.run(f'{PY} {ROOT}/production_engine/rendering/render_shot.py "{P}" {sid} --page render_gltf.html --frames {mid - f0}-{mid - f0 + n - 1} --out "{out}"', shell=True)
+        subprocess.run(f'{PY} {ROOT}/production_engine/rendering/render_shot.py "{P}" {sid} --page render_gltf.html --frames {','.join(str(i) for i in range(mid - f0, mid - f0 + n))} --out "{out}"', shell=True)
         p = subprocess.run(f'{PY} {ROOT}/tools/flicker_check.py "{out}"', shell=True, capture_output=True, text=True)
         m = re.search(r'pop\s*[=:]?\s*([\d.]+)', p.stdout); pop = float(m.group(1)) if m else 99
         gate(f'flicker {sid}', pop < 0.15, f'pop {pop:.3f} %  (stills + clip in {out}: show them to the user before the long render)')

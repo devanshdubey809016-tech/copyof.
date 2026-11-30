@@ -12,7 +12,7 @@ below green and are recorded in `documentation/` (decision / lesson) in the same
 | 0 intake | VO saved untouched + `sha256sum VO > data/vo.sha256`; word timings (faster-whisper) drive every beat | `data/` |
 | 1 assets | ONLY from the connected `3d` library (prefer CC0: Poly Haven, ambientCG, Quaternius, Kenney, grab3d); licences in `ASSETS.md` | `ASSET_LIBRARY_WORKFLOW.md` |
 | 2 set | height-field terrain + library assets, instanced; Cycles bakes the static ground light (sun visibility + AO) | `set/build_set.py` |
-| 3 characters | library characters, `clean_rig` with a CORRECT series parent map, `mesh_audit --fix`, garment repair if layered | `characters/prep_chars.py` |
+| 3 characters | library characters, `clean_rig` with a CORRECT series parent map, `mesh_audit --fix` -> garment repair (`cloth_fix`) -> `mesh_audit --fix` again (weight transfers add influences) | `characters/prep_chars.py` |
 | 4 performance | Quaternius UAL clips retargeted on one timeline; movers; solved staging (supports, IK, prop contact); choreography fits; `contacts.json` | `characters/animate.py` + `production_engine/animation/contact_solver.py` |
 | 5 shots | smooth Catmull-Rom cameras from the staging tracks, per-scene mood look, DOF; cuts on the frame grid; no shake | `storyboard/make_shots.py` |
 | 6 audio | VO unaltered + per-mood score + ambience + SFX on the action times | `tools/make_standalone_audio.py --score --sfx` |

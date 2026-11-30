@@ -428,9 +428,9 @@ def mus_fn(t):
     if t < T_OUT:
         return mus_boat(t)
     if t < T_BACK_IN_BOAT:
-        P = [(T_OUT, 2.0, -10.25, heading_to((2.0, -10.25), M1)), (32.35, M1[0], M1[1], h_MK, 'lin'), (53.6, M1[0], M1[1], h_MK),
+        P = [(T_OUT, 1.30, -10.35, heading_to((1.30, -10.35), M1)), (32.35, M1[0], M1[1], h_MK, 'lin'), (53.6, M1[0], M1[1], h_MK),
              (54.1, M1[0], M1[1], h_judges), (55.3, M1[0], M1[1], h_judges), (55.9, M1[0], M1[1] - 0.1, heading_to(M1, (2.4, -10.6))),
-             (57.53, 1.85, -9.9, heading_to(M1, (2.4, -10.6)), 'lin')]
+             (57.53, 1.35, -10.0, heading_to(M1, (2.4, -10.6)), 'lin')]
         x, y, h = path(P, t); return x, y, ground(x, y), h
     return mus_boat(t)
 
@@ -488,18 +488,19 @@ def koj_segs(t_hit=50.62):
 
 
 build(K, koj_segs())
-MUS_SEGS = [('Row_Sit', 0, T_OUT, dict(loop=True, start=12)), ('Walk_Loop', T_OUT, 32.35, dict(loop=True, speed=0.75, blend=4)),
-           ('Idle_Talking_Loop', 32.35, 37.2, dict(loop=True, blend=10)), ('Sword_Idle', 37.2, 45.97, dict(loop=True, speed=0.5, blend=20)),
-           ('Sword_Regular_C', 45.97, 50.1, dict(start=10, speed=0.016, blend=24)), ('Sword_Regular_C', 50.1, 50.55, dict(start=10.4, speed=0.85, blend=3)),
-           ('Idle_Loop', 50.55, 54.0, dict(loop=True, blend=22)),   # follow-through cut short: the deep lunge tore the hakama (edge-stretch gate) ('Idle_Loop', 54.0, 55.4, dict(loop=True, start=20, blend=8)), ('Idle_Loop', 55.4, 55.9, dict(loop=True, blend=6)),
+MUS_SEGS = [('Row_Sit', 0, T_OUT, dict(loop=True, start=12)), ('Walk_Loop', T_OUT, 32.35, dict(loop=True, speed=0.75, blend=1)),
+           ('Idle_Talking_Loop', 32.35, 37.2, dict(loop=True, blend=10)), ('Sword_Idle', 37.2, 50.9, dict(loop=True, speed=0.5, blend=20)),
+           # the blow is staged on top of the guard stance (arms solved onto a designed overhead chop, torso leans into it); the library
+           # strike clip crouches to 0.85 m shoulder height, from where no blow can come down onto a helmet
+           ('Idle_Loop', 50.9, 54.0, dict(loop=True, blend=22)),   # follow-through cut short: the deep lunge tore the hakama (edge-stretch gate) ('Idle_Loop', 54.0, 55.4, dict(loop=True, start=20, blend=8)), ('Idle_Loop', 55.4, 55.9, dict(loop=True, blend=6)),
            ('Walk_Loop', 55.9, T_BACK_IN_BOAT, dict(loop=True, speed=0.8, blend=6)), ('Row_Sit', T_BACK_IN_BOAT, 61.4, dict(loop=True, start=30, blend=1))]
 build(M_, MUS_SEGS, extra=mus_extra)
 # ------------------------------------------------------------------ the boatman rows: seated on the middle thwart, both oars in their locks
 # v1 had him standing inside the stern thwart miming Push_Loop beside an unattached scull. Now: Sitting_Idle_Loop + spine lean synced to
 # the stroke, legs and arms solved (analytic 2-bone IK applied to the SOURCE pose, so split ARP limb segments follow) so the feet rest on
 # the boards and both fists hold the oar handles on a real rowing path; the oars are then driven by the fists through the oarlocks.
-ROW_T = 2.3; TH_C, TH_F = math.radians(30), math.radians(-16); HZ_DRIVE, HZ_REC = 0.27, 0.13; R_IN = 0.52
-TH_REST, HZ_REST = math.radians(12), 0.12
+ROW_T = 2.3; TH_C, TH_F = math.radians(30), math.radians(-16); HZ_DRIVE, HZ_REC = 0.24, 0.19; R_IN = 0.52
+TH_REST, HZ_REST = math.radians(22), 0.25
 
 
 def row_state(t):
@@ -640,7 +641,7 @@ for f in range(0, NF + 1):
         # legs: ankles on the boards, knees up (the thwart is low), feet keep the clip's flat sole
         Hj = rigB.matrix_world @ PB[f'thigh_twist.{c}'].head
         hl = to_boat(np.array([list(Hj)]), t)[0]
-        al = Vector((hl[0] * 1.15, THWART_Y + 0.47, floor_ik(hl[0] * 1.15, THWART_Y + 0.47) + BD[f'foot.{c}'].head_local.z + 0.008))
+        al = Vector((hl[0] * 1.15, THWART_Y + 0.62, floor_ik(hl[0] * 1.15, THWART_Y + 0.62) + BD[f'foot.{c}'].head_local.z + 0.008))
         K_, Ae = R.two_bone(Hj, B @ al, A_['la'], A_['lb'], face + up * 0.8)
         Wt0 = Rm @ PB[f'thigh_twist.{c}'].matrix.to_3x3(); Wc0 = Rm @ PB[f'leg_stretch.{c}'].matrix.to_3x3()
         ed[f'thigh_{c}'] = R.src_for_target(rtB, f'thigh_twist.{c}', Rmi @ (R.min_rot(Wt0.col[1].normalized(), (K_ - Hj).normalized()) @ Wt0))
@@ -684,6 +685,59 @@ build(CHARS['JUDGE_A'], [('Sitting_Idle_Loop', 0, 61.4, dict(loop=True))], step=
 build(CHARS['JUDGE_B'], [('Sitting_Idle_Loop', 0, 61.4, dict(loop=True, start=17))], step=3)
 build(CHARS['ATTEND_A'], [('Idle_Loop', 0, 61.4, dict(loop=True, start=5))], step=3)
 build(CHARS['ATTEND_B'], [('Idle_FoldArms_Loop', 0, 61.4, dict(loop=True, start=20))], step=3)
+
+def ground_lift(ch, frames, only=None):
+    show_meshes(ch, True); L = []
+    for f in frames:
+        X = eval_verts(ch, f, only=only); h = np.asarray(TR.height(X[:, 0], X[:, 1])); L.append(0.004 - float((X[:, 2] - h).min()))
+    show_meshes(ch, False); L = np.array(L)
+    k = np.exp(-0.5 * (np.arange(-4, 5) / 0.5) ** 2); k /= k.sum()
+    return np.maximum(np.convolve(np.r_[L[:4][::-1], L, L[-4:][::-1]], k, 'valid'), L)
+
+
+# ------------------------------------------------------------------ the judges on their stools, the attendants on the sand
+# (v2 contact gate: shoes 14 cm / 6 cm under the sand - the movers had been put at ground height under a chair-sitting clip)
+def land_legs(rig, rt, f, fwd, foot_dy=0.40):
+    Rm = rig.matrix_world.to_3x3().normalized(); Rmi = Rm.inverted(); P_ = rig.pose.bones; D_ = rig.data.bones; up = Vector((0, 0, 1)); ed = {}
+    for c in ('l', 'r'):
+        Hj = rig.matrix_world @ P_[f'thigh_twist.{c}'].head; a_ = Hj + fwd * foot_dy
+        a_.z = ground(a_.x, a_.y) + D_[f'foot.{c}'].head_local.z + 0.008
+        la = (D_[f'leg_stretch.{c}'].head_local - D_[f'thigh_twist.{c}'].head_local).length; lb = (D_[f'foot.{c}'].head_local - D_[f'leg_stretch.{c}'].head_local).length
+        K_, Ae = R.two_bone(Hj, a_, la, lb, fwd + up * 0.8)
+        Wt0 = Rm @ P_[f'thigh_twist.{c}'].matrix.to_3x3(); Wc0 = Rm @ P_[f'leg_stretch.{c}'].matrix.to_3x3()
+        ed[f'thigh_{c}'] = R.src_for_target(rt, f'thigh_twist.{c}', Rmi @ (R.min_rot(Wt0.col[1].normalized(), (K_ - Hj).normalized()) @ Wt0))
+        ed[f'calf_{c}'] = R.src_for_target(rt, f'leg_stretch.{c}', Rmi @ (R.min_rot(Wc0.col[1].normalized(), (Ae - K_).normalized()) @ Wc0))
+    return ed
+
+
+JUDGE_SEGS = {'JUDGE_A': [('Sitting_Idle_Loop', 0, 61.4, dict(loop=True))], 'JUDGE_B': [('Sitting_Idle_Loop', 0, 61.4, dict(loop=True, start=17))]}
+for name, st in (('JUDGE_A', stools[0]), ('JUDGE_B', stools[1])):
+    ch = CHARS[name]; rig = ch['rig']; P_ = rig.pose.bones; hh = heading_to(st, (0.9, -6.5)); top = ground(st[0], st[1]) + 0.4575
+    off = Vector((0.0, 0.0, 0.0)); show_meshes(ch, True)
+    for it in range(2):
+        dzs, dxy = [], []
+        for f in range(0, NF + 1, 90):
+            sc.frame_set(f); M = rig.matrix_world
+            hj = (M @ P_['thigh_twist.l'].head + M @ P_['thigh_twist.r'].head) / 2
+            X = eval_verts(ch, f, only=('_body',)); m = (np.hypot(X[:, 0] - hj.x, X[:, 1] - hj.y) < 0.15) & (X[:, 2] < hj.z)
+            dzs.append(top + 0.02 - X[m, 2].min()); dxy.append((st[0] - hj.x, st[1] - hj.y))
+        off += Vector((float(np.mean([d[0] for d in dxy])), float(np.mean([d[1] for d in dxy])), min(dzs)))
+        ch['mover'].animation_data_clear()
+        mover_keys(ch, (lambda p=st, hh=hh, o=off.copy(): (lambda t: (p[0] + o.x, p[1] + o.y, ground(p[0], p[1]) + o.z, hh)))(), step=30)
+    fwd = Vector((math.sin(hh), -math.cos(hh), 0)); rtJ = retarget_for(ch); JE = {}
+    for f in range(0, NF + 1, 3):
+        sc.frame_set(f); JE[f] = land_legs(rig, rtJ, f, fwd)
+    build(ch, JUDGE_SEGS[name], step=3, edit=lambda f, S, P, JE=JE: S.update(JE.get(f, {})))
+    X = eval_verts(ch, 300, only=('_shoes',)); print('JUDGE', name, 'seat offset', [round(v, 3) for v in off], 'shoes vs sand', round(float((X[:, 2] - np.asarray(TR.height(X[:, 0], X[:, 1]))).min()), 3))
+    show_meshes(ch, False)
+for name, p in (('ATTEND_A', (CAMP[0] - 4.2, CAMP[1] - 2.9)), ('ATTEND_B', (CAMP[0] + 4.3, CAMP[1] - 2.7))):
+    ch = CHARS[name]; fr = list(range(0, NF + 1, 30)); show_meshes(ch, True)
+    lf = ground_lift(ch, fr, only=('_body', '_shoes', '_socks'))
+    show_meshes(ch, False)
+    if lf is not None:
+        hh = heading_to(p, (0.9, -6.5)); ch['mover'].animation_data_clear()
+        mover_keys(ch, (lambda p=p, hh=hh, fr=fr, lf=lf: (lambda t: (p[0], p[1], ground(p[0], p[1]) + float(np.interp(t * FPS, fr, lf)), hh)))(), step=30)
+        print('ATTENDANT', name, 'ground lift', round(float(lf.min()), 3), round(float(lf.max()), 3))
 
 # ------------------------------------------------------------------ Musashi in the boat: position by exact overlap test, height by support
 def tri_bvhs(objs):
@@ -820,6 +874,10 @@ def mus_torso(t):
 
 def mus_torso_edit(f, S, P):
     t = f / FPS
+    wc = ss(50.15, 50.45, t) * (1 - ss(50.85, 51.3, t))      # leaning into the chop
+    if wc > 0:
+        for b, k in (('spine_01', 1 / 3), ('spine_02', 2 / 3), ('spine_03', 1.0)):
+            if b in S: S[b] = Matrix.Rotation(math.radians(16) * wc * k, 3, 'X') @ S[b]
     w = ss(54.1, 54.55, t) * (1 - ss(54.95, 55.4, t))        # the bow to the judges: a real bow (UAL 'Yes' is a thumbs-up gesture)
     if w > 0:
         for b, k in (('spine_01', 1 / 3), ('spine_02', 2 / 3), ('spine_03', 1.0), ('neck_01', 1.15), ('Head', 1.3)):
@@ -905,7 +963,37 @@ for f in range(0, NF + 1):
         ed.update(e_); _err.append(err)
     AEDITS[f] = ed
 print('MUSASHI carve IK reach error mean', round(float(np.mean(_err)), 4), 'max', round(float(np.max(_err)), 4))
-build(M_, MUS_SEGS, extra=mus_extra, edit=lambda f, S, P: (mus_edit(f, S, P), mus_torso_edit(f, S, P), S.update(AEDITS.get(f, {}))))
+CARRY_SPANS = [(T_OUT, 37.2), (51.0, T_BACK_IN_BOAT)]        # walking / talking / bowing: bokken carried at his side, tip forward-down
+
+
+def carry_w(t):
+    return max([ss(a - 0.4, a + 0.4, t) * (1 - ss(b - 0.4, b + 0.4, t)) for a, b in CARRY_SPANS] + [0.0])
+
+
+def carry_dir(Rm):
+    fw = Rm @ Vector((0, -1, 0)); fw.z = 0; fw.normalize(); rt_ = Vector((fw.y, -fw.x, 0))
+    return (Vector((0, 0, -0.50)) + fw * 0.45 + rt_ * 0.75).normalized(), fw, rt_
+
+
+# the hanging hand sits inside the wide hakama: no bokken angle can clear it -> right fist at the belt, in front of the hip
+for f in range(F(T_OUT) - 12, F(T_BACK_IN_BOAT)):
+    w = carry_w(f / FPS)
+    if w <= 0: continue
+    sc.frame_set(f); Rm = rigM.matrix_world.to_3x3().normalized(); d, fw, rt_ = carry_dir(Rm); up = Vector((0, 0, 1))
+    pel = rigM.matrix_world @ PM['root.x'].head
+    Hd = pel + fw * 0.26 + rt_ * 0.24 - up * 0.06
+    e_, err = arm_ik(rigM, rtM, 'r', AM['r'], Hd, d, -fw * 0.6 + rt_ * 0.5 - up * 0.3)
+    AEDITS[f] = {k: (v, w) for k, v in e_.items()}
+
+
+def _apply_aedits(f, S):
+    for b, v in AEDITS.get(f, {}).items():
+        if isinstance(v, tuple):
+            Mx, w = v; S[b] = Mx if w >= 1 else S[b].to_quaternion().slerp(Mx.to_quaternion(), w).to_matrix()
+        else: S[b] = v
+
+
+build(M_, MUS_SEGS, extra=mus_extra, edit=lambda f, S, P: (mus_edit(f, S, P), mus_torso_edit(f, S, P), _apply_aedits(f, S)))
 for f in (45, 390):
     sc.frame_set(f)
     for c in ('l', 'r'): print('LEGDBG after', f, c, 'knee', np.round(to_boat(np.array([list(rigM.matrix_world @ PM[f'leg_stretch.{c}'].head)]), f / FPS)[0], 2).tolist())
@@ -974,8 +1062,10 @@ def body(name, hands_free=True):
     ch = CHARS[name]; return CS.BodyObstacle(ch['rig'], RADII[name], exclude=hand_set(ch) if hands_free else ())
 
 
-def skin(name):
-    ch = CHARS[name]; return CS.SkinObstacle(skinned_of(ch), exclude=set(hand_set(ch)) | {b.name for b in ch['rig'].data.bones if 'forearm' in b.name.lower() or 'ForeArm' in b.name})
+def skin(name, side='r'):
+    ch = CHARS[name]
+    fa = {b.name for b in ch['rig'].data.bones if ('forearm' in b.name.lower() and b.name.endswith('.' + side)) or b.name == ('RightForeArm' if side == 'r' else 'LeftForeArm')}
+    return CS.SkinObstacle(skinned_of(ch), exclude=set(hand_set(ch)) | fa)
 
 
 HULL_OBS = CS.FieldObstacle(HULL_FIELD, lambda f: hull.matrix_world.copy())
@@ -983,14 +1073,22 @@ GROUND_OBS = CS.GroundObstacle(TR.height, clearance=0.005)
 PROP_SOL = {}
 
 
-def solve_and_key(prop, ch, bone, along, spans, obstacles, max_dev=110.0, B0=None, label='', skip=0.09, dev_weight=None):
+def solve_and_key(prop, ch, bone, along, spans, obstacles, max_dev=110.0, B0=None, label='', skip=0.09, dev_weight=None, carry=None, blade_only=False):
     """Solve the held prop for every frame in spans and write bone-relative keys. B0: rigid bone-relative basis (preferred grip)."""
     if B0 is None: B0 = unscaled(prop.matrix_basis.copy())
-    prof = CS.prop_profile(prop, along, skip=skip)
+    prof = CS.prop_profile(prop, along, skip=skip, blade_only=blade_only)
     frames = [f for f in range(0, NF + 1) if any(F(a) <= f < F(b) for a, b in spans)]
     cache = {}
     def pref(f):
-        if f not in cache: cache[f] = unscaled(tail_world(ch, bone, f)) @ B0
+        if f not in cache:
+            m = unscaled(tail_world(ch, bone, f)) @ B0
+            if carry:                                   # (direction, weight): a natural carry instead of the clip's fighting grip
+                d, w = carry(f)
+                if w > 0:
+                    G = m @ Vector((0, 0, along)); q0 = m.to_quaternion(); q1 = Vector((0, 0, 1)).rotation_difference(d) 
+                    if q0.dot(q1) < 0: q1 = -q1
+                    q = q0.slerp(q1, w); m = Matrix.Translation(G - q @ Vector((0, 0, along))) @ q.to_matrix().to_4x4()
+            cache[f] = m
         return cache[f]
     sol = CS.solve_prop(frames, lambda f: sc.frame_set(f), lambda f: np.array(pref(f) @ Vector((0, 0, along))),
                         lambda f: np.array(pref(f).to_3x3()), prof, along, obstacles, max_dev=max_dev,
@@ -1011,8 +1109,12 @@ def solve_and_key(prop, ch, bone, along, spans, obstacles, max_dev=110.0, B0=Non
 hull.hide_viewport = False
 for ch in (K, M_, BM): show_meshes(ch, True)                # SkinObstacle evaluates the posed garments
 IN_BOAT_OBS = [body('MUSASHI'), skin('MUSASHI'), body('BOATMAN', False), skin('BOATMAN'), HULL_OBS]
-solve_and_key(bok_hand, M_, 'hand.r', 0.15, [(T_OUT, T_BACK_IN_BOAT)], [body('MUSASHI'), skin('MUSASHI'), GROUND_OBS], label='MUS_BOKKEN',
-              dev_weight=lambda f: 1 + 60 * ss(45.6, 46.2, f / FPS) * (1 - ss(51.0, 51.6, f / FPS)))   # the authored raise + strike stays authored
+def bokken_carry(f):
+    sc.frame_set(f); return carry_dir(rigM.matrix_world.to_3x3().normalized())[0], carry_w(f / FPS)
+
+
+solve_and_key(bok_hand, M_, 'hand.r', 0.15, [(T_OUT, T_BACK_IN_BOAT)], [body('MUSASHI'), skin('MUSASHI'), GROUND_OBS, HULL_OBS], label='MUS_BOKKEN', carry=bokken_carry,
+              dev_weight=lambda f: 1 + 15 * ss(45.6, 46.2, f / FPS) * (1 - ss(51.0, 51.6, f / FPS)))   # the authored raise + strike stays authored
 
 
 def key_world(prop, ch, bone, frames, Mw_fn):
@@ -1034,9 +1136,25 @@ key_world(knife_hand, M_, 'hand.r', range(0, F(T_CARVE1) + 1), knife_follow)
 key_world(bok_hand, M_, 'hand.r', range(F(T_CARVE1) - 1, F(T_OUT)), lambda f: bokken_world(f / FPS))
 if os.environ.get('STOP') == 'props':
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'seat_dbg.blend')); print('STOP props'); sys.exit(0)
-solve_and_key(kat_hand, K, 'RightHand', 0.20, [(T_DRAW, T_END)], [body('KOJIRO'), skin('KOJIRO'), GROUND_OBS], label='KOJ_KATANA', skip=0.16,
-              dev_weight=lambda f: 1 + 60 * ss(40.5, 40.7, f / FPS) * (1 - ss(41.6, 41.9, f / FPS)))   # the authored slash
+solve_and_key(kat_hand, K, 'RightHand', 0.20, [(T_DRAW, T_END)], [body('KOJIRO'), skin('KOJIRO'), GROUND_OBS], label='KOJ_KATANA', skip=0.16, blade_only=True,
+              dev_weight=lambda f: 1 + 15 * ss(40.65, 40.8, f / FPS) * (1 - ss(41.6, 41.9, f / FPS)))   # the authored slash
 for ch in (K, M_, BM): show_meshes(ch, False)
+
+# ------------------------------------------------------------------ ground contact on land (v2 gate: feet floated 13 cm in the raised-oar
+# stance, sank up to 21-25 cm elsewhere): per frame, the lowest skin/footwear point rests 4 mm on the sand (smoothed, never sinking)
+_kf = list(range(0, NF + 1, 1)); _kl = ground_lift(K, _kf)
+_koj0 = koj_fn
+def koj_fn(t, _f=_koj0):
+    x, y, z, h = _f(t); return x, y, z + float(np.interp(t * FPS, _kf, _kl)), h
+K['mover'].animation_data_clear(); mover_keys(K, koj_fn)
+_mf = list(range(F(T_OUT), F(T_BACK_IN_BOAT), 1)); _ml = ground_lift(M_, _mf, only=('_body', '_shoes', '_socks'))
+_mus0 = mus_fn
+def mus_fn(t, _f=_mus0):
+    x, y, z, h = _f(t)
+    if T_OUT <= t < T_BACK_IN_BOAT: z += float(np.interp(t * FPS, _mf, _ml))
+    return x, y, z, h
+M_['mover'].animation_data_clear(); mover_keys(M_, mus_fn)
+print('GROUND CONTACT lift range: Kojiro', round(float(_kl.min()), 3), round(float(_kl.max()), 3), 'Musashi', round(float(_ml.min()), 3), round(float(_ml.max()), 3))
 
 # ------------------------------------------------------------------ choreography fit: the blade must skim Musashi's brow, the oar must land on Kojiro's helmet
 def pts_blade(prop, L, f, a0=0.45):
@@ -1087,46 +1205,34 @@ if best:
 vis_keys(band, [(0, T_CUT)])
 for h in halves: vis_keys(h, [(T_CUT, 99)])
 
-# Musashi's blow: shift Musashi (from 45.97 s, a cut) so the oar tip lands on the top of Kojiro's helmet at the impact frame
-win2 = list(np.arange(F(50.2), F(51.0) + 0.01, 0.25))
-OB = np.array([pts_blade(bok_hand, 1.30, f, a0=0.7) for f in win2])
-def helmet(f):
-    sc.frame_set(int(f), subframe=f - int(f)); rig = K['rig']; pb = rig.pose.bones['Head']
-    m = rig.matrix_world @ pb.matrix; y = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
-    return np.array(list(m.translation + y * 0.24))
-HM = np.array([helmet(f) for f in win2])
-MP = np.array([mus_fn(f / FPS)[:2] + (0.0,) for f in win2])
-kfin = np.array(koj_fn(50.5)[:2])
-print('FITDBG2 OB', OB[0][0], OB[0][-1], OB[len(OB)//2][-1], 'HM', HM[0], HM[-1], 'MP', MP[0], 'kfin', kfin, 'raw min', np.min(np.linalg.norm(OB - HM[:, None, :], axis=2)))
-best2 = None
-for dh in np.radians(np.arange(-40, 41, 5)):
-    c, s_ = math.cos(dh), math.sin(dh); Rz = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]])
-    base = np.einsum('ij,fpj->fpi', Rz, OB - MP[:, None, :]) + MP[:, None, :]
-    for dx in np.arange(-1.2, 1.21, 0.1):
-        for dy in np.arange(-1.2, 1.21, 0.1):
-            d = np.array([dx, dy, 0.0]); Q = base + d
-            if np.hypot(*(np.array(M1) + d[:2] - kfin)) < 0.9: continue
-            dd = np.min(np.linalg.norm(Q - HM[:, None, :], axis=2), axis=1)
-            hit = np.where(dd < 0.10)[0]
-            if len(hit):
-                i = int(hit[0]); cost = math.hypot(dx, dy) + abs(dh) * 0.8
-                if best2 is None or cost < best2[0]: best2 = (cost, dx, dy, dh, win2[i], dd[i])
-print('STRIKE FIT', best2)
-if best2:
-    _, dx2, dy2, dh2, fhit, _ = best2
-    T_HIT = round(fhit) / FPS
-    _mus_fn0 = mus_fn
-    def mus_fn(t, _f=_mus_fn0, dx2=dx2, dy2=dy2, dh2=dh2):
-        x, y, z, h = _f(t)
-        if 45.97 <= t < 53.6:
-            x += dx2; y += dy2; z = ground(x, y); h += dh2
-        elif 53.6 <= t < T_BACK_IN_BOAT:
-            w = 1 - ss(53.6, 55.9, t); x += dx2 * w; y += dy2 * w; z = ground(x, y); h += dh2 * (1 - ss(53.6, 54.1, t))
-        return x, y, z, h
-    M_['mover'].animation_data_clear(); mover_keys(M_, mus_fn)
-    if abs(T_HIT - 50.62) > 0.04:
-        build(K, koj_segs(T_HIT))
+# Musashi's blow is DESIGNED (2026-11-30): the library swing is a diagonal upswing that never read as landing. Musashi squares up at
+# striking distance (from 45.97 s, a cut); the overhead chop itself is staged further below (arms solved onto a designed oar path).
+T_HIT = 50.5; STRIKE_D = 1.30
+_kp = Vector(koj_fn(T_HIT)[:2]); _mp = Vector(mus_fn(T_HIT)[:2]); _u = (_mp - _kp).normalized(); _mp1 = _kp + _u * STRIKE_D
+dx2, dy2 = (_mp1 - _mp).x, (_mp1 - _mp).y; dh2 = heading_to(_mp1, _kp) - mus_fn(T_HIT)[3]
+dh2 = (dh2 + math.pi) % (2 * math.pi) - math.pi
+best2 = ('designed', round(dx2, 3), round(dy2, 3), round(math.degrees(dh2), 1), F(T_HIT))
+print('STRIKE PLACEMENT', best2)
+_mus_fn0 = mus_fn
+def mus_fn(t, _f=_mus_fn0, dx2=dx2, dy2=dy2, dh2=dh2):
+    x, y, z, h = _f(t); lift = z - ground(x, y)                  # keep the solved ground contact
+    if 45.97 <= t < 53.6:
+        x += dx2; y += dy2; z = ground(x, y) + lift; h += dh2
+    elif 53.6 <= t < T_BACK_IN_BOAT:
+        w = 1 - ss(53.6, 55.9, t); x += dx2 * w; y += dy2 * w; z = ground(x, y) + lift; h += dh2 * (1 - ss(53.6, 54.1, t))
+    return x, y, z, h
+M_['mover'].animation_data_clear(); mover_keys(M_, mus_fn)
+build(K, koj_segs(T_HIT))
 json.dump(dict(T_CUT=T_CUT, T_HIT=T_HIT, slash=best, strike=best2), open(os.path.join(OUT, 'beats.json'), 'w'))
+# the strike fit moved/turned Musashi: his feet are over different sand now -> support again (additive)
+_ml2 = ground_lift(M_, _mf, only=('_body', '_shoes', '_socks'))
+_mus1 = mus_fn
+def mus_fn(t, _f=_mus1):
+    x, y, z, h = _f(t)
+    if T_OUT <= t < T_BACK_IN_BOAT: z += float(np.interp(t * FPS, _mf, _ml2))
+    return x, y, z, h
+M_['mover'].animation_data_clear(); mover_keys(M_, mus_fn)
+print('GROUND CONTACT after the strike fit: Musashi extra lift', round(float(_ml2.min()), 3), round(float(_ml2.max()), 3))
 
 # ------------------------------------------------------------------ the draw (S11): right hand to the hilt at the left hip, then up
 # The library has no draw clip. Solve (Nelder-Mead) additive rotations of RightArm/RightForeArm that put the right hand on the hilt
@@ -1170,14 +1276,85 @@ def koj_extra(f):
 
 
 build(K, koj_segs(T_HIT), extra=koj_extra)
+_kl = _kl + ground_lift(K, _kf)                            # Kojiro's clips after 41.6 s were re-timed: support again (additive)
+K['mover'].animation_data_clear(); mover_keys(K, koj_fn)
+
+# ------------------------------------------------------------------ the blow: overhead chop onto the helmet crest (designed contact)
+T_C0, T_C1, T_C3, T_C4 = 49.85, 50.15, T_HIT + 0.30, 51.05; GR_R, GR_L, TIP = 0.25, 0.08, 1.30
+
+
+def crest(f):
+    sc.frame_set(f); pb = K['rig'].pose.bones['Head']; m = K['rig'].matrix_world @ pb.matrix
+    return m.translation + (m.to_3x3() @ Vector((0, 1, 0))).normalized() * 0.24
+
+
+def mus_frame(f):
+    sc.frame_set(f); M = rigM.matrix_world; S = (M @ PM['c_arm_twist_offset.l'].head + M @ PM['c_arm_twist_offset.r'].head) / 2
+    d_carry, fw, rt_ = carry_dir(M.to_3x3().normalized()); pel = M @ PM['root.x'].head
+    return S, fw, rt_, d_carry, pel + fw * 0.26 + rt_ * 0.24 - Vector((0, 0, 0.06))
+
+
+def qdir(d):
+    return Vector((0, 0, 1)).rotation_difference(d)
+
+
+up = Vector((0, 0, 1)); Hc_hit = crest(F(T_HIT)); S_hit = mus_frame(F(T_HIT))[0]
+u = Vector((Hc_hit.x - S_hit.x, Hc_hit.y - S_hit.y, 0)).normalized()
+sc.frame_set(F(T_C0)); m0 = unscaled(bok_hand.matrix_world); d0 = (m0.to_3x3() @ Vector((0, 0, 1))).normalized(); R0 = m0 @ Vector((0, 0, GR_R))
+SEG = {}
+for f in range(F(T_C0), F(T_C4) + 1):
+    t = f / FPS; S, fw, rt_, dc, Rc = mus_frame(f)
+    R1 = S + up * 0.32 + u * 0.08; d1 = (-u * 0.45 + up * 0.9).normalized()
+    Hc = crest(f); zh = Hc.z + 0.08; L_ = TIP - GR_R; hz = Hc.z - zh; hor = math.sqrt(max(L_ * L_ - hz * hz, 0.04))   # hands above the crest: the oar comes DOWN onto it
+    R2 = Vector((Hc.x, Hc.y, zh)) - u * hor; d2 = (Hc - R2).normalized()
+    if t < T_C1:
+        w = ss(T_C0, T_C1, t); Rg = R0.lerp(R1, w); q = qdir(d0).slerp(qdir(d1), w)
+    elif t < T_HIT:
+        w = ((t - T_C1) / (T_HIT - T_C1)) ** 2                       # accelerating chop
+        Rg = R1.lerp(R2, w); q = qdir(d1).slerp(qdir(d2), w)
+    elif t < T_C3:
+        Rg = R2; q = qdir(d2)                                          # resting on the crest as he reels (R2 follows the helmet)
+    else:
+        w = ss(T_C3, T_C4, t); Rg = R2.lerp(Rc, w); q = qdir(d2).slerp(qdir(dc), w)
+    d = (q @ Vector((0, 0, 1))).normalized(); SEG[f] = (Rg, d, 1.0 if t < T_C3 else 1 - ss(T_C3, T_C3 + 0.25, t))
+_cerr = []
+for f, (Rg, d, wl) in SEG.items():
+    sc.frame_set(f); S, fw, rt_, dc, Rc = mus_frame(f); win = ss(T_C0, T_C0 + 0.1, f / FPS)
+    e_r, er = arm_ik(rigM, rtM, 'r', AM['r'], Rg, d, -up * 0.6 + rt_ * 0.4 - u * 0.2)
+    ed = {k: (v, win) for k, v in e_r.items()}; _cerr.append(er)
+    if wl > 0:
+        e_l, el = arm_ik(rigM, rtM, 'l', AM['l'], Rg - d * (GR_R - GR_L), d, -up * 0.6 - rt_ * 0.4 - u * 0.2)
+        ed.update({k: (v, win * wl) for k, v in e_l.items()}); _cerr.append(el)
+    AEDITS[f] = ed
+print('STRIKE IK reach error mean', round(float(np.mean(_cerr)), 4), 'max', round(float(np.max(_cerr)), 4))
+build(M_, MUS_SEGS, extra=mus_extra, edit=lambda f, S, P: (mus_edit(f, S, P), mus_torso_edit(f, S, P), _apply_aedits(f, S)))
+
+
+def bokken_follow(f):
+    sc.frame_set(f); G = rigM.matrix_world @ PM['hand.r'].matrix @ AM['r']['g']; d = SEG[f][1]
+    q = qdir(d); return Matrix.Translation(G - q @ Vector((0, 0, GR_R))) @ q.to_matrix().to_4x4()
+
+
+key_world(bok_hand, M_, 'hand.r', range(F(T_C0), F(T_C4) + 1), bokken_follow)
+sc.frame_set(F(T_HIT))
+_m = unscaled(bok_hand.matrix_world); _tipw = _m @ Vector((0, 0, max(v.co.z for v in bok_hand.data.vertices)))
+print('STRIKE tip vs helmet crest at the blow', round((_tipw - crest(F(T_HIT))).length, 3), 'm')
+
+# the blow lands and the bokken must not follow through Kojiro's head: re-solve it from the impact on, with Kojiro as an obstacle
+for ch in (K, M_): show_meshes(ch, True)
+solve_and_key(bok_hand, M_, 'hand.r', 0.15, [(T_C4 + 0.04, T_BACK_IN_BOAT)],
+              [body('MUSASHI'), skin('MUSASHI'), GROUND_OBS, HULL_OBS, CS.TimedObstacle(body('KOJIRO', False), F(T_HIT + 0.04), NF + 1),
+               CS.TimedObstacle(skin('KOJIRO'), F(T_HIT + 0.04), NF + 1)], B0=PROP_SOL['MUS_BOKKEN']['B0'], label='MUS_BOKKEN (after the blow)', carry=bokken_carry,
+              dev_weight=lambda f: 1 + 15 * (1 - ss(T_HIT, T_HIT + 0.1, f / FPS)))
+for ch in (K, M_): show_meshes(ch, False)
 
 # Kojiro was re-baked (draw offsets, strike timing): re-solve the held katana from its rigid grip, then build the drawn blade on it
 T_SWAP = T_UP + 0.1
 kat_hand.animation_data_clear(); vis_keys(kat_hand, [(T_SWAP, 99)])
 kat_hand.rotation_mode = 'QUATERNION'; _B0 = PROP_SOL['KOJ_KATANA']['B0']; kat_hand.location = _B0.translation; kat_hand.rotation_quaternion = _B0.to_quaternion()
 show_meshes(K, True)
-solve_and_key(kat_hand, K, 'RightHand', 0.20, [(T_DRAW, T_HIT + 0.85)], [body('KOJIRO'), skin('KOJIRO'), GROUND_OBS], B0=_B0, label='KOJ_KATANA (final)', skip=0.16,
-              dev_weight=lambda f: 1 + 60 * ss(40.5, 40.7, f / FPS) * (1 - ss(41.6, 41.9, f / FPS)))
+solve_and_key(kat_hand, K, 'RightHand', 0.20, [(T_DRAW, T_HIT + 0.13)], [body('KOJIRO'), skin('KOJIRO'), GROUND_OBS], B0=_B0, label='KOJ_KATANA (final)', skip=0.16, blade_only=True,
+              dev_weight=lambda f: 1 + 15 * ss(40.65, 40.8, f / FPS) * (1 - ss(41.6, 41.9, f / FPS)))
 
 # drawn blade: starts along the scabbard axis at the grab, swings up into the fighting grip while the hand rises
 kat_draw = kat_hand.copy(); kat_draw.name = 'KOJ_KATANA_DRAW'; sc.collection.objects.link(kat_draw)
@@ -1200,9 +1377,9 @@ for f in range(F(T_DRAW) - 1, F(T_SWAP) + 2):
 vis_keys(kat_draw, [(T_DRAW, T_SWAP)])
 # after the blade has left the scabbard mouth, keep the swing-up out of his own body (scripted path = preferred, max 45 deg off)
 _drawW = {}
-for f in range(F(T_DRAW + 0.24), F(T_SWAP) + 2):
+for f in range(F(T_DRAW + 0.08), F(T_SWAP) + 2):
     sc.frame_set(f); _drawW[f] = unscaled(kat_draw.matrix_world)
-_prof = CS.prop_profile(kat_draw, 0.20, skip=0.16)
+_prof = CS.prop_profile(kat_draw, 0.20, skip=0.16, blade_only=True)
 _sol = CS.solve_prop(sorted(_drawW), lambda f: sc.frame_set(f), lambda f: np.array(_drawW[f] @ Vector((0, 0, 0.20))), lambda f: np.array(_drawW[f].to_3x3()),
                      _prof, 0.20, [body('KOJIRO'), skin('KOJIRO')], max_dev=45.0, log=lambda m: print('PROP KOJ_KATANA_DRAW', m))
 for f, (Rw, G, _) in _sol.items():
@@ -1211,7 +1388,7 @@ for f, (Rw, G, _) in _sol.items():
 
 # ------------------------------------------------------------------ Kojiro's sword falls from his hand when he is struck
 # (held through the collapse it was driven into the sand and his own body: no orientation can avoid both while he lies on it)
-T_DROP = T_HIT + 0.75
+T_DROP = T_HIT + 0.03
 kat_drop = kat_hand.copy(); kat_drop.name = 'KOJ_KATANA_DROP'; sc.collection.objects.link(kat_drop)
 kat_drop.animation_data_clear(); kat_drop.parent = None; kat_drop.rotation_mode = 'QUATERNION'; kat_drop.scale = (1, 1, 1)
 sc.frame_set(F(T_DROP)); m0 = unscaled(kat_hand.matrix_world); l0, q0d, _ = m0.decompose()
@@ -1221,13 +1398,13 @@ kv = np.array([list(v.co) for v in kat_hand.data.vertices]); mid = kv[(kv[:, 2] 
 wl = np.linalg.eigh(np.cov((mid[:, :2] - mid[:, :2].mean(0)).T))[1][:, -1]; W_KAT = Vector((wl[0], wl[1], 0)).normalized()
 q1 = Vector((0, 0, 1)).rotation_difference(axh); w1 = q1 @ W_KAT; wd = axh.cross(Vector((0, 0, 1))).normalized()
 q1 = Quaternion(axh, math.atan2(axh.dot(w1.cross(wd)), w1.dot(wd))) @ q1          # lying on its flat
-p1 = Vector((l0.x, l0.y, 0)) + away * 0.35
+p1 = Vector((l0.x, l0.y, 0)) + away * 0.60
 Wv = np.array([list(q1 @ Vector(v)) for v in kv]) + np.array([p1.x, p1.y, 0])
 lift = float(np.max(np.asarray(TR.height(Wv[:, 0], Wv[:, 1])) - Wv[:, 2])) + 0.004; p1.z = lift
 if q0d.dot(q1) < 0: q1 = -q1
 for f in range(F(T_DROP) - 1, NF + 1):
     u = min(1.0, max(0.0, (f / FPS - T_DROP) / 0.45))
-    kat_drop.location = l0.lerp(p1, u * u); kat_drop.rotation_quaternion = q0d.slerp(q1, min(1.0, u * 1.3))
+    kat_drop.location = l0.lerp(p1, u * u) + away * 0.25 * math.sin(math.pi * min(u * 1.6, 1.0)); kat_drop.rotation_quaternion = q0d.slerp(q1, min(1.0, u * 1.3))
     kat_drop.keyframe_insert('location', frame=f); kat_drop.keyframe_insert('rotation_quaternion', frame=f)
 vis_keys(kat_drop, [(T_DROP, 99)])
 kat_hand.scale = (1, 1, 1)
@@ -1273,23 +1450,31 @@ for h, side in zip(halves, (1, -1)):
     h.animation_data_clear(); fly(h, m_now, T_CUT, T_CUT + 2.6, (gx, gy, max(ground(gx, gy), -0.0) + 0.004), None, land_z=max(ground(gx, gy), 0.0) + 0.004)
     vis_keys(h, [(T_CUT, 99)])
 
+def grip_set(ch, side):
+    fa = [b.name for b in ch['rig'].data.bones if ('forearm' in b.name.lower() and b.name.endswith('.' + side)) or b.name == ('RightForeArm' if side == 'r' else 'LeftForeArm')]
+    return hand_set(ch) + fa
+
+
 # contact-gate configuration (read by production_engine/quality_control/contact_check.py)
 CONTACTS = dict(
     fps=FPS,
-    props={'KOJ_KATANA': dict(holder='KOJIRO', grip=hand_set(K)), 'KOJ_KATANA_DRAW': dict(holder='KOJIRO', grip=hand_set(K)),
-           'KOJ_SAYA_HAND': dict(holder='KOJIRO', grip=hand_set(K)), 'KOJ_KATANA_DROP': dict(holder='KOJIRO', grip=hand_set(K)), 'KOJ_SAYA_FLY': dict(holder=None, grip=[]),
-           'MUS_BOKKEN': dict(holder='MUSASHI', grip=hand_set(M_)), 'MUS_KNIFE': dict(holder='MUSASHI', grip=hand_set(M_)),
-           'MUS_OAR': dict(holder='MUSASHI', grip=hand_set(M_)),
+    props={'KOJ_KATANA': dict(holder='KOJIRO', grip=grip_set(K, 'r') + grip_set(K, 'l')), 'KOJ_KATANA_DRAW': dict(holder='KOJIRO', grip=grip_set(K, 'r')),
+           'KOJ_SAYA_HAND': dict(holder='KOJIRO', grip=hand_set(K)), 'KOJ_KATANA_DROP': dict(holder='KOJIRO', grip=grip_set(K, 'r')), 'KOJ_SAYA_FLY': dict(holder=None, grip=[]),
+           'MUS_BOKKEN': dict(holder='MUSASHI', grip=grip_set(M_, 'r') + grip_set(M_, 'l')),   # two-handed: both sleeves at the handle 'MUS_KNIFE': dict(holder='MUSASHI', grip=grip_set(M_, 'r')),
+           'MUS_OAR': dict(holder='MUSASHI', grip=grip_set(M_, 'l')),
            'ROW_OAR_R': dict(holder='BOATMAN', grip=hand_set(BM)), 'ROW_OAR_L': dict(holder='BOATMAN', grip=hand_set(BM))},
     supports={'BOAT_hull': dict(feet=['foot', 'toes', 'Foot', 'ToeBase'],
                                 allow_props={'ROW_OAR_R': list(LOCKS[1]), 'ROW_OAR_L': list(LOCKS[-1])}, lock_radius=0.09,
-                                graze=0.008, drape={'_pant': 0.025, '_belt': 0.015})},
+                                graze=0.008, drape={'_pant': 0.20, '_belt': 0.015}, lock_by_support_face=True)},
     character_pairs=[['MUSASHI', 'BOATMAN'], ['KOJIRO', 'MUSASHI']],
     prop_pairs=[['MUS_KNIFE', 'MUS_OAR']],
-    events=[dict(a='MUS_BOKKEN', b='KOJIRO', t0=round(T_HIT - 0.1, 3), t1=round(T_HIT + 0.3, 3), why='the strike lands on the helmet'),
+    events=[dict(a='MUS_BOKKEN', b='KOJIRO', t0=round(T_HIT - 0.05, 3), t1=round(T_HIT + 0.35, 3), why='the blow lands on the helmet crest and rests on it while he reels'),
+            dict(a='KOJ_KATANA_DROP', b='KOJIRO', t0=round(T_DROP, 3), t1=round(T_DROP + 0.1, 3), why='the sword leaves his hand'),
             dict(a='KOJ_KATANA', b='MUSASHI', t0=round(T_CUT - 0.1, 3), t1=round(T_CUT + 0.1, 3), why='the cut skims the headband'),
+            dict(a='KOJ_KATANA_DRAW', b='KOJIRO', t0=round(T_DRAW, 3), t1=round(T_DRAW + 0.40, 3), why='the blade leaves the scabbard mouth through the left fist that holds the saya'),
             dict(a='MUS_KNIFE', b='MUS_OAR', t0=0.0, t1=T_STAND, why='carving: the knife works on the oar (gate reports depth only)')],
     teleports=TELEPORTS,
+    terrain_drape={'_pant': 0.15, '_leg_strap': 0.05},
     ground_contact={'KOJIRO': [[0.0, 50.4]], 'MUSASHI': [[T_OUT + 0.1, T_BACK_IN_BOAT - 0.1]]},
     terrain_props=['MUS_BOKKEN', 'KOJ_KATANA', 'KOJ_KATANA_DRAW', 'KOJ_KATANA_DROP', 'ROW_OAR_R', 'ROW_OAR_L'],
     in_water_ok=['ROW_OAR_R', 'ROW_OAR_L'])

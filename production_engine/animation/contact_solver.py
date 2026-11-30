@@ -77,7 +77,7 @@ class SkinObstacle:
     """Posed surface of a character (all garments): a point closer than r + pad to any posed vertex counts as penetration.
     Together with the core capsules (inside test) this catches props crossing clothes and armour. Meshes must be visible
     (hide_viewport False) so the depsgraph evaluates them. exclude: bones whose dominant vertices are ignored (the gripping hands)."""
-    def __init__(self, meshes, exclude=(), pad=0.012):
+    def __init__(self, meshes, exclude=(), pad=0.02):
         self.meshes = meshes; self.pad = pad; self.keep = {}
         for o in meshes:
             gn = {g.index: g.name for g in o.vertex_groups}
@@ -91,16 +91,33 @@ class SkinObstacle:
         for o in self.meshes:
             ev = o.evaluated_get(dg); M = np.array(ev.matrix_world)
             if np.linalg.norm(M[:3, :3], axis=0).min() < 0.01: continue
-            me = ev.to_mesh(); X = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', X); ev.to_mesh_clear()
-            X = X.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+            me = ev.to_mesh(); X = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', X)
+            # face centres too: garment panels have 3-5 cm triangles, a prop could slip between vertices
+            C = np.empty(len(me.polygons) * 3); me.polygons.foreach_get('center', C)
+            ls = np.empty(len(me.polygons), int); me.polygons.foreach_get('loop_start', ls)
+            lv = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', lv); ev.to_mesh_clear()
+            X = X.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; C = C.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
             k = self.keep[o.name]
-            P.append(X[k] if len(k) == len(X) else X)
+            if len(k) == len(X): P += [X[k], C[k[lv[ls]]]]
+            else: P += [X, C]
         self.tree = cKDTree(np.concatenate(P)) if P else None
 
     def pen(self, X, rx):
         if self.tree is None: return np.zeros(len(X))
         d = self.tree.query(X, distance_upper_bound=0.3, workers=-1)[0]
         return np.maximum(0, rx + self.pad - np.minimum(d, 0.3))
+
+
+class TimedObstacle:
+    """Wrap an obstacle so it only counts inside [f0, f1) (e.g. the opponent after a strike has landed)."""
+    def __init__(self, obs, f0, f1): self.o, self.f0, self.f1, self.on = obs, f0, f1, False
+
+    def update(self, f=None):
+        self.on = f is not None and self.f0 <= f < self.f1
+        if self.on: self.o.update(f)
+
+    def pen(self, X, rx):
+        return self.o.pen(X, rx) if self.on else np.zeros(len(X))
 
 
 class MeshField:
@@ -157,7 +174,7 @@ class GroundObstacle:
 
 
 # ------------------------------------------------------------------ props
-def prop_profile(obj, along, n=40, skip=0.09):
+def prop_profile(obj, along, n=40, skip=0.09, blade_only=False):
     """Centre-line sample points (prop local space, origin = handle end, +Z = tip) and section radii, EXCLUDING the part inside
     the fist (|z - along| < skip; use ~0.15 for a sword so the guard next to the fist does not count as the blade). Low-poly shafts with vertices only at the ends are interpolated."""
     V = np.array([list(v.co) for v in obj.data.vertices]); z = V[:, 2]; L = z.max()
@@ -170,6 +187,7 @@ def prop_profile(obj, along, n=40, skip=0.09):
     ok = ~np.isnan(R)
     R = np.interp(zs, zs[ok], R[ok]); C = np.stack([np.interp(zs, zs[ok], C[ok, k]) for k in (0, 1)], 1)
     keep = np.abs(zs - along) >= skip
+    if blade_only: keep &= zs > along            # two-handed weapons: the pommel end lives next to the other hand/wrist by design
     P = np.concatenate([C, zs[:, None]], 1)[keep]
     return P, np.maximum(R[keep], 0.008), L
 
@@ -224,10 +242,24 @@ def solve_prop(frames, set_frame, grip_fn, R0_fn, profile, along, obstacles, max
             pad = np.concatenate([np.repeat(seg[:1], rad_k, 0), seg, np.repeat(seg[-1:], rad_k, 0)])
             Cd[a:b] = np.stack([np.convolve(pad[:, i], ker, 'valid') for i in range(3)], 1)
         Cd /= np.linalg.norm(Cd, axis=1, keepdims=True)
-    worst = 0.0
+    # residual repair: smoothing (or a too-strong temporal term) can leave single frames touching; re-search those frames alone
+    repaired = 0
+    for idx, ((f, _, G, R0), c) in enumerate(zip(chosen, Cd)):
+        set_frame(f)
+        for o in obstacles: o.update(f)
+        def pen_of(cs):
+            Rs = np.stack([_min_rot(x) for x in cs]); X = np.einsum('ij,kjl,pl->kpi', R0, Rs, Pg) + G
+            K, NP, _ = X.shape; Xf = X.reshape(-1, 3); rr = np.tile(rad, K); p = np.zeros(len(Xf))
+            for o in obstacles: p = np.maximum(p, o.pen(Xf, rr))
+            return p.reshape(K, NP).max(1)
+        if pen_of(np.array([c]))[0] > 0.003:
+            cand = np.concatenate([[c], C]); p = pen_of(cand)
+            ang = np.arccos(np.clip(cand @ c, -1, 1)); score = p * 1000 + ang
+            Cd[idx] = cand[int(np.argmin(score))]; repaired += 1
     for (f, _, G, R0), c in zip(chosen, Cd):
         R = R0 @ _min_rot(c)
         out[f] = (R, G, 0.0)
+    if log and repaired: log(f'solve_prop: residual repair on {repaired} frames')
     if log:
         devs = np.degrees(np.arccos(np.clip(Cd[:, 2], -1, 1)))
         log(f'solve_prop: {len(fr)} frames, deviation from preferred grip mean {devs.mean():.1f} deg, max {devs.max():.1f} deg')

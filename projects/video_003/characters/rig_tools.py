@@ -204,7 +204,8 @@ class Timeline:
             return self._pose(self.segs[0], self.segs[0]['f0'])
         cur = act[-1]; i = self.segs.index(cur)
         P = self._pose(cur, min(f, cur['f1']) if cur['hold'] else f)
-        if i > 0 and f < cur['f0'] + cur['blend']:                          # blend in from the previous segment
+        if i > 0 and cur['blend'] > 1 and f < cur['f0'] + cur['blend']:     # blend in from the previous segment (blend <= 1 = hard cut:
+                                                                            # at f0 the old code showed the PREVIOUS clip's pose)
             prev = self.segs[i - 1]; w = (f - cur['f0']) / max(cur['blend'], 1)
             w = w * w * (3 - 2 * w)
             Pp = self._pose(prev, min(f, prev['f1']) if prev['hold'] else f)
