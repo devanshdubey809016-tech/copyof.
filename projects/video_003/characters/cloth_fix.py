@@ -29,7 +29,7 @@ def bvh(objs):
     tree = BVHTree.FromBMesh(bm); bm.free(); return tree
 
 
-def hide_covered(inner, outers, dist=0.06, tag=''):
+def hide_covered(inner, outers, dist=0.06, tag='', mode='all', erode=2):
     if inner is None: return 0
     tree = bvh(outers); mw = inner.matrix_world; nm = mw.to_3x3().inverted().transposed()
     bm = bmesh.new(); bm.from_mesh(inner.data); bm.faces.ensure_lookup_table()
@@ -39,10 +39,11 @@ def hide_covered(inner, outers, dist=0.06, tag=''):
         # conservative: the centre AND every corner must be covered by the outer layer (keeps a margin of hidden-layer faces
         # at openings such as armholes, so no jagged see-through edges appear there)
         pts = [c] + [mw @ (v.co * 0.85 + f.calc_center_median() * 0.15) for v in f.verts]
-        if all(_outward_hit(tree, q, n, dist) for q in pts):
+        hits = [_outward_hit(tree, q, n, dist) for q in pts]
+        if (all(hits) if mode == 'all' else (hits[0] and sum(hits) >= 2)):
             kill.append(f)
     ks = set(kill)
-    for _ in range(2):                                    # erode the removed region by two face rings (extra margin at openings)
+    for _ in range(erode):                                # erode the removed region (extra margin at openings)
         ks = set(f for f in ks if all(g in ks for e in f.edges for g in e.link_faces))
     kill = list(ks)
     bmesh.ops.delete(bm, geom=kill, context='FACES_ONLY'); bm.to_mesh(inner.data); bm.free(); inner.data.update()
@@ -98,10 +99,29 @@ def transfer_weights(src, dst, tag=''):
     print(f'{tag}{dst.name}: weights transferred from {src.name}')
 
 
+def rigid_to(o, bone, keep_upper=None, tag=''):
+    """An obi is stiff: weight it to the pelvis only (it was weighted to the thighs and shredded into spikes at the back when seated,
+    found by the edge-stretch gate 2026-11-30). keep_upper: blend the top edge into this spine bone."""
+    if o is None: return
+    for g in list(o.vertex_groups): o.vertex_groups.remove(g)
+    g0 = o.vertex_groups.new(name=bone); zs = [v.co.z for v in o.data.vertices]; z0, z1 = min(zs), max(zs)
+    g1 = o.vertex_groups.new(name=keep_upper) if keep_upper else None
+    for v in o.data.vertices:
+        u = (v.co.z - z0) / max(z1 - z0, 1e-6) if g1 else 0.0
+        g0.add([v.index], 1.0 - 0.35 * u, 'REPLACE')
+        if g1: g1.add([v.index], 0.35 * u, 'REPLACE')
+    print(f'{tag}{o.name}: rigid to {bone}' + (f' (+{keep_upper} at the top)' if keep_upper else ''))
+
+
+rigid_to(belt, 'root.x', 'spine_01.x', 'obi -> '); rigid_to(knot, 'root.x', None, 'obi knot -> ')
+transfer_weights(pant, find('pant_strap'), 'hakama ties follow the hakama -> ')
+transfer_weights(vest, find('vest_strap'), 'haori ties follow the haori -> ')
 transfer_weights(shirt, vest, 'haori follows kimono -> ')
-n1 = hide_covered(shirt, [vest], 0.06, 'shirt under haori -> ')
+n1 = hide_covered(shirt, [vest], 0.08, 'shirt under haori -> ', mode='any', erode=1)      # z-fought under the haori at the back when seated
 tuck(shirt, [vest], 0.06, 0.012, 'shirt margin under haori -> ')
-n2 = hide_covered(body, [shirt, vest, pant, belt, knot, socks, shoes, legs], 0.06, 'skin under clothes -> ')
+# skin under clothes: 'any' coverage (centre + one corner) within 10 cm - skin poked through the haori at the lower back in seated / lunge
+# poses (linear-blend skinning, body and garments weighted differently); openings (neck V, hands, face) are never covered, so stay
+n2 = hide_covered(body, [shirt, vest, pant, belt, knot, socks, shoes, legs], 0.10, 'skin under clothes -> ', mode='any', erode=1)
 n3 = hide_covered(shirt, [pant, belt, knot], 0.05, 'shirt under hakama/obi -> ')
 # garments modelled as thick shells: the inner lining pokes through the outer face when the cloth bends -> drop covered lining
 # (do NOT remove 'self-covered' faces: the haori/hakama pleats overlap by design; removing them opens slits - tested 2026-11-29)

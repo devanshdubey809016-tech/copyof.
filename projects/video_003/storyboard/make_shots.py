@@ -37,7 +37,7 @@ shots.append(S('S01', 0.0, 2.93, 'mystery', [K(0, (3.4, -3.6, 0.85), (-0.2, 1.4,
 ks = []
 for i in range(20):
     tt = 2.93 + i * (4.83 - 2.93) / 19; w = i / 19
-    pp, gg = boat_rel(tt, 6.5 - 0.9 * w, -0.5 - 0.4 * w, 2.3 - 0.2 * w, 0.35, -0.5)
+    pp, gg = boat_rel(tt, 6.5 - 0.9 * w, 0.8 + 0.2 * w, 2.3 - 0.2 * w, 0.35, -0.5)        # stern quarter: Musashi faces the rower (stern)
     ks.append(K(tt - 2.93, pp, gg, 34 - 2 * w))
 shots.append(S('S02', 2.93, 4.83, 'mystery', ks, hide=CHAR_FAR + ['KOJIRO'], dof=dict(fstop=2.8)))
 # S03 aerial: the islet in the strait
@@ -54,12 +54,12 @@ shots.append(S('S06', 14.8, 16.13, 'tension', [K(0, (-0.9, -0.55, 1.35), (-1.2, 
 bx, by = at('boat', 18.0)[:2]
 shots.append(S('S07', 16.13, 19.7, 'calm', [K(0, (0.25, 2.5, 2.0), (bx, by, 0.8), 16), K(3.57, (0.1, 2.4, 1.95), (bx, by, 0.8), 14)],
                dof=dict(focus=(bx, by, 0.8), fstop=2.8)))
-# S08 close on Musashi whittling the spare oar in the moving boat
+# S08 close on Musashi carving the spare oar on the bow thwart (he faces the rower), seen over the starboard oar
 # dense keys: a 2-key eased camera lags the moving boat mid-shot and Musashi slid out of frame (seen in the first render)
 ks = []
 for i in range(30):
     tt = 19.7 + i * (22.55 - 19.7) / 29; w = i / 29
-    pp, gg = boat_rel(tt, 2.4 - 0.4 * w, -1.4 + 0.2 * w, 1.35 - 0.1 * w, 0.55 - 0.05 * w, 0.0)
+    pp, gg = boat_rel(tt, 2.6 - 0.3 * w, 0.6, 1.55 - 0.1 * w, 0.45, 0.0)              # high stern quarter, above the oar sweep
     ks.append(K(tt - 19.7, pp, gg, 34 - 2 * w))
 shots.append(S('S08', 19.7, 22.63, 'calm', ks, hide=CHAR_FAR + ['KOJIRO'], dof=dict(fstop=2.0)))
 # S09 the boat scrapes the shore: waterline-level from the beach

@@ -47,7 +47,8 @@ The previous Musashi video measured 0.38 % average with 4.18 % worst frames.
 - llvmpipe speed: ~5-8 s/frame single-sample, ~10-15 s/frame with 2 motion-blur sub-frames (720x1280, 2 cores).
 
 ## Character integrity gate (user report 2026-11-29: scraps floating behind the red samurai, hole in the shin guard)
-Run before every export: `characters/mesh_audit.py CHAR.blend [--fix OUT]` and `characters/debris_check.py actors.blend 15`.
+Run before every export: `production_engine/quality_control/mesh_audit.py CHAR.blend [--fix OUT]` and `.../debris_check.py actors.blend 15`
+(both are part of `qa_gate.py`, see PIPELINE_LOCK.md).
 - Root cause of the scraps: the sheathed sword was cut out of the samurai mesh with a capsule that stopped short of the scabbard tip;
   148 tip vertices stayed in the skinned body at the hip, so after the throw a dark scrap hung behind him. Fix: capsule +7 cm at the
   tip and whole islands grown in when >60 % inside. (Earlier: a second mask on shifted indices selected random shards; FACES_ONLY.)
@@ -68,3 +69,25 @@ Run before every export: `characters/mesh_audit.py CHAR.blend [--fix OUT]` and `
   writing black frames. `render_shot.py` now aborts on a black frame (except first/last fade frames) so the resume loop retries.
 - Library clips with root at rest need explicit staging fits (blade vs brow, oar vs helmet) and a solved hand placement for
   actions the library lacks (the sword draw: Nelder-Mead on arm offsets + a world-animated blade sliding out of the scabbard).
+
+## Staging and contact (2026-11-30, after "a character stuck at the back of the boat, weapons inside bodies")
+Root causes and the permanent fixes (all in code, gated by `qa_gate.py`):
+- **Rig parent map** (`characters/maps.py`): the BlenderKit ronin is an Auto-Rig Pro export whose `*_twist` / `*_stretch` limb halves are
+  positioned by constraints in the source file. They form SERIES chains (each head on the previous tail) and must be parented in series.
+  The hand-written map hung `arm_stretch`, `forearm_twist`, `hand`, `thigh_stretch`, `leg_twist`, `foot` on the wrong parents, so every
+  second limb segment pivoted at its rest position: 0.2-0.38 m gaps, skin/cloth edges stretched up to 20x ("clothes tearing").
+  Gate: `rig_gates.py` (series chains static, posed chain gaps, edge stretch).
+- **Measured supports**: boat interior is ray-cast once (floor boards, thwart tops/extents, oarlocks). Seated characters: hip joints over
+  the thwart centre, skin under the hips 2 cm above the wood; feet placed on the boards by leg IK; standing characters: lowest skin +
+  footwear 12 mm above the surface, per frame.
+- **Source-space IK** (`rig_tools.EditedTimeline`, `two_bone`, `src_for_target`): edits the retarget SOURCE pose so split limb segments
+  follow; fingers are carried by the same delta (grip fingers copied from Sword_Idle, mirrored for the left hand). Additive local
+  "extras" on mapped bones do not accumulate and do not carry split segments: never use them for posture changes larger than a few degrees.
+- **Designed contacts**: rowing (fists on oar handles on a stroke path, oars driven through their locks, blade squared/feathered),
+  carving (oar resting on the knees, left fist on the shaft, knife stroking along it), a weapon across the lap. Nothing is left to a
+  rigid grip borrowed from an unrelated clip.
+- **Contact-aware prop solver** (`production_engine/animation/contact_solver.py`) for free-held weapons: per frame the smallest rotation
+  about the grip that keeps the prop out of the holder's core capsules (skin, pct 55) and posed garment surface (KD-tree, 12 mm pad),
+  other bodies, hulls (distance field) and terrain; temporal smoothing; bone-relative keys so later mover fits carry it.
+- **Staging limits learned**: Sitting_Idle_Loop slouches ~35 deg (chair back) -> composite clips (sitting pelvis/legs + another upper body)
+  and an explicit torso pitch from the target rest pose. A one-knee kneel needs ~1 m of floor: does not fit a 3.7 m rowboat's bays.

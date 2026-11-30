@@ -297,3 +297,37 @@ def _fcurves(act):
             for cb in getattr(strip, 'channelbags', []):
                 out += list(cb.fcurves)
     return out
+
+
+# ------------------------------------------------------------------ source-space IK (2026-11-30)
+# Additive local "extra" rotations on a target bone do NOT carry split limb segments (ARP *_twist/*_stretch halves are each mapped to
+# the same source bone and copy its WORLD rotation independently). IK is therefore applied to the SOURCE pose before the retarget:
+# every target segment mapped to the edited source bone follows, and descendants (fingers) are carried by the same world delta.
+class EditedTimeline:
+    """Wrap a Timeline; edit(f, S, P) may replace source world rotations S[bone] (Matrix3) in place before the retarget."""
+    def __init__(self, tl, edit):
+        self.tl, self.edit = tl, edit
+
+    def pose(self, f):
+        S, P = self.tl.pose(f); S = dict(S); self.edit(f, S, P); return S, P
+
+
+def src_for_target(rt, t, W_arm):
+    """Source world rotation that makes target bone t take armature-space rotation W_arm (Matrix3)."""
+    s = rt.map[t]; K = rt.Sr[s].inverted() @ rt.A[t] @ rt.Tr[t]
+    return W_arm @ K.inverted()
+
+
+def two_bone(Sh, W, a, b, pole):
+    """Analytic 2-bone IK in world space: root Sh, end target W, segment lengths a, b, pole direction -> elbow/knee point."""
+    from mathutils import Vector
+    d = W - Sh; L = d.length; u = d / max(L, 1e-6); L = min(max(L, abs(a - b) + 1e-4), (a + b) * 0.9995)
+    ca = (a * a + L * L - b * b) / (2 * a * L); sa = math.sqrt(max(0.0, 1 - ca * ca))
+    v = pole - u * pole.dot(u)
+    v = v.normalized() if v.length > 1e-6 else Vector((0, 0, -1))
+    return Sh + (u * ca + v * sa) * a, Sh + u * L
+
+
+def min_rot(a, b):
+    """Matrix3 rotating unit vector a onto b (minimal arc)."""
+    return a.rotation_difference(b).to_matrix()

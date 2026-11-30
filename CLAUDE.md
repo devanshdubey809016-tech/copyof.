@@ -1,8 +1,10 @@
 # Video production ecosystem — instructions for Claude
 
 This repository is a production system for voiceover-driven animated videos: **fully 3D-shaded characters inside detailed 3D
-environments**. Current delivery (since 2026-11-28): a standalone **Blender + Cycles-only** repo per video, rendered on the user's own GPU (see Delivery rule
-below). The older Three.js pipeline (`production_engine/`, videos 001/002) is kept as legacy. The user supplies a script + voiceover; we deliver the video.
+environments**. **LOCKED pipeline (user decision 2026-11-30): the glTF hybrid v2 pipeline of video_003** — library assets, Blender authoring +
+solved staging, Three.js frames rendered here, MP4 delivered by Claude. Read `documentation/PIPELINE_LOCK.md` first; reference implementation
+`projects/video_003/`. Legacy: standalone Blender+Cycles repos (2026-11-28) and the procedural Three.js engine (videos 001/002). The user supplies a
+script + voiceover; we deliver the video.
 
 0. **New chat/session? Run `bash tools/setup_env.sh` first** (installs only what is missing: bpy, faster-whisper, numpy/scipy, etc.; Three.js only for legacy). Do not reinstall piece by piece.
 1. Binding requirements: `documentation/MASTER_DIRECTIVE.md` (read once per session; key rules below).
@@ -39,9 +41,11 @@ Key rules (from the directive):
   benchmarks); total render time must stay <= 15 h. Improved hybrid workflow: Cycles bakes the static lighting (GI, AO, soft shadows),
   Three.js renders frames with real-time sun shadows for moving characters/objects. Sets must feel full and deep (foreground, midground,
   background layers), characters move (no standing still) and act with body language; costumes fit the role.
-- **Contact gate** (user report 2026-11-30: weapons inside bodies, boatman stuck in the boat): before any render run
-  `characters/intersect_check.py actors.blend 3` (exact triangle overlap per frame: props x bodies, characters x boat, scull x boatman)
-  and `debris_check.py`; both must report 0 outside allowed grip/foot contact. Also watch every shot at full resolution, not tiles.
+- **QA gates are mandatory** (user rule 2026-11-30, after weapons inside bodies and a boatman stuck in the boat reached the user):
+  `production_engine/quality_control/qa_gate.py PROJECT --flicker <hardest shots>` must PASS before any long render (rig chains + edge stretch,
+  mesh audit, debris, exact contact: props x bodies / bodies x boat / character pairs / terrain, cameras, timeline, VO hash, flicker clips), and
+  `qa_render.py VIDEO --shots .. --vo ..` must PASS before delivery (format, black/frozen frames, cut ghosts, flicker, VO sync, loudness,
+  full-res stills of every shot that Claude actually looks at). Staging is solved, never guessed (`production_engine/animation/contact_solver.py`).
 - **Flicker gate** (user rule 2026-11-29): before any long render, render 20-40 frames of the hardest shots and run
   `tools/flicker_check.py` (motion-compensated pop %); show the user stills + test clips and get the go-ahead. Engine causes and fixes:
   `documentation/GLTF_HYBRID_ENGINE.md` (fixed shadow frustum, no per-frame grain, no z-fighting, specular floor, de-jittered clips,
@@ -57,7 +61,7 @@ Key rules (from the directive):
   (`K.mood_look` in scene.py). One flat track or one flat look for a whole video is a failure. See "Mood standard" in the STANDALONE doc.
   SFX: a json list on the visible action times (`production_engine/audio/sfx_synth.py --list`). VO stays unaltered.
   For past videos the user asked for music-only MP3s (no SFX), delivered as audio files, not new videos.
-- **Delivery (user standard 2026-11-28): per-video standalone Blender+Cycles repo** (no Three.js): the user sends script + voiceover +
+- (LEGACY, superseded by the 2026-11-30 lock) **Delivery (user standard 2026-11-28): per-video standalone Blender+Cycles repo** (no Three.js): the user sends script + voiceover +
   repo name + access token; deliver `scene.py`, `vidkit.py`, `audio.wav`, `render.sh` (exact spec) on `main`. Read
   `documentation/STANDALONE_BLENDER_REPOS.md`. Template: `blender_standalone/template/`. Per-video code goes only to the user's repo; never store the token.
 - Before pushing a video repo, pass the **Pre-render gate** in `documentation/STANDALONE_BLENDER_REPOS.md` (overlap test, look check, action

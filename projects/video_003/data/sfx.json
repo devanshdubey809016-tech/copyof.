@@ -1,15 +1,15 @@
 [
  {
-  "t": 0.3,
+  "t": 2.08,
   "kind": "oar_row",
-  "gain_db": -14,
-  "pan": -0.1
+  "gain_db": -20,
+  "pan": 0.15
  },
  {
-  "t": 1.9,
+  "t": 4.38,
   "kind": "oar_row",
-  "gain_db": -14,
-  "pan": -0.1
+  "gain_db": -16,
+  "pan": -0.15
  },
  {
   "t": 5.0,
@@ -17,49 +17,75 @@
   "gain_db": -22
  },
  {
+  "t": 6.68,
+  "kind": "oar_row",
+  "gain_db": -20,
+  "pan": 0.15
+ },
+ {
+  "t": 8.98,
+  "kind": "oar_row",
+  "gain_db": -20,
+  "pan": -0.15
+ },
+ {
   "t": 11.2,
   "kind": "sword_ring",
   "gain_db": -16
  },
  {
-  "t": 16.4,
+  "t": 11.28,
   "kind": "oar_row",
-  "gain_db": -15
+  "gain_db": -20,
+  "pan": 0.15
  },
  {
-  "t": 18.0,
+  "t": 13.58,
   "kind": "oar_row",
-  "gain_db": -15
+  "gain_db": -20,
+  "pan": -0.15
  },
  {
-  "t": 19.9,
+  "t": 15.88,
+  "kind": "oar_row",
+  "gain_db": -20,
+  "pan": 0.15
+ },
+ {
+  "t": 18.18,
+  "kind": "oar_row",
+  "gain_db": -20,
+  "pan": -0.15
+ },
+ {
+  "t": 19.75,
   "kind": "wood_whittle",
   "gain_db": -13,
-  "pitch": 0.9500000000000001
+  "pitch": 0.95
  },
  {
-  "t": 20.45,
-  "kind": "wood_whittle",
-  "gain_db": -13,
-  "pitch": 0.925
+  "t": 20.48,
+  "kind": "oar_row",
+  "gain_db": -16,
+  "pan": 0.15
  },
  {
   "t": 21.0,
   "kind": "wood_whittle",
   "gain_db": -13,
-  "pitch": 0.9
+  "pitch": 0.92
  },
  {
-  "t": 21.6,
+  "t": 22.5,
   "kind": "wood_whittle",
   "gain_db": -13,
   "pitch": 0.9
  },
  {
-  "t": 22.15,
-  "kind": "wood_whittle",
-  "gain_db": -13,
-  "pitch": 1.025
+  "t": 22.78,
+  "kind": "oar_row",
+  "gain_db": -20,
+  "pan": -0.15
  },
  {
   "t": 23.5,
@@ -156,23 +182,29 @@
   "gain_db": -10
  },
  {
-  "t": 50.2,
+  "t": 49.93,
   "kind": "whoosh",
   "gain_db": -9,
   "pitch": 0.8
  },
  {
-  "t": 50.5,
+  "t": 50.23,
   "kind": "wood_crack",
   "gain_db": -7
  },
  {
-  "t": 50.52,
+  "t": 50.25,
   "kind": "impact",
   "gain_db": -10
  },
  {
-  "t": 52.5,
+  "t": 51.43,
+  "kind": "sword_ring",
+  "gain_db": -20,
+  "pitch": 0.8
+ },
+ {
+  "t": 52.23,
   "kind": "body_fall",
   "gain_db": -8
  },
@@ -182,12 +214,7 @@
   "gain_db": -13
  },
  {
-  "t": 56.6,
-  "kind": "oar_row",
-  "gain_db": -15
- },
- {
-  "t": 58.2,
+  "t": 58.6,
   "kind": "oar_row",
   "gain_db": -17
  },
@@ -195,5 +222,10 @@
   "t": 60.5,
   "kind": "impact",
   "gain_db": -16
+ },
+ {
+  "t": 60.9,
+  "kind": "oar_row",
+  "gain_db": -17
  }
 ]
