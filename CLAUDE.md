@@ -39,6 +39,9 @@ Key rules (from the directive):
   benchmarks); total render time must stay <= 15 h. Improved hybrid workflow: Cycles bakes the static lighting (GI, AO, soft shadows),
   Three.js renders frames with real-time sun shadows for moving characters/objects. Sets must feel full and deep (foreground, midground,
   background layers), characters move (no standing still) and act with body language; costumes fit the role.
+- **Contact gate** (user report 2026-11-30: weapons inside bodies, boatman stuck in the boat): before any render run
+  `characters/intersect_check.py actors.blend 3` (exact triangle overlap per frame: props x bodies, characters x boat, scull x boatman)
+  and `debris_check.py`; both must report 0 outside allowed grip/foot contact. Also watch every shot at full resolution, not tiles.
 - **Flicker gate** (user rule 2026-11-29): before any long render, render 20-40 frames of the hardest shots and run
   `tools/flicker_check.py` (motion-compensated pop %); show the user stills + test clips and get the go-ahead. Engine causes and fixes:
   `documentation/GLTF_HYBRID_ENGINE.md` (fixed shadow frustum, no per-frame grain, no z-fighting, specular floor, de-jittered clips,
