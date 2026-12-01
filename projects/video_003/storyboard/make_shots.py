@@ -127,6 +127,14 @@ for _s in shots:
 for a, b in zip(shots[:-1], shots[1:]):
     g = (_m.ceil(b['start'] * FPS - 1e-6) if b['id'] in ('S09', 'S13', 'S24') else round(b['start'] * FPS)) / FPS
     a['end'] = b['start'] = round(g, 6)
+# S22/S23: the default shadow frustum follows the look-at point (the judges far away): Musashi in the foreground got a coarse map
+# and shadow acne on his bent haori (dark blotches, 2026-12-01 review) -> frustum centred on him, 4096 map
+for _s in shots:
+    if _s['id'] in ('S22', 'S23'):
+        _mm = at('mus', (_s['start'] + _s['end']) / 2); _s['shadow'] = dict(c=[round(_mm[0], 2), round(_mm[1], 2), 0], r=7); _s['shadow_map'] = 4096
+# render-time optimisation (2026-12-01): slow / static shots render 1 motion-blur sub-frame instead of 2 (~45 % faster there)
+for _s in shots:
+    if _s['id'] in ('S03', 'S04', 'S05', 'S06', 'S07', 'S14', 'S17', 'S18', 'S22'): _s['motion_blur'] = 1
 plan_path = os.path.join(HERE, 'shots.json')
 plan = json.load(open(plan_path))
 plan['shots'] = shots

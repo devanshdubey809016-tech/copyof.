@@ -247,7 +247,7 @@ async function init() {
     const fadeIn = shot.fade_in ? Math.min(1, t / shot.fade_in) : 1, fadeOut = shot.fade_out ? Math.min(1, (shot.end - shot.start - t) / shot.fade_out) : 1;
     G.uFade.value = Math.min(fadeIn, fadeOut);
   }
-  const MB = Math.max(1, +(Q.get('mb') ?? plan.motion_blur ?? 1)), SHUTTER = plan.shutter ?? 0.5;
+  const MB = Math.max(1, +(Q.get('mb') ?? shot.motion_blur ?? plan.motion_blur ?? 1)), SHUTTER = plan.shutter ?? 0.5;   // per-shot override: slow shots render 1 sub-frame
   composer.renderToScreen = MB === 1;
   const accRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
   const quad = (mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const sc = new THREE.Scene(); sc.add(m); return sc; };

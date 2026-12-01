@@ -117,12 +117,12 @@ rigid_to(belt, 'root.x', 'spine_01.x', 'obi -> '); rigid_to(knot, 'root.x', None
 transfer_weights(pant, find('pant_strap'), 'hakama ties follow the hakama -> ')
 transfer_weights(vest, find('vest_strap'), 'haori ties follow the haori -> ')
 transfer_weights(shirt, vest, 'haori follows kimono -> ')
-n1 = hide_covered(shirt, [vest], 0.08, 'shirt under haori -> ', mode='any', erode=1)      # z-fought under the haori at the back when seated
+n1 = hide_covered(shirt, [vest], 0.12, 'shirt under haori -> ', mode='any', erode=1)      # z-fought / poked through the haori when seated or bowing      # z-fought under the haori at the back when seated
 tuck(shirt, [vest], 0.06, 0.012, 'shirt margin under haori -> ')
 # skin under clothes: 'any' coverage (centre + one corner) within 10 cm - skin poked through the haori at the lower back in seated / lunge
 # poses (linear-blend skinning, body and garments weighted differently); openings (neck V, hands, face) are never covered, so stay
 n2 = hide_covered(body, [shirt, vest, pant, belt, knot, socks, shoes, legs], 0.10, 'skin under clothes -> ', mode='any', erode=1)
-n3 = hide_covered(shirt, [pant, belt, knot], 0.05, 'shirt under hakama/obi -> ')
+n3 = hide_covered(shirt, [pant, belt, knot], 0.12, 'shirt under hakama/obi -> ', mode='any', erode=1)   # dark kimono showed through the hakama in the bow (S22)
 # garments modelled as thick shells: the inner lining pokes through the outer face when the cloth bends -> drop covered lining
 # (do NOT remove 'self-covered' faces: the haori/hakama pleats overlap by design; removing them opens slits - tested 2026-11-29)
 

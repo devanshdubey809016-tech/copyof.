@@ -1280,7 +1280,7 @@ _kl = _kl + ground_lift(K, _kf)                            # Kojiro's clips afte
 K['mover'].animation_data_clear(); mover_keys(K, koj_fn)
 
 # ------------------------------------------------------------------ the blow: overhead chop onto the helmet crest (designed contact)
-T_C0, T_C1, T_C3, T_C4 = 49.85, 50.15, T_HIT + 0.30, 51.05; GR_R, GR_L, TIP = 0.25, 0.08, 1.30
+T_C0, T_C1, T_C3, T_C4 = 49.85, 50.15, T_HIT + 0.30, 51.05; GR_R, GR_L, TIP = 0.22, 0.035, 1.30   # left fist at the butt end (it touched his head)
 
 
 def crest(f):
@@ -1304,18 +1304,24 @@ sc.frame_set(F(T_C0)); m0 = unscaled(bok_hand.matrix_world); d0 = (m0.to_3x3() @
 SEG = {}
 for f in range(F(T_C0), F(T_C4) + 1):
     t = f / FPS; S, fw, rt_, dc, Rc = mus_frame(f)
-    R1 = S + up * 0.32 + u * 0.08; d1 = (-u * 0.45 + up * 0.9).normalized()
+    R1 = S + up * 0.42 + u * 0.16; d1 = (-u * 0.40 + up * 0.92).normalized()
     Hc = crest(f); zh = Hc.z + 0.08; L_ = TIP - GR_R; hz = Hc.z - zh; hor = math.sqrt(max(L_ * L_ - hz * hz, 0.04))   # hands above the crest: the oar comes DOWN onto it
     R2 = Vector((Hc.x, Hc.y, zh)) - u * hor; d2 = (Hc - R2).normalized()
+    Rm1 = S + u * 0.38 + up * 0.20; dm1 = (up + u * 0.25).normalized()       # raise: up IN FRONT of the face first, then back
+    Rm2 = S + u * 0.42 + rt_ * 0.15 - up * 0.10; dm2 = (rt_ * 0.8 + u * 0.25 - up * 0.5).normalized()  # recover: tip out to his side, away from Kojiro
     if t < T_C1:
-        w = ss(T_C0, T_C1, t); Rg = R0.lerp(R1, w); q = qdir(d0).slerp(qdir(d1), w)
+        tm = (T_C0 + T_C1) / 2
+        if t < tm: w = ss(T_C0, tm, t); Rg = R0.lerp(Rm1, w); q = qdir(d0).slerp(qdir(dm1), w)
+        else: w = ss(tm, T_C1, t); Rg = Rm1.lerp(R1, w); q = qdir(dm1).slerp(qdir(d1), w)
     elif t < T_HIT:
         w = ((t - T_C1) / (T_HIT - T_C1)) ** 2                       # accelerating chop
         Rg = R1.lerp(R2, w); q = qdir(d1).slerp(qdir(d2), w)
     elif t < T_C3:
         Rg = R2; q = qdir(d2)                                          # resting on the crest as he reels (R2 follows the helmet)
     else:
-        w = ss(T_C3, T_C4, t); Rg = R2.lerp(Rc, w); q = qdir(d2).slerp(qdir(dc), w)
+        tm = (T_C3 + T_C4) / 2
+        if t < tm: w = ss(T_C3, tm, t); Rg = R2.lerp(Rm2, w); q = qdir(d2).slerp(qdir(dm2), w)
+        else: w = ss(tm, T_C4, t); Rg = Rm2.lerp(Rc, w); q = qdir(dm2).slerp(qdir(dc), w)
     d = (q @ Vector((0, 0, 1))).normalized(); SEG[f] = (Rg, d, 1.0 if t < T_C3 else 1 - ss(T_C3, T_C3 + 0.25, t))
 _cerr = []
 for f, (Rg, d, wl) in SEG.items():
