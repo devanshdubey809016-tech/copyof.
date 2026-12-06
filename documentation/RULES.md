@@ -3,6 +3,8 @@
 Every rule here came from the user. If a rule below conflicts with anything else in the repo, this file wins.
 
 ## Style and look
+- **A-to-Z copy of the reference style for every topic (2026-12-06).** Characters are 2D drawings on cards — never 3D rigged or
+  library characters. Older instructions about 3D-shaded/rigged characters, glTF/Three.js or vidkit.Character are void.
 - **Style lock (2026-12-05):** 2D cut-out characters (Skia-drawn, flat colours, ink outlines, round heads) on camera-facing
   cards inside a detailed, physically lit 3D world (Blender Cycles). Reference: the 9 reference videos + the "Style Bible" doc;
   implementation: `projects/video_004`. Target "exactly the same visuals" as the references, absolute top-tier quality.

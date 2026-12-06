@@ -4,6 +4,11 @@ Voiceover-driven vertical shorts (1080x1920, 30 fps). **LOCKED style (user decis
 inside a detailed 3D world rendered with Blender Cycles** — the style of `projects/video_004` (The Empty Fort).
 The user sends a script + voiceover; Claude delivers the finished MP4 (rendered here on CPU at 720x1280, upscaled to 1080x1920).
 
+**Every new video = an A-to-Z copy of the reference style on a new topic** (look, characters, camera, cutting, captions, music, SFX,
+grade), following `documentation/PIPELINE.md` step by step. **Characters are ALWAYS flat 2D Skia drawings on camera-facing cards
+(`pipeline/chars.py`). NEVER search for, download, rig or model 3D characters** (no Mixamo/Quaternius/library characters, no
+retargeting). The `3d` connector is only for sets, props and textures.
+
 Read, in this order, and nothing else unless a step needs it:
 1. `documentation/RULES.md` — binding user rules (short).
 2. `documentation/PIPELINE.md` — the procedure, commands and time budget.
