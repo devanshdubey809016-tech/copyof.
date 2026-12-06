@@ -17,3 +17,8 @@
 | Sprite change not visible | `make_seq` caches by frame count | delete `chars/<seq>` after changing a drawing |
 | Camera rolled 360 deg between keys | Euler conversion without a compatible reference | `cam_keys()` uses `to_euler('XYZ', prev)` |
 | Sky arc / grey sky | camera clip_end 3000 m; mist haze mixed into the sky | clip_end 40 km; MapRange keeps mist off the sky |
+| VO 3 dB quieter than delivered (v1) | `ffmpeg -ac 2` upmixes mono with a -3 dB pan law | `mix.py load_vo()` duplicates the exact samples into both channels; overs are taken out of the bed only; `qa_final vo_intact` checks mix - bed - vo == 0 |
+| Rider seen from behind on a side-view horse | only a side-view horse drawing | `draw_horse_rear()` for back views |
+| Rooftop extras floating / sunk | fixed z guesses | ray-cast each card onto the surface below at build time; `qa_scene grounded` |
+| Changed drawing not in the render | `make_seq` cache keyed on frame count | delete `chars/<sid>_<name>` whenever a draw function changes |
+

@@ -86,9 +86,9 @@ Dialogue: 0,0:00:43.81,0:00:44.47,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,
 Dialogue: 0,0:00:44.47,0:00:44.77,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Not a
 Dialogue: 0,0:00:44.77,0:00:45.59,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}single note
 Dialogue: 0,0:00:45.59,0:00:46.33,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}trembles.
-Dialogue: 0,0:00:46.33,0:00:46.93,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi
-Dialogue: 0,0:00:46.93,0:00:47.55,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}knows his
-Dialogue: 0,0:00:47.55,0:00:48.31,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}rival.
+Dialogue: 0,0:00:46.33,0:00:46.93,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi
+Dialogue: 0,0:00:46.93,0:00:47.55,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}knows his
+Dialogue: 0,0:00:47.55,0:00:48.31,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}rival.
 Dialogue: 0,0:00:48.31,0:00:48.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Zhuge Liang
 Dialogue: 0,0:00:48.85,0:00:49.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}is the
 Dialogue: 0,0:00:49.21,0:00:49.95,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}most cautious
@@ -98,9 +98,9 @@ Dialogue: 0,0:00:51.07,0:00:51.51,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,
 Dialogue: 0,0:00:51.51,0:00:51.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}takes
 Dialogue: 0,0:00:51.85,0:00:52.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}reckless
 Dialogue: 0,0:00:52.23,0:00:53.01,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}risks.
-Dialogue: 0,0:00:53.01,0:00:53.61,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi's
-Dialogue: 0,0:00:53.61,0:00:54.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}blood goes
-Dialogue: 0,0:00:54.23,0:00:54.91,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}cold.
+Dialogue: 0,0:00:53.01,0:00:53.61,Cap,,0,0,0,,{\pos(540,1612)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi's
+Dialogue: 0,0:00:53.61,0:00:54.23,Cap,,0,0,0,,{\pos(540,1612)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}blood goes
+Dialogue: 0,0:00:54.23,0:00:54.91,Cap,,0,0,0,,{\pos(540,1612)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}cold.
 Dialogue: 0,0:00:54.91,0:00:55.13,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}There is
 Dialogue: 0,0:00:55.13,0:00:55.69,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}an ambush
 Dialogue: 0,0:00:55.69,0:00:56.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}waiting

@@ -18,6 +18,10 @@ attached and back on the wall after being hidden; dust like a wall; Zhuge walkin
 - music: FreePD public-domain cues (Dragon Dance, Chill China Glitter, Beginning of Conflict, Chill China Love); SFX from
   CC0 packs + synthesised (war drums, hooves, wind, rumble, whooshes, crowd, horn, sting). No credits needed.
 
+## v2 delivered 2026-12-06
+`out/The_Empty_Fort_v2_1080p.mp4` (not in git): qa_final PASS (shimmer 1.45 %, VO exact + sync 0 ms, -15.0 LUFS).
+Rendered on CPU, 720x1280 -> 1080x1920 Lanczos.
+
 ## Resume
 `export VIDEO_ROOT=$PWD`; world: `python3 scripts/world.py`; shot: `python3 scripts/shots.py SID preview|test|full`;
 queue: `scripts/queue.sh S01 ...`; post: `pipeline/deflicker.py`, `scripts/mix.py`, `scripts/captions.py`, `scripts/post.py out/x.mp4`.

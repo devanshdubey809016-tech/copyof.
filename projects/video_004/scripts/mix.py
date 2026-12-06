@@ -19,7 +19,13 @@ def rms_db(x):
 
 def db(v): return 10 ** (v / 20)
 
-vo = load(A + "/vo.wav"); N = len(vo); T = N / SR
+def load_vo(path):
+    """The VO exactly as delivered: same samples in both channels (ffmpeg's -ac 2 upmix would lower it by 3 dB)."""
+    import scipy.io.wavfile as _W
+    sr_, v = _W.read(path); assert sr_ == SR, sr_
+    v = v.astype(np.float32) / (32768.0 if v.dtype == np.int16 else 1.0)
+    return np.stack([v, v], 1) if v.ndim == 1 else v[:, :2].copy()
+vo = load_vo(A + "/vo.wav"); N = len(vo); T = N / SR
 bed = np.zeros_like(vo); fx = np.zeros_like(vo)
 
 def place(buf, clip, t, gain_db, fade_in=0.0, fade_out=0.05, dur=None):
@@ -41,7 +47,7 @@ def norm(clip, target_db):
     return clip * db(target_db - rms_db(act))
 
 # ---------------------------------------------------------------- music
-VO_DB = -18.9                         # VO speech median RMS (measured)
+VO_DB = -15.9                         # VO speech median RMS (measured on the exact dual-mono VO)
 MUS_DB = VO_DB - 18.5                 # bed 18-19 dB under the voice (references: 17-22 dB)
 cues = [  # (file, src_offset_s, start_s, end_s, gain_offset_db)   all public domain (FreePD)
     ("Dragon Dance", 10.0, 0.0, 24.3, 0.0),             # epic Asian build: the army arrives
@@ -154,13 +160,24 @@ for k in range(1, 5): place(fx, norm(L['woodhit2'], FX - 12), 35.0 - 4 / 30 + k 
 mix = vo + bed + fx
 pk = np.abs(mix).max()
 print("bed rms", round(rms_db(bed), 1), "fx rms", round(rms_db(fx), 1), "mix peak", round(20 * np.log10(pk), 2))
-# no limiter, no processing of the VO: if the sum clips, lower music+sfx locally instead of touching the voice
-over = np.abs(mix).max(1) > 0.999
+# no limiter, no processing of the VO: where VO + bed would exceed full scale, only the bed/SFX is turned down there
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
+bf = bed + fx
+tot = vo + bf
+need = np.ones(N, np.float32)
+over = np.abs(tot).max(1) > 0.995
 if over.any():
-    i = np.where(over)[0]; print("clip samples", len(i))
-    red = np.ones(N, np.float32); red[i] = 0.5
-    red = np.minimum.accumulate(red[::-1])[::-1] * 0 + np.convolve(red, np.ones(2205) / 2205, 'same')
-    mix = vo + (bed + fx) * red[:, None]
-W.write(A + "/mix.wav", SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
-W.write(A + "/bed_fx.wav", SR, (np.clip(bed + fx, -1, 1) * 32767).astype(np.int16))
+    with np.errstate(divide='ignore', invalid='ignore'):
+        g = np.where(np.abs(bf) > 1e-6, (np.sign(tot) * 0.995 - vo) / bf, 1.0)
+    g = np.clip(np.nan_to_num(g, nan=1.0), 0, 1).min(1)
+    need = np.where(over, g, 1.0).astype(np.float32)
+    need = minimum_filter1d(need, 441); need = np.minimum(need, uniform_filter1d(need, 441))
+    print("bed dipped at", int(over.sum()), "samples")
+bf = bf * need[:, None]
+mix = vo + bf
+bf = np.clip(mix, -32768 / 32768.0, 32767 / 32768.0) - vo    # hard guarantee: any remaining over is taken from the bed
+mix = vo + bf
+def i16(x): return np.clip(np.round(x * 32768.0), -32768, 32767).astype(np.int16)
+W.write(A + "/mix.wav", SR, i16(mix))
+W.write(A + "/bed_fx.wav", SR, i16(bf))    # exactly what was added to the untouched VO
 print("written", round(T, 3), "s")

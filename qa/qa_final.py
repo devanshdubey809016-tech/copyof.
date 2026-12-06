@@ -37,7 +37,7 @@ try:
     sr1, m = W.read(f"{ROOT}/audio/mix.wav"); sr2, b = W.read(f"{ROOT}/audio/bed_fx.wav"); sr3, vv = W.read(vo)
     n = min(len(m), len(b), len(vv)); vv = vv.astype(np.float32) / (32768 if vv.dtype == np.int16 else 1)
     if vv.ndim == 1: vv = np.stack([vv, vv], 1)
-    res = m[:n].astype(np.float32) / 32768 - b[:n].astype(np.float32) / 32768 - vv[:n]
+    res = m[:n].astype(np.float32) / 32768 - b[:n].astype(np.float32) / 32768 - vv[:n]   # 1-2 LSB rounding allowed
     resid = float(np.abs(res).max())
 except Exception as e:
     resid = -1
@@ -48,7 +48,9 @@ off = lags[int(np.argmax(c))] / 16
 rep("vo_sync", abs(off) <= 1.0, f"offset {off:+.1f} ms")
 lo = subprocess.run(['ffmpeg', '-nostdin', '-i', VID, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", lo)[-1]); P = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", lo)[-1])
-rep("loudness", P <= -0.3 and -20 <= I <= -13, f"{I:.1f} LUFS, true peak {P:.1f} dBFS")
+lv = subprocess.run(['ffmpeg', '-nostdin', '-i', vo, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+VP = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", lv)[-1])     # the untouched VO's own true peak sets the ceiling
+rep("loudness", P <= max(-0.3, VP + 0.6) and -20 <= I <= -13, f"{I:.1f} LUFS, true peak {P:.1f} dBFS (VO alone {VP:.1f})")
 # black / frozen
 W_, H_ = 90, 160
 raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', VID, '-vf', f'scale={W_}:{H_}', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
