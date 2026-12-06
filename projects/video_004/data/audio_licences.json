@@ -1,0 +1,109 @@
+{
+ "music_cc0/Dragon Dance.mp3": {
+  "licence": "public domain",
+  "author": "Rafael Krux",
+  "source": "FreePD.com via archive.org/details/freepd",
+  "evidence": "FreePD Music (public domain dedication)",
+  "credit_required": false
+ },
+ "music_cc0/Chill China Glitter.mp3": {
+  "licence": "public domain",
+  "author": "Frank Nora",
+  "source": "FreePD.com via archive.org/details/freepd",
+  "evidence": "ID3: Public Domain (Midnight Cassette System)",
+  "credit_required": false
+ },
+ "music_cc0/Chill China Love.mp3": {
+  "licence": "public domain",
+  "author": "Frank Nora",
+  "source": "FreePD.com via archive.org/details/freepd",
+  "evidence": "ID3: Public Domain",
+  "credit_required": false
+ },
+ "music_cc0/Beginning of Conflict.mp3": {
+  "licence": "public domain",
+  "author": "Rafael Krux",
+  "source": "FreePD.com via archive.org/details/freepd",
+  "evidence": "FreePD Music (public domain dedication)",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/": {
+  "licence": "CC0",
+  "source": "OpenGameArt.org CC0 pack",
+  "credit_required": false
+ },
+ "sfx/100-CC0-wood-metal-SFX/": {
+  "licence": "CC0",
+  "source": "OpenGameArt.org CC0 pack",
+  "credit_required": false
+ },
+ "sfx/52_cc0_drums_and_synths_/": {
+  "licence": "CC0",
+  "source": "OpenGameArt.org CC0 pack",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/gong_01.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/gong_02.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_slam_02.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_slam_04.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_hit_03.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_hit_06.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_falling_02.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_falling_05.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_squeak_01.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/wood_squeak_02.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/metal_06.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/metal_09.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/tools_03.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/paper_02.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "sfx/cc0-pack/door_open_01.ogg": {
+  "licence": "CC0",
+  "credit_required": false
+ },
+ "synth: whoosh, rumble, wind, war drums, hooves, crowd, horn, sting, rattle, broom, crackle, heartbeat (scripts/synthfx.py, mix.py)": {
+  "licence": "self",
+  "credit_required": false
+ }
+}

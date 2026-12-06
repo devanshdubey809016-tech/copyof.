@@ -1,7 +1,0 @@
-Units validation (frame 80, moon only, diffuse only): realtime Three.js direct light vs Blender-baked unshadowed moon lightmap x pi
-desk_left    realtime 0.1330  baked 0.1317  ratio 0.990
-floor_pool   realtime 0.0331  baked 0.0335  ratio 1.013
-desk_right   realtime 0.0160  baked 0.0159  ratio 0.998
-window_sill  realtime 0.1205  baked 0.1209  ratio 1.003
-rug          realtime 0.0687  baked 0.0706  ratio 1.027
-median ratio (display-referred, after AgX) 1.003
