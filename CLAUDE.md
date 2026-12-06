@@ -17,8 +17,5 @@ Read, in this order, and nothing else unless a step needs it:
 
 Setup in a new session: `bash tools/setup_env.sh` (installs only what is missing).
 
-Do NOT read for a new video (legacy, kept only as history): `projects/video_001..003`, `generic_asset_library/` (old procedural
-library). The old Three.js / glTF / standalone-repo pipelines and their QA were removed on 2026-12-05 (see git history if ever needed).
-
 Never commit, push or write memory unless the user says so. When told to change this repo, work on a branch and open a PR.
 Keep user-facing messages short: deliver the MP4, list what changed / what differs, no step-by-step reports.

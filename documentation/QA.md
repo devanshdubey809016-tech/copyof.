@@ -1,4 +1,4 @@
-# QA gates (only these — the old Three.js / glTF / rig / contact-solver gates were retired 2026-12-05)
+# QA gates (only these)
 
 | When | Command | Pass |
 |---|---|---|

@@ -10,7 +10,6 @@ Vertical (1080x1920) voiceover shorts in one locked style: **2D cut-out characte
 | `pipeline/` | engine: 2D character system (Skia), sprite sequences, Blender helpers, cards/cameras/lights, army strips + LOD, dust puffs, texture LOD, deflicker, post/assembly, captions, synthesised SFX |
 | `qa/` | `qa_shot.py`, `qa_scene.py`, `shimmer.py`, `qa_final.py` |
 | `projects/video_004/` | The Empty Fort — reference implementation (world, shots, mix, data, STATUS) |
-| `projects/video_001..003`, `generic_asset_library/` | legacy (old 3D-character pipelines), history only |
 | `tools/` | `setup_env.sh`, `new_project.sh`, `fetch_freepd.py` |
 
 Rendering: CPU sandbox at 720x1280, upscaled to 1080x1920 (Lanczos); ~15-22 s per frame, ~10-12 h for a 65 s video.

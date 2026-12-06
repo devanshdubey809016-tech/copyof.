@@ -1,4 +1,4 @@
-# regenerable / large outputs (see documentation/architecture/STORAGE.md)
+# regenerable / large outputs
 node_modules
 **/renders/
 **/frames/
@@ -9,14 +9,11 @@ node_modules
 *.blend1
 **/cache/
 __pycache__/
-production_engine/studio/characters/*.json
-production_engine/studio/storyboard/shots.json
 projects/*/analysis/_vo16k.wav
 .DS_Store
 
 # music scratch wavs (the mp3 + cue sheet are kept)
 **/audio/*.wav
-projects/video_003/build
 
 # 2D-cutout pipeline: regenerable / large (re-download assets from the 3d connector, see data/assets.json)
 projects/*/assets/
