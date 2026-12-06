@@ -1,0 +1,118 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,98,&H00FFFFFF,&H00FFFFFF,&H00101010,&H8C000000,0,0,0,0,100,100,0,0,1,8,3.5,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.63,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}150,000
+Dialogue: 0,0:00:01.63,0:00:02.11,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}soldiers
+Dialogue: 0,0:00:02.11,0:00:02.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}marched on
+Dialogue: 0,0:00:02.85,0:00:03.49,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}his city.
+Dialogue: 0,0:00:03.49,0:00:03.73,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}He had
+Dialogue: 0,0:00:03.73,0:00:04.35,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}no army
+Dialogue: 0,0:00:04.35,0:00:04.97,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}left,
+Dialogue: 0,0:00:04.97,0:00:05.17,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}so he
+Dialogue: 0,0:00:05.17,0:00:05.55,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}threw the
+Dialogue: 0,0:00:05.55,0:00:06.15,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}gates wide
+Dialogue: 0,0:00:06.15,0:00:06.77,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}open and
+Dialogue: 0,0:00:06.77,0:00:07.15,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}started
+Dialogue: 0,0:00:07.15,0:00:07.51,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}playing
+Dialogue: 0,0:00:07.51,0:00:08.25,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}music.
+Dialogue: 0,0:00:08.25,0:00:08.87,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}China,
+Dialogue: 0,0:00:08.87,0:00:10.37,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}228 AD.
+Dialogue: 0,0:00:10.37,0:00:11.05,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Dust rises
+Dialogue: 0,0:00:11.05,0:00:11.39,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}on the
+Dialogue: 0,0:00:11.39,0:00:12.27,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}horizon.
+Dialogue: 0,0:00:12.27,0:00:12.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Rival general
+Dialogue: 0,0:00:12.85,0:00:13.63,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi
+Dialogue: 0,0:00:13.63,0:00:14.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}is minutes
+Dialogue: 0,0:00:14.21,0:00:14.87,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}away,
+Dialogue: 0,0:00:14.87,0:00:15.27,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and inside
+Dialogue: 0,0:00:15.27,0:00:16.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the walls,
+Dialogue: 0,0:00:16.23,0:00:16.49,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}strategist
+Dialogue: 0,0:00:16.49,0:00:17.39,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Zhuge Liang
+Dialogue: 0,0:00:17.39,0:00:18.03,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}has barely
+Dialogue: 0,0:00:18.03,0:00:19.59,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}2,000 men,
+Dialogue: 0,0:00:19.59,0:00:20.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}mostly clerks
+Dialogue: 0,0:00:20.09,0:00:20.65,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and wounded
+Dialogue: 0,0:00:20.65,0:00:21.47,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}soldiers.
+Dialogue: 0,0:00:21.47,0:00:21.99,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}His officers
+Dialogue: 0,0:00:21.99,0:00:22.71,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}beg him
+Dialogue: 0,0:00:22.71,0:00:23.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}to bar
+Dialogue: 0,0:00:23.09,0:00:23.87,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the gates.
+Dialogue: 0,0:00:23.87,0:00:24.69,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Instead,
+Dialogue: 0,0:00:24.69,0:00:25.25,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Zhuge Liang
+Dialogue: 0,0:00:25.25,0:00:26.13,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}orders every
+Dialogue: 0,0:00:26.13,0:00:26.75,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}war banner
+Dialogue: 0,0:00:26.75,0:00:27.41,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}hidden.
+Dialogue: 0,0:00:27.41,0:00:28.15,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Every drum
+Dialogue: 0,0:00:28.15,0:00:29.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}silenced.
+Dialogue: 0,0:00:29.09,0:00:29.55,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}He swings
+Dialogue: 0,0:00:29.55,0:00:30.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}all four
+Dialogue: 0,0:00:30.23,0:00:30.93,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}gates wide
+Dialogue: 0,0:00:30.93,0:00:31.57,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}open and
+Dialogue: 0,0:00:31.57,0:00:31.93,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}sends a
+Dialogue: 0,0:00:31.93,0:00:32.35,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}few old
+Dialogue: 0,0:00:32.35,0:00:32.79,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}men into
+Dialogue: 0,0:00:32.79,0:00:33.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the street
+Dialogue: 0,0:00:33.23,0:00:33.95,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}with brooms
+Dialogue: 0,0:00:33.95,0:00:34.39,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}to sweep
+Dialogue: 0,0:00:34.39,0:00:35.05,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the dirt.
+Dialogue: 0,0:00:35.05,0:00:35.47,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Then he
+Dialogue: 0,0:00:35.47,0:00:35.99,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}climbs the
+Dialogue: 0,0:00:35.99,0:00:36.71,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}watchtower,
+Dialogue: 0,0:00:36.71,0:00:36.93,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}lights
+Dialogue: 0,0:00:36.93,0:00:37.61,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}incense,
+Dialogue: 0,0:00:37.61,0:00:37.99,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and begins
+Dialogue: 0,0:00:37.99,0:00:38.53,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}to play
+Dialogue: 0,0:00:38.53,0:00:39.05,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}a wooden
+Dialogue: 0,0:00:39.05,0:00:39.75,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}zither.
+Dialogue: 0,0:00:39.75,0:00:40.25,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi
+Dialogue: 0,0:00:40.25,0:00:40.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}rides up
+Dialogue: 0,0:00:40.85,0:00:41.07,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}to the
+Dialogue: 0,0:00:41.07,0:00:41.83,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}open archway
+Dialogue: 0,0:00:41.83,0:00:42.37,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and halts
+Dialogue: 0,0:00:42.37,0:00:43.03,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}his horse.
+Dialogue: 0,0:00:43.03,0:00:43.45,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}He stares
+Dialogue: 0,0:00:43.45,0:00:43.81,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}up at
+Dialogue: 0,0:00:43.81,0:00:44.47,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the tower.
+Dialogue: 0,0:00:44.47,0:00:44.77,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Not a
+Dialogue: 0,0:00:44.77,0:00:45.59,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}single note
+Dialogue: 0,0:00:45.59,0:00:46.33,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}trembles.
+Dialogue: 0,0:00:46.33,0:00:46.93,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi
+Dialogue: 0,0:00:46.93,0:00:47.55,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}knows his
+Dialogue: 0,0:00:47.55,0:00:48.31,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}rival.
+Dialogue: 0,0:00:48.31,0:00:48.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Zhuge Liang
+Dialogue: 0,0:00:48.85,0:00:49.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}is the
+Dialogue: 0,0:00:49.21,0:00:49.95,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}most cautious
+Dialogue: 0,0:00:49.95,0:00:50.53,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}man in
+Dialogue: 0,0:00:50.53,0:00:51.07,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}China.
+Dialogue: 0,0:00:51.07,0:00:51.51,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}He never
+Dialogue: 0,0:00:51.51,0:00:51.85,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}takes
+Dialogue: 0,0:00:51.85,0:00:52.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}reckless
+Dialogue: 0,0:00:52.23,0:00:53.01,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}risks.
+Dialogue: 0,0:00:53.01,0:00:53.61,Cap,,0,0,0,,{\pos(540,1612)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Sima Yi's
+Dialogue: 0,0:00:53.61,0:00:54.23,Cap,,0,0,0,,{\pos(540,1612)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}blood goes
+Dialogue: 0,0:00:54.23,0:00:54.91,Cap,,0,0,0,,{\pos(540,1612)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}cold.
+Dialogue: 0,0:00:54.91,0:00:55.13,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}There is
+Dialogue: 0,0:00:55.13,0:00:55.69,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}an ambush
+Dialogue: 0,0:00:55.69,0:00:56.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}waiting
+Dialogue: 0,0:00:56.09,0:00:56.75,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}inside those
+Dialogue: 0,0:00:56.75,0:00:57.41,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}walls.
+Dialogue: 0,0:00:57.41,0:00:57.73,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}He raises
+Dialogue: 0,0:00:57.73,0:00:58.47,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}his hand.
+Dialogue: 0,0:00:58.47,0:00:59.17,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Retreat.
+Dialogue: 0,0:00:59.17,0:01:01.03,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}150,000 armed
+Dialogue: 0,0:01:01.03,0:01:01.75,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}men turned
+Dialogue: 0,0:01:01.75,0:01:02.41,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}around and
+Dialogue: 0,0:01:02.41,0:01:03.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}marched away.
+Dialogue: 0,0:01:03.09,0:01:03.63,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Without a
+Dialogue: 0,0:01:03.63,0:01:04.37,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}single arrow
+Dialogue: 0,0:01:04.37,0:01:05.14,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}fired.

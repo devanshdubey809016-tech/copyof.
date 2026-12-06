@@ -1,7 +1,0 @@
-{ "id": "test_a", "height": 1.72, "build": { "shoulders": 1.0, "head": 1.0 },
-  "palette": { "skin": [0.96, 0.93, 0.88], "skinShade": [0.72, 0.68, 0.70] },
-  "hair": { "style": "short", "color": [0.18, 0.11, 0.06] },
-  "headwear": { "type": "none" },
-  "garment": { "type": "jacket", "color": [0.20, 0.36, 0.55] },
-  "sleeves": "long", "pants": [0.16, 0.16, 0.2], "accessories": [ { "type": "tie", "color": [0.7, 0.15, 0.1] } ],
-  "shadowTint": [0.6, 0.62, 0.78] }

@@ -1,7 +1,0 @@
-{ "id": "test_b", "height": 1.64, "build": { "shoulders": 0.92, "head": 1.02 },
-  "palette": { "skin": [0.80, 0.60, 0.45], "skinShade": [0.60, 0.43, 0.33] },
-  "hair": { "style": "ponytail", "color": [0.12, 0.08, 0.06] },
-  "headwear": { "type": "hardhat", "color": [0.95, 0.72, 0.12] },
-  "garment": { "type": "overalls", "color": [0.85, 0.42, 0.12], "bibColor": [0.85, 0.42, 0.12], "collarColor": [0.9, 0.9, 0.86] },
-  "sleeves": "short", "pants": [0.85, 0.42, 0.12], "boots": true, "gloves": [0.3, 0.3, 0.32],
-  "accessories": [ { "type": "badge", "color": [0.2, 0.5, 0.9] }, { "type": "glasses" } ] }

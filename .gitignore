@@ -17,3 +17,14 @@ projects/*/analysis/_vo16k.wav
 # music scratch wavs (the mp3 + cue sheet are kept)
 **/audio/*.wav
 projects/video_003/build
+
+# 2D-cutout pipeline: regenerable / large (re-download assets from the 3d connector, see data/assets.json)
+projects/*/assets/
+projects/*/chars/
+projects/*/renders*/
+projects/*/out/
+projects/*/qa/
+projects/*/world.blend
+projects/*/audio/*.mp3
+projects/*/audio/sfx/
+projects/*/audio/music_cc0/
