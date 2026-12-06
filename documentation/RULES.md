@@ -3,6 +3,7 @@
 Every rule here came from the user. If a rule below conflicts with anything else in the repo, this file wins.
 
 ## Style and look
+- **Character accessories are 2D too (2026-12-06).** **Everything a character wears, carries or has is part of the 2D drawing** — crown, beard, hair, hat, helmet, armor, robe, weapon, fan, scroll, bandage, jewellery. Draw it in `pipeline/chars.py` (new `hat`/`beard`/`extras` style or `draw_prop`); never search the `3d` connector for it. The `3d` connector is ONLY for the world: buildings, terrain, furniture, set props standing in the scene, textures, HDRIs.
 - **A-to-Z copy of the reference style for every topic (2026-12-06).** Characters are 2D drawings on cards — never 3D rigged or
   library characters.
 - **Style lock (2026-12-05):** 2D cut-out characters (Skia-drawn, flat colours, ink outlines, round heads) on camera-facing
