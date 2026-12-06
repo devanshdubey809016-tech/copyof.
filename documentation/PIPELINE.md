@@ -25,7 +25,7 @@ check `renders/queue.log`, QA each finished shot).
    curl the bundle; CC0 first; record licences), Poly Haven textures through `texmat()` (3-level LOD; run
    `python3 ../../pipeline/lodtex.py --textures assets/tex` once), mountains with `mountain_mat()`, props, practicals, dressing in layers.
    Doors/gates: hinge so the open leaf lies inside the opening (not in the wall). Flags: parented to the pole, pinned at the hoist.
-4. **Characters**: `LOOKS` model sheet in `pipeline/chars.py`; per shot a draw function `d(c, t)` -> `seq()` writes the PNG
+4. **Characters** (every crown, beard, hat, armor, weapon etc. is drawn in 2D here — no 3D-library search for any character part): `LOOKS` model sheet in `pipeline/chars.py`; per shot a draw function `d(c, t)` -> `seq()` writes the PNG
    sequence + meta (eyes / poses for QA). Eyes open; walking per STYLE.md. Delete `chars/<seq>` when a drawing changes.
 5. **Shots** (`scripts/shots.py`, `shots_b.py`): `put()` cards, `cam_keys()` eased camera (compatible Euler), `dof()`, light
    state, `dust_card()` puffs, `army_block()` strips. `python3 scripts/shots.py SID preview` = 3 half-res stills; LOOK at them.
