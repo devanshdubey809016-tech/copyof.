@@ -6,6 +6,7 @@
 | Every rendered shot | `qa/qa_shot.py SID` | 0 dark frames, 0 frozen pairs, big jumps only where a cut/impact is intended; look at `qa/sheet_SID.jpg` |
 | Every rendered shot | `qa/qa_scene.py $VIDEO_ROOT SID` | all PASS (below) |
 | Delivery | `qa/qa_final.py $VIDEO_ROOT out/video.mp4` | all PASS, then look at every `qa/final/stills_*.jpg` |
+| Delivery (retention) | look at frame 1 and the first 30 frames; watch the cut **muted** | frame 1 already in motion with the hook image; the story reads with no sound; the last shot hands back to the first when the script loops |
 
 ## qa_scene.py (runs on `renders/SID.blend`)
 - **render**: 720x1280, 30 fps, fixed seed, no NOISE modifier on the camera (no shake), transparent bounces >= 64 with dust.
@@ -16,6 +17,8 @@
   property `allow_air` on a card that really jumps.
 - **inside**: animated meshes that actually move in the shot (doors, poles, props) have < 15 % of their vertices inside a static
   closed mesh (ray parity test) — catches gate leaves swinging into walls.
+- **framing**: the opaque pixels of every character card (head, body, limbs, carried props) stay inside the frame on 6 sampled
+  frames; an intentional crop sets the card property `allow_cut` = "feet" (bottom edge may cut) or "any".
 - **continuity**: `data/continuity.json` — `attached` (child parented to the parent pattern and within 0.15 m of it, e.g. flags on
   poles) and `state` rules from a shot on (e.g. banners hidden from S13).
 

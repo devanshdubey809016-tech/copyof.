@@ -8,6 +8,8 @@ Checks (2D-cutout-in-3D style):
   inside      animated meshes (doors, poles, props): < 15 % of their vertices inside a static closed mesh
   attached    rules in data/continuity.json "attached": child must be parented (chain) to the parent pattern and touch it
   continuity  rules in data/continuity.json "state": e.g. objects hidden / rotated from a given shot on
+  framing     character cards: the drawn character (opaque pixels of the sprite) stays inside the frame, never cut by an edge
+              (head, body, limbs, props). Intentional crops only with the card property "allow_cut" = "feet" (bottom edge) or "any"
   render      720x1280, 30 fps, fixed seed, no camera noise modifiers (no shake), transparent bounces >= 64 when puffs exist
 """
 import sys, os, json, glob, fnmatch, math
@@ -108,6 +110,47 @@ def check(sid):
             if tot >= 3 and wrong / tot > 0.3: bad_walk.append(f"{o.name} {wrong}/{tot} frames face against travel")
     report(sid, "eyes", not bad_eyes, "; ".join(bad_eyes) or f"{len(cards)} cards ok")
     report(sid, "walk_dir", not bad_walk, "; ".join(bad_walk) or "ok")
+    # ---- framing: no character cut by the frame edge unless intentional
+    import numpy as _np
+    _bbox_cache = {}
+    def opaque_bbox(png):
+        if png not in _bbox_cache:
+            img = bpy.data.images.load(png, check_existing=True); w, h = img.size
+            a = _np.array(img.pixels[:], dtype=_np.float32).reshape(h, w, 4)[::-1, :, 3]     # blender rows start at the bottom
+            ys, xs = _np.where(a > 0.5)
+            _bbox_cache[png] = None if len(xs) == 0 else (xs.min() / w, xs.max() / w, ys.min() / h, ys.max() / h)   # uv, origin bottom-left
+            bpy.data.images.remove(img)
+        return _bbox_cache[png]
+    cut = []
+    for f in range(f0 + 4, f1 - 3, max(1, (f1 - f0) // 6)):
+        sc.frame_set(f)
+        for o in cards:
+            mode = o.get('allow_cut', '')
+            if mode == 'any': continue
+            r = seq_meta(o)
+            if not r: continue
+            meta, d = r; k = frame_of(o, f, meta)
+            pngs = sorted(glob.glob(os.path.join(d, '*.png')))
+            if not pngs: continue
+            bb = opaque_bbox(pngs[min(k, len(pngs) - 1)])
+            if not bb: continue
+            me = o.data; uv = me.uv_layers.active.data
+            # card is a quad: map uv -> world with the 4 corners (bilinear)
+            cs = {}
+            for poly in me.polygons:
+                for li in poly.loop_indices:
+                    u_, v_ = uv[li].uv; cs[(round(u_), round(v_))] = o.matrix_world @ me.vertices[me.loops[li].vertex_index].co
+            if len(cs) < 4: continue
+            def P(u_, v_): return (cs[(0, 0)] * (1 - u_) * (1 - v_) + cs[(1, 0)] * u_ * (1 - v_) + cs[(0, 1)] * (1 - u_) * v_ + cs[(1, 1)] * u_ * v_)
+            x0, x1, y0, y1 = bb      # y from top of image -> v = 1 - y
+            pts = {'left': P(x0, 1 - (y0 + y1) / 2), 'right': P(x1, 1 - (y0 + y1) / 2), 'top': P((x0 + x1) / 2, 1 - y0), 'bottom': P((x0 + x1) / 2, 1 - y1)}
+            for side, wp in pts.items():
+                c2 = world_to_camera_view(sc, cam, wp)
+                if c2.z <= 0: continue
+                out = c2.x < -0.005 or c2.x > 1.005 or c2.y < -0.005 or c2.y > 1.005
+                if out and not (mode == 'feet' and side == 'bottom'):
+                    cut.append(f"{o.name}@{f} {side} off-frame"); break
+    report(sid, "framing", not cut, "; ".join(sorted(set(cut))[:6]) or "ok")
     # ---- grounded
     deps = bpy.context.evaluated_depsgraph_get(); floating = []
     skip = ('C_', 'puff', 'dust', 'Contact', 'CloudLayer', 'contact')

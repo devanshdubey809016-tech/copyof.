@@ -1,0 +1,98 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,98,&H00FFFFFF,&H00FFFFFF,&H00101010,&H8C000000,0,0,0,0,100,100,0,0,1,8,3.5,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.57,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}A bankrupt
+Dialogue: 0,0:00:00.57,0:00:01.27,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}winemaker
+Dialogue: 0,0:00:01.27,0:00:01.99,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}boiled his
+Dialogue: 0,0:00:01.99,0:00:02.71,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}harvest into
+Dialogue: 0,0:00:02.71,0:00:03.71,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}solid {\c&H00F070C8}purple{\c&H00FFFFFF}
+Dialogue: 0,0:00:03.71,0:00:04.41,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H00F070C8}bricks,{\c&H00FFFFFF}
+Dialogue: 0,0:00:04.41,0:00:04.79,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and stacked
+Dialogue: 0,0:00:04.79,0:00:05.27,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}them right
+Dialogue: 0,0:00:05.27,0:00:05.61,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}in front
+Dialogue: 0,0:00:05.61,0:00:06.07,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}of federal
+Dialogue: 0,0:00:06.07,0:00:06.69,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}agents.
+Dialogue: 0,0:00:06.69,0:00:07.43,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Alcohol was
+Dialogue: 0,0:00:07.43,0:00:07.89,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}newly
+Dialogue: 0,0:00:07.89,0:00:08.61,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H003C3CFF}illegal,{\c&H00FFFFFF}
+Dialogue: 0,0:00:08.61,0:00:08.97,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and selling
+Dialogue: 0,0:00:08.97,0:00:09.71,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}one bottle
+Dialogue: 0,0:00:09.71,0:00:10.23,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}meant losing
+Dialogue: 0,0:00:10.23,0:00:10.81,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}his farm
+Dialogue: 0,0:00:10.81,0:00:11.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and going
+Dialogue: 0,0:00:11.21,0:00:11.87,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}straight to
+Dialogue: 0,0:00:11.87,0:00:12.35,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H003C3CFF}prison.{\c&H00FFFFFF}
+Dialogue: 0,0:00:12.35,0:00:12.89,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Other farmers
+Dialogue: 0,0:00:12.89,0:00:13.53,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}watched him
+Dialogue: 0,0:00:13.53,0:00:13.97,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}box up
+Dialogue: 0,0:00:13.97,0:00:14.53,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}dry grape
+Dialogue: 0,0:00:14.53,0:00:15.11,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}paste and
+Dialogue: 0,0:00:15.11,0:00:15.77,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H0000D7FF}laughed.{\c&H00FFFFFF}
+Dialogue: 0,0:00:15.77,0:00:16.27,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Nobody's
+Dialogue: 0,0:00:16.27,0:00:16.97,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}buying solid
+Dialogue: 0,0:00:16.97,0:00:17.73,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}juice.
+Dialogue: 0,0:00:17.73,0:00:18.03,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}You're
+Dialogue: 0,0:00:18.03,0:00:18.61,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H003C3CFF}finished.{\c&H00FFFFFF}
+Dialogue: 0,0:00:18.61,0:00:19.25,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Even federal
+Dialogue: 0,0:00:19.25,0:00:19.65,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}agents
+Dialogue: 0,0:00:19.65,0:00:20.37,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}inspected a
+Dialogue: 0,0:00:20.37,0:00:20.67,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H00F070C8}brick{\c&H00FFFFFF} at
+Dialogue: 0,0:00:20.67,0:00:21.15,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the store
+Dialogue: 0,0:00:21.15,0:00:21.69,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and walked
+Dialogue: 0,0:00:21.69,0:00:21.95,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}out
+Dialogue: 0,0:00:21.95,0:00:22.81,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H0000D7FF}empty-handed,{\c&H00FFFFFF}
+Dialogue: 0,0:00:22.81,0:00:23.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H003C3CFF}not{\c&H00FFFFFF} a
+Dialogue: 0,0:00:23.21,0:00:23.63,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}drop of
+Dialogue: 0,0:00:23.63,0:00:24.03,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}alcohol
+Dialogue: 0,0:00:24.03,0:00:24.73,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}inside.
+Dialogue: 0,0:00:24.73,0:00:25.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}Yet within
+Dialogue: 0,0:00:25.21,0:00:26.07,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}weeks,
+Dialogue: 0,0:00:26.07,0:00:26.63,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}lines wrapped
+Dialogue: 0,0:00:26.63,0:00:27.37,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}around every
+Dialogue: 0,0:00:27.37,0:00:27.93,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}block,
+Dialogue: 0,0:00:27.93,0:00:28.43,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and {\c&H0000D7FF}millions{\c&H00FFFFFF}
+Dialogue: 0,0:00:28.43,0:00:28.97,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}of {\c&H00F070C8}bricks{\c&H00FFFFFF}
+Dialogue: 0,0:00:28.97,0:00:29.65,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}vanished off
+Dialogue: 0,0:00:29.65,0:00:30.45,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the shelves.
+Dialogue: 0,0:00:30.45,0:00:30.87,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}The {\c&H0000D7FF}secret{\c&H00FFFFFF}
+Dialogue: 0,0:00:30.87,0:00:31.45,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}was printed
+Dialogue: 0,0:00:31.45,0:00:32.03,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}right on
+Dialogue: 0,0:00:32.03,0:00:32.35,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the back
+Dialogue: 0,0:00:32.35,0:00:32.61,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}of the
+Dialogue: 0,0:00:32.61,0:00:33.89,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}box:
+Dialogue: 0,0:00:33.89,0:00:34.01,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}after
+Dialogue: 0,0:00:34.01,0:00:34.43,Cap,,0,0,0,,{\pos(540,1574)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}dissolving
+Dialogue: 0,0:00:34.43,0:00:34.99,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}this {\c&H00F070C8}brick{\c&H00FFFFFF}
+Dialogue: 0,0:00:34.99,0:00:35.25,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}in a
+Dialogue: 0,0:00:35.25,0:00:35.65,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}gallon of
+Dialogue: 0,0:00:35.65,0:00:36.19,Cap,,0,0,0,,{\pos(540,1536)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}water,
+Dialogue: 0,0:00:36.19,0:00:36.67,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}do {\c&H003C3CFF}NOT{\c&H00FFFFFF}
+Dialogue: 0,0:00:36.67,0:00:37.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}leave the
+Dialogue: 0,0:00:37.09,0:00:37.49,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}jug in
+Dialogue: 0,0:00:37.49,0:00:37.83,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}a dark
+Dialogue: 0,0:00:37.83,0:00:38.37,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}cupboard for
+Dialogue: 0,0:00:38.37,0:00:39.15,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H0000D7FF}twenty{\c&H00FFFFFF} days,
+Dialogue: 0,0:00:39.15,0:00:39.87,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}because then
+Dialogue: 0,0:00:39.87,0:00:40.11,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}it would
+Dialogue: 0,0:00:40.11,0:00:40.51,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}turn into
+Dialogue: 0,0:00:40.51,0:00:41.03,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H003C1ED2}wine.{\c&H00FFFFFF}
+Dialogue: 0,0:00:41.03,0:00:41.43,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}He gave
+Dialogue: 0,0:00:41.43,0:00:42.09,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}America the
+Dialogue: 0,0:00:42.09,0:00:43.13,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}exact {\c&H0000D7FF}recipe{\c&H00FFFFFF}
+Dialogue: 0,0:00:43.13,0:00:43.83,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}while begging
+Dialogue: 0,0:00:43.83,0:00:44.29,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}them to
+Dialogue: 0,0:00:44.29,0:00:44.73,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}obey the
+Dialogue: 0,0:00:44.73,0:00:45.21,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}{\c&H003C3CFF}law,{\c&H00FFFFFF}
+Dialogue: 0,0:00:45.21,0:00:45.39,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}and it
+Dialogue: 0,0:00:45.39,0:00:45.95,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}all started
+Dialogue: 0,0:00:45.95,0:00:46.72,Cap,,0,0,0,,{\pos(540,1344)\fscx82\fscy82\t(0,70,\fscx108\fscy108)\t(70,140,\fscx100\fscy100)\blur0.6}the day...

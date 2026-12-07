@@ -1,0 +1,133 @@
+{
+ "music_cc0/Hidden Danger A.mp3": {
+  "licence": "public domain",
+  "author": "Kevin MacLeod",
+  "source": "FreePD.com (archive.org/details/freepd)",
+  "evidence": "FreePD Music public domain dedication",
+  "credit_required": false
+ },
+ "music_cc0/Patron Saint of Heists.mp3": {
+  "licence": "public domain",
+  "author": "Bryan Teoh",
+  "source": "FreePD via archive.org/details/freepd",
+  "evidence": "tags: album=FreePD Music; comment=This piece was composed and dedicated to the Public Domain in 2020.",
+  "credit_required": false
+ },
+ "music_cc0/Managing Mischief.mp3": {
+  "licence": "public domain",
+  "author": "Bryan Teoh",
+  "source": "FreePD via archive.org/details/freepd",
+  "evidence": "tags: album=FreePD Music; comment=This piece was composed and dedicated to the Public Domain in 2020.",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/slam_02.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/slam_05.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/spring_0*.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/bubble_0*.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/wooden_0*.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/paper_0*.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/glass_0*.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/bell_01.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/bell_03.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/gong_01.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/door_open.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/door_close_02.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/wooded_box_open.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/100-CC0-SFX_0/plop_02.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ },
+ "sfx/sfx_100_v2/sfx100v2_wood_hit_01.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "credit_required": false
+ },
+ "sfx/sfx_100_v2/sfx100v2_metal_hit_02.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "credit_required": false
+ },
+ "sfx/sfx_100_v2/sfx100v2_footstep_wood_0*.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "credit_required": false
+ },
+ "sfx/sfx_100_v2/sfx100v2_items_01.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx-2",
+  "credit_required": false
+ },
+ "sfx/water/loop_water_01.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+  "credit_required": false
+ },
+ "sfx/water/splash_03.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+  "credit_required": false
+ },
+ "synthfx (whoosh, rumble, wind, crowd, rattle, sting, buzzer)": {
+  "licence": "self",
+  "source": "pipeline/synthfx.py + scripts/mix.py",
+  "credit_required": false
+ },
+ "sfx/water/loop_bubbles_1.ogg": {
+  "licence": "cc0",
+  "source": "https://opengameart.org/content/100-cc0-sfx",
+  "credit_required": false
+ }
+}

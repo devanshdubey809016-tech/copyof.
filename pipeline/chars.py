@@ -4,7 +4,7 @@ import os as _os, sys as _sys
 ROOT = _os.environ.get("VIDEO_ROOT", _os.getcwd())          # project folder
 PIPE = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path.insert(0, PIPE)
-import skia, math, os, json
+import skia, math, os, json, random
 from dataclasses import dataclass, field
 
 INK = skia.Color(53, 37, 44)
@@ -81,7 +81,12 @@ class Look:
     beard: str = None              # 'zhuge','sima','long_white','stubble',None
     brows: str = 'normal'          # 'normal','thick','white'
     head_tint: str = None
-    extras: list = field(default_factory=list)   # 'bandage_head','sling','patch'
+    extras: list = field(default_factory=list)   # 'bandage_head','sling','patch','fur'
+    hair_col: str = '#2a2226'      # hair colour (viking_hair, saxon_hair, back-of-head)
+    beard_col: str = '#2b2022'     # beard colour for 'viking' / 'mustache'
+    armor_style: str = 'lamellar'  # 'lamellar' | 'mail' (long hauberk to the thighs)
+    collar: str = 'cross'          # 'cross' (Chinese jiaoling) | 'shirt' (buttoned shirt) | 'suit' (lapels + white shirt)
+    shirt_col: str = '#f2ede2'     # shirt colour under a suit / overalls
     limb: float = 1.0              # limb thickness multiplier
     height: float = 1.0
 
@@ -165,6 +170,70 @@ def draw_prop(c, kind, x, y, ang, look):
         dashed(c, poly([(14, -505), (176, -505)], False), C('#d9b45a'), 3)
         tf = skia.Typeface.MakeFromFile('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'); ft = skia.Font(tf, 90)
         c.drawString('魏', 52, -405, ft, P(C('#f3e7c8')))
+    elif kind.startswith('daneaxe'):     # long two-handed Dane axe (bearded blade toward +x)
+        c.drawLine(0, 170, 0, -340, P(C('#6b4a2f'), 'stroke', 18)); c.drawLine(0, 170, 0, -340, ink(5))
+        for yy in (60, 100): c.drawLine(-9, yy, 9, yy - 8, P(C('#3a2616'), 'stroke', 5))
+        bl = smooth([(2, -332), (40, -360), (92, -400), (128, -392), (140, -300), (126, -196), (92, -190), (60, -236), (2, -272)])
+        shape(c, bl, C('#76818b'), w=7, shade=(oval_path(40, -300, 46, 70), C('#5a646e')))
+        p_ = skia.Path(); p_.moveTo(124, -388); p_.quadTo(152, -300, 124, -200); c.drawPath(p_, P(C('#e4eaee'), 'stroke', 13)); c.drawPath(p_, ink(3))
+        c.drawPath(circle_path(30, -305, 7), P(C('#3a4048')))
+        c.drawLine(-10, -300, 10, -300, ink(9))
+    elif kind.startswith('roundshield'):  # roundshield:fill:accent
+        a_ = kind.split(':'); f1 = a_[1] if len(a_) > 1 else '#a8322b'; f2 = a_[2] if len(a_) > 2 else '#e8d6a8'
+        c.rotate(-ang); disc = circle_path(0, 0, 112); shape(c, disc, C(f1))
+        c.save(); c.clipPath(disc, skia.ClipOp.kIntersect, True)
+        for q in range(4):
+            c.save(); c.rotate(q * 90 + 20); c.drawPath(poly([(0, 0), (130, -40), (130, 40)]), P(C(f2))); c.restore()
+        c.drawPath(oval_path(-40, 40, 110, 90), P(skia.Color(0, 0, 0, 30))); c.restore()
+        c.drawPath(disc, ink(8)); shape(c, circle_path(0, 0, 30), C('#9aa3ab'), w=6)
+        c.drawPath(circle_path(-9, -9, 8), P(C('#e6eaee')))
+    elif kind.startswith('kiteshield'):   # kiteshield:fill:accent
+        a_ = kind.split(':'); f1 = a_[1] if len(a_) > 1 else '#b8322b'; f2 = a_[2] if len(a_) > 2 else '#e0b84a'
+        c.rotate(-ang); ks = smooth([(0, -130), (80, -112), (92, -40), (40, 90), (0, 175), (-40, 90), (-92, -40), (-80, -112)])
+        shape(c, ks, C(f1), shade=(oval_path(-70, 40, 60, 150), skia.Color(0, 0, 0, 34)))
+        c.save(); c.clipPath(ks, skia.ClipOp.kIntersect, True)
+        c.drawRect(skia.Rect(-15, -140, 15, 180), P(C(f2))); c.drawRect(skia.Rect(-100, -60, 100, -32), P(C(f2))); c.restore()
+        c.drawPath(ks, ink(8)); shape(c, circle_path(0, -46, 18), C('#9aa3ab'), w=5)
+    elif kind == 'sword':
+        c.drawLine(0, 40, 0, -5, P(C('#5a3b22'), 'stroke', 14)); c.drawLine(-30, -8, 30, -8, P(C('#c9a24a'), 'stroke', 12)); c.drawLine(-30, -8, 30, -8, ink(3))
+        bl = poly([(-10, -14), (10, -14), (8, -200), (0, -225), (-8, -200)]); shape(c, bl, C('#d3dae0'), w=5)
+        c.drawLine(0, -20, 0, -200, P(C('#9aa5ae'), 'stroke', 3))
+    elif kind == 'wyvern':        # Wessex dragon banner
+        c.drawLine(0, 140, 0, -560, P(C('#5a3b22'), 'stroke', 12)); c.drawLine(0, 140, 0, -560, ink(4))
+        f = smooth([(4, -555), (120, -540), (230, -560), (225, -380), (120, -395), (4, -385)]); shape(c, f, C('#b8261f'), w=7)
+        d_ = smooth([(70, -420), (90, -470), (130, -500), (170, -505), (190, -480), (160, -470), (140, -440), (165, -415), (130, -425), (110, -405)])
+        shape(c, d_, C('#e8c048'), w=4)
+        shape(c, poly([(120, -485), (150, -530), (165, -490)]), C('#e8c048'), w=4)
+        dashed(c, poly([(14, -548), (220, -548)], False), C('#e8c048'), 3)
+    elif kind == 'brick':          # solid grape-paste brick (purple block), held level
+        c.rotate(-ang); b_ = skia.Path().addRoundRect(skia.Rect(-70, -100, 70, -10), 8, 8)
+        shape(c, b_, C('#5b1f6e'), w=6, shade=(oval_path(50, -55, 30, 50), C('#3e1050')))
+        top_ = poly([(-70, -100), (-50, -122), (90, -122), (70, -100)]); shape(c, top_, C('#7a3a90'), w=5)
+        sd_ = poly([(70, -100), (90, -122), (90, -32), (70, -10)]); shape(c, sd_, C('#43124f'), w=5)
+        for xx, yy in ((-40, -70), (10, -50), (30, -84)): c.drawPath(circle_path(xx, yy, 4), P(C('#9a5ab0')))
+    elif kind.startswith('box'):     # cardboard grape-brick box with label (box:front | box:back)
+        c.rotate(-ang); bb_ = skia.Path().addRect(skia.Rect(-90, -150, 90, -10)); shape(c, bb_, C('#d8b47a'), w=6)
+        c.drawRect(skia.Rect(-80, -140, 80, -96), P(C('#5b1f6e'))); c.drawLine(-80, -96, 80, -96, ink(3))
+        if kind.endswith('back'):
+            tri = poly([(-30, -126), (-18, -104), (-42, -104)]); shape(c, tri, C('#e3b43c'), w=3)
+            for yy in (-82, -66, -50, -34): c.drawLine(-70, yy, 70, yy, P(C('#5a4028'), 'stroke', 4))
+        else:
+            for xx, yy in ((-20, -60), (0, -48), (20, -60), (-10, -36), (10, -36), (0, -24)): c.drawPath(circle_path(xx, yy, 11), P(C('#6a2a78'))); c.drawPath(circle_path(xx, yy, 11), ink(2.5))
+            c.drawLine(0, -72, 6, -84, P(C('#3a7a2a'), 'stroke', 5))
+    elif kind == 'bottle':
+        c.rotate(-ang); bt = smooth([(-24, -10), (-26, -120), (-12, -150), (-10, -196), (10, -196), (12, -150), (26, -120), (24, -10)])
+        shape(c, bt, C('#2e5a2a'), w=5, shade=(oval_path(14, -80, 10, 60), C('#1d3d1a')))
+        c.drawRect(skia.Rect(-20, -96, 20, -50), P(C('#efe6cf'))); c.drawLine(-20, -96, 20, -96, ink(3)); c.drawLine(-20, -50, 20, -50, ink(3))
+        c.drawLine(-12, -132, -14, -40, P(skia.Color(255, 255, 255, 110), 'stroke', 5))
+    elif kind == 'magnifier':
+        c.drawLine(0, 40, 0, -60, P(C('#5a3b22'), 'stroke', 14)); c.drawLine(0, 40, 0, -60, ink(4))
+        c.drawPath(circle_path(0, -110, 52), P(skia.Color(210, 235, 245, 150))); c.drawPath(circle_path(0, -110, 52), P(C('#c9a24a'), 'stroke', 12)); c.drawPath(circle_path(0, -110, 58), ink(4))
+        c.drawLine(-22, -140, -36, -110, P(skia.Color(255, 255, 255, 200), 'stroke', 6))
+    elif kind == 'paddle':
+        c.drawLine(0, 60, 0, -200, P(C('#8a6a3e'), 'stroke', 14)); c.drawLine(0, 60, 0, -200, ink(4))
+        pd = skia.Path().addRoundRect(skia.Rect(-22, 60, 22, 170), 16, 16); shape(c, pd, C('#7a4a8a'), w=5)
+    elif kind == 'cup':
+        c.rotate(-ang); cp_ = poly([(-40, -100), (40, -100), (30, -10), (-30, -10)]); shape(c, cp_, C('#e8e2d4'), w=5)
     elif kind == 'banner':
         c.drawLine(0, 120, 0, -300, P(C('#5a3b22'), 'stroke', 12)); c.drawLine(0, 120, 0, -300, ink(4))
         f = poly([(4, -290), (150, -280), (140, -120), (4, -130)]); shape(c, f, C('#b8322b'), w=7)
@@ -222,6 +291,74 @@ def hat(c, lk, hx, hy, pose):
         c.save(); c.translate(hx, hy)
         hd = smooth([(-110, 40), (-112, -60), (-60, -125), (0, -138), (60, -125), (112, -60), (110, 40), (70, -20), (0, -40), (-70, -20)])
         shape(c, hd, col); c.restore()
+    elif k in ('viking_hair_back', 'saxon_hair_back'):   # long hair falling behind the shoulders (drawn before the head)
+        c.save(); c.translate(hx, hy); hc_ = C(lk.hair_col)
+        L_ = 190 if k == 'viking_hair_back' else 120
+        hb = smooth([(-104, -40), (-112, 60), (-118, L_), (-70, L_ + 20), (0, L_ - 10), (70, L_ + 20), (118, L_), (112, 60), (104, -40)])
+        shape(c, hb, hc_, w=7)
+        c.restore()
+    elif k in ('viking_hair', 'saxon_hair'):              # hair on top of the head (parted), braids for vikings
+        c.save(); c.translate(hx, hy); hc_ = C(lk.hair_col)
+        top = smooth([(-106, -4), (-102, -70), (-62, -112), (0, -122), (62, -112), (102, -70), (106, -4), (84, -46), (40, -78), (0, -70), (-40, -78), (-84, -46)])
+        shape(c, top, hc_, shade=(oval_path(60, -90, 50, 50), skia.Color(0, 0, 0, 40)))
+        for xx in (-30, 0, 30): c.drawLine(xx, -110, xx * 1.6, -70, P(skia.Color(0, 0, 0, 60), 'stroke', 3))
+        if k == 'viking_hair' and not pose.facing == 'back':
+            for s_ in (-1, 1):
+                br = smooth([(s_ * 96, -10), (s_ * 112, 60), (s_ * 104, 140), (s_ * 90, 140), (s_ * 92, 60), (s_ * 82, 0)]); shape(c, br, hc_, w=6)
+                for yy in (40, 80, 120): c.drawLine(s_ * 90, yy, s_ * 110, yy - 10, ink(3))
+                c.drawPath(oval_path(s_ * 97, 146, 11, 7), P(C('#8a6a3e'))); c.drawPath(oval_path(s_ * 97, 146, 11, 7), ink(3))
+        c.restore()
+    elif k in ('nasal', 'nasal_crown', 'iron_cap'):     # conical Norman/Saxon helmet with nose guard
+        c.save(); c.translate(hx, hy)
+        steel = C(lk.hat_col if lk.hat_col.startswith('#') and k != 'iron_cap' else '#6c7884')
+        cone = smooth([(-98, -24), (-90, -84), (-50, -150), (0, -186), (50, -150), (90, -84), (98, -24), (50, -44), (0, -48), (-50, -44)])
+        shape(c, cone, steel, shade=(oval_path(70, -80, 50, 100), skia.Color(0, 0, 0, 55)))
+        c.drawLine(-30, -150, -55, -60, P(skia.Color(255, 255, 255, 90), 'stroke', 6))
+        rim = smooth([(-102, -26), (-50, -50), (0, -54), (50, -50), (102, -26), (100, -10), (50, -34), (0, -38), (-50, -34), (-100, -10)])
+        shape(c, rim, C('#8e7a52' if k == 'nasal_crown' else '#4d5862'), w=6)
+        if k == 'nasal' and pose.facing != 'back':
+            nb = skia.Path().addRoundRect(skia.Rect(-9 + pose.look * 22, -44, 9 + pose.look * 22, 20), 6, 6); shape(c, nb, steel, w=5)
+        if k == 'nasal_crown':
+            cr = poly([(-90, -40), (-90, -92), (-60, -70), (-30, -112), (0, -78), (30, -112), (60, -70), (90, -92), (90, -40)])
+            shape(c, cr, C('#e3b43c'), w=6, shade=(oval_path(70, -60, 40, 60), C('#b8892a')))
+            for xx in (-45, 0, 45): shape(c, circle_path(xx, -54, 9), C('#c0262a'), w=3)
+        c.restore()
+    elif k == 'crown':                                     # crown on hair (King Harold)
+        lk3 = Look(**{**lk.__dict__, 'hat': 'saxon_hair'}); hat(c, lk3, hx, hy, pose)
+        c.save(); c.translate(hx, hy)
+        cr = poly([(-92, -60), (-96, -128), (-62, -100), (-32, -150), (0, -108), (32, -150), (62, -100), (96, -128), (92, -60)])
+        shape(c, cr, C('#e3b43c'), w=7, shade=(oval_path(70, -90, 40, 60), C('#b8892a')))
+        for xx in (-50, 0, 50): shape(c, circle_path(xx, -78, 11), C('#c0262a'), w=3)
+        for xx in (-32, 32): shape(c, circle_path(xx, -150, 9), C('#f4f0e6'), w=3)
+        c.restore()
+    elif k in ('fedora', 'flatcap', 'farmhat', 'cloche', 'bob_back', 'bob'):
+        c.save(); c.translate(hx, hy); hc_ = C(lk.hat_col if lk.hat_col.startswith('#') else '#3a3a40')
+        if k == 'fedora':
+            brim = smooth([(-150, -38), (-100, -58), (0, -62), (100, -58), (150, -38), (100, -30), (0, -28), (-100, -30)]); shape(c, brim, hc_, w=6)
+            crown = smooth([(-92, -48), (-90, -110), (-60, -142), (-10, -128), (10, -146), (60, -142), (90, -110), (92, -48)])
+            shape(c, crown, hc_, shade=(oval_path(60, -100, 40, 60), skia.Color(0, 0, 0, 50)))
+            band = skia.Path().addRect(skia.Rect(-92, -74, 92, -52)); c.save(); c.clipPath(crown, skia.ClipOp.kIntersect, True); c.drawPath(band, P(C('#1a1a1e'))); c.restore()
+            c.drawLine(-92, -74, 92, -74, ink(3))
+        elif k == 'flatcap':
+            cap = smooth([(-104, -40), (-96, -96), (-30, -124), (60, -118), (112, -82), (150, -52), (120, -38), (40, -46), (-60, -44)])
+            shape(c, cap, hc_, shade=(oval_path(70, -80, 50, 40), skia.Color(0, 0, 0, 45)))
+            c.drawLine(-80, -60, 90, -70, P(skia.Color(0, 0, 0, 60), 'stroke', 3))
+        elif k == 'farmhat':
+            brim = smooth([(-178, -30), (-110, -60), (0, -66), (110, -60), (178, -30), (110, -20), (0, -18), (-110, -20)]); shape(c, brim, C('#e4c77a'), w=6)
+            crown = smooth([(-84, -50), (-80, -118), (0, -136), (80, -118), (84, -50)]); shape(c, crown, C('#e4c77a'), w=6)
+            c.save(); c.clipPath(crown, skia.ClipOp.kIntersect, True); c.drawRect(skia.Rect(-90, -76, 90, -56), P(C('#a8322b'))); c.restore()
+            for xx in range(-160, 170, 26): c.drawLine(xx, -40, xx * 0.7, -56, P(C('#c9a75a'), 'stroke', 2.5))
+        elif k == 'bob_back':
+            hb = smooth([(-112, -40), (-120, 40), (-100, 90), (0, 100), (100, 90), (120, 40), (112, -40)]); shape(c, hb, C(lk.hair_col), w=6)
+        elif k == 'bob':
+            top = smooth([(-110, 20), (-106, -70), (-50, -116), (20, -118), (90, -86), (110, -10), (70, -60), (10, -74), (-60, -50), (-96, 30)])
+            shape(c, top, C(lk.hair_col))
+        elif k == 'cloche':
+            c.restore(); lk3 = Look(**{**lk.__dict__, 'hat': 'bob'}); hat(c, lk3, hx, hy, pose); c.save(); c.translate(hx, hy)
+            cl = smooth([(-116, -10), (-110, -86), (-50, -132), (40, -132), (106, -90), (118, -10), (60, -40), (-60, -40)])
+            shape(c, cl, hc_, shade=(oval_path(70, -70, 50, 60), skia.Color(0, 0, 0, 45)))
+            c.drawLine(-108, -46, 112, -46, P(C('#e8d6a8'), 'stroke', 10)); c.drawPath(circle_path(-70, -50, 14), P(C('#c0262a')))
+        c.restore()
     elif k == 'headband':
         c.save(); c.translate(hx, hy)
         b = skia.Path().addRoundRect(skia.Rect(-98, -62, 98, -40), 8, 8); shape(c, b, col, w=6)
@@ -261,6 +398,8 @@ def face(c, lk, pose, hx, hy, r):
         elif e == 'wide' or e == 'cold':
             c.drawPath(circle_path(x, y, 20), P(skia.ColorWHITE)); c.drawPath(circle_path(x, y, 20), ink(5))
             c.drawPath(circle_path(x + lx * 0.3, y + ly * 0.3, 5 if e == 'cold' else 7), P(INK))
+        elif e == 'x':         # knocked out (cartoon)
+            c.drawLine(x - 13, y - 13, x + 13, y + 13, ink(7)); c.drawLine(x - 13, y + 13, x + 13, y - 13, ink(7))
         elif e == 'glow':
             c.drawPath(oval_path(x, y, 12, 7), P(C('#ffdd55')))
     # brows
@@ -324,6 +463,21 @@ def face(c, lk, pose, hx, hy, r):
         g = smooth([(mx - 46, my - 12), (mx, my - 18), (mx + 46, my - 12), (mx + 40, my + 60), (mx + 10, my + 120), (mx, my + 130), (mx - 10, my + 120), (mx - 40, my + 60)])
         shape(c, g, C('#f3f1ec'), w=7, shade=(oval_path(mx + 40, my + 80, 40, 70), C('#d7d3cb')))
         c.drawLine(mx - 14, my + 10, mx + 14, my + 10, ink(5))
+    elif bd in ('viking', 'viking_long'):
+        bc_ = C(lk.beard_col); ln = 108 if bd == 'viking_long' else 80
+        bdp = smooth([(mx - 56, my - 30), (mx - 26, my + 8), (mx, my + 12), (mx + 26, my + 8), (mx + 56, my - 30), (mx + 62, my + 16),
+                      (mx + 38, my + ln * 0.7), (mx + 14, my + ln), (mx, my + ln + 6), (mx - 14, my + ln), (mx - 38, my + ln * 0.7), (mx - 62, my + 16)])
+        shape(c, bdp, bc_, w=6, shade=(oval_path(mx + 50, my + 70, 40, 80), skia.Color(0, 0, 0, 45)))
+        for s_ in (-1, 1):   # two braids
+            c.drawLine(mx + s_ * 16, my + ln * 0.6, mx + s_ * 14, my + ln + 34, P(bc_, 'stroke', 14)); c.drawLine(mx + s_ * 16, my + ln * 0.6, mx + s_ * 14, my + ln + 34, ink(3))
+            shape(c, circle_path(mx + s_ * 14, my + ln + 10, 8), C('#c9a24a'), w=3)
+        mu = smooth([(mx - 50, my - 4), (mx - 24, my - 22), (mx, my - 14), (mx + 24, my - 22), (mx + 50, my - 4), (mx + 24, my - 8), (mx, my - 4), (mx - 24, my - 8)])
+        shape(c, mu, bc_, w=4)
+        if m in ('grin', 'shout', 'o'):
+            q_ = oval_path(mx, my + 10, 22 if m != 'o' else 13, 16 if m != 'shout' else 24); c.drawPath(q_, P(C('#5a1f24'))); c.drawPath(q_, ink(5))
+    elif bd == 'mustache':   # Saxon moustache
+        mu = smooth([(mx - 62, my + 6), (mx - 30, my - 20), (mx, my - 12), (mx + 30, my - 20), (mx + 62, my + 6), (mx + 30, my - 6), (mx, my - 2), (mx - 30, my - 6)])
+        shape(c, mu, C(lk.beard_col), w=4)
     elif bd == 'stubble':
         for k in range(-3, 4): c.drawPath(circle_path(mx + k * 11, my + 26 + (k % 2) * 6, 2.5), P(C('#6b5b60')))
 
@@ -384,7 +538,15 @@ def draw_character(c, lk: Look, pose: Pose):
     # hem trim
     c.drawRect(skia.Rect(-200, tb - 26, 200, tb + 20), P(trim))
     c.drawLine(-200, tb - 26, 200, tb - 26, ink(5))
-    if lk.armor and not back:
+    mail_bot = hip_y + (75 if lk.armor_style == 'mail' else 20)
+    if lk.armor and not back and lk.armor_style == 'mail':
+        ar = skia.Path().addRoundRect(skia.Rect(-half_bot - 10, sh_y - 10, half_bot + 10, mail_bot), 26, 26)
+        c.drawPath(ar, P(C(lk.armor)))
+        for row, yy in enumerate(range(int(sh_y + 2), int(mail_bot), 14)):
+            for xx in range(-130 + (row % 2) * 7, 130, 14):
+                c.drawPath(circle_path(xx, yy, 5), P(C(lk.armor_trim, 150), 'stroke', 2.2))
+        c.drawPath(ar, ink(6))
+    elif lk.armor and not back:
         ar = skia.Path().addRoundRect(skia.Rect(-half_top - 10, sh_y - 10, half_top + 10, hip_y + 20), 30, 30)
         c.drawPath(ar, P(C(lk.armor)))
         for row, yy in enumerate(range(int(sh_y + 8), int(hip_y + 20), 24)):
@@ -393,8 +555,20 @@ def draw_character(c, lk: Look, pose: Pose):
         c.drawPath(ar, ink(6))
         disc = circle_path(0, sh_y + 46, 24); shape(c, disc, C(lk.armor_trim), w=6)
     elif lk.armor and back:
-        ar = skia.Path().addRoundRect(skia.Rect(-half_top - 10, sh_y - 10, half_top + 10, hip_y + 20), 30, 30); c.drawPath(ar, P(C(lk.armor))); c.drawPath(ar, ink(6))
-    if not back and not lk.armor:
+        ar = skia.Path().addRoundRect(skia.Rect(-half_top - 10, sh_y - 10, half_top + 10, mail_bot), 30, 30); c.drawPath(ar, P(C(lk.armor))); c.drawPath(ar, ink(6))
+    if not back and not lk.armor and lk.collar == 'suit':
+        sh_ = poly([(-34, sh_y - 30), (34, sh_y - 30), (0, sh_y + 100)]); shape(c, sh_, C(lk.shirt_col), w=4)
+        for s_ in (-1, 1):
+            lap = poly([(s_ * 36, sh_y - 30), (s_ * 6, sh_y + 100), (s_ * 30, sh_y + 60), (s_ * 62, sh_y + 4)]); shape(c, lap, trim, w=5)
+        if 'tie' in lk.extras:
+            tie = poly([(-10, sh_y - 22), (10, sh_y - 22), (16, sh_y + 76), (0, sh_y + 94), (-16, sh_y + 76)]); shape(c, tie, C('#8a1f22'), w=4)
+        for yy in (sh_y + 110, sh_y + 140): c.drawPath(circle_path(0, yy, 6), P(INK))
+    elif not back and not lk.armor and lk.collar == 'shirt':
+        c.drawLine(0, sh_y - 24, 0, hip_y - 20, ink(4))
+        for yy in range(int(sh_y + 10), int(hip_y - 20), 34): c.drawPath(circle_path(8, yy, 5), P(C('#f6f1e6'))); c.drawPath(circle_path(8, yy, 5), ink(2.5))
+        for s_ in (-1, 1):
+            cl = poly([(0, sh_y - 26), (s_ * 40, sh_y - 32), (s_ * 30, sh_y + 6)]); shape(c, cl, trim, w=4)
+    elif not back and not lk.armor:
         # crossed collar (jiaoling) – right over left
         col1 = poly([(-30, sh_y - 32), (-6, sh_y - 32), (40, hip_y - 40), (24, hip_y - 30)])
         col2 = poly([(30, sh_y - 32), (6, sh_y - 32), (-16, sh_y + 50), (-2, sh_y + 58)])
@@ -405,11 +579,40 @@ def draw_character(c, lk: Look, pose: Pose):
     bl = skia.Path().addRoundRect(skia.Rect(-200, hip_y - 22, 200, hip_y + 4), 6, 6)
     c.drawPath(bl, P(C(lk.belt))); c.drawLine(-200, hip_y - 22, 200, hip_y - 22, ink(4)); c.drawLine(-200, hip_y + 4, 200, hip_y + 4, ink(4))
     if not back and lk.armor: shape(c, skia.Path().addRoundRect(skia.Rect(-18, hip_y - 26, 18, hip_y + 8), 5, 5), C(lk.armor_trim), w=4)
+    if 'overalls' in lk.extras:
+        bib = skia.Path().addRoundRect(skia.Rect(-52, sh_y + 30, 52, tb + 20), 10, 10); c.drawPath(bib, P(C('#3d5a8a'))); c.drawPath(bib, ink(5))
+        for s_ in (-1, 1):
+            c.drawLine(s_ * 40, sh_y + 34, s_ * 54, sh_y - 24, P(C('#3d5a8a'), 'stroke', 16)); c.drawLine(s_ * 40, sh_y + 34, s_ * 54, sh_y - 24, ink(3))
+            c.drawPath(circle_path(s_ * 38, sh_y + 44, 7), P(C('#e3b43c'))); c.drawPath(circle_path(s_ * 38, sh_y + 44, 7), ink(3))
+        pk = skia.Path().addRoundRect(skia.Rect(-26, sh_y + 60, 26, sh_y + 100), 4, 4); c.drawPath(pk, P(C('#4a6a9a'))); c.drawPath(pk, ink(3))
+    if 'suspenders' in lk.extras and not back:
+        for s_ in (-1, 1): c.drawLine(s_ * 34, sh_y - 26, s_ * 40, hip_y - 20, P(C('#7a2a22'), 'stroke', 12)); c.drawLine(s_ * 34, sh_y - 26, s_ * 40, hip_y - 20, ink(3))
+    if 'apron' in lk.extras and not back:     # canvas apron splashed with grape purple
+        ap = smooth([(-46, sh_y + 40), (46, sh_y + 40), (58, (sh_y + tb) / 2), (70, tb + 14), (-70, tb + 14), (-58, (sh_y + tb) / 2)])
+        shape(c, ap, C('#e6dcc4'), w=5)
+        c.save(); c.clipPath(ap, skia.ClipOp.kIntersect, True)
+        rr_ = random.Random(len(lk.name))
+        for k_ in range(9):
+            x_ = rr_.uniform(-55, 55); y_ = rr_.uniform(sh_y + 50, tb); r_ = rr_.uniform(7, 18)
+            c.drawPath(circle_path(x_, y_, r_), P(C('#6a2a78'))); c.drawPath(circle_path(x_ + r_ * 0.8, y_ + r_ * 0.9, r_ * 0.35), P(C('#6a2a78')))
+        c.restore()
+    if 'badge' in lk.extras and not back:      # gold agent's badge on the chest
+        bx_, by_ = -38, sh_y + 52
+        st = poly([(bx_ + 17 * math.cos(math.radians(-90 + k_ * 36)) * (1 if k_ % 2 == 0 else 0.5), by_ + 17 * math.sin(math.radians(-90 + k_ * 36)) * (1 if k_ % 2 == 0 else 0.5)) for k_ in range(10)])
+        shape(c, st, C('#e3b43c'), w=3)
     if 'patch' in lk.extras:
         pt = poly([(20, sh_y + 60), (55, sh_y + 55), (58, sh_y + 92), (22, sh_y + 96)]); shape(c, pt, C('#8a6a4a'), w=4)
         dashed(c, poly([(24, sh_y + 62), (54, sh_y + 58), (56, sh_y + 90), (24, sh_y + 93)]), C('#e8dcc0'), 2.5, 5, 4)
     c.restore()
     c.drawPath(body, ink())
+    if 'fur' in lk.extras:      # shaggy fur mantle over the shoulders
+        fpts = []
+        for i in range(15):
+            a_ = math.pi * i / 14; r_ = 102 + (14 if i % 2 else -6)
+            fpts.append((-math.cos(a_) * r_ * 1.05, sh_y + 30 - math.sin(a_) * 0 + (0 if i % 2 else 22) - 10))
+        fm = smooth([(-112, sh_y - 10), (-60, sh_y - 44), (0, sh_y - 50), (60, sh_y - 44), (112, sh_y - 10)] + list(reversed(fpts)))
+        shape(c, fm, C('#7a5a3c'), w=6, shade=(oval_path(70, sh_y + 10, 60, 40), skia.Color(0, 0, 0, 50)))
+        for xx in range(-90, 100, 22): c.drawLine(xx, sh_y - 30, xx * 1.08, sh_y + 8, P(C('#5a4028'), 'stroke', 3))
     if 'sling' in lk.extras and not back:
         sl = poly([(-58, sh_y + 4), (60, sh_y + 70), (-20, sh_y + 110)]); shape(c, sl, C('#f1ede4'), w=6)
     if not back: arm(-1); arm(1)
@@ -417,6 +620,10 @@ def draw_character(c, lk: Look, pose: Pose):
     hx = pose.look * 4; hy = head_y
     c.save(); c.translate(hx, hy); c.rotate(pose.head_tilt); c.translate(-hx, -hy)
     c.translate(hx, hy); c.scale(HEADSCALE, HEADSCALE); c.translate(-hx, -hy)
+    if lk.hat == 'cloche':
+        lk2 = Look(**{**lk.__dict__, 'hat': 'bob_back'}); hat(c, lk2, hx, hy, pose)
+    if lk.hat in ('viking_hair', 'saxon_hair', 'crown'):
+        lk2 = Look(**{**lk.__dict__, 'hat': ('viking_hair' if lk.hat == 'viking_hair' else 'saxon_hair') + '_back'}); hat(c, lk2, hx, hy, pose)
     if lk.hat == 'lunjin':
         lk2 = Look(**{**lk.__dict__, 'hat': 'lunjin_tails'}); hat(c, lk2, hx, hy, pose)
         if back: hat(c, lk, hx, hy, pose)
@@ -430,8 +637,14 @@ def draw_character(c, lk: Look, pose: Pose):
     if back:   # back of the head: hair mass with a knot
         c.save(); c.clipPath(head, skia.ClipOp.kIntersect, True)
         hair = smooth([(hx - 130, hy - 140), (hx + 130, hy - 140), (hx + 125, hy + 60), (hx + 60, hy + 88), (hx, hy + 92), (hx - 60, hy + 88), (hx - 125, hy + 60)])
-        c.drawPath(hair, P(C('#2a2226'))); c.restore()
-        for k in (-50, -15, 20, 55): c.drawLine(hx + k, hy - 50, hx + k * 1.15, hy + 80, P(C('#4a3e44'), 'stroke', 3))
+        c.drawPath(hair, P(C(lk.hair_col))); c.restore()
+        if lk.hat not in ('nasal', 'nasal_crown', 'iron_cap'):
+            for k in (-50, -15, 20, 55): c.drawLine(hx + k, hy - 50, hx + k * 1.15, hy + 80, P(C('#4a3e44'), 'stroke', 3))
+        else:     # mail coif / aventail under the helmet: small rings
+            c.save(); c.clipPath(head, skia.ClipOp.kIntersect, True)
+            for yy in range(int(hy - 40), int(hy + 100), 16):
+                for xx in range(int(hx - 110), int(hx + 110), 16): c.drawPath(circle_path(xx + (8 if (yy // 16) % 2 else 0), yy, 5.5), P(skia.Color(40, 44, 50, 120), 'stroke', 2.2))
+            c.restore()
     if not back:
         face(c, lk, pose, hx, hy, R)
         if 'bandage_head' in lk.extras:
